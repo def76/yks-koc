@@ -1,0 +1,89 @@
+import { StepDots } from "@/components/layout/StepDots";
+import { useKocProgramiState } from "@/features/koc-programi/useKocProgramiState";
+import { NetlerStep } from "@/features/koc-programi/NetlerStep";
+import { SiralamaStep } from "@/features/koc-programi/SiralamaStep";
+import { OncelikStep } from "@/features/koc-programi/OncelikStep";
+import { ProgramStep } from "@/features/koc-programi/ProgramStep";
+
+export default function KocProgramiPage() {
+  const s = useKocProgramiState();
+
+  return (
+    <div>
+      <StepDots step={s.step} setStep={s.setStep} maxReached={s.maxReached} />
+
+      {s.step === 1 && (
+        <NetlerStep
+          track={s.track}
+          setTrack={s.setTrack}
+          aytSubjects={s.aytSubjects}
+          tyt={s.tyt}
+          setTyt={s.setTyt}
+          ayt={s.ayt}
+          setAyt={s.setAyt}
+          tytTarget={s.tytTarget}
+          setTytTarget={s.setTytTarget}
+          aytTarget={s.aytTarget}
+          setAytTarget={s.setAytTarget}
+          allFilled={s.allFilled}
+          netAktarimiAktif={s.netAktarimiAktif}
+          setNetAktarimiAktif={s.setNetAktarimiAktif}
+          onResetNetler={s.resetNetler}
+          onNext={s.goNext}
+        />
+      )}
+
+      {s.step === 2 && (
+        <SiralamaStep
+          hamPuan={s.hamPuan}
+          obpKatkisi={s.obpKatkisi}
+          yerlestirmePuani={s.yerlestirmePuani}
+          approxRanking={s.approxRanking}
+          approxYerlestirmeRanking={s.approxYerlestirmeRanking}
+          approxTargetRanking={s.approxTargetRanking}
+          approxTargetYerlestirmeRanking={s.approxTargetYerlestirmeRanking}
+          havuz={s.havuz}
+          hasTargets={s.hasTargets}
+          tytNet={s.tytNet}
+          tytTotal={s.tytTotal}
+          aytNet={s.aytNet}
+          aytTotal={s.aytTotal}
+          diplomaNotuStr={s.diplomaNotuStr}
+          setDiplomaNotuStr={s.setDiplomaNotuStr}
+          dahaOnceYerlesti={s.dahaOnceYerlesti}
+          setDahaOnceYerlesti={s.setDahaOnceYerlesti}
+          onBack={() => s.setStep(1)}
+          onNext={s.goNext}
+        />
+      )}
+
+      {s.step === 3 && (
+        <OncelikStep priority={s.priority} strong={s.strong} hasTargets={s.hasTargets} onBack={() => s.setStep(2)} onNext={s.goNext} />
+      )}
+
+      {s.step === 4 && (
+        <ProgramStep
+          isim={s.isim}
+          track={s.track}
+          dailyHours={s.dailyHours}
+          setDailyHours={s.setDailyHours}
+          monthsLeft={s.monthsLeft}
+          setMonthsLeft={s.setMonthsLeft}
+          programGenerated={s.programGenerated}
+          setProgramGenerated={s.setProgramGenerated}
+          plan={s.plan}
+          priorityKeys={s.priorityKeys}
+          weeklyDenemeSayisi={s.weeklyDenemeSayisi}
+          getStatus={s.getStatus}
+          cycleStatus={s.cycleStatus}
+          hasTargets={s.hasTargets}
+          onBack={() => s.setStep(3)}
+          onRestart={() => {
+            s.setStep(1);
+            s.setProgramGenerated(false);
+          }}
+        />
+      )}
+    </div>
+  );
+}

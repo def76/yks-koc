@@ -1,0 +1,39 @@
+import { supabase } from "@/supabase/client";
+import type { DenemeSonucRow, ExamSectionDb, TrackKeyDb } from "@/supabase/types";
+
+export interface DenemeSonucInput {
+  userId: string;
+  examSection: ExamSectionDb;
+  track: TrackKeyDb | null;
+  denemeAdi: string | null;
+  netler: Record<string, number>;
+}
+
+export const denemeSonuclariService = {
+  async list(userId: string): Promise<DenemeSonucRow[]> {
+    const { data, error } = await supabase
+      .from("deneme_sonuclari")
+      .select("*")
+      .eq("user_id", userId)
+      .order("entered_on", { ascending: false });
+    if (error) throw error;
+    return data ?? [];
+  },
+
+  async add({ userId, examSection, track, denemeAdi, netler }: DenemeSonucInput) {
+    const { error } = await supabase.from("deneme_sonuclari").insert({
+      user_id: userId,
+      exam_section: examSection,
+      track,
+      deneme_adi: denemeAdi,
+      entered_on: new Date().toISOString().slice(0, 10),
+      netler,
+    });
+    if (error) throw error;
+  },
+
+  async remove(id: number) {
+    const { error } = await supabase.from("deneme_sonuclari").delete().eq("id", id);
+    if (error) throw error;
+  },
+};

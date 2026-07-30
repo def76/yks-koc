@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #0a0a0c;
+  --color-card: #141416;
+  --color-card-raised: #1c1c1f;
+  --color-border: #26262a;
+  --color-border-strong: #3a3a3e;
+  --color-text-primary: #f5f5f7;
+  --color-text-secondary: #a1a1a6;
+  --color-text-muted: #6e6e73;
+  --color-accent: #0a84ff;
+  --color-accent-text: #ffffff;
+  --color-positive: #0ca30c;
+  --color-negative: #d03b3b;
+  --color-glass: rgba(255, 255, 255, 0.1);
+  --color-glass-border: rgba(255, 255, 255, 0.16);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.34);
+  --color-accent-glow-soft: rgba(10, 132, 255, 0.16);
+  --color-accent-glow: rgba(10, 132, 255, 0.38);
+  --color-grid-line: rgba(255, 255, 255, 0.075);
+  color-scheme: dark;
+}
+
+:root.light {
+  --color-bg: #ffffff;
+  --color-card: #f5f5f7;
+  --color-card-raised: #ffffff;
+  --color-border: #e5e5ea;
+  --color-border-strong: #d1d1d6;
+  --color-text-primary: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+  --color-text-muted: #8e8e93;
+  --color-accent: #0071e3;
+  --color-accent-text: #ffffff;
+  --color-positive: #006300;
+  --color-negative: #d03b3b;
+  --color-glass: rgba(255, 255, 255, 0.5);
+  --color-glass-border: rgba(255, 255, 255, 0.65);
+  --shadow-glass: 0 8px 28px rgba(31, 41, 55, 0.12);
+  --color-accent-glow-soft: rgba(0, 113, 227, 0.14);
+  --color-accent-glow: rgba(0, 113, 227, 0.32);
+  --color-grid-line: rgba(0, 0, 0, 0.045);
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: "Inter", sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Koyu/açık tema değişince renkler bir anda değil, yumuşak geçsin.
+   Kendi transition'ını tanımlayan öğeler (hover/focus efektleri vb.) bu
+   kuralı zaten ezip kendi tanımlarını kullanır. */
+*,
+*::before,
+*::after {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, fill 0.25s ease;
+}
+
+input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Sadece #print-alani içeriği yazdırılır/PDF'e aktarılır — geri kalan her şey
+   (nav, adım göstergeleri, diğer kartlar) gizlenir; tema ne olursa olsun
+   yazdırma çıktısı her zaman beyaz kağıt + siyah yazı olur. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-alani,
+  #print-alani * {
+    visibility: visible;
+  }
+  #print-alani {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  #print-alani,
+  #print-alani * {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+  }
+}

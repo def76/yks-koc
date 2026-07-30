@@ -1,0 +1,165 @@
+import { useNavigate, Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { MOTIVATION_SLOGANS, HOME_FEATURES, type HomeFeature } from "@/constants/homeContent";
+import { HOME_FAQ } from "@/constants/faqContent";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
+import { useAuth } from "@/hooks/useAuth";
+import { useCountUp } from "@/hooks/useCountUp";
+import { Dashboard } from "@/features/dashboard/Dashboard";
+
+function HeroStatCard() {
+  const tyt = useCountUp(72.5, 1400);
+  const ayt = useCountUp(51.75, 1400);
+  const obp = useCountUp(92.3, 1400);
+  const puan = useCountUp(468.42, 1700);
+  const siralama = useCountUp(31284, 1700);
+
+  return (
+    <div className="relative w-full max-w-[300px]">
+      <div className="absolute inset-0 -z-10 rounded-full bg-accent/25 blur-[70px]" />
+      <Card>
+        <div className="mb-3.5 font-mono text-[10px] uppercase tracking-[1.5px] text-textMuted">Netlerini gir, sonucunu gör</div>
+        <div className="space-y-2.5 text-[13.5px]">
+          <div className="flex items-center justify-between">
+            <span className="text-textSecondary">TYT</span>
+            <span className="font-mono font-semibold text-textPrimary">{tyt.toFixed(2)}</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-textSecondary">AYT</span>
+            <span className="font-mono font-semibold text-textPrimary">{ayt.toFixed(2)}</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-textSecondary">OBP</span>
+            <span className="font-mono font-semibold text-textPrimary">{obp.toFixed(1)}</span>
+          </div>
+        </div>
+        <div className="my-4 border-t border-border" />
+        <div className="mb-3.5">
+          <div className="text-[10.5px] uppercase tracking-wide text-textMuted">Puan</div>
+          <div className="font-sora text-[30px] font-extrabold leading-tight text-textPrimary">{puan.toFixed(2)}</div>
+        </div>
+        <div>
+          <div className="text-[10.5px] uppercase tracking-wide text-textMuted">Sıralama</div>
+          <div className="font-sora text-[30px] font-extrabold leading-tight text-accent">
+            {Math.round(siralama).toLocaleString("tr-TR")}
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+function Slogan({ text, accent }: { text: string; accent?: boolean }) {
+  return (
+    <div className="px-3 py-14 text-center">
+      <div className={`mx-auto max-w-[520px] font-sora text-[23px] font-bold leading-[1.45] tracking-tight ${accent ? "text-accent" : "text-textPrimary"}`}>
+        {text}
+      </div>
+    </div>
+  );
+}
+
+function chunk<T>(arr: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+  return out;
+}
+
+function FeatureCard({ index, feature }: { index: number; feature: HomeFeature }) {
+  return (
+    <Card className="mb-3.5 flex items-start gap-[18px]">
+      <div className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-accent font-mono text-[12.5px] font-semibold text-accent">
+        {String(index).padStart(2, "0")}
+      </div>
+      <div className="flex-1">
+        <div className="mb-1.5 font-sora text-[17px] font-bold text-textPrimary">{feature.title}</div>
+        <div className="mb-3.5 text-[13px] leading-relaxed text-textSecondary">{feature.desc}</div>
+        <Link to={feature.to}>
+          <Button variant="ghost" className="px-4 py-2 text-[12.5px]">
+            {feature.cta} →
+          </Button>
+        </Link>
+      </div>
+    </Card>
+  );
+}
+
+export default function AnaSayfaPage() {
+  const navigate = useNavigate();
+  const { user, loading } = useAuth();
+
+  if (loading) return null;
+  if (user) return <Dashboard />;
+
+  return (
+    <div>
+      <div className="relative left-1/2 right-1/2 -mx-[50vw] w-screen">
+        <div className="mx-auto max-w-shell px-8 py-16">
+          <div className="flex flex-col items-center gap-12 lg:flex-row lg:justify-between lg:gap-16">
+            <div className="text-center lg:text-left">
+              <div className="mb-4 font-mono text-[11px] uppercase tracking-[2px] text-textMuted">YKS Koçu</div>
+              <div className="mb-[18px] font-sora text-[38px] font-extrabold leading-[1.18] tracking-tight text-textPrimary">
+                YKS Puan ve <span className="text-accent">Sıralama Hesaplama</span>
+              </div>
+              <div className="mx-auto mb-7 max-w-[440px] text-[14.5px] leading-relaxed text-textSecondary lg:mx-0">
+                Güncel verilerle puanını ve yaklaşık sıralamanı anında hesapla.
+              </div>
+              <div className="flex flex-wrap justify-center gap-2.5 lg:justify-start">
+                <Button variant="accent" onClick={() => navigate("/net-hesaplama")}>
+                  Hemen Başla →
+                </Button>
+                <Button variant="ghost" onClick={() => navigate("/universiteler")}>
+                  Üniversite Ara
+                </Button>
+              </div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="w-full max-w-[300px]"
+            >
+              <HeroStatCard />
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      <Card className="mx-auto mb-7 max-w-[520px] text-center">
+        <div className="mb-1.5 font-sora text-[16px] font-bold text-textPrimary">Verilerin kaybolmasın</div>
+        <div className="mb-4 text-[13px] leading-relaxed text-textSecondary">
+          Kayıt olursan netlerin, çalışma programın ve tercih listen hesabına kaydedilir; başka bir cihazdan girdiğinde kaldığın yerden
+          devam edersin.
+        </div>
+        <Link to="/hesabim">
+          <Button variant="accent">Kayıt Ol →</Button>
+        </Link>
+      </Card>
+
+      {chunk(HOME_FEATURES, 3).map((group, gi) => (
+        <div key={gi}>
+          {gi < 3 && <Slogan text={MOTIVATION_SLOGANS[gi]} />}
+          {group.map((feature, i) => (
+            <FeatureCard key={feature.to} index={gi * 3 + i + 1} feature={feature} />
+          ))}
+        </div>
+      ))}
+
+      <Slogan text={MOTIVATION_SLOGANS[3]} accent />
+
+      <div className="px-0 pb-11 pt-1 text-center">
+        <Button variant="accent" className="px-[30px] py-3.5 text-[15px]" onClick={() => navigate("/koc-programi")}>
+          Netlerini Gir, Başla →
+        </Button>
+      </div>
+
+      <div className="pb-4">
+        <div className="mb-5 text-center font-sora text-[24px] font-bold text-textPrimary">Sıkça Sorulan Sorular</div>
+        <FaqAccordion items={HOME_FAQ} />
+      </div>
+    </div>
+  );
+}

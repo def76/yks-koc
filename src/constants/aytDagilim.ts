@@ -7,13 +7,15 @@
 // toplamıyla o konunun yıllık değerlerinin toplamı arasında ufak (1-2 soruluk)
 // tutarsızlıklar var (muhtemelen belgeyi hazırlayanın elle toplama hatası);
 // böyle durumlarda yıllık değerleri esas aldık.
+import type { TopicDagilimMap } from "@/types/topics";
+
 export const AYT_EDEBIYAT_TARIH_DIN_FELSEFE_COGRAFYA_YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
 export const AYT_MAT_GEO_YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
 
 const Y7 = AYT_EDEBIYAT_TARIH_DIN_FELSEFE_COGRAFYA_YEARS;
 const Y8 = AYT_MAT_GEO_YEARS;
 
-export const AYT_TOPIC_DAGILIMI = {
+export const AYT_TOPIC_DAGILIMI: TopicDagilimMap = {
   edebiyat: {
     label: "Türk Dili ve Edebiyatı",
     years: Y7,

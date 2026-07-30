@@ -3,9 +3,11 @@
 // (Psikolojik Danışman N. Gizem Toker) tarafından derlenen "2025 TYT Yıllara
 // Göre Soru Dağılımı" belgesi. Yıl sırası: 2018, 2019, 2020, 2021, 2022,
 // 2023, 2024, 2025. "0" bir konudan o yıl hiç soru gelmediği anlamına gelir.
+import type { TopicDagilimMap } from "@/types/topics";
+
 export const TYT_YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
 
-export const TYT_TOPIC_DAGILIMI = {
+export const TYT_TOPIC_DAGILIMI: TopicDagilimMap = {
   turkce: {
     label: "Türkçe",
     soruSayisi: 40,
