@@ -72,7 +72,22 @@ function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId, 
     });
   }
 
+  const asimliDersler = new Set(
+    gosterilenDersler
+      .filter((s) => {
+        const a = answers[s.key];
+        return (Number(a?.dogru) || 0) + (Number(a?.yanlis) || 0) > s.total;
+      })
+      .map((s) => s.key)
+  );
+  const herhangiBirDersDolduruldu = gosterilenDersler.some((s) => {
+    const a = answers[s.key];
+    return (a?.dogru ?? "") !== "" || (a?.yanlis ?? "") !== "";
+  });
+  const kaydetKilitli = asimliDersler.size > 0 || !herhangiBirDersDolduruldu;
+
   function handleSubmit() {
+    if (kaydetKilitli) return;
     const dogruYanlis: Record<string, { dogru: number; yanlis: number }> = {};
     gosterilenDersler.forEach((s) => {
       const a = answers[s.key] || {};
@@ -127,16 +142,37 @@ function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId, 
         </div>
       )}
       <div className="mt-3">
-        {gosterilenDersler.map((s) => (
-          <div key={s.key} className="flex items-end justify-between gap-2.5 border-b border-border py-2 last:border-b-0">
-            <div className="flex-1">
-              <div className="text-[13px] font-medium text-textPrimary">{s.label}</div>
-              <div className="font-mono text-[10px] text-textMuted">{s.total} soru</div>
+        {gosterilenDersler.map((s) => {
+          const dogru = Number(answers[s.key]?.dogru) || 0;
+          const yanlis = Number(answers[s.key]?.yanlis) || 0;
+          const bos = s.total - dogru - yanlis;
+          const asimVar = asimliDersler.has(s.key);
+          return (
+            <div key={s.key} className="flex items-end justify-between gap-2.5 border-b border-border py-2 last:border-b-0">
+              <div className="flex-1">
+                <div className="text-[13px] font-medium text-textPrimary">{s.label}</div>
+                <div className="font-mono text-[10px] text-textMuted">
+                  {s.total} soru{(answers[s.key]?.dogru || answers[s.key]?.yanlis) && ` · Boş: ${bos}`}
+                </div>
+                {asimVar && <div className="mt-0.5 text-[10px] text-negative">Doğru + yanlış {s.total}'i aşamaz</div>}
+              </div>
+              <TextField
+                label="Doğru"
+                width={56}
+                value={answers[s.key]?.dogru ?? ""}
+                onChange={(v) => setVal(s.key, "dogru", v)}
+                error={asimVar}
+              />
+              <TextField
+                label="Yanlış"
+                width={56}
+                value={answers[s.key]?.yanlis ?? ""}
+                onChange={(v) => setVal(s.key, "yanlis", v)}
+                error={asimVar}
+              />
             </div>
-            <TextField label="Doğru" width={56} value={answers[s.key]?.dogru ?? ""} onChange={(v) => setVal(s.key, "dogru", v)} />
-            <TextField label="Yanlış" width={56} value={answers[s.key]?.yanlis ?? ""} onChange={(v) => setVal(s.key, "yanlis", v)} />
-          </div>
-        ))}
+          );
+        })}
       </div>
       {allSubjects && (
         <button
@@ -147,7 +183,13 @@ function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId, 
           {tumDersler ? "Sadece alanıma göre dersleri göster" : "Tüm dersleri göster"}
         </button>
       )}
-      <Button variant="solid" className="mt-4 w-full" onClick={handleSubmit}>
+      <Button
+        variant="solid"
+        className="mt-4 w-full"
+        onClick={handleSubmit}
+        disabled={kaydetKilitli}
+        title={asimliDersler.size > 0 ? "Bir dersin doğru+yanlışı soru sayısını aşıyor" : !herhangiBirDersDolduruldu ? "En az bir ders doldurulmalı" : undefined}
+      >
         Denemeyi Kaydet
       </Button>
     </Card>
