@@ -112,6 +112,7 @@ export interface DenemeSonucRow {
   track: TrackKeyDb | null;
   deneme_adi: string | null;
   entered_on: string;
+  tyt_esles_id: number | null;
   netler: Record<string, number>;
   created_at: string;
 }

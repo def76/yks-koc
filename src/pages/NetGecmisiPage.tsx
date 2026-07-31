@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { useAuth } from "@/hooks/useAuth";
 import { useProfileSettings } from "@/hooks/useProfileSettings";
-import { useDenemeAnalizi, type DenemeGosterim } from "@/features/deneme-analiz/useDenemeAnalizi";
+import { useDenemeAnalizi, type DenemeGosterim, type TytOption } from "@/features/deneme-analiz/useDenemeAnalizi";
 import { TYT_SUBJECTS } from "@/constants/tracks";
 import { AYT_BATTERY, YDT_BATTERY } from "@/features/net-hesaplama/useNetHesaplama";
 import type { TrackKey } from "@/types/track";
@@ -24,15 +24,27 @@ function bugun() {
 interface DenemeFormProps {
   title: string;
   subjects: { key: string; label: string; total: number }[];
-  onSubmit: (denemeAdi: string, enteredOn: string, dogruYanlis: Record<string, { dogru: number; yanlis: number }>) => void;
+  onSubmit: (
+    denemeAdi: string,
+    enteredOn: string,
+    dogruYanlis: Record<string, { dogru: number; yanlis: number }>,
+    tytEslesId: number | null
+  ) => void;
+  /** Sadece AYT formunda verilir — dolduğunda "Hangi TYT denemesiyle eşleşsin?" seçicisi gösterilir. */
+  tytOptions?: TytOption[];
+  defaultTytEslesId?: (enteredOn: string) => number | null;
 }
 
 // Üst seviyede tanımlı — sayfa içinde tanımlanırsa her render'da yeniden
 // monte olup inputların odağını kaybettiriyor (bilinen React tuzağı).
-function DenemeForm({ title, subjects, onSubmit }: DenemeFormProps) {
+function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId }: DenemeFormProps) {
   const [denemeAdi, setDenemeAdi] = useState("");
   const [enteredOn, setEnteredOn] = useState(bugun());
   const [answers, setAnswers] = useState<Record<string, DogruYanlis>>({});
+  const [tytEslesIdManuel, setTytEslesIdManuel] = useState<number | null | "otomatik">("otomatik");
+
+  const otomatikTytEslesId = defaultTytEslesId ? defaultTytEslesId(enteredOn) : null;
+  const etkinTytEslesId = tytEslesIdManuel === "otomatik" ? otomatikTytEslesId : tytEslesIdManuel;
 
   function setVal(key: string, field: "dogru" | "yanlis", val: string) {
     const subject = subjects.find((s) => s.key === key);
@@ -56,10 +68,11 @@ function DenemeForm({ title, subjects, onSubmit }: DenemeFormProps) {
       const a = answers[s.key] || {};
       dogruYanlis[s.key] = { dogru: Number(a.dogru) || 0, yanlis: Number(a.yanlis) || 0 };
     });
-    onSubmit(denemeAdi, enteredOn, dogruYanlis);
+    onSubmit(denemeAdi, enteredOn, dogruYanlis, tytOptions ? etkinTytEslesId : null);
     setDenemeAdi("");
     setEnteredOn(bugun());
     setAnswers({});
+    setTytEslesIdManuel("otomatik");
   }
 
   return (
@@ -69,6 +82,27 @@ function DenemeForm({ title, subjects, onSubmit }: DenemeFormProps) {
         <TextField label="Deneme adı (opsiyonel)" type="text" mono={false} value={denemeAdi} onChange={setDenemeAdi} width={260} />
         <TextField label="Deneme tarihi" type="date" mono={false} value={enteredOn} onChange={setEnteredOn} width={150} />
       </div>
+      {tytOptions && (
+        <div className="mt-2.5">
+          <label className="text-xs font-medium text-textSecondary">Hangi TYT denemesiyle eşleşsin?</label>
+          {tytOptions.length === 0 ? (
+            <div className="mt-1 text-[11.5px] text-textMuted">Henüz TYT denemen yok — önce bir TYT denemesi ekle.</div>
+          ) : (
+            <select
+              value={etkinTytEslesId ?? ""}
+              onChange={(e) => setTytEslesIdManuel(e.target.value === "" ? null : Number(e.target.value))}
+              className="mt-1 block w-full rounded-input border-[1.5px] border-borderStrong bg-cardRaised px-2.5 py-2 text-[13px] text-textPrimary"
+            >
+              {tytOptions.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.enteredOn} {t.denemeAdi ? `— ${t.denemeAdi}` : ""}
+                  {t.id === otomatikTytEslesId ? " (önerilen)" : ""}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+      )}
       <div className="mt-3">
         {subjects.map((s) => (
           <div key={s.key} className="flex items-end justify-between gap-2.5 border-b border-border py-2 last:border-b-0">
@@ -143,6 +177,17 @@ function DenemeKarti({ g, onDelete }: DenemeKartiProps) {
       <div className="mb-1.5 text-[12px] text-textSecondary">
         Net: <span className="font-mono font-semibold text-textPrimary">{g.netToplam.toFixed(2)}</span>
       </div>
+      {g.eslesenTyt && (
+        <div className="mb-1.5 flex items-center justify-between gap-2 rounded-md border border-border bg-cardRaised px-2 py-1.5 text-[11px] text-textSecondary">
+          <span>
+            🔗 Eşleşen TYT: {g.eslesenTyt.enteredOn} {g.eslesenTyt.denemeAdi ? `— ${g.eslesenTyt.denemeAdi}` : ""} · net{" "}
+            {g.eslesenTyt.netToplam.toFixed(2)}
+          </span>
+          <button type="button" onClick={() => onDelete(g.eslesenTyt!.id)} className="shrink-0 text-negative hover:underline">
+            TYT'yi kaldır
+          </button>
+        </div>
+      )}
       {g.sonuclar.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {g.sonuclar.map((s) => (
@@ -155,7 +200,9 @@ function DenemeKarti({ g, onDelete }: DenemeKartiProps) {
           ))}
         </div>
       )}
-      {g.eksikTytUyarisi && <div className="mt-1.5 text-[11px] text-textMuted">Sayısal/EA/Sözel sıralaması için bir TYT denemesi de gir.</div>}
+      {g.eksikTytUyarisi && (
+        <div className="mt-1.5 text-[11px] text-textMuted">Bu denemenin TYT'si girilmemiş, sıralama tahmini eksik.</div>
+      )}
     </div>
   );
 }
@@ -163,7 +210,7 @@ function DenemeKarti({ g, onDelete }: DenemeKartiProps) {
 export default function NetGecmisiPage() {
   const { user } = useAuth();
   const { profile } = useProfileSettings();
-  const { loading, gosterimler, addDeneme, deleteDeneme } = useDenemeAnalizi();
+  const { loading, gosterimler, addDeneme, deleteDeneme, tytOptions, defaultTytEslesId } = useDenemeAnalizi();
   const track = (profile?.track as TrackKey) ?? "sayisal";
 
   if (!user) {
@@ -183,9 +230,9 @@ export default function NetGecmisiPage() {
   return (
     <div>
       <Card className="mb-3.5 text-[12.5px] leading-relaxed text-textSecondary">
-        Her yeni deneme sonucunu ayrı ayrı kaydet — geçmiş denemelerin ve her birinin verdiği tahmini puan/sıralama burada birikir.
-        AYT denemesinde tüm dersleri (Sayısal, Eşit Ağırlık, Sözel, Dil) doldurursan hepsinin sıralaması aynı anda hesaplanır; puan
-        türleri (DİL hariç) en son girdiğin TYT denemesiyle birleştirilerek hesaplanır.
+        Her yeni deneme sonucunu ayrı ayrı kaydet — geçmiş denemelerin ve her birinin verdiği tahmini puan/sıralama burada birikir. AYT
+        denemesinde tüm dersleri (Sayısal, Eşit Ağırlık, Sözel, Dil) doldurursan hepsinin sıralaması aynı anda hesaplanır; puan türleri
+        (DİL hariç) seçtiğin (veya aynı tarihli/en son) TYT denemesiyle birleştirilerek hesaplanır ve tek bir oturum kartında gösterilir.
       </Card>
 
       <DenemeForm
@@ -196,7 +243,9 @@ export default function NetGecmisiPage() {
       <DenemeForm
         title="Yeni AYT Denemesi Ekle"
         subjects={AYT_TUM_DERSLER}
-        onSubmit={(adi, tarih, dy) => addDeneme("AYT", track, adi, tarih, dy)}
+        tytOptions={tytOptions}
+        defaultTytEslesId={defaultTytEslesId}
+        onSubmit={(adi, tarih, dy, tytEslesId) => addDeneme("AYT", track, adi, tarih, dy, tytEslesId)}
       />
 
       {loading && <Card className="text-center text-[13px] text-textMuted">Yükleniyor…</Card>}
@@ -210,7 +259,7 @@ export default function NetGecmisiPage() {
           <div className="mb-3 text-[13px] font-semibold text-textPrimary">Deneme Geçmişin</div>
           <div className="space-y-2.5">
             {gosterimler.map((g) => (
-              <DenemeKarti key={g.id} g={g} onDelete={deleteDeneme} />
+              <DenemeKarti key={g.key} g={g} onDelete={deleteDeneme} />
             ))}
           </div>
         </Card>
