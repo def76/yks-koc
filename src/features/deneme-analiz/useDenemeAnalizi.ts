@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { denemeSonuclariService } from "@/services/denemeSonuclariService";
+import { getDenemeGecmisi } from "@/services/denemeVeriKatmani";
 import { calculatePlacementScore, calculateRanking, calculateNetScore, PUAN_TURU_FORMUL } from "@/services/puanHesaplama";
 import { toplamYanlis } from "@/utils/konuYanlisAnalizi";
 import type { DenemeSonucRow, ExamSectionDb, TrackKeyDb } from "@/supabase/types";
@@ -63,8 +64,7 @@ export function useDenemeAnalizi() {
     }
     let cancelled = false;
     setLoading(true);
-    denemeSonuclariService
-      .list(user.id)
+    getDenemeGecmisi(user.id)
       .then((data) => {
         if (!cancelled) setRows(data);
       })
@@ -121,7 +121,7 @@ export function useDenemeAnalizi() {
       yanlisSayilari,
       tytEslesId: examSection === "AYT" ? tytEslesId : null,
     });
-    setRows(await denemeSonuclariService.list(user.id));
+    setRows(await getDenemeGecmisi(user.id));
     return inserted.id;
   }
 
