@@ -115,6 +115,8 @@ export interface DenemeSonucRow {
   entered_on: string;
   tyt_esles_id: number | null;
   netler: Record<string, number>;
+  yanlis_sayilari: Record<string, number> | null;
+  konu_yanlislari: Record<string, Record<string, number>> | null;
   created_at: string;
 }
 

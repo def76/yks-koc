@@ -8,7 +8,9 @@ import { useProfileSettings } from "@/hooks/useProfileSettings";
 import { useDenemeAnalizi, type DenemeGosterim, type TytOption } from "@/features/deneme-analiz/useDenemeAnalizi";
 import { TYT_SUBJECTS, AYT_ENTRY_SUBJECTS, TRACKS } from "@/constants/tracks";
 import { AYT_BATTERY, YDT_BATTERY } from "@/features/net-hesaplama/useNetHesaplama";
+import { resolveYanlisGruplari, toplamYanlis } from "@/utils/konuYanlisAnalizi";
 import type { TrackKey } from "@/types/track";
+import type { ExamSectionDb, TrackKeyDb } from "@/supabase/types";
 
 const AYT_TUM_DERSLER = [...AYT_BATTERY, ...YDT_BATTERY];
 
@@ -152,13 +154,83 @@ function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId, 
   );
 }
 
-interface DenemeKartiProps {
-  g: DenemeGosterim;
-  onDelete: (id: number) => void;
+interface KonuYanlisAdimiProps {
+  examSection: ExamSectionDb;
+  track: TrackKey | null;
+  yanlisSayilari: Record<string, number>;
+  onSave: (konuYanlislari: Record<string, Record<string, number>>) => void;
+  onSkip: () => void;
 }
 
 // Üst seviyede tanımlı — aynı remount tuzağını önlemek için.
-function DenemeKarti({ g, onDelete }: DenemeKartiProps) {
+function KonuYanlisAdimi({ examSection, track, yanlisSayilari, onSave, onSkip }: KonuYanlisAdimiProps) {
+  const gruplar = resolveYanlisGruplari(examSection, track, yanlisSayilari);
+  const toplam = toplamYanlis(yanlisSayilari);
+  const [sayaclar, setSayaclar] = useState<Record<string, Record<string, number>>>({});
+
+  function arttir(grupLabel: string, konu: string) {
+    setSayaclar((p) => {
+      const grup = { ...(p[grupLabel] ?? {}) };
+      grup[konu] = (grup[konu] ?? 0) + 1;
+      return { ...p, [grupLabel]: grup };
+    });
+  }
+
+  const isaretliToplam = Object.values(sayaclar).reduce((t, g) => t + Object.values(g).reduce((a, b) => a + b, 0), 0);
+
+  return (
+    <Card className="mb-3.5" style={{ borderColor: "var(--color-accent)", borderWidth: 2 }}>
+      <div className="mb-1 text-[13px] font-semibold text-textPrimary">{toplam} yanlışın var. Hangi konulardan?</div>
+      <div className="mb-3 text-[11px] leading-relaxed text-textMuted">
+        Yanlış yaptığın konulara bastıkça sayaç artar (bir konudan birden fazla yanlış olabilir). Toplamın {toplam}'a eşit olması
+        gerekmiyor — istersen sadece bazılarını işaretleyip geç.
+      </div>
+      {gruplar.length === 0 && <div className="text-[12.5px] text-textMuted">Yanlışın olan ders bulunamadı.</div>}
+      {gruplar.map((g) => (
+        <div key={g.key} className="mb-3 last:mb-0">
+          <div className="mb-1.5 text-[12.5px] font-medium text-textPrimary">
+            {g.label} <span className="font-normal text-textMuted">({g.yanlisSayisi} yanlış)</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {g.topics.map((t) => {
+              const sayi = sayaclar[g.label]?.[t.topic] ?? 0;
+              return (
+                <button
+                  key={t.subjectKey + t.topic}
+                  type="button"
+                  onClick={() => arttir(g.label, t.topic)}
+                  className={`rounded-full border px-2.5 py-[5px] text-[11.5px] font-sans ${
+                    sayi > 0 ? "border-negative bg-negative text-white" : "border-borderStrong bg-transparent text-textSecondary hover:bg-cardRaised"
+                  }`}
+                >
+                  {t.topic}
+                  {sayi > 0 ? ` (${sayi})` : ""}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      <div className="mt-4 flex gap-2.5">
+        <Button variant="ghost" className="flex-1" onClick={onSkip}>
+          Şimdilik geç
+        </Button>
+        <Button variant="solid" className="flex-1" onClick={() => onSave(sayaclar)}>
+          Kaydet {isaretliToplam > 0 ? `(${isaretliToplam})` : ""}
+        </Button>
+      </div>
+    </Card>
+  );
+}
+
+interface DenemeKartiProps {
+  g: DenemeGosterim;
+  onDelete: (id: number) => void;
+  onIsaretle: (g: DenemeGosterim) => void;
+}
+
+// Üst seviyede tanımlı — aynı remount tuzağını önlemek için.
+function DenemeKarti({ g, onDelete, onIsaretle }: DenemeKartiProps) {
   const [confirming, setConfirming] = useState(false);
 
   if (confirming) {
@@ -236,15 +308,59 @@ function DenemeKarti({ g, onDelete }: DenemeKartiProps) {
       {g.eksikTytUyarisi && (
         <div className="mt-1.5 text-[11px] text-textMuted">Bu denemenin TYT'si girilmemiş, sıralama tahmini eksik.</div>
       )}
+      {g.yanlislarIsaretlenmedi && (
+        <div className="mt-1.5 flex items-center justify-between gap-2 rounded-md bg-[var(--color-accent-glow-soft)] px-2 py-1.5 text-[11px] text-textPrimary">
+          <span>⚠️ Yanlışları işaretlenmedi</span>
+          <button type="button" onClick={() => onIsaretle(g)} className="shrink-0 font-semibold text-accent hover:underline">
+            Şimdi işaretle
+          </button>
+        </div>
+      )}
     </div>
   );
+}
+
+interface PendingYanlis {
+  rowId: number;
+  examSection: ExamSectionDb;
+  track: TrackKeyDb | null;
+  yanlisSayilari: Record<string, number>;
+}
+
+function dogruYanlisToplamlari(dy: Record<string, { dogru: number; yanlis: number }>) {
+  const yanlisSayilari: Record<string, number> = {};
+  let toplam = 0;
+  for (const [k, v] of Object.entries(dy)) {
+    yanlisSayilari[k] = v.yanlis;
+    toplam += v.yanlis;
+  }
+  return { yanlisSayilari, toplam };
 }
 
 export default function NetGecmisiPage() {
   const { user } = useAuth();
   const { profile } = useProfileSettings();
-  const { loading, gosterimler, addDeneme, deleteDeneme, tytOptions, defaultTytEslesId } = useDenemeAnalizi();
+  const { loading, gosterimler, addDeneme, saveKonuYanlislari, deleteDeneme, tytOptions, defaultTytEslesId } = useDenemeAnalizi();
   const track = (profile?.track as TrackKey) ?? "sayisal";
+  const [pending, setPending] = useState<PendingYanlis | null>(null);
+
+  async function handleTytSubmit(adi: string, yayin: string, tarih: string, dy: Record<string, { dogru: number; yanlis: number }>) {
+    const id = await addDeneme("TYT", track, adi, yayin, tarih, dy);
+    const { yanlisSayilari, toplam } = dogruYanlisToplamlari(dy);
+    if (id != null && toplam > 0) setPending({ rowId: id, examSection: "TYT", track, yanlisSayilari });
+  }
+
+  async function handleAytSubmit(
+    adi: string,
+    yayin: string,
+    tarih: string,
+    dy: Record<string, { dogru: number; yanlis: number }>,
+    tytEslesId: number | null
+  ) {
+    const id = await addDeneme("AYT", track, adi, yayin, tarih, dy, tytEslesId);
+    const { yanlisSayilari, toplam } = dogruYanlisToplamlari(dy);
+    if (id != null && toplam > 0) setPending({ rowId: id, examSection: "AYT", track, yanlisSayilari });
+  }
 
   if (!user) {
     return (
@@ -275,18 +391,27 @@ export default function NetGecmisiPage() {
         birleştirilerek hesaplanır ve tek bir oturum kartında gösterilir.
       </Card>
 
-      <DenemeForm
-        title="Yeni TYT Denemesi Ekle"
-        subjects={TYT_SUBJECTS}
-        onSubmit={(adi, yayin, tarih, dy) => addDeneme("TYT", track, adi, yayin, tarih, dy)}
-      />
+      {pending && (
+        <KonuYanlisAdimi
+          examSection={pending.examSection}
+          track={(pending.track as TrackKey) ?? track}
+          yanlisSayilari={pending.yanlisSayilari}
+          onSave={(konuYanlislari) => {
+            saveKonuYanlislari(pending.rowId, konuYanlislari);
+            setPending(null);
+          }}
+          onSkip={() => setPending(null)}
+        />
+      )}
+
+      <DenemeForm title="Yeni TYT Denemesi Ekle" subjects={TYT_SUBJECTS} onSubmit={handleTytSubmit} />
       <DenemeForm
         title="Yeni AYT Denemesi Ekle"
         subjects={AYT_ENTRY_SUBJECTS[track]}
         allSubjects={AYT_TUM_DERSLER}
         tytOptions={tytOptions}
         defaultTytEslesId={defaultTytEslesId}
-        onSubmit={(adi, yayin, tarih, dy, tytEslesId) => addDeneme("AYT", track, adi, yayin, tarih, dy, tytEslesId)}
+        onSubmit={handleAytSubmit}
       />
 
       {loading && <Card className="text-center text-[13px] text-textMuted">Yükleniyor…</Card>}
@@ -300,7 +425,19 @@ export default function NetGecmisiPage() {
           <div className="mb-3 text-[13px] font-semibold text-textPrimary">Deneme Geçmişin</div>
           <div className="space-y-2.5">
             {gosterimler.map((g) => (
-              <DenemeKarti key={g.key} g={g} onDelete={deleteDeneme} />
+              <DenemeKarti
+                key={g.key}
+                g={g}
+                onDelete={deleteDeneme}
+                onIsaretle={(gosterim) =>
+                  setPending({
+                    rowId: gosterim.id,
+                    examSection: gosterim.examSection,
+                    track: gosterim.track,
+                    yanlisSayilari: gosterim.yanlisSayilari,
+                  })
+                }
+              />
             ))}
           </div>
         </Card>

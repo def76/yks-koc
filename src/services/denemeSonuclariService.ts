@@ -9,6 +9,7 @@ export interface DenemeSonucInput {
   yayin: string | null;
   enteredOn: string;
   netler: Record<string, number>;
+  yanlisSayilari: Record<string, number>;
   tytEslesId?: number | null;
 }
 
@@ -23,17 +24,29 @@ export const denemeSonuclariService = {
     return data ?? [];
   },
 
-  async add({ userId, examSection, track, denemeAdi, yayin, enteredOn, netler, tytEslesId }: DenemeSonucInput) {
-    const { error } = await supabase.from("deneme_sonuclari").insert({
-      user_id: userId,
-      exam_section: examSection,
-      track,
-      deneme_adi: denemeAdi,
-      yayin,
-      entered_on: enteredOn,
-      tyt_esles_id: tytEslesId ?? null,
-      netler,
-    });
+  async add({ userId, examSection, track, denemeAdi, yayin, enteredOn, netler, yanlisSayilari, tytEslesId }: DenemeSonucInput) {
+    const { data, error } = await supabase
+      .from("deneme_sonuclari")
+      .insert({
+        user_id: userId,
+        exam_section: examSection,
+        track,
+        deneme_adi: denemeAdi,
+        yayin,
+        entered_on: enteredOn,
+        tyt_esles_id: tytEslesId ?? null,
+        netler,
+        yanlis_sayilari: yanlisSayilari,
+        konu_yanlislari: null,
+      })
+      .select()
+      .single();
+    if (error) throw error;
+    return data as DenemeSonucRow;
+  },
+
+  async setKonuYanlislari(id: number, konuYanlislari: Record<string, Record<string, number>>) {
+    const { error } = await supabase.from("deneme_sonuclari").update({ konu_yanlislari: konuYanlislari }).eq("id", id);
     if (error) throw error;
   },
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { denemeSonuclariService } from "@/services/denemeSonuclariService";
 import { calculatePlacementScore, calculateRanking, calculateNetScore, PUAN_TURU_FORMUL } from "@/services/puanHesaplama";
+import { toplamYanlis } from "@/utils/konuYanlisAnalizi";
 import type { DenemeSonucRow, ExamSectionDb, TrackKeyDb } from "@/supabase/types";
 
 const PUAN_TURU_LABEL: Record<string, string> = { SAY: "Sayısal", EA: "Eşit Ağırlık", SOZ: "Sözel", DIL: "Dil" };
@@ -25,6 +26,7 @@ export interface DenemeGosterim {
   key: string;
   id: number;
   examSection: ExamSectionDb;
+  track: TrackKeyDb | null;
   denemeAdi: string | null;
   yayin: string | null;
   enteredOn: string;
@@ -32,6 +34,9 @@ export interface DenemeGosterim {
   sonuclar: PuanSonucItem[];
   eksikTytUyarisi: boolean;
   eslesenTyt: EslesenTyt | null;
+  yanlisSayilari: Record<string, number>;
+  konuYanlislari: Record<string, Record<string, number>> | null;
+  yanlislarIsaretlenmedi: boolean;
 }
 
 /** AYT formundaki "Hangi TYT denemesiyle eşleşsin?" seçicisi için. */
@@ -88,6 +93,7 @@ export function useDenemeAnalizi() {
     return defaultTytEslesId(aytRow.entered_on);
   }
 
+  /** Kaydedilen denemenin id'sini döner — "Hangi konulardan?" adımını hemen ardından açabilmek için. */
   async function addDeneme(
     examSection: ExamSectionDb,
     track: TrackKeyDb | null,
@@ -96,11 +102,15 @@ export function useDenemeAnalizi() {
     enteredOn: string,
     dogruYanlis: Record<string, { dogru: number; yanlis: number }>,
     tytEslesId: number | null = null
-  ) {
-    if (!user) return;
+  ): Promise<number | null> {
+    if (!user) return null;
     const netler: Record<string, number> = {};
-    for (const [key, v] of Object.entries(dogruYanlis)) netler[key] = calculateNetScore(v.dogru, v.yanlis);
-    await denemeSonuclariService.add({
+    const yanlisSayilari: Record<string, number> = {};
+    for (const [key, v] of Object.entries(dogruYanlis)) {
+      netler[key] = calculateNetScore(v.dogru, v.yanlis);
+      yanlisSayilari[key] = v.yanlis;
+    }
+    const inserted = await denemeSonuclariService.add({
       userId: user.id,
       examSection,
       track,
@@ -108,9 +118,16 @@ export function useDenemeAnalizi() {
       yayin: yayin || null,
       enteredOn,
       netler,
+      yanlisSayilari,
       tytEslesId: examSection === "AYT" ? tytEslesId : null,
     });
     setRows(await denemeSonuclariService.list(user.id));
+    return inserted.id;
+  }
+
+  async function saveKonuYanlislari(id: number, konuYanlislari: Record<string, Record<string, number>>) {
+    await denemeSonuclariService.setKonuYanlislari(id, konuYanlislari);
+    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, konu_yanlislari: konuYanlislari } : r)));
   }
 
   async function deleteDeneme(id: number) {
@@ -144,10 +161,12 @@ export function useDenemeAnalizi() {
       sonuclar.push({ puanTuru, label: PUAN_TURU_LABEL[puanTuru], hamPuan, siralama });
     }
 
+    const yanlisSayilari = r.yanlis_sayilari ?? {};
     return {
       key: `ayt-${r.id}`,
       id: r.id,
       examSection: "AYT" as const,
+      track: r.track,
       denemeAdi: r.deneme_adi,
       yayin: r.yayin,
       enteredOn: r.entered_on,
@@ -157,16 +176,21 @@ export function useDenemeAnalizi() {
       eslesenTyt: pairedTyt
         ? { id: pairedTyt.id, denemeAdi: pairedTyt.deneme_adi, enteredOn: pairedTyt.entered_on, netToplam: netToplami(pairedTyt.netler) }
         : null,
+      yanlisSayilari,
+      konuYanlislari: r.konu_yanlislari,
+      yanlislarIsaretlenmedi: r.konu_yanlislari == null && toplamYanlis(yanlisSayilari) > 0,
     };
   });
 
   const tytGosterimler: DenemeGosterim[] = standaloneTytRows.map((r) => {
     const hamPuan = calculatePlacementScore(r.netler, "TYT");
     const siralama = calculateRanking(hamPuan, "TYT", "sinav");
+    const yanlisSayilari = r.yanlis_sayilari ?? {};
     return {
       key: `tyt-${r.id}`,
       id: r.id,
       examSection: "TYT" as const,
+      track: r.track,
       denemeAdi: r.deneme_adi,
       yayin: r.yayin,
       enteredOn: r.entered_on,
@@ -174,6 +198,9 @@ export function useDenemeAnalizi() {
       sonuclar: [{ puanTuru: "TYT", label: "TYT", hamPuan, siralama }],
       eksikTytUyarisi: false,
       eslesenTyt: null,
+      yanlisSayilari,
+      konuYanlislari: r.konu_yanlislari,
+      yanlislarIsaretlenmedi: r.konu_yanlislari == null && toplamYanlis(yanlisSayilari) > 0,
     };
   });
 
@@ -183,6 +210,7 @@ export function useDenemeAnalizi() {
     loading,
     gosterimler,
     addDeneme,
+    saveKonuYanlislari,
     deleteDeneme,
     isLoggedIn: Boolean(user),
     tytOptions,
