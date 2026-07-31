@@ -111,6 +111,7 @@ export interface DenemeSonucRow {
   exam_section: ExamSectionDb;
   track: TrackKeyDb | null;
   deneme_adi: string | null;
+  yayin: string | null;
   entered_on: string;
   tyt_esles_id: number | null;
   netler: Record<string, number>;

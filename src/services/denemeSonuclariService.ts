@@ -6,6 +6,7 @@ export interface DenemeSonucInput {
   examSection: ExamSectionDb;
   track: TrackKeyDb | null;
   denemeAdi: string | null;
+  yayin: string | null;
   enteredOn: string;
   netler: Record<string, number>;
   tytEslesId?: number | null;
@@ -22,12 +23,13 @@ export const denemeSonuclariService = {
     return data ?? [];
   },
 
-  async add({ userId, examSection, track, denemeAdi, enteredOn, netler, tytEslesId }: DenemeSonucInput) {
+  async add({ userId, examSection, track, denemeAdi, yayin, enteredOn, netler, tytEslesId }: DenemeSonucInput) {
     const { error } = await supabase.from("deneme_sonuclari").insert({
       user_id: userId,
       exam_section: examSection,
       track,
       deneme_adi: denemeAdi,
+      yayin,
       entered_on: enteredOn,
       tyt_esles_id: tytEslesId ?? null,
       netler,

@@ -12,6 +12,8 @@ import type { TrackKey } from "@/types/track";
 
 const AYT_TUM_DERSLER = [...AYT_BATTERY, ...YDT_BATTERY];
 
+const YAYIN_PRESETLERI = ["3D", "Limit", "Bilgi Sarmal", "Apotemi", "Karekök", "Tonguç", "Palme", "Endemik", "Diğer"];
+
 interface DogruYanlis {
   dogru: string;
   yanlis: string;
@@ -26,6 +28,7 @@ interface DenemeFormProps {
   subjects: { key: string; label: string; total: number }[];
   onSubmit: (
     denemeAdi: string,
+    yayin: string,
     enteredOn: string,
     dogruYanlis: Record<string, { dogru: number; yanlis: number }>,
     tytEslesId: number | null
@@ -41,6 +44,7 @@ interface DenemeFormProps {
 // monte olup inputların odağını kaybettiriyor (bilinen React tuzağı).
 function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId, allSubjects }: DenemeFormProps) {
   const [denemeAdi, setDenemeAdi] = useState("");
+  const [yayin, setYayin] = useState("");
   const [enteredOn, setEnteredOn] = useState(bugun());
   const [answers, setAnswers] = useState<Record<string, DogruYanlis>>({});
   const [tytEslesIdManuel, setTytEslesIdManuel] = useState<number | null | "otomatik">("otomatik");
@@ -72,8 +76,9 @@ function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId, 
       const a = answers[s.key] || {};
       dogruYanlis[s.key] = { dogru: Number(a.dogru) || 0, yanlis: Number(a.yanlis) || 0 };
     });
-    onSubmit(denemeAdi, enteredOn, dogruYanlis, tytOptions ? etkinTytEslesId : null);
+    onSubmit(denemeAdi, yayin, enteredOn, dogruYanlis, tytOptions ? etkinTytEslesId : null);
     setDenemeAdi("");
+    setYayin("");
     setEnteredOn(bugun());
     setAnswers({});
     setTytEslesIdManuel("otomatik");
@@ -85,6 +90,17 @@ function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId, 
       <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">{title}</div>
       <div className="flex flex-wrap gap-2.5">
         <TextField label="Deneme adı (opsiyonel)" type="text" mono={false} value={denemeAdi} onChange={setDenemeAdi} width={260} />
+        <div>
+          <label className="text-xs font-medium text-textSecondary">Yayın (opsiyonel)</label>
+          <input
+            list="yayin-presetleri"
+            value={yayin}
+            onChange={(e) => setYayin(e.target.value)}
+            placeholder="Ör. Tonguç"
+            style={{ width: 150 }}
+            className="mt-1 block rounded-[7px] border-[1.5px] border-borderStrong bg-cardRaised px-2.5 py-2 font-sans text-sm text-textPrimary outline-none transition-all duration-200 hover:border-accent hover:shadow-input-hover focus:border-accent focus:shadow-input-focus"
+          />
+        </div>
         <TextField label="Deneme tarihi" type="date" mono={false} value={enteredOn} onChange={setEnteredOn} width={150} />
       </div>
       {tytOptions && (
@@ -188,8 +204,11 @@ function DenemeKarti({ g, onDelete }: DenemeKartiProps) {
         </div>
         <div className="font-mono text-[10.5px] text-textMuted">{g.enteredOn}</div>
       </div>
-      <div className="mb-1.5 text-[12px] text-textSecondary">
-        Net: <span className="font-mono font-semibold text-textPrimary">{g.netToplam.toFixed(2)}</span>
+      <div className="mb-1.5 flex items-center justify-between text-[12px] text-textSecondary">
+        <span>
+          Net: <span className="font-mono font-semibold text-textPrimary">{g.netToplam.toFixed(2)}</span>
+        </span>
+        {g.yayin && <span className="rounded-full border border-borderStrong px-2 py-0.5 text-[10.5px] text-textMuted">{g.yayin}</span>}
       </div>
       {g.eslesenTyt && (
         <div className="mb-1.5 flex items-center justify-between gap-2 rounded-md border border-border bg-cardRaised px-2 py-1.5 text-[11px] text-textSecondary">
@@ -243,6 +262,12 @@ export default function NetGecmisiPage() {
 
   return (
     <div>
+      <datalist id="yayin-presetleri">
+        {YAYIN_PRESETLERI.map((y) => (
+          <option key={y} value={y} />
+        ))}
+      </datalist>
+
       <Card className="mb-3.5 text-[12.5px] leading-relaxed text-textSecondary">
         Her yeni deneme sonucunu ayrı ayrı kaydet — geçmiş denemelerin ve her birinin verdiği tahmini puan/sıralama burada birikir. AYT
         formu Hesabım'da seçili alanına ({TRACKS[track].label}) göre ilgili dersleri gösterir; başka bir puan türü de hesaplamak
@@ -253,7 +278,7 @@ export default function NetGecmisiPage() {
       <DenemeForm
         title="Yeni TYT Denemesi Ekle"
         subjects={TYT_SUBJECTS}
-        onSubmit={(adi, tarih, dy) => addDeneme("TYT", track, adi, tarih, dy)}
+        onSubmit={(adi, yayin, tarih, dy) => addDeneme("TYT", track, adi, yayin, tarih, dy)}
       />
       <DenemeForm
         title="Yeni AYT Denemesi Ekle"
@@ -261,7 +286,7 @@ export default function NetGecmisiPage() {
         allSubjects={AYT_TUM_DERSLER}
         tytOptions={tytOptions}
         defaultTytEslesId={defaultTytEslesId}
-        onSubmit={(adi, tarih, dy, tytEslesId) => addDeneme("AYT", track, adi, tarih, dy, tytEslesId)}
+        onSubmit={(adi, yayin, tarih, dy, tytEslesId) => addDeneme("AYT", track, adi, yayin, tarih, dy, tytEslesId)}
       />
 
       {loading && <Card className="text-center text-[13px] text-textMuted">Yükleniyor…</Card>}

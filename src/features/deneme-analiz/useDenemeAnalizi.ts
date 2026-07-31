@@ -26,6 +26,7 @@ export interface DenemeGosterim {
   id: number;
   examSection: ExamSectionDb;
   denemeAdi: string | null;
+  yayin: string | null;
   enteredOn: string;
   netToplam: number;
   sonuclar: PuanSonucItem[];
@@ -91,6 +92,7 @@ export function useDenemeAnalizi() {
     examSection: ExamSectionDb,
     track: TrackKeyDb | null,
     denemeAdi: string,
+    yayin: string,
     enteredOn: string,
     dogruYanlis: Record<string, { dogru: number; yanlis: number }>,
     tytEslesId: number | null = null
@@ -103,6 +105,7 @@ export function useDenemeAnalizi() {
       examSection,
       track,
       denemeAdi: denemeAdi || null,
+      yayin: yayin || null,
       enteredOn,
       netler,
       tytEslesId: examSection === "AYT" ? tytEslesId : null,
@@ -146,6 +149,7 @@ export function useDenemeAnalizi() {
       id: r.id,
       examSection: "AYT" as const,
       denemeAdi: r.deneme_adi,
+      yayin: r.yayin,
       enteredOn: r.entered_on,
       netToplam,
       sonuclar,
@@ -164,6 +168,7 @@ export function useDenemeAnalizi() {
       id: r.id,
       examSection: "TYT" as const,
       denemeAdi: r.deneme_adi,
+      yayin: r.yayin,
       enteredOn: r.entered_on,
       netToplam: netToplami(r.netler),
       sonuclar: [{ puanTuru: "TYT", label: "TYT", hamPuan, siralama }],
