@@ -58,12 +58,13 @@ export function useDenemeAnalizi() {
     examSection: ExamSectionDb,
     track: TrackKeyDb | null,
     denemeAdi: string,
+    enteredOn: string,
     dogruYanlis: Record<string, { dogru: number; yanlis: number }>
   ) {
     if (!user) return;
     const netler: Record<string, number> = {};
     for (const [key, v] of Object.entries(dogruYanlis)) netler[key] = calculateNetScore(v.dogru, v.yanlis);
-    await denemeSonuclariService.add({ userId: user.id, examSection, track, denemeAdi: denemeAdi || null, netler });
+    await denemeSonuclariService.add({ userId: user.id, examSection, track, denemeAdi: denemeAdi || null, enteredOn, netler });
     setRows(await denemeSonuclariService.list(user.id));
   }
 

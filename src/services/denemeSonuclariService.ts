@@ -6,6 +6,7 @@ export interface DenemeSonucInput {
   examSection: ExamSectionDb;
   track: TrackKeyDb | null;
   denemeAdi: string | null;
+  enteredOn: string;
   netler: Record<string, number>;
 }
 
@@ -20,13 +21,13 @@ export const denemeSonuclariService = {
     return data ?? [];
   },
 
-  async add({ userId, examSection, track, denemeAdi, netler }: DenemeSonucInput) {
+  async add({ userId, examSection, track, denemeAdi, enteredOn, netler }: DenemeSonucInput) {
     const { error } = await supabase.from("deneme_sonuclari").insert({
       user_id: userId,
       exam_section: examSection,
       track,
       deneme_adi: denemeAdi,
-      entered_on: new Date().toISOString().slice(0, 10),
+      entered_on: enteredOn,
       netler,
     });
     if (error) throw error;

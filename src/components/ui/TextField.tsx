@@ -4,7 +4,7 @@ interface TextFieldProps {
   onChange: (value: string) => void;
   width?: number;
   mono?: boolean;
-  type?: "number" | "text";
+  type?: "number" | "text" | "date";
 }
 
 export function TextField({ label, value, onChange, width = 100, mono = true, type = "number" }: TextFieldProps) {

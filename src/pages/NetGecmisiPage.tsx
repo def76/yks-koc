@@ -17,16 +17,21 @@ interface DogruYanlis {
   yanlis: string;
 }
 
+function bugun() {
+  return new Date().toISOString().slice(0, 10);
+}
+
 interface DenemeFormProps {
   title: string;
   subjects: { key: string; label: string; total: number }[];
-  onSubmit: (denemeAdi: string, dogruYanlis: Record<string, { dogru: number; yanlis: number }>) => void;
+  onSubmit: (denemeAdi: string, enteredOn: string, dogruYanlis: Record<string, { dogru: number; yanlis: number }>) => void;
 }
 
 // Üst seviyede tanımlı — sayfa içinde tanımlanırsa her render'da yeniden
 // monte olup inputların odağını kaybettiriyor (bilinen React tuzağı).
 function DenemeForm({ title, subjects, onSubmit }: DenemeFormProps) {
   const [denemeAdi, setDenemeAdi] = useState("");
+  const [enteredOn, setEnteredOn] = useState(bugun());
   const [answers, setAnswers] = useState<Record<string, DogruYanlis>>({});
 
   function setVal(key: string, field: "dogru" | "yanlis", val: string) {
@@ -51,15 +56,19 @@ function DenemeForm({ title, subjects, onSubmit }: DenemeFormProps) {
       const a = answers[s.key] || {};
       dogruYanlis[s.key] = { dogru: Number(a.dogru) || 0, yanlis: Number(a.yanlis) || 0 };
     });
-    onSubmit(denemeAdi, dogruYanlis);
+    onSubmit(denemeAdi, enteredOn, dogruYanlis);
     setDenemeAdi("");
+    setEnteredOn(bugun());
     setAnswers({});
   }
 
   return (
     <Card className="mb-3.5">
       <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">{title}</div>
-      <TextField label="Deneme adı (opsiyonel)" type="text" mono={false} value={denemeAdi} onChange={setDenemeAdi} width={260} />
+      <div className="flex flex-wrap gap-2.5">
+        <TextField label="Deneme adı (opsiyonel)" type="text" mono={false} value={denemeAdi} onChange={setDenemeAdi} width={260} />
+        <TextField label="Deneme tarihi" type="date" mono={false} value={enteredOn} onChange={setEnteredOn} width={150} />
+      </div>
       <div className="mt-3">
         {subjects.map((s) => (
           <div key={s.key} className="flex items-end justify-between gap-2.5 border-b border-border py-2 last:border-b-0">
@@ -179,8 +188,16 @@ export default function NetGecmisiPage() {
         türleri (DİL hariç) en son girdiğin TYT denemesiyle birleştirilerek hesaplanır.
       </Card>
 
-      <DenemeForm title="Yeni TYT Denemesi Ekle" subjects={TYT_SUBJECTS} onSubmit={(adi, dy) => addDeneme("TYT", track, adi, dy)} />
-      <DenemeForm title="Yeni AYT Denemesi Ekle" subjects={AYT_TUM_DERSLER} onSubmit={(adi, dy) => addDeneme("AYT", track, adi, dy)} />
+      <DenemeForm
+        title="Yeni TYT Denemesi Ekle"
+        subjects={TYT_SUBJECTS}
+        onSubmit={(adi, tarih, dy) => addDeneme("TYT", track, adi, tarih, dy)}
+      />
+      <DenemeForm
+        title="Yeni AYT Denemesi Ekle"
+        subjects={AYT_TUM_DERSLER}
+        onSubmit={(adi, tarih, dy) => addDeneme("AYT", track, adi, tarih, dy)}
+      />
 
       {loading && <Card className="text-center text-[13px] text-textMuted">Yükleniyor…</Card>}
 
