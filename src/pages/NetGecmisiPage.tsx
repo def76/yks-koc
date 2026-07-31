@@ -6,7 +6,7 @@ import { TextField } from "@/components/ui/TextField";
 import { useAuth } from "@/hooks/useAuth";
 import { useProfileSettings } from "@/hooks/useProfileSettings";
 import { useDenemeAnalizi, type DenemeGosterim, type TytOption } from "@/features/deneme-analiz/useDenemeAnalizi";
-import { TYT_SUBJECTS } from "@/constants/tracks";
+import { TYT_SUBJECTS, AYT_ENTRY_SUBJECTS, TRACKS } from "@/constants/tracks";
 import { AYT_BATTERY, YDT_BATTERY } from "@/features/net-hesaplama/useNetHesaplama";
 import type { TrackKey } from "@/types/track";
 
@@ -33,21 +33,25 @@ interface DenemeFormProps {
   /** Sadece AYT formunda verilir — dolduğunda "Hangi TYT denemesiyle eşleşsin?" seçicisi gösterilir. */
   tytOptions?: TytOption[];
   defaultTytEslesId?: (enteredOn: string) => number | null;
+  /** Verilirse "Tüm dersleri göster" bağlantısıyla `subjects` yerine bu tam liste gösterilebilir. */
+  allSubjects?: { key: string; label: string; total: number }[];
 }
 
 // Üst seviyede tanımlı — sayfa içinde tanımlanırsa her render'da yeniden
 // monte olup inputların odağını kaybettiriyor (bilinen React tuzağı).
-function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId }: DenemeFormProps) {
+function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId, allSubjects }: DenemeFormProps) {
   const [denemeAdi, setDenemeAdi] = useState("");
   const [enteredOn, setEnteredOn] = useState(bugun());
   const [answers, setAnswers] = useState<Record<string, DogruYanlis>>({});
   const [tytEslesIdManuel, setTytEslesIdManuel] = useState<number | null | "otomatik">("otomatik");
+  const [tumDersler, setTumDersler] = useState(false);
 
   const otomatikTytEslesId = defaultTytEslesId ? defaultTytEslesId(enteredOn) : null;
   const etkinTytEslesId = tytEslesIdManuel === "otomatik" ? otomatikTytEslesId : tytEslesIdManuel;
+  const gosterilenDersler = tumDersler && allSubjects ? allSubjects : subjects;
 
   function setVal(key: string, field: "dogru" | "yanlis", val: string) {
-    const subject = subjects.find((s) => s.key === key);
+    const subject = gosterilenDersler.find((s) => s.key === key);
     setAnswers((p) => {
       const current = p[key] || { dogru: "", yanlis: "" };
       let next = val;
@@ -64,7 +68,7 @@ function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId }
 
   function handleSubmit() {
     const dogruYanlis: Record<string, { dogru: number; yanlis: number }> = {};
-    subjects.forEach((s) => {
+    gosterilenDersler.forEach((s) => {
       const a = answers[s.key] || {};
       dogruYanlis[s.key] = { dogru: Number(a.dogru) || 0, yanlis: Number(a.yanlis) || 0 };
     });
@@ -73,6 +77,7 @@ function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId }
     setEnteredOn(bugun());
     setAnswers({});
     setTytEslesIdManuel("otomatik");
+    setTumDersler(false);
   }
 
   return (
@@ -104,7 +109,7 @@ function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId }
         </div>
       )}
       <div className="mt-3">
-        {subjects.map((s) => (
+        {gosterilenDersler.map((s) => (
           <div key={s.key} className="flex items-end justify-between gap-2.5 border-b border-border py-2 last:border-b-0">
             <div className="flex-1">
               <div className="text-[13px] font-medium text-textPrimary">{s.label}</div>
@@ -115,6 +120,15 @@ function DenemeForm({ title, subjects, onSubmit, tytOptions, defaultTytEslesId }
           </div>
         ))}
       </div>
+      {allSubjects && (
+        <button
+          type="button"
+          onClick={() => setTumDersler((v) => !v)}
+          className="mt-2.5 text-[11.5px] font-semibold text-accent hover:underline"
+        >
+          {tumDersler ? "Sadece alanıma göre dersleri göster" : "Tüm dersleri göster"}
+        </button>
+      )}
       <Button variant="solid" className="mt-4 w-full" onClick={handleSubmit}>
         Denemeyi Kaydet
       </Button>
@@ -231,8 +245,9 @@ export default function NetGecmisiPage() {
     <div>
       <Card className="mb-3.5 text-[12.5px] leading-relaxed text-textSecondary">
         Her yeni deneme sonucunu ayrı ayrı kaydet — geçmiş denemelerin ve her birinin verdiği tahmini puan/sıralama burada birikir. AYT
-        denemesinde tüm dersleri (Sayısal, Eşit Ağırlık, Sözel, Dil) doldurursan hepsinin sıralaması aynı anda hesaplanır; puan türleri
-        (DİL hariç) seçtiğin (veya aynı tarihli/en son) TYT denemesiyle birleştirilerek hesaplanır ve tek bir oturum kartında gösterilir.
+        formu Hesabım'da seçili alanına ({TRACKS[track].label}) göre ilgili dersleri gösterir; başka bir puan türü de hesaplamak
+        istersen "Tüm dersleri göster" ile açabilirsin. Puan türleri (DİL hariç) seçtiğin (veya aynı tarihli/en son) TYT denemesiyle
+        birleştirilerek hesaplanır ve tek bir oturum kartında gösterilir.
       </Card>
 
       <DenemeForm
@@ -242,7 +257,8 @@ export default function NetGecmisiPage() {
       />
       <DenemeForm
         title="Yeni AYT Denemesi Ekle"
-        subjects={AYT_TUM_DERSLER}
+        subjects={AYT_ENTRY_SUBJECTS[track]}
+        allSubjects={AYT_TUM_DERSLER}
         tytOptions={tytOptions}
         defaultTytEslesId={defaultTytEslesId}
         onSubmit={(adi, tarih, dy, tytEslesId) => addDeneme("AYT", track, adi, tarih, dy, tytEslesId)}
