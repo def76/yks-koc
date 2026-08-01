@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import type { DersDurumEntry, DersDurumTipi } from "@/features/koc-programi/useKocProgramiState";
 
 interface SubjectGap {
   key: string;
@@ -16,16 +17,33 @@ interface SubjectGap {
   tahminiHafta: number;
 }
 
+interface PlanDers {
+  key: string;
+  label: string;
+  section: "TYT" | "AYT";
+  topics: { topic: string; subjectKey: string }[];
+}
+
 interface OncelikStepProps {
   priority: SubjectGap[];
   strong: SubjectGap[];
   hasTargets: boolean;
   onBack: () => void;
   onNext: () => void;
+  dersler: PlanDers[];
+  oncelikYolu: "sade" | "detayli" | null;
+  setOncelikYolu: (yol: "sade" | "detayli") => void;
+  detayliDurumlar: Record<string, DersDurumEntry>;
+  setDersDurumu: (section: "TYT" | "AYT", subjectKey: string, durum: DersDurumTipi) => void;
+  toggleEksikKonu: (section: "TYT" | "AYT", subjectKey: string, topic: string) => void;
 }
 
 function fmt(n: number) {
   return Number(n.toFixed(1)).toString();
+}
+
+function dersId(section: "TYT" | "AYT", subjectKey: string) {
+  return `${section}:${subjectKey}`;
 }
 
 /** "Neden?" açıklaması, öncelik skorunun bileşenlerinden (zorluk, ağırlık, net açığı) otomatik üretilir — elle yazılmaz. */
@@ -39,7 +57,85 @@ function buildGerekce(s: SubjectGap): string {
   return `${s.label} önce, çünkü ${zorlukIfade} ve ${s.total} soruda ${fmt(s.netAcigi)} net açığın var (1 net ~${s.agirlik.toFixed(2)} puan getiriyor) — en hızlı kazanç burada.`;
 }
 
-export function OncelikStep({ priority, strong, onBack, onNext }: OncelikStepProps) {
+function DurumSecenegi({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`rounded-full border-[1.5px] px-3 py-1.5 text-[12px] font-medium transition-colors duration-150 ${
+        active ? "border-textPrimary bg-textPrimary text-bg" : "border-borderStrong bg-transparent text-textPrimary"
+      }`}
+    >
+      {label}
+    </button>
+  );
+}
+
+function DersDetayliKart({
+  ders,
+  entry,
+  onSetDurum,
+  onToggleTopic,
+}: {
+  ders: PlanDers;
+  entry: DersDurumEntry | undefined;
+  onSetDurum: (durum: DersDurumTipi) => void;
+  onToggleTopic: (topic: string) => void;
+}) {
+  const [konulariAc, setKonulariAc] = useState(false);
+  const durum = entry?.durum;
+  const eksikKonuIdler = entry?.eksikKonuIdler ?? [];
+
+  return (
+    <div className="mb-2 rounded-lg border border-borderStrong px-2.5 py-2.5">
+      <div className="mb-2 text-[13.5px] font-medium text-textPrimary">{ders.label}</div>
+      <div className="flex flex-wrap gap-1.5">
+        <DurumSecenegi label="Hiç başlamadım" active={durum === "hic-baslamadim"} onClick={() => onSetDurum("hic-baslamadim")} />
+        <DurumSecenegi label="Başladım, eksiklerim var" active={durum === "eksik-var"} onClick={() => onSetDurum("eksik-var")} />
+        <DurumSecenegi label="Bitirdim" active={durum === "bitirdim"} onClick={() => onSetDurum("bitirdim")} />
+      </div>
+      {durum === "eksik-var" && (
+        <div className="mt-2">
+          {!konulariAc && (
+            <Button variant="ghost" className="px-3 py-1.5 text-[12px]" onClick={() => setKonulariAc(true)}>
+              Lütfen eksik olduğun konuları işaretle
+            </Button>
+          )}
+          {konulariAc && (
+            <div className="mt-1.5 max-h-56 overflow-y-auto rounded-lg bg-cardRaised px-2.5 py-2">
+              {ders.topics.map((t) => (
+                <label
+                  key={t.topic}
+                  className="flex cursor-pointer items-center gap-2 py-1 text-[12.5px] text-textSecondary"
+                >
+                  <input
+                    type="checkbox"
+                    checked={eksikKonuIdler.includes(t.topic)}
+                    onChange={() => onToggleTopic(t.topic)}
+                  />
+                  {t.topic}
+                </label>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function OncelikStep({
+  priority,
+  strong,
+  onBack,
+  onNext,
+  dersler,
+  oncelikYolu,
+  setOncelikYolu,
+  detayliDurumlar,
+  setDersDurumu,
+  toggleEksikKonu,
+}: OncelikStepProps) {
   const [acikNeden, setAcikNeden] = useState<Set<string>>(new Set());
 
   function toggleNeden(key: string) {
@@ -51,8 +147,67 @@ export function OncelikStep({ priority, strong, onBack, onNext }: OncelikStepPro
     });
   }
 
+  if (oncelikYolu === null) {
+    return (
+      <div>
+        <Card>
+          <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">Nasıl bir öncelik planı istersin?</div>
+          <div className="mb-3.5 text-[12.5px] leading-relaxed text-textMuted">
+            Ders ders hangi konularda eksiğin olduğunu işaretlemek ister misin, yoksa bunu bizim otomatik hesaplamamızı mı tercih edersin?
+          </div>
+          <div className="flex flex-col gap-2">
+            <Button variant="solid" onClick={() => setOncelikYolu("detayli")}>
+              Detaylı program istiyorum
+            </Button>
+            <Button variant="ghost" onClick={() => setOncelikYolu("sade")}>
+              Uğraşmak istemiyorum
+            </Button>
+          </div>
+        </Card>
+        <div className="mt-4 flex gap-2.5">
+          <Button variant="ghost" onClick={onBack}>
+            Geri
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (oncelikYolu === "detayli") {
+    return (
+      <div>
+        <Card>
+          <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">Derslerini işaretle</div>
+          {dersler.map((d) => {
+            const id = dersId(d.section, d.key);
+            return (
+              <DersDetayliKart
+                key={id}
+                ders={d}
+                entry={detayliDurumlar[id]}
+                onSetDurum={(durum) => setDersDurumu(d.section, d.key, durum)}
+                onToggleTopic={(topic) => toggleEksikKonu(d.section, d.key, topic)}
+              />
+            );
+          })}
+        </Card>
+        <div className="mt-4 flex gap-2.5">
+          <Button variant="ghost" onClick={onBack}>
+            Geri
+          </Button>
+          <Button variant="solid" className="flex-1" onClick={onNext}>
+            Çalışma programını oluştur
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div>
+      <div className="mb-3 text-[11.5px] leading-relaxed text-textMuted">
+        Detaylı program istiyorsan, Detaylı Program seçeneğinden konularını doldurabilirsin.
+      </div>
       <Card className="mb-3">
         <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">Önce bunlara odaklan</div>
         {priority.map((s) => (

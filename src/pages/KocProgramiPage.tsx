@@ -66,7 +66,19 @@ export default function KocProgramiPage() {
       )}
 
       {s.step === 3 && (
-        <OncelikStep priority={s.priority} strong={s.strong} hasTargets={s.hasTargets} onBack={() => s.setStep(2)} onNext={s.goNext} />
+        <OncelikStep
+          priority={s.priority}
+          strong={s.strong}
+          hasTargets={s.hasTargets}
+          onBack={() => s.setStep(2)}
+          onNext={s.goNext}
+          dersler={s.planList}
+          oncelikYolu={s.oncelikYolu}
+          setOncelikYolu={s.setOncelikYolu}
+          detayliDurumlar={s.detayliDurumlar}
+          setDersDurumu={s.setDersDurumu}
+          toggleEksikKonu={s.toggleEksikKonu}
+        />
       )}
 
       {s.step === 4 && (

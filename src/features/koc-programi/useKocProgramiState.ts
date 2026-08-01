@@ -16,6 +16,12 @@ import { estimateTopicSeconds, estimateTopicFrekans } from "@/utils/topicDuratio
 import type { PuanTuru } from "@/services/puanHesaplama/types";
 import type { TrackKey, MonthsLeft, NetMap } from "@/types/track";
 
+export type DersDurumTipi = "hic-baslamadim" | "eksik-var" | "bitirdim";
+export interface DersDurumEntry {
+  durum: DersDurumTipi;
+  eksikKonuIdler?: string[];
+}
+
 function buildRealNetler(trackKey: TrackKey, tytVals: NetMap, aytVals: NetMap) {
   const n = (v: string | undefined) => (v === "" || v == null ? 0 : Number(v));
   const tytNetler = {
@@ -57,6 +63,31 @@ export function useKocProgramiState() {
   // DB durumu eklemek yerine (şema değişikliği gerektirir), sadece oturum içinde tutulan hafif bir
   // işaret kümesi; işaretlenen konu tamamlandı olsa bile plana "tekrar gerekli" olarak geri döner.
   const [yanlisKonular, setYanlisKonular] = useState<Set<string>>(new Set());
+
+  // Adım 3 fork: "Uğraşmak istemiyorum" (ders-bazlı öncelik skoru, mevcut davranış)
+  // vs "Detaylı program istiyorum" (ders başına 3-durum seçimi, aşağıda). null = henüz seçilmedi.
+  const [oncelikYolu, setOncelikYolu] = useState<"sade" | "detayli" | null>(null);
+  const [detayliDurumlar, setDetayliDurumlar] = useState<Record<string, DersDurumEntry>>({});
+
+  function dersDurumKey(section: "TYT" | "AYT", subjectKey: string) {
+    return `${section}:${subjectKey}`;
+  }
+  function setDersDurumu(section: "TYT" | "AYT", subjectKey: string, durum: DersDurumTipi) {
+    const id = dersDurumKey(section, subjectKey);
+    setDetayliDurumlar((prev) => ({
+      ...prev,
+      [id]: { durum, eksikKonuIdler: durum === "eksik-var" ? (prev[id]?.eksikKonuIdler ?? []) : undefined },
+    }));
+  }
+  function toggleEksikKonu(section: "TYT" | "AYT", subjectKey: string, topic: string) {
+    const id = dersDurumKey(section, subjectKey);
+    setDetayliDurumlar((prev) => {
+      const entry = prev[id] ?? { durum: "eksik-var" as DersDurumTipi, eksikKonuIdler: [] };
+      const varOlan = entry.eksikKonuIdler ?? [];
+      const eksikKonuIdler = varOlan.includes(topic) ? varOlan.filter((t) => t !== topic) : [...varOlan, topic];
+      return { ...prev, [id]: { ...entry, eksikKonuIdler } };
+    });
+  }
 
   function yanlisKey(section: "TYT" | "AYT", subjectKey: string, topic: string) {
     return `${section}:${subjectKey}:${topic}`;
@@ -485,6 +516,12 @@ export function useKocProgramiState() {
     priority,
     strong,
     priorityKeys,
+    planList,
+    oncelikYolu,
+    setOncelikYolu,
+    detayliDurumlar,
+    setDersDurumu,
+    toggleEksikKonu,
     plan: planWithKilit,
     siraliUyari,
     weeklyDenemeSayisi,
