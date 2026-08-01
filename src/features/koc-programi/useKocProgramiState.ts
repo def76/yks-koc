@@ -417,11 +417,33 @@ export function useKocProgramiState() {
 
   const plan = subjectsWithGap.map((s) => {
     const weight = s.gap / totalGap;
-    const daysAllocated = Math.max(2, Math.round(totalDays * weight));
+    let daysAllocated = Math.max(2, Math.round(totalDays * weight));
     const yanlisTopics = s.topics.filter((t) => yanlisKonular.has(yanlisKey(s.section, t.subjectKey, t.topic)));
     const notDone = s.topics.filter((t) => getStatus(s.section, t.subjectKey, t.topic) !== "tamamlandi");
-    const remainingCount = Math.min(notDone.length, Math.max(1, Math.round(s.topics.length * Math.min(1, s.gap / s.total))));
-    const remainingTopicsBase = notDone.slice(0, remainingCount);
+
+    let remainingTopicsBase: typeof notDone;
+    if (oncelikYolu === "detayli") {
+      // Adım 3'te ders başına toplanan durum (bkz. detayliDurumlar) burada konu listesini
+      // gerçek kullanıcı beyanına göre daraltır; girdi yoksa (ders atlandıysa) "hic-baslamadim"
+      // gibi davranır ki hiçbir konu sessizce kaybolmasın.
+      const durumEntry = detayliDurumlar[dersDurumKey(s.section, s.key)];
+      const durum = durumEntry?.durum ?? "hic-baslamadim";
+      if (durum === "bitirdim") {
+        remainingTopicsBase = [];
+        // Bitirilen ders haftalık konu rotasyonuna hiç girmesin (bkz. weeklyProgram.ts'teki
+        // `rotation = plan.filter(p => p.daysAllocated > 0)`) — yoksa boş konu listesiyle
+        // jenerik bir "konu çalışması" görevi üretilir (konuBlokGorevleri fallback'i).
+        daysAllocated = 0;
+      } else if (durum === "eksik-var") {
+        const eksikSet = new Set(durumEntry?.eksikKonuIdler ?? []);
+        remainingTopicsBase = s.topics.filter((t) => eksikSet.has(t.topic));
+      } else {
+        remainingTopicsBase = notDone;
+      }
+    } else {
+      const remainingCount = Math.min(notDone.length, Math.max(1, Math.round(s.topics.length * Math.min(1, s.gap / s.total))));
+      remainingTopicsBase = notDone.slice(0, remainingCount);
+    }
     // Yanlış işaretlenen konular (tamamlandı işaretlenmiş olsalar bile) her zaman "tekrar gerekli" olarak geri döner.
     const remainingKeys = new Set(remainingTopicsBase.map((t) => t.subjectKey + t.topic));
     const remainingTopics = [...remainingTopicsBase, ...yanlisTopics.filter((t) => !remainingKeys.has(t.subjectKey + t.topic))];
