@@ -1,0 +1,12 @@
+{
+  "_aciklama": "match-videos.ts'te konuSegmentiCikar + segmentiNormallestir sonrası çıkan segment bu listedeki bir dizeyle TAM eşleşirse, video 'kapsam-dışı' işaretlenir (kapsamDisi:true, konuId:null) ve reports/eslesmeyen-videolar.md'ye yazılmaz. Bunlar TYT olarak etiketlenmiş kaynaklarda geçen ama gerçekte AYT konusu olan içerikler — TYT konu listesine EKLENMEMELİ (bkz. karar: 2. Dereceden Denklemler, Binom, Karmaşık Sayılar TYT'de yok, AYT'de var).",
+  "segmentler": [
+    "2 dereceden denklemler",
+    "2 dereceden denklemler kokler ve katsayilar",
+    "kokleri verilen denklemi yazma",
+    "2 dereceden denkleme donusturulen denklemler",
+    "binom",
+    "binom acilimi",
+    "karmasik sayilar"
+  ]
+}

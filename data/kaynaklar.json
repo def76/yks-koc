@@ -1,0 +1,80 @@
+[
+  {
+    "id": "eyup-b-tyt-matematik",
+    "hoca": "Eyüp B",
+    "kanal": "Eyüp B",
+    "kanalUrl": "",
+    "ders": "Temel Matematik",
+    "altDers": "Matematik",
+    "playlistId": "PLyiXTl2rW_wrvZYVh9-A5pHeVhF4xdeO4",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLyiXTl2rW_wrvZYVh9-A5pHeVhF4xdeO4",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "biyikli-matematik-tyt-matematik",
+    "hoca": "Bıyıklı Matematik",
+    "kanal": "Bıyıklı Matematik",
+    "kanalUrl": "",
+    "ders": "Temel Matematik",
+    "altDers": "Matematik",
+    "playlistId": "PL2wqvRc1FjTlt-yzGniaw8APzbPI4fTxm",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PL2wqvRc1FjTlt-yzGniaw8APzbPI4fTxm",
+    "tip": "sifirdan-kamp",
+    "tempo": "detayli",
+    "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "rehber-matematik-tyt-matematik",
+    "hoca": "Rehber Matematik",
+    "kanal": "Rehber Matematik",
+    "kanalUrl": "",
+    "ders": "Temel Matematik",
+    "altDers": "Matematik",
+    "playlistId": "PLVoSZ0D0CB3oqLwG6l_p6CceuLyagc5yM",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLVoSZ0D0CB3oqLwG6l_p6CceuLyagc5yM",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "aker-kartal-tyt-turkce",
+    "hoca": "Aker Kartal",
+    "kanal": "Aker Kartal",
+    "kanalUrl": "",
+    "ders": "Türkçe",
+    "altDers": "Türkçe",
+    "playlistId": "PL5w_hbb3voMkxc2sU0JxNY88-kZ8bVmxq",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PL5w_hbb3voMkxc2sU0JxNY88-kZ8bVmxq",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "benim-hocam-tyt-turkce",
+    "hoca": "Benim Hocam",
+    "kanal": "Benim Hocam",
+    "kanalUrl": "",
+    "ders": "Türkçe",
+    "altDers": "Türkçe",
+    "playlistId": "PL5kIOunpmSBNg9_PL89akNnY17D1pmQ_I",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PL5kIOunpmSBNg9_PL89akNnY17D1pmQ_I",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "rustu-hoca-tyt-turkce",
+    "hoca": "Rüştü Hoca",
+    "kanal": "Rüştü Hoca",
+    "kanalUrl": "",
+    "ders": "Türkçe",
+    "altDers": "Türkçe",
+    "playlistId": "PLL4Uzg_MGO2J74Fma5G2VblIJV21t5s9W",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLL4Uzg_MGO2J74Fma5G2VblIJV21t5s9W",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-01"
+  }
+]

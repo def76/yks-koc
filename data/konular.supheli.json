@@ -1,0 +1,26 @@
+[
+  {
+    "ad": "Modüler Aritmetik",
+    "oturum": "TYT",
+    "ders": "Matematik",
+    "neden": "src/constants/tytDagilim.ts kaynağında 2018-2025 arası 8 yıl boyunca hiç soru gelmemiş (yillar hepsi 0) olarak listelenmiş. TYT müfredatında bağımsız bir resmi konu başlığı olarak doğrulayamadım; muhtemelen 'Bölünebilme Kuralları' ile karışık/yanlış girilmiş bir kayıt. Ana listeye almadım."
+  },
+  {
+    "ad": "Grafik Okuma",
+    "oturum": "TYT",
+    "ders": "Geometri",
+    "neden": "Aynı kaynakta (tytDagilim.ts) 8 yıl boyunca 0 soru. MEB geometri müfredatında bağımsız bir ünite olarak yer aldığını doğrulayamadım."
+  },
+  {
+    "ad": "İşlem",
+    "oturum": "TYT",
+    "ders": "Matematik",
+    "neden": "Kaynakta sadece 2019'da 1 kez geçmiş, çok genel/belirsiz bir başlık — muhtemelen 'Temel Kavramlar' konusuyla örtüşüyor, ayrı bir ünite olduğundan emin değilim."
+  },
+  {
+    "ad": "Nüfus Politikaları ve Projeksiyonları, İşlevsel Bölge ve Kalkınma Projeleri, Jeopolitik Konum, Kültür Bölgeleri ve Türk Kültürü, Hizmet Sektörünün Ekonomideki Yeri ve Ulaşım, Türkiye'de ve Dünyada Ticaret",
+    "oturum": "AYT",
+    "ders": "Coğrafya-1 / Coğrafya-2",
+    "neden": "Eski src/constants/aytDagilim.ts kaynağında 'cografya' başlığı altında tek listede toplanmış (Coğrafya-1/Coğrafya-2 ayrımı yapılmadan). Bu alt başlıkların hangi test kitapçığına (Coğrafya-1 mi, Coğrafya-2 mi) ait olduğundan emin olamadığım ve Coğrafya-1/2 listesindeki diğer geniş başlıklarla (Beşeri Sistemler, Bölgesel Kalkınma Projeleri vb.) içerik olarak örtüştüğü için ana listeye ayrı madde olarak eklemedim."
+  }
+]
