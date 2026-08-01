@@ -76,5 +76,44 @@
     "tip": "sifirdan-kamp",
     "tempo": "hizli",
     "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "altug-gunesi-tyt-fizik",
+    "hoca": "Altuğ Güneşi",
+    "kanal": "Altuğ Güneşi",
+    "kanalUrl": "",
+    "ders": "Fen Bilimleri",
+    "altDers": "Fizik",
+    "playlistId": "PLjMK0Mww73Cc4v8HI329cVSd7U4cMAEVZ",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLjMK0Mww73Cc4v8HI329cVSd7U4cMAEVZ",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "ozcan-aykin-tyt-fizik",
+    "hoca": "Özcan Aykın",
+    "kanal": "Özcan Aykın",
+    "kanalUrl": "",
+    "ders": "Fen Bilimleri",
+    "altDers": "Fizik",
+    "playlistId": "PLhhV4F6NB0-uEPdZncMf_qb0tSKyBM-Lf",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLhhV4F6NB0-uEPdZncMf_qb0tSKyBM-Lf",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "ertan-sahin-tyt-fizik",
+    "hoca": "Ertan Şahin",
+    "kanal": "Ertan Şahin",
+    "kanalUrl": "",
+    "ders": "Fen Bilimleri",
+    "altDers": "Fizik",
+    "playlistId": "PLpMy_vk8esEx_2sJJN6q3Rb8FhHvmrbJf",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLpMy_vk8esEx_2sJJN6q3Rb8FhHvmrbJf",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-01"
   }
 ]

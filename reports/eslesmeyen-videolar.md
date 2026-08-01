@@ -1,6 +1,6 @@
 # Eşleşmeyen / Düşük Güvenli Videolar
 
-57 "konu-anlatimi" videosu yüksek güvenle eşleşmedi. Bazılarında fuzzy tahmin (konuId atanmış, eslesmeGuveni: "dusuk") var, bazılarında hiç yok. Uygunsa `data/videolar.json`'da `konuId`'yi elle düzelt/yaz ve `eslesmeGuveni`'ni `"manuel"` yap. (kapsamDisi:true işaretli videolar burada YOK — bkz. data/kapsam-disi-konular.json.)
+62 "konu-anlatimi" videosu yüksek güvenle eşleşmedi. Bazılarında fuzzy tahmin (konuId atanmış, eslesmeGuveni: "dusuk") var, bazılarında hiç yok. Uygunsa `data/videolar.json`'da `konuId`'yi elle düzelt/yaz ve `eslesmeGuveni`'ni `"manuel"` yap. (kapsamDisi:true işaretli videolar burada YOK — bkz. data/kapsam-disi-konular.json.)
 
 ## 2026 ~ Türkçe Derse Giriş / Aker KARTAL
 - videoId: `JiIDhhHGRJo` | kaynakId: `aker-kartal-tyt-turkce` (ders: Türkçe / altDers: Türkçe)
@@ -92,6 +92,20 @@
   - %24 — Paragrafta Yapı ve Anlatım Biçimleri (alias: "paragrafta yapi")
   - %22 — Noktalama İşaretleri (alias: "noktalama isaretleri")
   - %21 — Sözcükte Yapı (Kök ve Ekler) (alias: "sozcukte yapi 3 fiil cekim ekleri")
+
+## 45 Günde TYT Fizik Tarz Kampı | Isı Sıcaklık ve Genleşme | Sınav Tarzı ve Özgün Tarz Sorular
+- videoId: `4rCpk1U4O2A` | kaynakId: `altug-gunesi-tyt-fizik` (ders: Fen Bilimleri / altDers: Fizik)
+- çıkarılan segment: `sinav tarzi ve ozgun tarz sorular`
+  - %39 — Optik (alias: "tumsek aynada ozel isinlar ve goruntuler")
+  - %36 — Optik (alias: "isigin paralel ortamlardan gecisi ve gorunur derinlik")
+  - %35 — Dalgalar (alias: "su dalgalarinin kirilmasi ve ortamlar arasi gecisi")
+
+## 45 Günde TYT Fizik Tarz Kampı | Mıknatıslar | Sınav Tarzı ve Özgün Tarz Soru Çözümleri
+- videoId: `-Enaq3ADTgE` | kaynakId: `altug-gunesi-tyt-fizik` (ders: Fen Bilimleri / altDers: Fizik)
+- çıkarılan segment: `sinav tarzi ve ozgun tarz soru cozumleri`
+  - %40 — Optik (alias: "isigin paralel ortamlardan gecisi ve gorunur derinlik")
+  - %38 — Optik (alias: "tumsek aynada ozel isinlar ve goruntuler")
+  - %38 — İş, Güç ve Enerji (alias: "enerjinin korunumu ve guc")
 
 ## TYT Türkçe - TYT Türkçede 40'ta 40 Nasıl Yapılır ? - Kadir GÜMÜŞ - 2026
 - videoId: `Z1KG2hqU1pE` | kaynakId: `benim-hocam-tyt-turkce` (ders: Türkçe / altDers: Türkçe)
@@ -218,6 +232,27 @@
   - %50 — Permütasyon, Kombinasyon ve Olasılık (alias: "kombinasyon")
   - %44 — Permütasyon, Kombinasyon ve Olasılık (alias: "permutasyon kombinasyon ve olasilik")
   - %29 — Temel Kavramlar (alias: "sayi kumeleri")
+
+## 2027 | Başlıyoruz! | ÖSYM Ne İstiyor, Biz Ne Yapacağız?
+- videoId: `FQ1lkZ9JQnI` | kaynakId: `ozcan-aykin-tyt-fizik` (ders: Fen Bilimleri / altDers: Fizik)
+- çıkarılan segment: `osym ne istiyor biz ne yapacagiz`
+  - %28 — Fizik Bilimine Giriş (alias: "fizik bilimine giris")
+  - %27 — Hareket ve Kuvvet (alias: "alinan yol ve yer degistirme kavrami")
+  - %27 — Isı, Sıcaklık ve Genleşme (alias: "enerji iletim yollari ve hizi")
+
+## 55 Günde TYT Fizik Kampı | 6. Gün | Hareket - 1 | Temel Kavramlar | 2026
+- videoId: `Qp211SqOGJ4` | kaynakId: `ozcan-aykin-tyt-fizik` (ders: Fen Bilimleri / altDers: Fizik)
+- çıkarılan segment: `temel kavramlar`
+  - %47 — Madde ve Özellikleri (alias: "kutle ve hacim kavramlari")
+  - %40 — İş, Güç ve Enerji (alias: "mekanik enerji kavrami")
+  - %38 — Optik (alias: "tam golge ve yari golge kavramlari")
+
+## 55 Günde TYT Fizik Kampı | 50. Gün | Temel Kavramlar | Dalgalar - 1 | 2026
+- videoId: `p13oQVkAzR0` | kaynakId: `ozcan-aykin-tyt-fizik` (ders: Fen Bilimleri / altDers: Fizik)
+- çıkarılan segment: `temel kavramlar`
+  - %47 — Madde ve Özellikleri (alias: "kutle ve hacim kavramlari")
+  - %40 — İş, Güç ve Enerji (alias: "mekanik enerji kavrami")
+  - %38 — Optik (alias: "tam golge ve yari golge kavramlari")
 
 ## 49 Günde TYT Matematik Kampı 11.Gün | Bölünebilme Kuralları | Rehber Matematik
 - videoId: `PN-u37jaEqw` | kaynakId: `rehber-matematik-tyt-matematik` (ders: Temel Matematik / altDers: Matematik)
