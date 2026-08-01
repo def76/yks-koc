@@ -115,5 +115,44 @@
     "tip": "sifirdan-kamp",
     "tempo": "hizli",
     "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "kimya-adasi-tyt-kimya",
+    "hoca": "Kimya Adası",
+    "kanal": "Kimya Adası",
+    "kanalUrl": "",
+    "ders": "Fen Bilimleri",
+    "altDers": "Kimya",
+    "playlistId": "PLSpJ0wMFysE4SGW-ksLiQHLqoEiTBjDvA",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLSpJ0wMFysE4SGW-ksLiQHLqoEiTBjDvA",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "gorkem-sahin-tyt-kimya",
+    "hoca": "Görkem Şahin",
+    "kanal": "Görkem Şahin",
+    "kanalUrl": "",
+    "ders": "Fen Bilimleri",
+    "altDers": "Kimya",
+    "playlistId": "PL5kIOunpmSBNBWMQWLo0vjOZcNx5I_L7p",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PL5kIOunpmSBNBWMQWLo0vjOZcNx5I_L7p",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "sinan-ihtiyaroglu-tyt-kimya",
+    "hoca": "Sinan İhtiyaroğlu",
+    "kanal": "Sinan İhtiyaroğlu",
+    "kanalUrl": "",
+    "ders": "Fen Bilimleri",
+    "altDers": "Kimya",
+    "playlistId": "PLPH7AiUWWnasaIYWcnsSmjdxQOkOlF56G",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLPH7AiUWWnasaIYWcnsSmjdxQOkOlF56G",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-01"
   }
 ]

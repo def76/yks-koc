@@ -1,6 +1,6 @@
 # Eşleşmeyen / Düşük Güvenli Videolar
 
-62 "konu-anlatimi" videosu yüksek güvenle eşleşmedi. Bazılarında fuzzy tahmin (konuId atanmış, eslesmeGuveni: "dusuk") var, bazılarında hiç yok. Uygunsa `data/videolar.json`'da `konuId`'yi elle düzelt/yaz ve `eslesmeGuveni`'ni `"manuel"` yap. (kapsamDisi:true işaretli videolar burada YOK — bkz. data/kapsam-disi-konular.json.)
+68 "konu-anlatimi" videosu yüksek güvenle eşleşmedi. Bazılarında fuzzy tahmin (konuId atanmış, eslesmeGuveni: "dusuk") var, bazılarında hiç yok. Uygunsa `data/videolar.json`'da `konuId`'yi elle düzelt/yaz ve `eslesmeGuveni`'ni `"manuel"` yap. (kapsamDisi:true işaretli videolar burada YOK — bkz. data/kapsam-disi-konular.json.)
 
 ## 2026 ~ Türkçe Derse Giriş / Aker KARTAL
 - videoId: `JiIDhhHGRJo` | kaynakId: `aker-kartal-tyt-turkce` (ders: Türkçe / altDers: Türkçe)
@@ -232,6 +232,48 @@
   - %50 — Permütasyon, Kombinasyon ve Olasılık (alias: "kombinasyon")
   - %44 — Permütasyon, Kombinasyon ve Olasılık (alias: "permutasyon kombinasyon ve olasilik")
   - %29 — Temel Kavramlar (alias: "sayi kumeleri")
+
+## TYT Kimya - Kitap Tanıtımı - Görkem ŞAHİN - 2026
+- videoId: `LoJPxme_MEY` | kaynakId: `gorkem-sahin-tyt-kimya` (ders: Fen Bilimleri / altDers: Kimya)
+- çıkarılan segment: `kitap tanitimi`
+  - %28 — Kimyanın Temel Kanunları ve Mol Kavramı (alias: "kimyanin temel kanunlari")
+  - %26 — Asitler, Bazlar ve Tuzlar (alias: "metal asit ve baz tepkimesi")
+  - %25 — Kimya Bilimi (alias: "kimya bilimi")
+
+## 📌ÖSYM TADINDA DENEMELER - 1 l #tytkimya full  l TYT KONU ANLATIM KAMPI I 2027
+- videoId: `ICRGqtmjiS4` | kaynakId: `kimya-adasi-tyt-kimya` (ders: Fen Bilimleri / altDers: Kimya)
+- çıkarılan segment: `osym tadinda denemeler 1 l tytkimya full l tyt konu anlatim kampi i`
+  - %49 — Maddenin Halleri (alias: "2027 tyt kimya kampi maddenin halleri doga ve kimya ayrintili konu anlatimi tek video")
+  - %49 — Atomun Yapısı ve Periyodik Tablo (alias: "2027 tyt kimya kampi atom ve periyodik sistem ayrintili konu anlatimi tek video")
+  - %48 — Maddenin Halleri (alias: "konunun ozu maddenin halleri 2027 tyt kimya kampi 29 gunde tyt kimya")
+
+## 📌ÖSYM TADINDA DENEMELER - 2 l #tytkimya full  l TYT KONU ANLATIM KAMPI I 2027
+- videoId: `zBBffxPycu8` | kaynakId: `kimya-adasi-tyt-kimya` (ders: Fen Bilimleri / altDers: Kimya)
+- çıkarılan segment: `osym tadinda denemeler 2 l tytkimya full l tyt konu anlatim kampi i`
+  - %50 — Maddenin Halleri (alias: "konunun ozu maddenin halleri 2027 tyt kimya kampi 29 gunde tyt kimya")
+  - %49 — Maddenin Halleri (alias: "2027 tyt kimya kampi maddenin halleri doga ve kimya ayrintili konu anlatimi tek video")
+  - %49 — Atomun Yapısı ve Periyodik Tablo (alias: "2027 tyt kimya kampi atom ve periyodik sistem ayrintili konu anlatimi tek video")
+
+## 📌ÖSYM TADINDA DENEMELER - 3 l #tytkimya full  l TYT KONU ANLATIM KAMPI I 2027
+- videoId: `8VLGubRKc7E` | kaynakId: `kimya-adasi-tyt-kimya` (ders: Fen Bilimleri / altDers: Kimya)
+- çıkarılan segment: `osym tadinda denemeler 3 l tytkimya full l tyt konu anlatim kampi i`
+  - %49 — Maddenin Halleri (alias: "2027 tyt kimya kampi maddenin halleri doga ve kimya ayrintili konu anlatimi tek video")
+  - %49 — Atomun Yapısı ve Periyodik Tablo (alias: "2027 tyt kimya kampi atom ve periyodik sistem ayrintili konu anlatimi tek video")
+  - %48 — Maddenin Halleri (alias: "konunun ozu maddenin halleri 2027 tyt kimya kampi 29 gunde tyt kimya")
+
+## 📌ÖSYM TADINDA DENEMELER - 4 l #tytkimya full  l TYT KONU ANLATIM KAMPI I 2027
+- videoId: `N7l-NyPrOKg` | kaynakId: `kimya-adasi-tyt-kimya` (ders: Fen Bilimleri / altDers: Kimya)
+- çıkarılan segment: `osym tadinda denemeler 4 l tytkimya full l tyt konu anlatim kampi i`
+  - %49 — Maddenin Halleri (alias: "2027 tyt kimya kampi maddenin halleri doga ve kimya ayrintili konu anlatimi tek video")
+  - %49 — Atomun Yapısı ve Periyodik Tablo (alias: "2027 tyt kimya kampi atom ve periyodik sistem ayrintili konu anlatimi tek video")
+  - %48 — Maddenin Halleri (alias: "konunun ozu maddenin halleri 2027 tyt kimya kampi 29 gunde tyt kimya")
+
+## TYT KİMYAYI FULLEMEK İSTER MİSİN ? l TYT KİMYA KAMPI TANITIMI I 2026 I 😎 #yks #kimya 
+- videoId: `OGySNDPcElI` | kaynakId: `kimya-adasi-tyt-kimya` (ders: Fen Bilimleri / altDers: Kimya)
+- çıkarılan segment: `tyt kimyayi fullemek ister misin l tyt kimya kampi tanitimi i 2026 i yks kimya`
+  - %57 — Kimya Bilimi (alias: "2027 tyt kimya kampi kimya bilimi ayrintili konu anlatimi tek video 29 gunde tyt kimya")
+  - %53 — Maddenin Halleri (alias: "2027 tyt kimya kampi maddenin halleri doga ve kimya ayrintili konu anlatimi tek video")
+  - %53 — Kimyasal Türler Arası Etkileşimler (alias: "2027 tyt kimya kampi kimyasal turler arasi etkilesimler ayrintili konu anlatimi tek video")
 
 ## 2027 | Başlıyoruz! | ÖSYM Ne İstiyor, Biz Ne Yapacağız?
 - videoId: `FQ1lkZ9JQnI` | kaynakId: `ozcan-aykin-tyt-fizik` (ders: Fen Bilimleri / altDers: Fizik)
