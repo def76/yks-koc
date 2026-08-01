@@ -1,0 +1,523 @@
+{
+  "_aciklama": "Bu dosya, tytDagilim.ts/aytDagilim.ts'teki bir konu adinin data/konular.json'daki hangi kayit(lar)a karsilik geldigini ACIKCA tanimlar. Iki durumu kapsar: (1) dagilim konusu birden fazla konular.json kaydina bolunmus (ids birden fazla eleman), (2) dagilim konusu ile konular.json'daki 'ad' birebir ayni degil ama ayni konuyu ifade ediyor (ids tek eleman). Birebir ayni isimli eslesmeler (normalize edildiginde esit) burada YOK - onlar topicDurations.ts'te otomatik (tam eslesme) bulunuyor. topicDurations.ts'teki eslesenKonular() once burayi kontrol eder, yoksa tam-eslesmeye duser, o da yoksa null doner (substring fallback KALDIRILDI).",
+  "gruplar": [
+    {
+      "section": "AYT",
+      "subjectKey": "biyoloji",
+      "konu": "Denetleyici ve Düzenleyici Sistem, Duyu Organları",
+      "ids": [
+        "ayt-biy-duyu-organlari"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "cografya",
+      "konu": "Ekonomi, Şehirleşme ve Göç",
+      "ids": [
+        "ayt-cog2-goc-sehirlesme"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "cografya",
+      "konu": "Ekstrem Doğa Olayları",
+      "ids": [
+        "ayt-cog2-dogal-afetler-iklim-degisikligi"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "cografya",
+      "konu": "Hizmet Sektörünün Ekonomideki Yeri ve Ulaşım",
+      "ids": [
+        "ayt-cog1-ulasim"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "cografya",
+      "konu": "Jeopolitik Konum",
+      "ids": [
+        "ayt-cog2-jeopolitik-konum-kuresel-ticaret"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "cografya",
+      "konu": "Kültür Bölgeleri ve Türk Kültürü",
+      "ids": [
+        "ayt-cog1-kultur-bolgeleri"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "cografya",
+      "konu": "Nüfus Politikaları ve Projeksiyonları",
+      "ids": [
+        "ayt-cog2-nufus-politikalari"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "din",
+      "konu": "Güncel Dini Meseleler",
+      "ids": [
+        "ayt-din-yasayan-dinler-guncel-meseleler"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "din",
+      "konu": "Yaşayan Dinler",
+      "ids": [
+        "ayt-din-yasayan-dinler-guncel-meseleler"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "edebiyat",
+      "konu": "Tanzimat Edebiyatı",
+      "ids": [
+        "ayt-tde-tanzimat-1-donemi",
+        "ayt-tde-tanzimat-2-donemi"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "felsefe",
+      "konu": "Ahlak Felsefesi",
+      "ids": [
+        "ayt-fel-ahlak-felsefesi"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "felsefe",
+      "konu": "Bilgi Felsefesi",
+      "ids": [
+        "ayt-fel-bilgi-felsefesi"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "felsefe",
+      "konu": "Birey ve Toplum",
+      "ids": [
+        "ayt-fel-sosyoloji-birey-toplum"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "felsefe",
+      "konu": "Klasik Mantık",
+      "ids": [
+        "ayt-fel-mantiga-giris-klasik-mantik"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "felsefe",
+      "konu": "Mantığa Giriş",
+      "ids": [
+        "ayt-fel-mantiga-giris-klasik-mantik"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "felsefe",
+      "konu": "Ruh Sağlığının Temelleri",
+      "ids": [
+        "ayt-fel-psikoloji-ruh-sagligi"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "felsefe",
+      "konu": "Toplumsal Yapı",
+      "ids": [
+        "ayt-fel-sosyoloji-toplumsal-yapi-kurumlar"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "felsefe",
+      "konu": "Varlık Felsefesi",
+      "ids": [
+        "ayt-fel-varlik-felsefesi"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "fizik",
+      "konu": "Alternatif Akım",
+      "ids": [
+        "ayt-fiz-elektromanyetik-induksiyon-alternatif-akim"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "fizik",
+      "konu": "Elektriksel Potansiyel",
+      "ids": [
+        "ayt-fiz-elektrik-alan-potansiyel"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "fizik",
+      "konu": "Elektromanyetik Dalgalar",
+      "ids": [
+        "ayt-fiz-dalga-mekanigi"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "fizik",
+      "konu": "Radyoaktivite",
+      "ids": [
+        "ayt-fiz-atom-fizigi-radyoaktivite-teknoloji"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "fizik",
+      "konu": "Tork",
+      "ids": [
+        "ayt-fiz-kuvvet-tork-denge"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "geometri",
+      "konu": "Doğrunun Analitiği",
+      "ids": [
+        "ayt-geo-analitik-geometri"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "geometri",
+      "konu": "Özel Dörtgenler",
+      "ids": [
+        "ayt-geo-dortgenler"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "kimya",
+      "konu": "Çözünürlük",
+      "ids": [
+        "ayt-kim-sivi-cozeltiler-cozunurluk"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "kimya",
+      "konu": "Gazlarda Kinetik Teori",
+      "ids": [
+        "ayt-kim-gazlar"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "kimya",
+      "konu": "Gazların Özellikleri ve Gaz Yasaları",
+      "ids": [
+        "ayt-kim-gazlar"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "kimya",
+      "konu": "Hidrokarbonlar",
+      "ids": [
+        "ayt-kim-organik-kimyaya-giris-hidrokarbonlar"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "matematik",
+      "konu": "2. Dereceden Denklemler",
+      "ids": [
+        "ayt-mat-ikinci-derece-denklem-esitsizlik"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "matematik",
+      "konu": "Diziler",
+      "ids": [
+        "ayt-mat-diziler-limit"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "matematik",
+      "konu": "İntegral",
+      "ids": [
+        "ayt-mat-integral-belirsiz",
+        "ayt-mat-integral-uygulamalari"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "matematik",
+      "konu": "Köklü Sayılar",
+      "ids": [
+        "ayt-mat-uslu-koklu-sayilar"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "matematik",
+      "konu": "Limit",
+      "ids": [
+        "ayt-mat-diziler-limit"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "matematik",
+      "konu": "Mantık",
+      "ids": [
+        "ayt-mat-kumeler-kartezyen-mantik"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "matematik",
+      "konu": "Mutlak Değer",
+      "ids": [
+        "ayt-mat-mutlak-deger-esitsizlik"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "matematik",
+      "konu": "Sayı Basamakları",
+      "ids": [
+        "ayt-mat-temel-kavramlar-sayi-basamagi"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "matematik",
+      "konu": "Temel Kavramlar",
+      "ids": [
+        "ayt-mat-temel-kavramlar-sayi-basamagi"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "matematik",
+      "konu": "Trigonometri",
+      "ids": [
+        "ayt-mat-trigonometri-temel-kavramlar",
+        "ayt-mat-trigonometrik-denklemler-formuller"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "matematik",
+      "konu": "Türev",
+      "ids": [
+        "ayt-mat-turev-tanim-kurallar",
+        "ayt-mat-turev-uygulamalari"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "tarih",
+      "konu": "Dünya Gücü Osmanlı",
+      "ids": [
+        "ayt-tar1-dunya-gucu-osmanli-arayis"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "tarih",
+      "konu": "Türklerin İslamiyet'i Kabulü ve İlk Türk İslam Devletleri",
+      "ids": [
+        "ayt-tar1-ilk-turk-islam-devletleri"
+      ]
+    },
+    {
+      "section": "AYT",
+      "subjectKey": "tarih",
+      "konu": "XX. Yüzyıl Başlarında Osmanlı Devleti ve Dünya",
+      "ids": [
+        "ayt-tar2-yuzyil-baslarinda-osmanli"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "biyoloji",
+      "konu": "Ekosistem Ekoloji",
+      "ids": [
+        "tyt-biy-ekosistem-ekolojisi"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "biyoloji",
+      "konu": "Güncel Çevre Sorunları",
+      "ids": [
+        "tyt-biy-dunyamiz-guncel-cevre-sorunlari"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "cografya",
+      "konu": "Coğrafi Konum",
+      "ids": [
+        "tyt-cog-turkiyenin-cografi-konumu"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "cografya",
+      "konu": "Doğa ve İnsan",
+      "ids": [
+        "tyt-cog-doga-insan-etkilesimi"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "cografya",
+      "konu": "Doğal Afetler",
+      "ids": [
+        "tyt-cog-cevre-dogal-afetler"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "cografya",
+      "konu": "İç ve Dış Kuvvetler",
+      "ids": [
+        "tyt-cog-ic-dis-kuvvetler-yer-sekilleri"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "cografya",
+      "konu": "Nüfus ve Yerleşme",
+      "ids": [
+        "tyt-cog-nufus",
+        "tyt-cog-yerlesme"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "din",
+      "konu": "İslam ve İbadet",
+      "ids": [
+        "tyt-din-islam-ibadet"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "fizik",
+      "konu": "Kaldırma Kuvveti",
+      "ids": [
+        "tyt-fiz-sivilarin-kaldirma-kuvveti"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "kimya",
+      "konu": "Atomun Yapısı",
+      "ids": [
+        "tyt-kim-atomun-yapisi-periyodik"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "kimya",
+      "konu": "Kimyanın Temel Kanunları",
+      "ids": [
+        "tyt-kim-mol-kavrami-kimyasal-hesaplamalar"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "kimya",
+      "konu": "Periyodik Tablo",
+      "ids": [
+        "tyt-kim-atomun-yapisi-periyodik"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "matematik",
+      "konu": "Bölünebilme Kuralları",
+      "ids": [
+        "tyt-mat-bolme-bolunebilme"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "matematik",
+      "konu": "İstatistik",
+      "ids": [
+        "tyt-mat-istatistik"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "matematik",
+      "konu": "Kümeler - Kartezyen Çarpım",
+      "ids": [
+        "tyt-mat-kumeler-mantik"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "matematik",
+      "konu": "Mantık",
+      "ids": [
+        "tyt-mat-kumeler-mantik"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "matematik",
+      "konu": "Olasılık",
+      "ids": [
+        "tyt-mat-permutasyon-olasilik"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "matematik",
+      "konu": "Permütasyon-Kombinasyon",
+      "ids": [
+        "tyt-mat-permutasyon-olasilik"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "matematik",
+      "konu": "Problemler",
+      "ids": [
+        "tyt-mat-sayi-problemleri",
+        "tyt-mat-kesir-problemleri",
+        "tyt-mat-yas-problemleri",
+        "tyt-mat-isci-havuz-problemleri",
+        "tyt-mat-hareket-hiz-problemleri",
+        "tyt-mat-yuzde-kar-zarar-problemleri",
+        "tyt-mat-karisim-problemleri",
+        "tyt-mat-grafik-problemleri"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "turkce",
+      "konu": "Paragraf",
+      "ids": [
+        "tyt-tur-paragrafta-anlam-butunlugu",
+        "tyt-tur-paragrafta-yapi",
+        "tyt-tur-paragrafta-ana-dusunce"
+      ]
+    }
+  ]
+}

@@ -1,52 +1,208 @@
+import { SURE_SABITLERI, DENEME_SURESI_DK } from "@/constants/sureConfig";
+import { estimateTopicDuration } from "@/utils/topicDurations";
+
 export type HaftalikGunTuru = "calisma" | "deneme" | "tekrar";
+
+export interface HaftalikGorev {
+  label: string;
+  dakika: number;
+}
 
 export interface HaftalikGun {
   gun: string;
   tur: HaftalikGunTuru;
-  gorevler: string[];
+  haftaSonu: boolean;
+  gorevler: HaftalikGorev[];
+  toplamDakika: number;
+  butceDakika: number;
+  asimVarMi: boolean;
+}
+
+interface PlanTopicLike {
+  topic: string;
+  subjectKey: string;
 }
 
 interface PlanSubjectLike {
   key: string;
   label: string;
+  section: "TYT" | "AYT";
   daysAllocated: number;
+  /** Kalan konuların tahmini toplam çalışma süresi (dakika) — bkz. utils/topicDurations.ts. */
+  remainingMinutes: number;
+  /** Öncelik sırasına göre kalan konular — günlere bunlardan gerçek isimler dağıtılır. */
+  remainingTopics: PlanTopicLike[];
 }
 
 const GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+/** Cumartesi(5)/Pazar(6) — "okula gidiyorum" işaretliyse tam süreli denemeler sadece bu günlere yerleşir. */
+const HAFTA_SONU_IDX = [5, 6];
+
+function saatToDk(saat: number) {
+  return Math.round(saat * 60);
+}
 
 /**
- * Konu bitirme planını (bkz. useKocProgramiState'teki `plan`, aylık gün
- * dağılımı) basılabilir, haftalık bir çizelgeye çevirir. Pazar hep genel
- * tekrar günü; deneme günleri haftaya eşit aralıklı yerleştirilir; kalan
- * günlere en çok gün ayrılan dersten başlayarak dönüşümlü ders atanır.
+ * O günkü "konu çalışması" bloğuna, dersin kalan-konu kuyruğundan (öncelik
+ * sırasına göre) o günün süresine sığacak kadar konu seçer — kuyruk imleci
+ * `konuKuyrukIndex` üzerinden derse özel ilerler, aynı derse denk gelen
+ * sonraki gün kaldığı yerden devam eder. Her seçilen konu için ayrı "konu
+ * videosu" ve "soru çözümü" görevi üretir (bkz. utils/topicDurations.ts).
  */
-export function buildWeeklyProgram(plan: PlanSubjectLike[], weeklyDenemeSayisi: number): HaftalikGun[] {
-  const denemeCount = Math.min(6, Math.max(0, weeklyDenemeSayisi));
-  const denemeIdx = new Set<number>();
-  for (let i = 0; i < denemeCount; i++) {
-    denemeIdx.add(5 - Math.floor((i * 6) / denemeCount));
+function konuBlokGorevleri(subj: PlanSubjectLike, konuDk: number, konuKuyrukIndex: Map<string, number>): HaftalikGorev[] {
+  const topics = subj.remainingTopics;
+  if (topics.length === 0) return [{ label: `${subj.label} — konu çalışması`, dakika: konuDk }];
+
+  let idx = konuKuyrukIndex.get(subj.key) ?? 0;
+  if (idx >= topics.length) idx = 0;
+
+  const secilenler: { t: PlanTopicLike; sureDk: number; videoDk: number; soruDk: number }[] = [];
+  let toplamDk = 0;
+  while (idx < topics.length) {
+    const t = topics[idx];
+    const sure = estimateTopicDuration(subj.section, t.subjectKey, t.topic);
+    const sureDk = sure.toplamSaniye / 60;
+    if (secilenler.length > 0 && toplamDk + sureDk > konuDk) break;
+    secilenler.push({ t, sureDk, videoDk: sure.videoSaniye / 60, soruDk: sure.soruCozumSaniye / 60 });
+    toplamDk += sureDk;
+    idx++;
+  }
+  konuKuyrukIndex.set(subj.key, idx);
+
+  return secilenler.flatMap(({ t, videoDk, soruDk }) => [
+    { label: `${subj.label} — ${t.topic} (konu videosu)`, dakika: Math.round(videoDk) },
+    { label: `${subj.label} — ${t.topic} (soru çözümü)`, dakika: Math.round(soruDk) },
+  ]);
+}
+
+/**
+ * Konu bitirme planını (bkz. useKocProgramiState'teki `plan`) basılabilir,
+ * süreli bir haftalık çizelgeye çevirir. Pazar hep genel tekrar günü (üzerine
+ * deneme yerleşmediyse); deneme günleri "okula gidiyorum" işaretliyse sadece
+ * hafta sonuna (fazlası Cumartesi'ye yığılır), değilse haftaya eşit aralıklı
+ * yerleştirilir; kalan günlere en çok gün ayrılan dersten başlayarak
+ * dönüşümlü ders atanır. Her görevin dakikası günlük bütçeye göre ölçeklenir
+ * (bkz. constants/sureConfig.ts) — bütçe küçükse görev sayısı azalır, büyükse
+ * sadece konu çalışması uzar (soru sayısı şişirilmez).
+ */
+export function buildWeeklyProgram(
+  plan: PlanSubjectLike[],
+  weeklyDenemeSayisi: number,
+  dailyHours: number,
+  okulaGidiyor: boolean,
+  yanlisGorevleri: HaftalikGorev[] = []
+): HaftalikGun[] {
+  const denemeCount = Math.max(0, weeklyDenemeSayisi);
+  const denemeSlots: { gunIdx: number; tur: "TYT" | "AYT" }[] = [];
+
+  if (okulaGidiyor) {
+    for (let i = 0; i < denemeCount; i++) {
+      const gunIdx = i < 2 ? HAFTA_SONU_IDX[i] : 5;
+      denemeSlots.push({ gunIdx, tur: i % 2 === 0 ? "TYT" : "AYT" });
+    }
+  } else {
+    const gunHavuzu = Math.min(6, denemeCount);
+    for (let i = 0; i < gunHavuzu; i++) {
+      denemeSlots.push({ gunIdx: 5 - Math.floor((i * 6) / gunHavuzu), tur: i % 2 === 0 ? "TYT" : "AYT" });
+    }
+    for (let i = gunHavuzu; i < denemeCount; i++) denemeSlots.push({ gunIdx: 5, tur: i % 2 === 0 ? "TYT" : "AYT" });
   }
 
-  const studyDayIdx = [0, 1, 2, 3, 4, 5].filter((i) => !denemeIdx.has(i));
+  const denemeByGun = new Map<number, { tur: "TYT" | "AYT" }[]>();
+  for (const slot of denemeSlots) {
+    const arr = denemeByGun.get(slot.gunIdx) ?? [];
+    arr.push({ tur: slot.tur });
+    denemeByGun.set(slot.gunIdx, arr);
+  }
+
   const rotation = plan.filter((p) => p.daysAllocated > 0);
+  // Bir dersin konu kuyruğunda bu hafta içindeki günler arasında nerede
+  // kalındığını takip eder — aynı derse ayrılan ardışık günler farklı
+  // konu isimleri gösterir (bkz. aşağıdaki "calisma" branch'i).
+  const konuKuyrukIndex = new Map<string, number>();
+  // Hangi dersten başlanacağını gün gün ilerletir — bir günde bütçe
+  // birden fazla derse yetiyorsa, ertesi gün kaldığı dersten devam eder.
+  let rotasyonImleci = 0;
+
+  function butceFor(gunIdx: number): number {
+    const haftaSonu = HAFTA_SONU_IDX.includes(gunIdx);
+    const saat = haftaSonu && okulaGidiyor ? dailyHours * SURE_SABITLERI.haftaSonuKatsayisi : dailyHours;
+    return saatToDk(saat);
+  }
 
   return GUNLER.map((gun, i): HaftalikGun => {
+    const haftaSonu = HAFTA_SONU_IDX.includes(i);
+    const butceDakika = butceFor(i);
+    const denemeler = denemeByGun.get(i);
+
+    if (denemeler) {
+      const gorevler: HaftalikGorev[] = [];
+      for (const d of denemeler) {
+        gorevler.push({ label: `Tam süreli ${d.tur} denemesi çöz`, dakika: DENEME_SURESI_DK[d.tur] });
+        gorevler.push({ label: "Deneme analizi + yanlış analizi", dakika: SURE_SABITLERI.denemeAnaliziDk });
+      }
+      const toplamDakika = gorevler.reduce((s, g) => s + g.dakika, 0);
+      return { gun, tur: "deneme", haftaSonu, gorevler, toplamDakika, butceDakika, asimVarMi: toplamDakika > butceDakika };
+    }
+
     if (i === 6) {
-      return {
-        gun,
-        tur: "tekrar",
-        gorevler: ["Genel tekrar", "Bu haftanın yanlışlarını gözden geçir", "Eksik kalan konuları tamamla"],
-      };
+      const dakika = Math.min(SURE_SABITLERI.tekrarGunuDk, butceDakika) || SURE_SABITLERI.tekrarGunuDk;
+      const gorevler: HaftalikGorev[] = [{ label: "Genel tekrar + bu haftanın yanlışlarını gözden geçir", dakika }, ...yanlisGorevleri];
+      const toplamDakika = gorevler.reduce((s, g) => s + g.dakika, 0);
+      return { gun, tur: "tekrar", haftaSonu, gorevler, toplamDakika, butceDakika, asimVarMi: toplamDakika > butceDakika };
     }
-    if (denemeIdx.has(i)) {
-      return { gun, tur: "deneme", gorevler: ["Tam süreli deneme çöz", "Deneme analizi + yanlış analizi"] };
+
+    const { konuCalismaTabanDk, konuCalismaMaksDk, paragrafProblemDk, minGorevDk } = SURE_SABITLERI;
+    const includeParagraf = butceDakika >= minGorevDk + paragrafProblemDk;
+    const konuBudget = includeParagraf ? butceDakika - paragrafProblemDk : butceDakika;
+
+    const gorevler: HaftalikGorev[] = [];
+
+    if (rotation.length === 0) {
+      gorevler.push({ label: "Genel çalışma", dakika: Math.max(minGorevDk, konuBudget) });
+    } else {
+      // Bütçeyi tek derse "doldurmak" yerine (o dersin gerçekte o kadar
+      // konusu olmayabilir), gün içinde sırayla birden fazla derse yer
+      // açıyoruz: her ders önce kendi gerçek günlük ihtiyacını (kalan konu
+      // süresi / kalan gün) alır, bütçede hâlâ boşluk kalırsa seçilen
+      // derslere maks sınırına kadar ek süre paylaştırılır.
+      const secimler: { subj: PlanSubjectLike; dakika: number }[] = [];
+      let kullanilan = 0;
+      let denenenSayisi = 0;
+      while (kullanilan < konuBudget && denenenSayisi < rotation.length) {
+        const subj = rotation[rotasyonImleci % rotation.length];
+        rotasyonImleci++;
+        denenenSayisi++;
+        const gercekTabanDk =
+          subj.daysAllocated > 0 && subj.remainingMinutes > 0 ? subj.remainingMinutes / subj.daysAllocated : konuCalismaTabanDk;
+        const idealDk = Math.min(konuCalismaMaksDk, Math.max(minGorevDk, gercekTabanDk));
+        const kalan = konuBudget - kullanilan;
+        if (kalan < minGorevDk) break;
+        const dakika = Math.min(idealDk, kalan);
+        secimler.push({ subj, dakika });
+        kullanilan += dakika;
+      }
+
+      let bosluk = konuBudget - kullanilan;
+      if (bosluk >= minGorevDk && secimler.length > 0) {
+        for (const s of secimler) {
+          if (bosluk < minGorevDk) break;
+          const ekstraKapasite = konuCalismaMaksDk - s.dakika;
+          if (ekstraKapasite <= 0) continue;
+          const pay = Math.min(ekstraKapasite, bosluk);
+          s.dakika += pay;
+          bosluk -= pay;
+        }
+      }
+
+      for (const s of secimler) {
+        gorevler.push(...konuBlokGorevleri(s.subj, s.dakika, konuKuyrukIndex));
+      }
     }
-    const slot = studyDayIdx.indexOf(i);
-    const subj = rotation.length > 0 ? rotation[slot % rotation.length] : null;
-    return {
-      gun,
-      tur: "calisma",
-      gorevler: [subj ? `${subj.label} — konu çalışması` : "Genel çalışma", "30 Paragraf + 20 Problem"],
-    };
+
+    if (includeParagraf) gorevler.push({ label: "30 Paragraf + 20 Problem", dakika: paragrafProblemDk });
+
+    const toplamDakika = gorevler.reduce((s, g) => s + g.dakika, 0);
+    return { gun, tur: "calisma", haftaSonu, gorevler, toplamDakika, butceDakika, asimVarMi: toplamDakika > butceDakika };
   });
 }

@@ -4,9 +4,16 @@ import { useAuth } from "@/hooks/useAuth";
 import { useProfileSettings } from "@/hooks/useProfileSettings";
 import { useTopicProgress } from "@/hooks/useTopicProgress";
 import { netEntriesService, latestNetsBySubject } from "@/services/netEntriesService";
-import { TRACKS, TYT_SUBJECTS, AYT_ENTRY_SUBJECTS, MONTHS_TO_DAYS, DENEME_SAYISI_HAFTALIK } from "@/constants/tracks";
+import { TRACKS, TYT_SUBJECTS, AYT_ENTRY_SUBJECTS, MONTHS_TO_DAYS } from "@/constants/tracks";
+import { DEFAULT_EXAM_DATE } from "@/constants/examSessions";
 import { calculatePlacementScore, calculateRanking, calculateOBP, DAGILIM } from "@/services/puanHesaplama";
 import { combineTrackNetler, deriveLegacyAytNet, TRACK_TO_PUAN_TURU } from "@/utils/netCombine";
+import { computeOncelikSkoru } from "@/utils/oncelikSkoru";
+import { computeWeeklyDenemeSayisi } from "@/utils/denemeSayisi";
+import { computeDersKilitleri, toplamSiraliGun } from "@/utils/dersKilidi";
+import { computeHedefNetler } from "@/utils/hedefNetHesaplama";
+import { estimateTopicSeconds, estimateTopicFrekans } from "@/utils/topicDurations";
+import type { PuanTuru } from "@/services/puanHesaplama/types";
 import type { TrackKey, MonthsLeft, NetMap } from "@/types/track";
 
 function buildRealNetler(trackKey: TrackKey, tytVals: NetMap, aytVals: NetMap) {
@@ -42,6 +49,30 @@ export function useKocProgramiState() {
   const [localNetAktarimiAktif, setLocalNetAktarimiAktif] = useState(true);
   const [programGenerated, setProgramGenerated] = useState(false);
   const [netsLoaded, setNetsLoaded] = useState(false);
+  const [okulaGidiyor, setOkulaGidiyor] = useState(false);
+  const [denemeSayisiOverride, setDenemeSayisiOverride] = useState<number | null>(null);
+  const [hedefBolum, setHedefBolum] = useState<{ universite: string; program: string; basariSirasi: number } | null>(null);
+  const [hedefUyari, setHedefUyari] = useState<string | null>(null);
+  // Yanlış analizi: bir denemede yanlış çıkan konuları işaretlemek için — kalıcı bir "tekrar_gerekli"
+  // DB durumu eklemek yerine (şema değişikliği gerektirir), sadece oturum içinde tutulan hafif bir
+  // işaret kümesi; işaretlenen konu tamamlandı olsa bile plana "tekrar gerekli" olarak geri döner.
+  const [yanlisKonular, setYanlisKonular] = useState<Set<string>>(new Set());
+
+  function yanlisKey(section: "TYT" | "AYT", subjectKey: string, topic: string) {
+    return `${section}:${subjectKey}:${topic}`;
+  }
+  function toggleYanlis(section: "TYT" | "AYT", subjectKey: string, topic: string) {
+    setYanlisKonular((prev) => {
+      const next = new Set(prev);
+      const k = yanlisKey(section, subjectKey, topic);
+      if (next.has(k)) next.delete(k);
+      else next.add(k);
+      return next;
+    });
+  }
+  function isYanlis(section: "TYT" | "AYT", subjectKey: string, topic: string) {
+    return yanlisKonular.has(yanlisKey(section, subjectKey, topic));
+  }
 
   const track = isLoggedIn ? ((profile?.track as TrackKey) ?? "sayisal") : localTrack;
   const dailyHours = isLoggedIn ? (profile?.daily_hours ?? 4) : localDailyHours;
@@ -63,6 +94,7 @@ export function useKocProgramiState() {
   }
   function setMonthsLeft(next: MonthsLeft) {
     setProgramGenerated(false);
+    setDenemeSayisiOverride(null);
     if (isLoggedIn) updateSetting({ months_left: next });
     else setLocalMonthsLeft(next);
   }
@@ -202,6 +234,17 @@ export function useKocProgramiState() {
     return [...t, ...a];
   }, [tyt, tytTarget, planSubjects, combinedAytNet, combinedAytTarget]);
 
+  let toplamKonu = 0;
+  let tamamlananKonu = 0;
+  for (const s of planList) {
+    toplamKonu += s.topics.length;
+    tamamlananKonu += s.topics.filter((t) => getStatus(s.section, t.subjectKey, t.topic) === "tamamlandi").length;
+  }
+  const konuOrani = toplamKonu > 0 ? tamamlananKonu / toplamKonu : 0;
+
+  const examDateStr = profile?.exam_date ?? DEFAULT_EXAM_DATE;
+  const haftaKalan = Math.ceil((new Date(`${examDateStr}T00:00:00`).getTime() - Date.now()) / (7 * 24 * 60 * 60 * 1000));
+
   const tytNet = TYT_SUBJECTS.reduce((sum, s) => sum + (Number(tyt[s.key]) || 0), 0);
   const tytTotal = TYT_SUBJECTS.reduce((sum, s) => sum + s.total, 0);
   const aytNet = aytSubjects.reduce((sum, s) => sum + (Number(ayt[s.key]) || 0), 0);
@@ -220,6 +263,57 @@ export function useKocProgramiState() {
   const yerlestirmePuani = hamPuan + obpKatkisi;
   const approxYerlestirmeRanking = diplomaNotu != null ? calculateRanking(yerlestirmePuani, puanTuru, "yerlestirme") : null;
 
+  /**
+   * "Hedef bölümün var mı?" araması üzerinden seçilen bir programın gerçek
+   * yerleştirme puanından (min_puan) geriye doğru gereken netleri hesaplayıp
+   * HEDEF kutularına doldurur (bkz. utils/hedefNetHesaplama.ts). Kullanıcı
+   * sonrasında bu değerleri elle değiştirebilir — bu tek seferlik bir doldurma.
+   */
+  function applyHedefBolum(secim: { universite: string; program: string; basari_sirasi: number; min_puan: number; puan_turu: PuanTuru }) {
+    const hedefHamPuan = secim.min_puan - obpKatkisi;
+    const subjects = [
+      ...TYT_SUBJECTS.map((s) => ({ key: s.key, section: "TYT" as const, mevcutNet: Number(tyt[s.key]) || 0, total: s.total })),
+      ...aytSubjects.map((s) => ({ key: s.key, section: "AYT" as const, mevcutNet: Number(ayt[s.key]) || 0, total: s.total })),
+    ];
+    const { hedefNetler, netArtisToplami } = computeHedefNetler(subjects, secim.puan_turu, hedefHamPuan);
+
+    setTytTarget((p) => {
+      const next = { ...p };
+      for (const s of TYT_SUBJECTS) next[s.key] = String(hedefNetler[s.key] ?? 0);
+      return next;
+    });
+    setAytTarget((p) => {
+      const next = { ...p };
+      for (const s of aytSubjects) next[s.key] = String(hedefNetler[s.key] ?? 0);
+      return next;
+    });
+
+    const currentTotalNet = subjects.reduce((t, s) => t + s.mevcutNet, 0);
+    const kapasiteNet = haftaKalan * dailyHours * 3;
+
+    function araHedefMesaji(butceNet: number): string {
+      const kAra = currentTotalNet > 0 ? 1 + butceNet / currentTotalNet : 1;
+      const araNetler: Record<string, number> = {};
+      for (const s of subjects) araNetler[s.key] = Math.min(s.total, s.mevcutNet * kAra);
+      const araHamPuan = calculatePlacementScore(araNetler, secim.puan_turu);
+      const araSiralama = calculateRanking(araHamPuan + obpKatkisi, secim.puan_turu, "yerlestirme");
+      const araNetToplam = Object.values(araNetler).reduce((a, b) => a + b, 0);
+      return `~${Math.round(araNetToplam)} net / ~${araSiralama.toLocaleString("tr-TR")} sıralama gibi ulaşılabilir bir ara hedef dener misin?`;
+    }
+
+    let uyari: string | null = null;
+    const ulasilanHamPuan = calculatePlacementScore(hedefNetler, secim.puan_turu);
+    if (ulasilanHamPuan < hedefHamPuan - 0.01) {
+      // Tüm derslerde tavana dayanılsa bile hedefe ulaşılamıyor — bu, süre değil soru-sayısı tavanı sorunu.
+      uyari = `Bu bölüme mevcut soru sayılarıyla (tüm derslerde tam net yapılsa bile) ulaşmak matematiksel olarak mümkün değil. Önce ${araHedefMesaji(kapasiteNet > 0 ? kapasiteNet : currentTotalNet)}`;
+    } else if (kapasiteNet > 0 && netArtisToplami > kapasiteNet) {
+      uyari = `Bu hedefe kalan sürede ulaşmak gerçekçi görünmüyor. Önce ${araHedefMesaji(kapasiteNet)}`;
+    }
+
+    setHedefBolum({ universite: secim.universite, program: secim.program, basariSirasi: secim.basari_sirasi });
+    setHedefUyari(uyari);
+  }
+
   let approxTargetRanking = 1;
   let approxTargetYerlestirmeRanking: number | null = null;
   if (hasTargets) {
@@ -232,32 +326,103 @@ export function useKocProgramiState() {
 
   const allFilled = entryList.every((s) => s.net !== null && s.target !== null);
 
-  const subjectsWithGap = planList
-    .filter((s) => s.net !== null && s.total > 0)
-    .map((s) => {
-      const gap = hasTargets ? Math.max(0.1, (s.target as number) - (s.net as number)) : Math.max(1, s.total * (1 - (s.net as number) / s.total));
-      return { ...s, ratio: (s.net as number) / s.total, gap };
+  const planListForGap = planList.filter((s) => s.net !== null && s.total > 0);
+
+  // Skor'daki frekans düzeltmesi için: her dersin kalan (bitirilmemiş) konularının
+  // frekans toplamını önceden hesaplıyoruz ki bu turdaki derslerin ortalamasına göre
+  // normalize edebilelim (bkz. oncelikSkoru.ts'teki frekansCarpaniHesapla). Bu SADECE
+  // skor'u etkiler — daysAllocated hesabı (aşağıdaki `plan`) hâlâ ham netAcigi'na dayanıyor.
+  const kalanFrekansListesi = planListForGap.map((s) => {
+    const notDone = s.topics.filter((t) => getStatus(s.section, t.subjectKey, t.topic) !== "tamamlandi");
+    return notDone.reduce((sum, t) => sum + (estimateTopicFrekans(s.section, t.subjectKey, t.topic) ?? 0), 0);
+  });
+  const ortalamaFrekansToplami =
+    kalanFrekansListesi.length > 0 ? kalanFrekansListesi.reduce((a, b) => a + b, 0) / kalanFrekansListesi.length : 0;
+
+  const subjectsWithGap = planListForGap
+    .map((s, i) => {
+      const mevcutNet = s.net as number;
+      const hedefNet = s.target ?? mevcutNet;
+      const { netAcigi, skor, tahminiPuanKazanci, tahminiHafta, zorluk, agirlik } = computeOncelikSkoru({
+        key: s.key,
+        section: s.section,
+        mevcutNet,
+        hedefNet,
+        toplamSoru: s.total,
+        puanTuru,
+        kalanKonularFrekansToplami: kalanFrekansListesi[i],
+        ortalamaFrekansToplami,
+      });
+      // Gün dağılımı hesabı hâlâ ham net açığına dayanıyor (bkz. aşağıdaki `plan`); 0/negatif açık en az bir günle temsil edilir.
+      const gap = Math.max(0.1, netAcigi);
+      return {
+        ...s,
+        mevcutNet,
+        hedefNet,
+        ratio: hedefNet > 0 ? mevcutNet / hedefNet : 1,
+        netAcigi,
+        gap,
+        skor,
+        tahminiPuanKazanci,
+        tahminiHafta,
+        zorluk,
+        agirlik,
+      };
     })
-    .sort((a, b) => b.gap - a.gap);
+    .sort((a, b) => b.skor - a.skor);
 
   const priority = subjectsWithGap.slice(0, Math.min(3, subjectsWithGap.length));
   const strong = subjectsWithGap.slice(Math.min(3, subjectsWithGap.length)).sort((a, b) => a.ratio - b.ratio);
 
   const totalGap = subjectsWithGap.reduce((sum, s) => sum + s.gap, 0) || 1;
   const totalDays = MONTHS_TO_DAYS[monthsLeft];
-  const weeklyDenemeSayisi = DENEME_SAYISI_HAFTALIK[monthsLeft];
+  const { sayisi: weeklyDenemeSayisiHesaplanan, gerekce: denemeGerekce } = computeWeeklyDenemeSayisi(konuOrani, haftaKalan);
+  const weeklyDenemeSayisi = denemeSayisiOverride ?? weeklyDenemeSayisiHesaplanan;
   const priorityKeys = new Set(priority.map((s) => s.key));
 
-  const plan = subjectsWithGap
-    .map((s) => {
-      const weight = s.gap / totalGap;
-      const daysAllocated = Math.max(2, Math.round(totalDays * weight));
-      const notDone = s.topics.filter((t) => getStatus(s.section, t.subjectKey, t.topic) !== "tamamlandi");
-      const remainingCount = Math.min(notDone.length, Math.max(1, Math.round(s.topics.length * Math.min(1, s.gap / s.total))));
-      const remainingTopics = notDone.slice(0, remainingCount);
-      return { ...s, daysAllocated, remainingTopics };
-    })
-    .sort((a, b) => b.daysAllocated - a.daysAllocated);
+  function reduceDenemeSayisi() {
+    setDenemeSayisiOverride(Math.max(0, weeklyDenemeSayisi - 1));
+  }
+
+  const plan = subjectsWithGap.map((s) => {
+    const weight = s.gap / totalGap;
+    const daysAllocated = Math.max(2, Math.round(totalDays * weight));
+    const yanlisTopics = s.topics.filter((t) => yanlisKonular.has(yanlisKey(s.section, t.subjectKey, t.topic)));
+    const notDone = s.topics.filter((t) => getStatus(s.section, t.subjectKey, t.topic) !== "tamamlandi");
+    const remainingCount = Math.min(notDone.length, Math.max(1, Math.round(s.topics.length * Math.min(1, s.gap / s.total))));
+    const remainingTopicsBase = notDone.slice(0, remainingCount);
+    // Yanlış işaretlenen konular (tamamlandı işaretlenmiş olsalar bile) her zaman "tekrar gerekli" olarak geri döner.
+    const remainingKeys = new Set(remainingTopicsBase.map((t) => t.subjectKey + t.topic));
+    const remainingTopics = [...remainingTopicsBase, ...yanlisTopics.filter((t) => !remainingKeys.has(t.subjectKey + t.topic))];
+    const doneCount = s.topics.filter(
+      (t) => getStatus(s.section, t.subjectKey, t.topic) === "tamamlandi" && !yanlisKonular.has(yanlisKey(s.section, t.subjectKey, t.topic))
+    ).length;
+    const doneRatio = s.topics.length > 0 ? doneCount / s.topics.length : 0;
+    const remainingSeconds = remainingTopics.reduce(
+      (sum, t) => sum + estimateTopicSeconds(s.section, t.subjectKey, t.topic),
+      0
+    );
+    return { ...s, daysAllocated, remainingTopics, yanlisTopics, doneCount, doneRatio, remainingSeconds };
+  });
+
+  const yanlisGorevleri = plan
+    .filter((s) => s.yanlisTopics.length > 0)
+    .map((s) => ({
+      label: `${s.label} tekrarı: ${s.yanlisTopics.map((t) => t.topic).join(", ")}`,
+      dakika: Math.min(90, s.yanlisTopics.length * 15),
+    }));
+  // plan zaten subjectsWithGap'in öncelik-skoru sırasını koruyor (bkz. yukarıdaki .sort((a,b)=>b.skor-a.skor)) —
+  // sıralı ders kilidi (bkz. utils/dersKilidi.ts) bu sırayı bir kuyruk olarak kullanır.
+  const dersKilitleri = computeDersKilitleri(plan.map((s) => ({ key: s.key, daysAllocated: s.daysAllocated, doneRatio: s.doneRatio })));
+  const dersKilitByKey = new Map(dersKilitleri.map((d) => [d.key, d]));
+  const planWithKilit = plan.map((s) => ({ ...s, ...dersKilitByKey.get(s.key)! }));
+
+  const kalanGun = haftaKalan * 7;
+  const siraliToplamGun = toplamSiraliGun(dersKilitleri);
+  const siraliUyari =
+    siraliToplamGun > kalanGun
+      ? `Bu tempoda konular sınavdan ${Math.ceil((siraliToplamGun - kalanGun) / 7)} hafta sonra biter. Günlük süreyi artırman veya hedefini gözden geçirmen gerekebilir.`
+      : null;
 
   function goNext() {
     const n = Math.min(4, step + 1);
@@ -320,8 +485,21 @@ export function useKocProgramiState() {
     priority,
     strong,
     priorityKeys,
-    plan,
+    plan: planWithKilit,
+    siraliUyari,
     weeklyDenemeSayisi,
+    weeklyDenemeSayisiHesaplanan,
+    denemeGerekce,
+    konuOrani,
+    reduceDenemeSayisi,
+    okulaGidiyor,
+    setOkulaGidiyor,
+    hedefBolum,
+    hedefUyari,
+    applyHedefBolum,
+    isYanlis,
+    toggleYanlis,
+    yanlisGorevleri,
     goNext,
     resetNetler,
     isim,

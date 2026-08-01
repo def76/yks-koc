@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { CalculateButton } from "@/components/ui/CalculateButton";
 import { NetInputRow } from "@/components/ui/NetInputRow";
+import { HedefBolumSecici, type HedefBolumSecimi } from "@/features/koc-programi/HedefBolumSecici";
 import { TRACKS, TYT_SUBJECTS } from "@/constants/tracks";
 import type { TrackKey, NetEntrySubject, NetMap } from "@/types/track";
 
@@ -22,6 +23,17 @@ interface NetlerStepProps {
   setNetAktarimiAktif: (v: boolean) => void;
   onResetNetler: () => void;
   onNext: () => void;
+  tytNet: number;
+  tytTotal: number;
+  aytNet: number;
+  aytTotal: number;
+  hedefBolum: { universite: string; program: string; basariSirasi: number } | null;
+  hedefUyari: string | null;
+  onSelectHedefBolum: (secim: HedefBolumSecimi) => void;
+}
+
+function fmt(n: number) {
+  return Number(n.toFixed(2)).toString();
 }
 
 export function NetlerStep({
@@ -41,6 +53,13 @@ export function NetlerStep({
   setNetAktarimiAktif,
   onResetNetler,
   onNext,
+  tytNet,
+  tytTotal,
+  aytNet,
+  aytTotal,
+  hedefBolum,
+  hedefUyari,
+  onSelectHedefBolum,
 }: NetlerStepProps) {
   const [confirmingReset, setConfirmingReset] = useState(false);
 
@@ -82,6 +101,8 @@ export function NetlerStep({
           </div>
         </div>
       )}
+
+      <HedefBolumSecici track={track} onSelect={onSelectHedefBolum} secili={hedefBolum} uyari={hedefUyari} />
 
       <div className="mb-3.5">
         <label className="text-[13px] font-medium text-textSecondary">AYT alanın</label>
@@ -131,7 +152,17 @@ export function NetlerStep({
         />
       ))}
 
-      <CalculateButton label="Sıralama tahminini gör" disabled={!allFilled} onDone={onNext} className="mt-5 w-full" />
+      <div className="mt-4 flex justify-center gap-6 border-t border-border pt-3.5 font-mono text-[13px] font-semibold text-textPrimary">
+        <div>
+          TYT: {fmt(tytNet)}/{tytTotal}
+        </div>
+        <div>
+          AYT: {fmt(aytNet)}/{aytTotal}
+        </div>
+      </div>
+
+      <div className="mb-1.5 mt-4 text-center text-[11px] text-textMuted">2026 ÖSYM verilerine göre hesaplanır.</div>
+      <CalculateButton label="Sıralama tahminini gör" disabled={!allFilled} onDone={onNext} className="w-full" />
     </Card>
   );
 }

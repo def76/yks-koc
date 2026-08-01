@@ -5,6 +5,7 @@ import { TextField } from "@/components/ui/TextField";
 import { AnimatedNumber, AnimatedRanking } from "@/components/ui/AnimatedNumber";
 
 interface SiralamaStepProps {
+  hedefBolum: { universite: string; program: string; basariSirasi: number } | null;
   hamPuan: number;
   obpKatkisi: number;
   yerlestirmePuani: number;
@@ -27,6 +28,7 @@ interface SiralamaStepProps {
 }
 
 export function SiralamaStep({
+  hedefBolum,
   hamPuan,
   obpKatkisi,
   yerlestirmePuani,
@@ -49,8 +51,10 @@ export function SiralamaStep({
 }: SiralamaStepProps) {
   const gosterilenSiralama = approxYerlestirmeRanking ?? approxRanking;
   const gosterilenTargetSiralama = approxTargetYerlestirmeRanking ?? approxTargetRanking;
-  const fillPct = Math.max(1.5, 100 - (gosterilenSiralama / havuz) * 100);
-  const targetPct = Math.min(99, Math.max(0, 100 - (gosterilenTargetSiralama / havuz) * 100));
+
+  const currentPctStr = ((gosterilenSiralama / havuz) * 100).toFixed(1).replace(".", ",");
+  const targetPctStr = ((gosterilenTargetSiralama / havuz) * 100).toFixed(1).replace(".", ",");
+  const kisiFarki = Math.round(gosterilenSiralama - gosterilenTargetSiralama);
 
   const [revealed, setRevealed] = useState(false);
   useEffect(() => {
@@ -60,6 +64,47 @@ export function SiralamaStep({
 
   return (
     <div>
+      {hasTargets && revealed && (
+        <Card className="mb-4 text-center">
+          <div className="flex items-center justify-around gap-2">
+            <div>
+              <div className="text-[11px] text-textSecondary">📈 Şu anki durum</div>
+              <div className="mt-1 font-mono text-lg font-bold text-textPrimary">~{Math.round(gosterilenSiralama).toLocaleString("tr-TR")}</div>
+            </div>
+            <div className="text-lg text-textMuted">⬇️</div>
+            <div>
+              <div className="text-[11px] text-textSecondary">🎯 Hedef</div>
+              <div className="mt-1 font-mono text-lg font-bold text-accent">~{Math.round(gosterilenTargetSiralama).toLocaleString("tr-TR")}</div>
+            </div>
+          </div>
+
+          {kisiFarki > 0 ? (
+            <div className="mt-3.5 rounded-xl bg-[var(--color-accent-glow-soft)] py-3">
+              <div className="text-2xl">🔥</div>
+              <div className="mt-1 px-3 text-sm font-semibold leading-snug text-textPrimary">
+                {hedefBolum ? (
+                  <>
+                    {hedefBolum.universite} {hedefBolum.program} için ~{hedefBolum.basariSirasi.toLocaleString("tr-TR")} sıralama
+                    gerekiyor — {kisiFarki.toLocaleString("tr-TR")} kişi geçmelisin.
+                  </>
+                ) : (
+                  <>{kisiFarki.toLocaleString("tr-TR")} kişi geçmen gerekiyor</>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="mt-3.5 rounded-xl bg-[var(--color-positive-glow-soft)] py-3 text-sm font-semibold text-positive">
+              🎉 Hedefine şu anki netlerinle ulaşmış durumdasın!
+            </div>
+          )}
+
+          <div className="mt-3.5 space-y-0.5 text-[11.5px] text-textSecondary">
+            <div>İlk %{currentPctStr} içindesin.</div>
+            <div>Hedef ilk %{targetPctStr}.</div>
+          </div>
+        </Card>
+      )}
+
       <div className="mb-4 flex gap-3">
         <Card className="flex-1 text-center">
           <div className="text-[11px] text-textSecondary">Mevcut sıralama</div>
@@ -78,21 +123,6 @@ export function SiralamaStep({
       </div>
 
       <Card className="mb-4">
-        <div className="mb-2 flex justify-between text-[11.5px] text-textSecondary">
-          <span>Adayların yaklaşık ilk %{((gosterilenSiralama / havuz) * 100).toFixed(1)}'i içindesin</span>
-          <span className="text-textMuted">Havuz: ~{havuz.toLocaleString("tr-TR")}</span>
-        </div>
-        <div className="relative h-2.5 overflow-hidden rounded-full bg-border">
-          <div
-            className="absolute left-0 top-0 h-full rounded-full bg-accent transition-all duration-700 ease-out"
-            style={{ width: `${revealed ? fillPct : 0}%` }}
-          />
-          {hasTargets && revealed && <div className="absolute -top-0.5 -bottom-0.5 w-0.5 bg-textPrimary" style={{ left: `${targetPct}%` }} />}
-        </div>
-        {hasTargets && <div className="mt-1.5 text-[10.5px] text-textMuted">Dikey çizgi: hedef sıralaman</div>}
-      </Card>
-
-      <Card className="mb-4">
         <div className="mb-1 text-[13px] font-semibold text-textPrimary">Diploma Notu / OBP</div>
         <div className="mb-3 text-[11px] leading-relaxed text-textMuted">
           Girersen Yerleştirme Puanı ve buna karşılık gelen sıralama da hesaplanır. Boş bırakırsan sadece OBP'siz Sınav Puanı ve
@@ -100,6 +130,11 @@ export function SiralamaStep({
         </div>
         <div className="flex flex-wrap items-end gap-3.5">
           <TextField label="Diploma Notu (0-100)" width={140} value={diplomaNotuStr} onChange={setDiplomaNotuStr} />
+          {diplomaNotuStr !== "" && (
+            <div className="mb-2.5 flex items-center gap-1.5 rounded-full bg-[var(--color-positive-glow-soft)] px-3 py-1.5 text-[12.5px] font-semibold text-positive">
+              🟢 +{obpKatkisi.toFixed(2)} puan
+            </div>
+          )}
           <label className="flex items-center gap-2 pb-2.5 text-[12.5px] text-textSecondary">
             <input type="checkbox" checked={dahaOnceYerlesti} onChange={(e) => setDahaOnceYerlesti(e.target.checked)} />
             Daha önce bir programa yerleştim
@@ -137,11 +172,13 @@ export function SiralamaStep({
         </Card>
       </div>
 
-      <Card className="mb-4 text-[12.5px] leading-relaxed text-textSecondary">
-        Puan, ÖSYM'nin resmi katsayıları hiçbir yerde yayınlanmadığı için gerçek bir hesap makinesi (yerles.net) sistematik
-        olarak test edilerek türetilen ham-net tabanlı formülle hesaplanıyor; sıralama ise bu puanın ÖSYM'nin yayınladığı
-        gerçek 2026 dağılım tablosunda aranmasıyla bulunuyor. Gerçek ÖSYM sonucuyla karşılaştırıldığında birkaç ondalık puan
-        farkla doğrulandı.
+      <Card className="mb-4">
+        <div className="mb-1 flex items-center gap-2 text-[13px] font-semibold text-textPrimary">
+          <span>💡</span> Hesaplama Hakkında
+        </div>
+        <div className="text-[12px] leading-relaxed text-textSecondary">
+          2026 ÖSYM yerleştirme verileriyle hesaplanmıştır. Yaklaşık ±500-1500 sıralama farkı oluşabilir.
+        </div>
       </Card>
 
       <div className="flex gap-2.5">

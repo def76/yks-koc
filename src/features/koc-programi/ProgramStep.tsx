@@ -1,8 +1,12 @@
+import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { TopicStatusPill } from "@/components/ui/TopicStatusPill";
 import { TRACKS } from "@/constants/tracks";
-import { buildWeeklyProgram } from "@/utils/weeklyProgram";
+import { buildWeeklyProgram, type HaftalikGorev } from "@/utils/weeklyProgram";
+import { downloadIcs } from "@/utils/icsExport";
+import { estimateTopicDuration, estimateTopicFrekans } from "@/utils/topicDurations";
+import type { DersDurumu } from "@/utils/dersKilidi";
 import type { MonthsLeft, TopicRef, TrackKey } from "@/types/track";
 import type { TopicStatusDb } from "@/supabase/types";
 
@@ -13,6 +17,12 @@ interface PlanItem {
   daysAllocated: number;
   topics: TopicRef[];
   remainingTopics: TopicRef[];
+  yanlisTopics: TopicRef[];
+  doneCount: number;
+  doneRatio: number;
+  remainingSeconds: number;
+  durum: DersDurumu;
+  bitisGunu: number;
 }
 
 interface ProgramStepProps {
@@ -27,6 +37,16 @@ interface ProgramStepProps {
   plan: PlanItem[];
   priorityKeys: Set<string>;
   weeklyDenemeSayisi: number;
+  weeklyDenemeSayisiHesaplanan: number;
+  denemeGerekce: string;
+  onReduceDeneme: () => void;
+  siraliUyari: string | null;
+  konuOrani: number;
+  okulaGidiyor: boolean;
+  setOkulaGidiyor: (v: boolean) => void;
+  isYanlis: (examSection: "TYT" | "AYT", subjectKey: string, topic: string) => boolean;
+  toggleYanlis: (examSection: "TYT" | "AYT", subjectKey: string, topic: string) => void;
+  yanlisGorevleri: HaftalikGorev[];
   getStatus: (examSection: "TYT" | "AYT", subjectKey: string, topic: string) => TopicStatusDb;
   cycleStatus: (examSection: "TYT" | "AYT", subjectKey: string, topic: string) => void;
   hasTargets: boolean;
@@ -35,6 +55,13 @@ interface ProgramStepProps {
 }
 
 const GUN_ROZET: Record<string, string> = { deneme: "DENEME", tekrar: "TEKRAR" };
+
+function fmtSure(dakika: number) {
+  const saat = Math.floor(dakika / 60);
+  const dk = Math.round(dakika % 60);
+  if (saat === 0) return `${dk} dk`;
+  return `${saat}s ${String(dk).padStart(2, "0")}dk`;
+}
 
 export function ProgramStep({
   isim,
@@ -48,13 +75,44 @@ export function ProgramStep({
   plan,
   priorityKeys,
   weeklyDenemeSayisi,
+  weeklyDenemeSayisiHesaplanan,
+  denemeGerekce,
+  onReduceDeneme,
+  siraliUyari,
+  konuOrani,
+  okulaGidiyor,
+  setOkulaGidiyor,
+  isYanlis,
+  toggleYanlis,
+  yanlisGorevleri,
   getStatus,
   cycleStatus,
   hasTargets,
   onBack,
   onRestart,
 }: ProgramStepProps) {
-  const haftalikProgram = buildWeeklyProgram(plan, weeklyDenemeSayisi);
+  const planWithRemainingMinutes = plan.map((s) => ({ ...s, remainingMinutes: s.remainingSeconds / 60 }));
+  const haftalikProgram = buildWeeklyProgram(planWithRemainingMinutes, weeklyDenemeSayisi, dailyHours, okulaGidiyor, yanlisGorevleri);
+
+  function fmtSaat(saniye: number) {
+    const saat = saniye / 3600;
+    if (saat < 1) return `${Math.round(saniye / 60)} dk`;
+    return `~${saat.toFixed(1)} saat`;
+  }
+
+  function frekansMetni(frekans: number | null): string | null {
+    if (frekans == null) return null;
+    if (frekans < 0.5) return "Yılda nadiren soru geliyor";
+    const alt = Math.floor(frekans);
+    const ust = Math.ceil(frekans);
+    return alt === ust ? `Yılda ort. ~${alt} soru` : `Yılda ort. ~${alt}-${ust} soru`;
+  }
+  const [manualUnlock, setManualUnlock] = useState<Set<string>>(new Set());
+
+  function simdiCalis(key: string) {
+    setManualUnlock((prev) => new Set(prev).add(key));
+  }
+
   return (
     <div>
       <Card className="mb-3.5">
@@ -80,6 +138,17 @@ export function ProgramStep({
           <option value="9+">9 aydan fazla</option>
         </select>
 
+        <label className="mt-3.5 flex cursor-pointer items-center gap-2 text-[12.5px] text-textSecondary">
+          <input type="checkbox" checked={okulaGidiyor} onChange={(e) => setOkulaGidiyor(e.target.checked)} />
+          Okula/derse gidiyor musun?
+        </label>
+        {okulaGidiyor && (
+          <div className="mt-1.5 text-[11px] leading-relaxed text-textMuted">
+            Hafta içi bütçen günde {dailyHours} saat, hafta sonu {(dailyHours * 1.75).toFixed(1)} saate çıkarılır; tam süreli denemeler
+            sadece hafta sonuna yerleştirilir.
+          </div>
+        )}
+
         <Button variant="solid" onClick={() => setProgramGenerated(true)} className="mt-4 w-full">
           Program oluştur
         </Button>
@@ -97,8 +166,9 @@ export function ProgramStep({
               <span className="text-[13px] text-textPrimary">Bu hafta</span>
               <span className="font-mono text-[12.5px] font-semibold text-textPrimary">{weeklyDenemeSayisi} deneme + 1 genel tekrar</span>
             </div>
-            <div className="mt-2.5 text-[11px] text-textMuted">
-              Deneme sayısı sınava kalan süreye göre artar; şu an "{monthsLeft === "<3" ? "3 aydan az" : monthsLeft === "9+" ? "9 aydan fazla" : monthsLeft} kaldı" ayarına göre {weeklyDenemeSayisi}.
+            <div className="mt-2.5 text-[11px] leading-relaxed text-textMuted">
+              {denemeGerekce}
+              {weeklyDenemeSayisi !== weeklyDenemeSayisiHesaplanan && ` (elle ${weeklyDenemeSayisi}'e düşürüldü)`}
             </div>
           </Card>
 
@@ -113,13 +183,22 @@ export function ProgramStep({
             <Card className="mb-3.5">
               <div className="mb-3 flex items-center justify-between">
                 <div className="text-[13px] font-semibold text-textPrimary">📅 Haftalık Program</div>
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="print:hidden rounded-full border-[1.5px] border-borderStrong px-2.5 py-1 text-[10.5px] font-semibold text-textSecondary hover:bg-cardRaised"
-                >
-                  🖨️ Yazdır / PDF indir
-                </button>
+                <div className="print:hidden flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => downloadIcs(haftalikProgram)}
+                    className="rounded-full border-[1.5px] border-borderStrong px-2.5 py-1 text-[10.5px] font-semibold text-textSecondary hover:bg-cardRaised"
+                  >
+                    🗓️ Takvime Ekle (.ics)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="rounded-full border-[1.5px] border-borderStrong px-2.5 py-1 text-[10.5px] font-semibold text-textSecondary hover:bg-cardRaised"
+                  >
+                    🖨️ Yazdır / PDF indir
+                  </button>
+                </div>
               </div>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {haftalikProgram.map((g) => (
@@ -130,7 +209,10 @@ export function ProgramStep({
                     }`}
                   >
                     <div className="mb-1.5 flex items-center justify-between">
-                      <span className="text-[12.5px] font-semibold text-textPrimary">{g.gun}</span>
+                      <span className="text-[12.5px] font-semibold text-textPrimary">
+                        {g.gun}
+                        {g.haftaSonu && <span className="ml-1 text-[9.5px] font-normal text-textMuted">hafta sonu</span>}
+                      </span>
                       {GUN_ROZET[g.tur] && (
                         <span
                           className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold text-white ${g.tur === "deneme" ? "bg-accent" : "bg-positive"}`}
@@ -139,11 +221,33 @@ export function ProgramStep({
                         </span>
                       )}
                     </div>
+
+                    {g.asimVarMi && (
+                      <div className="mb-2 rounded-md bg-[var(--color-accent-glow-soft)] p-2 text-[10.5px] leading-snug text-textPrimary">
+                        Bu gün {fmtSure(g.toplamDakika)} gerektiriyor ama bütçen {fmtSure(g.butceDakika)}.
+                        {g.tur === "deneme" && weeklyDenemeSayisi > 0 && (
+                          <button
+                            type="button"
+                            onClick={onReduceDeneme}
+                            className="ml-1.5 rounded-full border-[1.5px] border-accent px-2 py-0.5 font-semibold text-accent hover:bg-cardRaised"
+                          >
+                            Deneme sayısını azaltayım mı?
+                          </button>
+                        )}
+                      </div>
+                    )}
+
                     <ul className="space-y-0.5 text-[11.5px] text-textSecondary">
                       {g.gorevler.map((gv) => (
-                        <li key={gv}>• {gv}</li>
+                        <li key={gv.label} className="flex justify-between gap-2">
+                          <span>• {gv.label}</span>
+                          <span className="shrink-0 font-mono text-textMuted">{fmtSure(gv.dakika)}</span>
+                        </li>
                       ))}
                     </ul>
+                    <div className="mt-1.5 border-t border-border pt-1.5 text-right font-mono text-[11px] font-semibold text-textPrimary">
+                      Toplam: {fmtSure(g.toplamDakika)}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -151,33 +255,98 @@ export function ProgramStep({
           </div>
 
           <Card>
-            <div className="mb-3 text-[13px] font-semibold text-textPrimary">Konu bitirme planı</div>
-            {plan.map((s) => {
-              const doneCount = s.topics.filter((t) => getStatus(s.section, t.subjectKey, t.topic) === "tamamlandi").length;
+            <div className="mb-1.5 flex items-center justify-between text-[13px] font-semibold text-textPrimary">
+              <span>Konu bitirme planı</span>
+              <span className="font-mono text-[12px]">%{Math.round(konuOrani * 100)}</span>
+            </div>
+            <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-border">
+              <div className="h-full rounded-full bg-accent transition-all duration-500" style={{ width: `${Math.round(konuOrani * 100)}%` }} />
+            </div>
+
+            {siraliUyari && (
+              <div className="mb-3 rounded-md bg-[var(--color-accent-glow-soft)] p-2.5 text-[11.5px] leading-relaxed text-textPrimary">
+                ⚠️ {siraliUyari}
+              </div>
+            )}
+
+            <div className="mb-3 text-[11px] text-textMuted">
+              Aynı anda en fazla 2 ders "AKTİF"; bir dersin konularının %80'i bitince sıradaki otomatik açılır.
+            </div>
+
+            {plan.map((s, i) => {
+              const acik = manualUnlock.has(s.key) || s.durum !== "sirada";
+              const oncekiLabel = i > 0 ? plan[i - 1].label : null;
+
+              if (!acik) {
+                return (
+                  <div key={s.key} className="border-b border-border py-3 opacity-45">
+                    <div className="mb-1.5 h-1 overflow-hidden rounded-full bg-border">
+                      <div className="h-full rounded-full bg-textMuted" style={{ width: `${Math.round(s.doneRatio * 100)}%` }} />
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-medium text-textPrimary">{s.label}</span>
+                      <span className="rounded bg-borderStrong px-1.5 py-0.5 font-mono text-[10px] text-textSecondary">SIRADA</span>
+                    </div>
+                    <div className="mt-1.5 flex items-center justify-between gap-2">
+                      <span className="text-[11px] text-textMuted">{oncekiLabel ? `${oncekiLabel} bitince açılacak` : "Sırada"}</span>
+                      <button
+                        type="button"
+                        onClick={() => simdiCalis(s.key)}
+                        className="shrink-0 rounded-full border-[1.5px] border-borderStrong px-2.5 py-1 text-[10.5px] font-semibold text-textSecondary hover:bg-cardRaised"
+                      >
+                        Şimdi çalış
+                      </button>
+                    </div>
+                  </div>
+                );
+              }
+
+              const gosterilenDurum = manualUnlock.has(s.key) && s.durum === "sirada" ? "aktif" : s.durum;
+
               return (
                 <div key={s.key} className="border-b border-border py-3">
+                  <div className="mb-1.5 h-1 overflow-hidden rounded-full bg-border">
+                    <div className="h-full rounded-full bg-positive transition-all duration-500" style={{ width: `${Math.round(s.doneRatio * 100)}%` }} />
+                  </div>
                   <div className="flex items-baseline justify-between">
                     <span className="text-sm font-medium text-textPrimary">
                       {s.label}
+                      {gosterilenDurum === "aktif" && (
+                        <span className="ml-2 rounded bg-textPrimary px-1.5 py-0.5 font-mono text-[10px] text-bg">AKTİF</span>
+                      )}
                       {priorityKeys.has(s.key) && (
-                        <span className="ml-2 rounded bg-textPrimary px-1.5 py-0.5 font-mono text-[10px] text-bg">ÖNCELİK</span>
+                        <span className="ml-2 rounded border border-borderStrong px-1.5 py-0.5 font-mono text-[10px] text-textSecondary">
+                          ÖNCELİK
+                        </span>
                       )}
                     </span>
-                    <span className="font-mono text-[13px] font-semibold text-textPrimary">{s.daysAllocated} günde bitir</span>
+                    <span className="font-mono text-[13px] font-semibold text-textPrimary">{s.bitisGunu}. günde biter</span>
                   </div>
                   <div className="mb-1.5 mt-2 text-[11px] text-textMuted">
-                    {doneCount}/{s.topics.length} konu tamamlandı
+                    {s.doneCount}/{s.topics.length} konu tamamlandı · {s.daysAllocated} gün gerekiyor
+                    {s.remainingSeconds > 0 && ` · ${fmtSaat(s.remainingSeconds)} kaldı`}
                   </div>
                   {s.remainingTopics.length > 0 ? (
                     <div className="flex flex-wrap gap-1.5">
-                      {s.remainingTopics.map((t) => (
-                        <TopicStatusPill
-                          key={t.subjectKey + t.topic}
-                          topic={t.topic}
-                          status={getStatus(s.section, t.subjectKey, t.topic)}
-                          onClick={() => cycleStatus(s.section, t.subjectKey, t.topic)}
-                        />
-                      ))}
+                      {s.remainingTopics.map((t) => {
+                        const yanlisMi = isYanlis(s.section, t.subjectKey, t.topic);
+                        const sure = estimateTopicDuration(s.section, t.subjectKey, t.topic);
+                        const frekansNotu = frekansMetni(estimateTopicFrekans(s.section, t.subjectKey, t.topic));
+                        const sureBaslik = `Konu videosu: ${fmtSaat(sure.videoSaniye)} · Soru çözümü: ${fmtSaat(sure.soruCozumSaniye)}${frekansNotu ? ` · ${frekansNotu}` : ""}`;
+                        return (
+                          <div
+                            key={t.subjectKey + t.topic}
+                            className={yanlisMi ? "rounded-full ring-2 ring-negative" : ""}
+                            title={yanlisMi ? `Yanlış analizinde işaretlendi — tekrar gerekli · ${sureBaslik}` : sureBaslik}
+                          >
+                            <TopicStatusPill
+                              topic={t.topic}
+                              status={getStatus(s.section, t.subjectKey, t.topic)}
+                              onClick={() => cycleStatus(s.section, t.subjectKey, t.topic)}
+                            />
+                          </div>
+                        );
+                      })}
                     </div>
                   ) : (
                     <div className="text-[11.5px] text-positive">Bu dersteki hedef konular tamamlandı 🎉</div>
@@ -189,6 +358,38 @@ export function ProgramStep({
               Gün sayıları, sınava kalan süreye{hasTargets ? " ve hedef-mevcut net farkına" : " ve net oranına"} göre kabaca dağıtıldı;
               gerçek müfredat başlıklarına göre kalibre edilebilir. Tamamlandı işaretlediğin konular plana tekrar eklenmez.
             </div>
+          </Card>
+
+          <Card className="mt-3.5">
+            <div className="mb-1 text-[13px] font-semibold text-textPrimary">🔻 Yanlış Analizi</div>
+            <div className="mb-3 text-[11px] leading-relaxed text-textMuted">
+              Bir denemede yanlış çıkan konuları işaretle — yukarıdaki plana "tekrar gerekli" olarak geri döner ve Pazar tekrar bloğuna
+              otomatik eklenir.
+            </div>
+            {plan.map((s) => (
+              <div key={s.key} className="mb-3 last:mb-0">
+                <div className="mb-1.5 text-[12.5px] font-medium text-textPrimary">{s.label}</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {s.topics.map((t) => {
+                    const marked = isYanlis(s.section, t.subjectKey, t.topic);
+                    return (
+                      <button
+                        key={t.subjectKey + t.topic}
+                        type="button"
+                        onClick={() => toggleYanlis(s.section, t.subjectKey, t.topic)}
+                        className={`rounded-full border px-2.5 py-[5px] text-[11.5px] font-sans ${
+                          marked
+                            ? "border-negative bg-negative text-white"
+                            : "border-borderStrong bg-transparent text-textSecondary hover:bg-cardRaised"
+                        }`}
+                      >
+                        {t.topic}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </Card>
         </>
       )}

@@ -30,11 +30,19 @@ export default function KocProgramiPage() {
           setNetAktarimiAktif={s.setNetAktarimiAktif}
           onResetNetler={s.resetNetler}
           onNext={s.goNext}
+          tytNet={s.tytNet}
+          tytTotal={s.tytTotal}
+          aytNet={s.aytNet}
+          aytTotal={s.aytTotal}
+          hedefBolum={s.hedefBolum}
+          hedefUyari={s.hedefUyari}
+          onSelectHedefBolum={s.applyHedefBolum}
         />
       )}
 
       {s.step === 2 && (
         <SiralamaStep
+          hedefBolum={s.hedefBolum}
           hamPuan={s.hamPuan}
           obpKatkisi={s.obpKatkisi}
           yerlestirmePuani={s.yerlestirmePuani}
@@ -74,6 +82,16 @@ export default function KocProgramiPage() {
           plan={s.plan}
           priorityKeys={s.priorityKeys}
           weeklyDenemeSayisi={s.weeklyDenemeSayisi}
+          weeklyDenemeSayisiHesaplanan={s.weeklyDenemeSayisiHesaplanan}
+          denemeGerekce={s.denemeGerekce}
+          onReduceDeneme={s.reduceDenemeSayisi}
+          siraliUyari={s.siraliUyari}
+          konuOrani={s.konuOrani}
+          isYanlis={s.isYanlis}
+          toggleYanlis={s.toggleYanlis}
+          yanlisGorevleri={s.yanlisGorevleri}
+          okulaGidiyor={s.okulaGidiyor}
+          setOkulaGidiyor={s.setOkulaGidiyor}
           getStatus={s.getStatus}
           cycleStatus={s.cycleStatus}
           hasTargets={s.hasTargets}
