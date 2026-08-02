@@ -1,4 +1,4 @@
-import type { TrackDef, TrackKey, NetEntrySubject } from "@/types/track";
+import type { TrackDef, TrackKey, NetEntrySubject, TopicRef } from "@/types/track";
 import { TYT_TOPIC_DAGILIMI } from "@/constants/tytDagilim";
 import { AYT_TOPIC_DAGILIMI } from "@/constants/aytDagilim";
 import { topTopics, mergeTopTopics } from "@/utils/topics";
@@ -127,5 +127,35 @@ export const TYT_SUBJECTS = [
   { key: "matematik", label: "Temel Matematik", total: 40, topics: TYT_MATEMATIK_TOPICS },
   { key: "fen", label: "Fen Bilimleri", total: 20, topics: TYT_FEN_TOPICS },
 ];
+
+interface AltDers {
+  key: string;
+  label: string;
+  topics: TopicRef[];
+}
+
+/**
+ * TYT "Fen Bilimleri"/"Sosyal Bilimler" gerçek sınavda TEK booklet bölümü (tek net,
+ * tek puan katsayısı — bkz. netPuanFormulleri.ts TYT_NET_KATSAYI) — bu yüzden net
+ * girişi ve sade yoldaki öncelik kartı BİRLEŞİK kalıyor. Ama detaylı yolun "Derslerini
+ * işaretle" checklist'i için Fizik/Kimya/Biyoloji ve Tarih/Coğrafya/Felsefe/Din'in
+ * kendi ayrı konu dağılımı verisi zaten var (bkz. TYT_TOPIC_DAGILIMI) — bu yüzden
+ * checklist'te SADECE bu ders başına, kendi top-N konu listesiyle granüler kartlar
+ * gösterilebiliyor; skor/net hesabına dokunmuyor (bkz. useKocProgramiState.ts'teki
+ * `plan` map'inin "fen"/"sosyal1" için alt-ders bazlı remainingTopics birleştirmesi).
+ */
+export const TYT_ALT_DERS_HARITASI: Record<string, AltDers[]> = {
+  fen: [
+    { key: "fizik", label: "Fizik", topics: topTopics(TYT_TOPIC_DAGILIMI.fizik.konular, "fizik", "TYT") },
+    { key: "kimya", label: "Kimya", topics: topTopics(TYT_TOPIC_DAGILIMI.kimya.konular, "kimya", "TYT") },
+    { key: "biyoloji", label: "Biyoloji", topics: topTopics(TYT_TOPIC_DAGILIMI.biyoloji.konular, "biyoloji", "TYT") },
+  ],
+  sosyal1: [
+    { key: "tarih", label: "Tarih", topics: topTopics(TYT_TOPIC_DAGILIMI.tarih.konular, "tarih", "TYT") },
+    { key: "cografya", label: "Coğrafya", topics: topTopics(TYT_TOPIC_DAGILIMI.cografya.konular, "cografya", "TYT") },
+    { key: "felsefe", label: "Felsefe", topics: topTopics(TYT_TOPIC_DAGILIMI.felsefe.konular, "felsefe", "TYT") },
+    { key: "din", label: "Din Kültürü", topics: topTopics(TYT_TOPIC_DAGILIMI.din.konular, "din", "TYT") },
+  ],
+};
 
 export const PUAN_TURU_LABEL: Record<string, string> = { SAY: "Sayısal", EA: "Eşit Ağırlık", "SÖZ": "Sözel", "DİL": "Dil" };

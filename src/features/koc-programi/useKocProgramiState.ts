@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useProfileSettings } from "@/hooks/useProfileSettings";
 import { useTopicProgress } from "@/hooks/useTopicProgress";
 import { netEntriesService, latestNetsBySubject } from "@/services/netEntriesService";
-import { TRACKS, TYT_SUBJECTS, AYT_ENTRY_SUBJECTS } from "@/constants/tracks";
+import { TRACKS, TYT_SUBJECTS, AYT_ENTRY_SUBJECTS, TYT_ALT_DERS_HARITASI } from "@/constants/tracks";
 import { DEFAULT_EXAM_DATE } from "@/constants/examSessions";
 import { calculatePlacementScore, calculateRanking, calculateOBP, DAGILIM } from "@/services/puanHesaplama";
 import { combineTrackNetler, TRACK_TO_PUAN_TURU } from "@/utils/netCombine";
@@ -429,22 +429,49 @@ export function useKocProgramiState() {
 
     let remainingTopicsBase: typeof notDone;
     if (oncelikYolu === "detayli") {
-      // Adım 3'te ders başına toplanan durum (bkz. detayliDurumlar) burada konu listesini
-      // gerçek kullanıcı beyanına göre daraltır; girdi yoksa (ders atlandıysa) "hic-baslamadim"
-      // gibi davranır ki hiçbir konu sessizce kaybolmasın.
-      const durumEntry = detayliDurumlar[dersDurumKey(s.section, s.key)];
-      const durum = durumEntry?.durum ?? "hic-baslamadim";
-      if (durum === "bitirdim") {
-        remainingTopicsBase = [];
-        // Bitirilen ders haftalık konu rotasyonuna hiç girmesin (bkz. weeklyProgram.ts'teki
-        // `rotation = plan.filter(p => p.daysAllocated > 0)`) — yoksa boş konu listesiyle
-        // jenerik bir "konu çalışması" görevi üretilir (konuBlokGorevleri fallback'i).
-        daysAllocated = 0;
-      } else if (durum === "eksik-var") {
-        const eksikSet = new Set(durumEntry?.eksikKonuIdler ?? []);
-        remainingTopicsBase = s.topics.filter((t) => eksikSet.has(t.topic));
+      const altDersler = s.section === "TYT" ? TYT_ALT_DERS_HARITASI[s.key] : undefined;
+      if (altDersler) {
+        // "Fen Bilimleri"/"Sosyal Bilimler" gibi birleşik dersler: Adım 3'ün checklist'i
+        // bunları granüler alt-derslere (Fizik/Kimya/Biyoloji, Tarih/Coğrafya/Felsefe/Din)
+        // ayrı ayrı gösteriyor (bkz. OncelikStep.tsx). Burada her alt-dersin KENDİ durumu
+        // okunup s.topics'teki (t.subjectKey ile) o alt-derse ait konular filtrelenip
+        // birleştiriliyor — daysAllocated hâlâ birleşik "fen"/"sosyal1" seviyesinde kalıyor
+        // (net girişi birleşik olduğu için başka türlü olamaz), sadece HANGİ konuların dahil
+        // olacağı granüler kararlara göre değişiyor.
+        remainingTopicsBase = altDersler.flatMap((alt) => {
+          const altDurumEntry = detayliDurumlar[dersDurumKey(s.section, alt.key)];
+          const altDurum = altDurumEntry?.durum ?? "hic-baslamadim";
+          const altTopics = s.topics.filter((t) => t.subjectKey === alt.key);
+          if (altDurum === "bitirdim") return [];
+          if (altDurum === "eksik-var") {
+            const eksikSet = new Set(altDurumEntry?.eksikKonuIdler ?? []);
+            return altTopics.filter((t) => eksikSet.has(t.topic));
+          }
+          return altTopics.filter((t) => getStatus(s.section, t.subjectKey, t.topic) !== "tamamlandi");
+        });
+        // Tüm alt-dersler "bitirdim" ise (ör. Fizik+Kimya+Biyoloji hepsi bitti) bu ders de
+        // coarse "bitirdim" ile aynı şekilde haftalık rotasyona hiç girmemeli.
+        if (altDersler.every((alt) => (detayliDurumlar[dersDurumKey(s.section, alt.key)]?.durum ?? "hic-baslamadim") === "bitirdim")) {
+          daysAllocated = 0;
+        }
       } else {
-        remainingTopicsBase = notDone;
+        // Adım 3'te ders başına toplanan durum (bkz. detayliDurumlar) burada konu listesini
+        // gerçek kullanıcı beyanına göre daraltır; girdi yoksa (ders atlandıysa) "hic-baslamadim"
+        // gibi davranır ki hiçbir konu sessizce kaybolmasın.
+        const durumEntry = detayliDurumlar[dersDurumKey(s.section, s.key)];
+        const durum = durumEntry?.durum ?? "hic-baslamadim";
+        if (durum === "bitirdim") {
+          remainingTopicsBase = [];
+          // Bitirilen ders haftalık konu rotasyonuna hiç girmesin (bkz. weeklyProgram.ts'teki
+          // `rotation = plan.filter(p => p.daysAllocated > 0)`) — yoksa boş konu listesiyle
+          // jenerik bir "konu çalışması" görevi üretilir (konuBlokGorevleri fallback'i).
+          daysAllocated = 0;
+        } else if (durum === "eksik-var") {
+          const eksikSet = new Set(durumEntry?.eksikKonuIdler ?? []);
+          remainingTopicsBase = s.topics.filter((t) => eksikSet.has(t.topic));
+        } else {
+          remainingTopicsBase = notDone;
+        }
       }
     } else {
       const remainingCount = Math.min(notDone.length, Math.max(1, Math.round(s.topics.length * Math.min(1, s.gap / s.total))));

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { TYT_ALT_DERS_HARITASI } from "@/constants/tracks";
 import type { DersDurumEntry, DersDurumTipi } from "@/features/koc-programi/useKocProgramiState";
 
 interface SubjectGap {
@@ -45,6 +46,19 @@ function fmt(n: number) {
 
 function dersId(section: "TYT" | "AYT", subjectKey: string) {
   return `${section}:${subjectKey}`;
+}
+
+/**
+ * TYT "Fen Bilimleri"/"Sosyal Bilimler" gibi birleşik dersleri, SADECE bu checklist
+ * görünümünde (net/skor'a dokunmadan) kendi granüler alt-derslerine (Fizik/Kimya/
+ * Biyoloji, Tarih/Coğrafya/Felsefe/Din) açar — bkz. constants/tracks.ts'teki
+ * TYT_ALT_DERS_HARITASI. Alt-ders tanımı yoksa (Türkçe, Matematik, tüm AYT dersleri)
+ * ders olduğu gibi tek kart olarak kalır.
+ */
+function kartlariGenislet(d: PlanDers): PlanDers[] {
+  const altDersler = d.section === "TYT" ? TYT_ALT_DERS_HARITASI[d.key] : undefined;
+  if (!altDersler) return [d];
+  return altDersler.map((alt) => ({ key: alt.key, label: alt.label, section: d.section, topics: alt.topics }));
 }
 
 /** Bir bölümün (TYT/AYT) küçük harf başlığı — kartları ders türüne göre gruplamak için. */
@@ -217,18 +231,20 @@ export function OncelikStep({
             return (
               <div key={section} className="mb-3 last:mb-0">
                 <SectionBasligi section={section} />
-                {grup.map((d) => {
-                  const id = dersId(d.section, d.key);
-                  return (
-                    <DersDetayliKart
-                      key={id}
-                      ders={d}
-                      entry={detayliDurumlar[id]}
-                      onSetDurum={(durum) => setDersDurumu(d.section, d.key, durum)}
-                      onToggleTopic={(topic) => toggleEksikKonu(d.section, d.key, topic)}
-                    />
-                  );
-                })}
+                {grup
+                  .flatMap((d) => kartlariGenislet(d))
+                  .map((d) => {
+                    const id = dersId(d.section, d.key);
+                    return (
+                      <DersDetayliKart
+                        key={id}
+                        ders={d}
+                        entry={detayliDurumlar[id]}
+                        onSetDurum={(durum) => setDersDurumu(d.section, d.key, durum)}
+                        onToggleTopic={(topic) => toggleEksikKonu(d.section, d.key, topic)}
+                      />
+                    );
+                  })}
               </div>
             );
           })}
