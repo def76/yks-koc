@@ -467,7 +467,8 @@
       "subjectKey": "matematik",
       "konu": "Kümeler - Kartezyen Çarpım",
       "ids": [
-        "tyt-mat-kumeler-mantik"
+        "tyt-mat-kumeler",
+        "tyt-mat-kartezyen-carpim"
       ]
     },
     {
@@ -475,7 +476,7 @@
       "subjectKey": "matematik",
       "konu": "Mantık",
       "ids": [
-        "tyt-mat-kumeler-mantik"
+        "tyt-mat-mantik"
       ]
     },
     {
@@ -483,7 +484,7 @@
       "subjectKey": "matematik",
       "konu": "Olasılık",
       "ids": [
-        "tyt-mat-permutasyon-olasilik"
+        "tyt-mat-olasilik"
       ]
     },
     {
@@ -491,7 +492,8 @@
       "subjectKey": "matematik",
       "konu": "Permütasyon-Kombinasyon",
       "ids": [
-        "tyt-mat-permutasyon-olasilik"
+        "tyt-mat-permutasyon",
+        "tyt-mat-kombinasyon"
       ]
     },
     {
@@ -517,6 +519,22 @@
         "tyt-tur-paragrafta-anlam-butunlugu",
         "tyt-tur-paragrafta-yapi",
         "tyt-tur-paragrafta-ana-dusunce"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "matematik",
+      "konu": "Basit Eşitsizlikler",
+      "ids": [
+        "tyt-mat-basit-esitsizlikler"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "matematik",
+      "konu": "Denklem Çözme",
+      "ids": [
+        "tyt-mat-denklemler"
       ]
     }
   ]

@@ -222,12 +222,6 @@
     "rasyonel sayilar",
     "ondalikli sayilar"
   ],
-  "tyt-mat-birinci-derece-denklem-esitsizlik": [
-    "birinci dereceden denklemler ve esitsizlikler",
-    "1 dereceden denklemler",
-    "i dereceden denklemler",
-    "basit esitsizlikler"
-  ],
   "tyt-mat-mutlak-deger": [
     "mutlak deger",
     "mutlak deger denklemler",
@@ -262,17 +256,6 @@
     "dogru oranti",
     "ters oranti"
   ],
-  "tyt-mat-kumeler-mantik": [
-    "kumeler kartezyen carpim ve mantik",
-    "mantik",
-    "kumeler",
-    "kartezyen carpim",
-    "kumelerde islemler",
-    "kumelerde islem oncelikleri",
-    "mantik ve veya baglaclari",
-    "mantik ise ancak ve ancak baglaci",
-    "mantik sembollestirme"
-  ],
   "tyt-mat-fonksiyonlar": [
     "fonksiyonlar",
     "fonksiyon",
@@ -285,15 +268,6 @@
     "bileske fonksiyon",
     "fonksiyon grafikleri",
     "parcali ve mutlak deger fonksiyon"
-  ],
-  "tyt-mat-permutasyon-olasilik": [
-    "permutasyon kombinasyon ve olasilik",
-    "permutasyon",
-    "kombinasyon",
-    "olasilik",
-    "faktoriyel",
-    "sayma",
-    "sayma yontemleri"
   ],
   "tyt-mat-istatistik": [
     "veri ve istatistik",
@@ -2296,5 +2270,39 @@
     "ydt boost your adjectives adverbs test",
     "ydt pronouns in english part",
     "ydt pronouns in english test"
+  ],
+  "tyt-mat-kumeler": [
+    "kumeler",
+    "kumelerde islemler",
+    "kumelerde islem oncelikleri"
+  ],
+  "tyt-mat-kartezyen-carpim": [
+    "kartezyen carpim"
+  ],
+  "tyt-mat-mantik": [
+    "mantik",
+    "mantik ve veya baglaclari",
+    "mantik ise ancak ve ancak baglaci",
+    "mantik sembollestirme"
+  ],
+  "tyt-mat-denklemler": [
+    "birinci dereceden denklemler ve esitsizlikler",
+    "1 dereceden denklemler",
+    "i dereceden denklemler"
+  ],
+  "tyt-mat-basit-esitsizlikler": [
+    "basit esitsizlikler"
+  ],
+  "tyt-mat-permutasyon": [
+    "permutasyon",
+    "faktoriyel",
+    "sayma",
+    "sayma yontemleri"
+  ],
+  "tyt-mat-kombinasyon": [
+    "kombinasyon"
+  ],
+  "tyt-mat-olasilik": [
+    "olasilik"
   ]
 }

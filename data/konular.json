@@ -1,286 +1,4497 @@
 [
-  { "id": "tyt-tur-sozcukte-anlam", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Sözcükte Anlam", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 4499, "calismaSureSaniye": 6749, "frekans": 3.375 },
-  { "id": "tyt-tur-cumlede-anlam", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Cümlede Anlam", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3872, "calismaSureSaniye": 5808, "frekans": 4 },
-  { "id": "tyt-tur-paragrafta-anlam-butunlugu", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Paragrafta Anlam Bütünlüğü (Giriş-Gelişme-Sonuç)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3188, "calismaSureSaniye": 4782, "frekans": 8.706 },
-  { "id": "tyt-tur-paragrafta-yapi", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Paragrafta Yapı ve Anlatım Biçimleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3049, "calismaSureSaniye": 4574, "frekans": 6.219 },
-  { "id": "tyt-tur-paragrafta-ana-dusunce", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Paragrafta Ana Düşünce ve Yardımcı Düşünce", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 9.95 },
-  { "id": "tyt-tur-ses-bilgisi", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Ses Bilgisi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 9234, "calismaSureSaniye": 13851, "frekans": 0.75 },
-  { "id": "tyt-tur-yazim-kurallari", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Yazım Kuralları", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 9130, "calismaSureSaniye": 13695, "frekans": 2 },
-  { "id": "tyt-tur-noktalama", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Noktalama İşaretleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 4601, "calismaSureSaniye": 6902, "frekans": 1.75 },
-  { "id": "tyt-tur-sozcukte-yapi", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Sözcükte Yapı (Kök ve Ekler)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 11897, "calismaSureSaniye": 17846, "frekans": 0.284 },
-  { "id": "tyt-tur-isim", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "İsim (Ad) ve İsim Tamlamaları", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2905, "calismaSureSaniye": 4358, "frekans": 0.284 },
-  { "id": "tyt-tur-sifat", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Sıfat (Ön Ad)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2562, "calismaSureSaniye": 3843, "frekans": 0.284 },
-  { "id": "tyt-tur-zamir", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Zamir (Adıl)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2979, "calismaSureSaniye": 4469, "frekans": 0.284 },
-  { "id": "tyt-tur-zarf", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Zarf (Belirteç)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2647, "calismaSureSaniye": 3971, "frekans": 0.284 },
-  { "id": "tyt-tur-edat-baglac-unlem", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Edat, Bağlaç ve Ünlem", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1452, "calismaSureSaniye": 2178, "frekans": 0.284 },
-  { "id": "tyt-tur-fiil-kip-kisi-ekleri", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Fiil (Eylem) - Kip ve Kişi Ekleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3422, "calismaSureSaniye": 5133, "frekans": 0.284 },
-  { "id": "tyt-tur-fiilimsi", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Fiilimsi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2426, "calismaSureSaniye": 3639, "frekans": 0.284 },
-  { "id": "tyt-tur-cumlenin-ogeleri", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Cümlenin Öğeleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3919, "calismaSureSaniye": 5879, "frekans": 0.284 },
-  { "id": "tyt-tur-cumle-turleri", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Cümle Türleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1513, "calismaSureSaniye": 2270, "frekans": 0.284 },
-  { "id": "tyt-tur-fiilde-cati", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Fiilde Çatı", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3082, "calismaSureSaniye": 4623, "frekans": 0.284 },
-  { "id": "tyt-tur-anlatim-bozuklugu", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Anlatım Bozukluğu", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1880, "calismaSureSaniye": 2820, "frekans": 0.125 },
-  { "id": "tyt-tur-sozel-mantik", "oturum": "TYT", "grup": "Türkçe", "ders": "Türkçe", "ad": "Sözel Mantık (Akıl Yürütme, Sıralama, Gruplama)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0 },
-  { "id": "tyt-mat-sayi-problemleri", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Sayı Problemleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 4874, "calismaSureSaniye": 7311, "frekans": 1.484 },
-  { "id": "tyt-mat-kesir-problemleri", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Kesir Problemleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2403, "calismaSureSaniye": 3605, "frekans": 1.484 },
-  { "id": "tyt-mat-yas-problemleri", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Yaş Problemleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2504, "calismaSureSaniye": 3756, "frekans": 1.484 },
-  { "id": "tyt-mat-isci-havuz-problemleri", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "İşçi-Havuz Problemleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2740, "calismaSureSaniye": 4110, "frekans": 1.484 },
-  { "id": "tyt-mat-hareket-hiz-problemleri", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Hareket-Hız Problemleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 6691, "calismaSureSaniye": 10037, "frekans": 1.484 },
-  { "id": "tyt-mat-yuzde-kar-zarar-problemleri", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Yüzde, Kâr-Zarar Problemleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 6290, "calismaSureSaniye": 9435, "frekans": 1.484 },
-  { "id": "tyt-mat-karisim-problemleri", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Karışım Problemleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2797, "calismaSureSaniye": 4196, "frekans": 1.484 },
-  { "id": "tyt-mat-grafik-problemleri", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Grafik Problemleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2421, "calismaSureSaniye": 3632, "frekans": 1.484 },
-  { "id": "tyt-mat-temel-kavramlar", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Temel Kavramlar", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 18083, "calismaSureSaniye": 27125, "frekans": 2.375 },
-  { "id": "tyt-mat-sayi-basamaklari", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Sayı Basamakları", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2686, "calismaSureSaniye": 4029, "frekans": 1.375 },
-  { "id": "tyt-mat-bolme-bolunebilme", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Bölme ve Bölünebilme Kuralları", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 4529, "calismaSureSaniye": 6794, "frekans": 0.625 },
-  { "id": "tyt-mat-ebob-ekok", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "EBOB - EKOK", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 7858, "calismaSureSaniye": 11787, "frekans": 0.375 },
-  { "id": "tyt-mat-rasyonel-sayilar", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Rasyonel Sayılar", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 8948, "calismaSureSaniye": 13422, "frekans": 1.625 },
-  { "id": "tyt-mat-birinci-derece-denklem-esitsizlik", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Birinci Dereceden Denklemler ve Eşitsizlikler", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 11130, "calismaSureSaniye": 16695, "frekans": 1.75 },
-  { "id": "tyt-mat-mutlak-deger", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Mutlak Değer", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 8997, "calismaSureSaniye": 13496, "frekans": 1.125 },
-  { "id": "tyt-mat-uslu-sayilar", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Üslü Sayılar", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 8830, "calismaSureSaniye": 13245, "frekans": 0.875 },
-  { "id": "tyt-mat-koklu-sayilar", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Köklü Sayılar", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 9616, "calismaSureSaniye": 14424, "frekans": 1 },
-  { "id": "tyt-mat-carpanlara-ayirma", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Çarpanlara Ayırma", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 6507, "calismaSureSaniye": 9761, "frekans": 0.125 },
-  { "id": "tyt-mat-polinomlar", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Polinomlar", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 6690, "calismaSureSaniye": 10035, "frekans": 0.25 },
-  { "id": "tyt-mat-oran-oranti", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Oran-Orantı", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 5993, "calismaSureSaniye": 8990, "frekans": 0.625 },
-  { "id": "tyt-mat-kumeler-mantik", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Kümeler, Kartezyen Çarpım ve Mantık", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 18982, "calismaSureSaniye": 28473, "frekans": 1.75 },
-  { "id": "tyt-mat-fonksiyonlar", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Fonksiyonlar", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 25876, "calismaSureSaniye": 38814, "frekans": 1.25 },
-  { "id": "tyt-mat-permutasyon-olasilik", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Permütasyon, Kombinasyon ve Olasılık", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 23098, "calismaSureSaniye": 34647, "frekans": 2.25 },
-  { "id": "tyt-mat-istatistik", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Matematik", "ad": "Veri ve İstatistik", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3810, "calismaSureSaniye": 5715, "frekans": 0.625 },
-  { "id": "tyt-geo-temel-kavramlar-dogruda-acilar", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Geometri", "ad": "Temel Kavramlar ve Doğruda Açılar", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 12580, "calismaSureSaniye": 18870, "frekans": 0.875 },
-  { "id": "tyt-geo-ucgende-aci-kenar-bagintilari", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Geometri", "ad": "Üçgende Açı-Kenar Bağıntıları", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 15837, "calismaSureSaniye": 23756, "frekans": 0.875 },
-  { "id": "tyt-geo-ozel-ucgenler", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Geometri", "ad": "Özel Üçgenler (Dik, İkizkenar, Eşkenar)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 17668, "calismaSureSaniye": 26502, "frekans": 0.875 },
-  { "id": "tyt-geo-ucgende-alan", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Geometri", "ad": "Üçgende Alan", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 32532, "calismaSureSaniye": 48798, "frekans": 0.875 },
-  { "id": "tyt-geo-cokgenler", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Geometri", "ad": "Çokgenler", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 7960, "calismaSureSaniye": 11940, "frekans": 1 },
-  { "id": "tyt-geo-dortgenler", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Geometri", "ad": "Dörtgenler", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 42485, "calismaSureSaniye": 63728, "frekans": 2.875 },
-  { "id": "tyt-geo-cember-daire", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Geometri", "ad": "Çember ve Daire", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 25712, "calismaSureSaniye": 38568, "frekans": 0.375 },
-  { "id": "tyt-geo-kati-cisimler", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Geometri", "ad": "Katı Cisimler", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 18273, "calismaSureSaniye": 27410, "frekans": 1.875 },
-  { "id": "tyt-geo-analitik-geometri", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Geometri", "ad": "Analitik Geometri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 34150, "calismaSureSaniye": 51225, "frekans": 0.5 },
-  { "id": "tyt-geo-donusum-geometrisi", "oturum": "TYT", "grup": "Temel Matematik", "ders": "Geometri", "ad": "Dönüşüm Geometrisi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 9786, "calismaSureSaniye": 14679, "frekans": 0.188 },
-  { "id": "tyt-fiz-bilimine-giris", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "Fizik Bilimine Giriş", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3826, "calismaSureSaniye": 5739, "frekans": 0.25 },
-  { "id": "tyt-fiz-madde-ozellikleri", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "Madde ve Özellikleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 7470, "calismaSureSaniye": 11205, "frekans": 0.75 },
-  { "id": "tyt-fiz-sivilarin-kaldirma-kuvveti", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "Sıvıların Kaldırma Kuvveti", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 4097, "calismaSureSaniye": 6146, "frekans": 0.5 },
-  { "id": "tyt-fiz-basinc", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "Basınç", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 8656, "calismaSureSaniye": 12984, "frekans": 0.375 },
-  { "id": "tyt-fiz-isi-sicaklik-genlesme", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "Isı, Sıcaklık ve Genleşme", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 11019, "calismaSureSaniye": 16529, "frekans": 0.875 },
-  { "id": "tyt-fiz-hareket-kuvvet", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "Hareket ve Kuvvet", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 10827, "calismaSureSaniye": 16241, "frekans": 0.875 },
-  { "id": "tyt-fiz-is-guc-enerji", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "İş, Güç ve Enerji", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 6657, "calismaSureSaniye": 9986, "frekans": 0.125 },
-  { "id": "tyt-fiz-elektrostatik", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "Elektrostatik", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 7360, "calismaSureSaniye": 11040, "frekans": 0.375 },
-  { "id": "tyt-fiz-elektrik-akimi-devreler", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "Elektrik Akımı ve Devreler", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 8700, "calismaSureSaniye": 13050, "frekans": 0.438 },
-  { "id": "tyt-fiz-miknatislik", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "Mıknatıslık (Manyetizma)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 4877, "calismaSureSaniye": 7316, "frekans": 0.438 },
-  { "id": "tyt-fiz-dalgalar", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "Dalgalar", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 11956, "calismaSureSaniye": 17934, "frekans": 0.625 },
-  { "id": "tyt-fiz-optik", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Fizik", "ad": "Optik", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 24353, "calismaSureSaniye": 36530, "frekans": 1.375 },
-  { "id": "tyt-kim-kimya-bilimi", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Kimya", "ad": "Kimya Bilimi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 10799, "calismaSureSaniye": 16199, "frekans": 1 },
-  { "id": "tyt-kim-atomun-yapisi-periyodik", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Kimya", "ad": "Atomun Yapısı ve Periyodik Tablo", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 14635, "calismaSureSaniye": 21953, "frekans": 1.125 },
-  { "id": "tyt-kim-kimyasal-turler-etkilesim", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Kimya", "ad": "Kimyasal Türler Arası Etkileşimler", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 15590, "calismaSureSaniye": 23385, "frekans": 1 },
-  { "id": "tyt-kim-maddenin-halleri", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Kimya", "ad": "Maddenin Halleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 13224, "calismaSureSaniye": 19836, "frekans": 1 },
-  { "id": "tyt-kim-doga-ve-kimya", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Kimya", "ad": "Doğa ve Kimya", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1551, "calismaSureSaniye": 2327, "frekans": 0.125 },
-  { "id": "tyt-kim-karisimlar", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Kimya", "ad": "Karışımlar", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 12544, "calismaSureSaniye": 18816, "frekans": 0.875 },
-  { "id": "tyt-kim-asit-baz-tuzlar", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Kimya", "ad": "Asitler, Bazlar ve Tuzlar", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 7831, "calismaSureSaniye": 11747, "frekans": 0.875 },
-  { "id": "tyt-kim-kimya-her-yerde", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Kimya", "ad": "Kimya Her Yerde", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2956, "calismaSureSaniye": 4434, "frekans": 0.25 },
-  { "id": "tyt-kim-mol-kavrami-kimyasal-hesaplamalar", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Kimya", "ad": "Kimyanın Temel Kanunları ve Mol Kavramı", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 19453, "calismaSureSaniye": 29180, "frekans": 0.75 },
-  { "id": "tyt-biy-canlilarin-ortak-ozellikleri", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Biyoloji", "ad": "Canlıların Ortak Özellikleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3515, "calismaSureSaniye": 5273, "frekans": 0.375 },
-  { "id": "tyt-biy-canlilarin-temel-bilesenleri", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Biyoloji", "ad": "Canlıların Temel Bileşenleri (İnorganik-Organik Moleküller)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 15478, "calismaSureSaniye": 23217, "frekans": 0.75 },
-  { "id": "tyt-biy-hucre-organelleri", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Biyoloji", "ad": "Hücre ve Organelleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 14097, "calismaSureSaniye": 21146, "frekans": 0.875 },
-  { "id": "tyt-biy-hucre-bolunmeleri-ureme", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Biyoloji", "ad": "Hücre Bölünmeleri ve Üreme", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 8992, "calismaSureSaniye": 13488, "frekans": 1 },
-  { "id": "tyt-biy-kalitim", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Biyoloji", "ad": "Kalıtım", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 12007, "calismaSureSaniye": 18011, "frekans": 0.875 },
-  { "id": "tyt-biy-siniflandirma", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Biyoloji", "ad": "Canlıların Sınıflandırılması", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 9719, "calismaSureSaniye": 14579, "frekans": 1 },
-  { "id": "tyt-biy-ekosistem-ekolojisi", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Biyoloji", "ad": "Ekosistem Ekolojisi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 5148, "calismaSureSaniye": 7722, "frekans": 0.625 },
-  { "id": "tyt-biy-dunyamiz-guncel-cevre-sorunlari", "oturum": "TYT", "grup": "Fen Bilimleri", "ders": "Biyoloji", "ad": "Dünyamız ve Güncel Çevre Sorunları", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1525, "calismaSureSaniye": 2288, "frekans": 0.5 },
-  { "id": "tyt-tar-tarih-bilimi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "Tarih Bilimi (Yöntem, Kaynaklar, Zaman-Takvim)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 4932, "calismaSureSaniye": 7398, "frekans": 0.063 },
-  { "id": "tyt-tar-ilkcag-ortacag-dunya", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "İlk ve Orta Çağlarda Dünya", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 5411, "calismaSureSaniye": 8117, "frekans": 0.063 },
-  { "id": "tyt-tar-ilk-orta-cag-turk-dunyasi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "İlk ve Orta Çağlarda Türk Dünyası", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 7502, "calismaSureSaniye": 11253, "frekans": 1 },
-  { "id": "tyt-tar-islam-medeniyeti", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "İslam Tarihi ve Medeniyeti", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 4041, "calismaSureSaniye": 6062, "frekans": 0.125 },
-  { "id": "tyt-tar-islamiyet-kabulu", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "Türklerin İslamiyet'i Kabulü ve İlk Türk İslam Devletleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 4832, "calismaSureSaniye": 7248, "frekans": 1 },
-  { "id": "tyt-tar-turkiye-tarihi-selcuklu-beylikler", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "Türkiye Tarihi (Selçuklu Dönemi ve Beylikler)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3247, "calismaSureSaniye": 4871, "frekans": 0.25 },
-  { "id": "tyt-tar-osmanli-kurulus-yukselis", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "Osmanlı Devleti'nin Kuruluşu ve Yükseliş Dönemi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 7070, "calismaSureSaniye": 10605, "frekans": 0.25 },
-  { "id": "tyt-tar-osmanli-kultur-medeniyeti", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "Osmanlı Kültür ve Medeniyeti", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 5067, "calismaSureSaniye": 7601, "frekans": 0.125 },
-  { "id": "tyt-tar-osmanli-degisim-yenilesme", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "Osmanlı'da Değişim, Yenileşme ve Duraklama-Gerileme", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 14894, "calismaSureSaniye": 22341, "frekans": 0.5 },
-  { "id": "tyt-tar-20-yuzyil-baslarinda-dunya", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "XX. Yüzyıl Başlarında Dünya ve I. Dünya Savaşı", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 7025, "calismaSureSaniye": 10538, "frekans": 0.25 },
-  { "id": "tyt-tar-milli-mucadele", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "Milli Mücadele", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 14160, "calismaSureSaniye": 21240, "frekans": 1 },
-  { "id": "tyt-tar-ataturk-ilkeleri-inkilaplari", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Tarih", "ad": "Atatürk İlkeleri ve İnkılapları", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 8540, "calismaSureSaniye": 12810, "frekans": 0.625 },
-  { "id": "tyt-cog-doga-insan-etkilesimi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Coğrafya", "ad": "Doğa ve İnsan Etkileşimi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 9110, "calismaSureSaniye": 13665, "frekans": 0.286 },
-  { "id": "tyt-cog-harita-bilgisi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Coğrafya", "ad": "Harita Bilgisi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 6924, "calismaSureSaniye": 10386, "frekans": 0.714 },
-  { "id": "tyt-cog-koordinat-sistemi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Coğrafya", "ad": "Koordinat Sistemi ve Saat Hesaplamaları", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 5301, "calismaSureSaniye": 7952, "frekans": 0.143 },
-  { "id": "tyt-cog-iklim-bilgisi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Coğrafya", "ad": "İklim Bilgisi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 19457, "calismaSureSaniye": 29186, "frekans": 1.143 },
-  { "id": "tyt-cog-ic-dis-kuvvetler-yer-sekilleri", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Coğrafya", "ad": "İç ve Dış Kuvvetler, Yer Şekilleri", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 27247, "calismaSureSaniye": 40871, "frekans": 0.571 },
-  { "id": "tyt-cog-nufus", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Coğrafya", "ad": "Nüfus", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 9077, "calismaSureSaniye": 13616, "frekans": 0.571 },
-  { "id": "tyt-cog-yerlesme", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Coğrafya", "ad": "Yerleşme", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 2373, "calismaSureSaniye": 3560, "frekans": 0.571 },
-  { "id": "tyt-cog-ekonomik-faaliyetler", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Coğrafya", "ad": "Ekonomik Faaliyetler (Tarım, Sanayi, Ticaret)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 4363, "calismaSureSaniye": 6545, "frekans": 0.143 },
-  { "id": "tyt-cog-turkiyenin-cografi-konumu", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Coğrafya", "ad": "Türkiye'nin Coğrafi Konumu", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 6083, "calismaSureSaniye": 9125, "frekans": 0 },
-  { "id": "tyt-cog-cevre-dogal-afetler", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Coğrafya", "ad": "Çevre ve Doğal Afetler", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3336, "calismaSureSaniye": 5004, "frekans": 0.857 },
-  { "id": "tyt-fel-felsefenin-alani", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Felsefe", "ad": "Felsefenin Alanı (Felsefe Nedir?)", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 4023, "calismaSureSaniye": 6035, "frekans": 0.875 },
-  { "id": "tyt-fel-bilgi-felsefesi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Felsefe", "ad": "Bilgi Felsefesi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1358, "calismaSureSaniye": 2037, "frekans": 1.5 },
-  { "id": "tyt-fel-varlik-felsefesi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Felsefe", "ad": "Varlık Felsefesi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1399, "calismaSureSaniye": 2099, "frekans": 0.5 },
-  { "id": "tyt-fel-ahlak-felsefesi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Felsefe", "ad": "Ahlak Felsefesi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1767, "calismaSureSaniye": 2651, "frekans": 1 },
-  { "id": "tyt-fel-sanat-felsefesi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Felsefe", "ad": "Sanat Felsefesi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1107, "calismaSureSaniye": 1661, "frekans": 0.125 },
-  { "id": "tyt-fel-din-felsefesi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Felsefe", "ad": "Din Felsefesi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1048, "calismaSureSaniye": 1572, "frekans": 0.375 },
-  { "id": "tyt-fel-siyaset-felsefesi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Felsefe", "ad": "Siyaset Felsefesi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1462, "calismaSureSaniye": 2193, "frekans": 0.375 },
-  { "id": "tyt-fel-bilim-felsefesi", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Felsefe", "ad": "Bilim Felsefesi", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 1932, "calismaSureSaniye": 2898, "frekans": 0.25 },
-  { "id": "tyt-din-bilgi-inanc", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Din Kültürü", "ad": "Bilgi ve İnanç", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 5702, "calismaSureSaniye": 8553, "frekans": 1.125 },
-  { "id": "tyt-din-hz-muhammed", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Din Kültürü", "ad": "Hz. Muhammed", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3811, "calismaSureSaniye": 5717, "frekans": 0.75 },
-  { "id": "tyt-din-islam-ibadet", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Din Kültürü", "ad": "Din, İslam ve İbadet", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3006, "calismaSureSaniye": 4509, "frekans": 1 },
-  { "id": "tyt-din-vahiy-akil", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Din Kültürü", "ad": "Vahiy ve Akıl", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 3470, "calismaSureSaniye": 5205, "frekans": 0.5 },
-  { "id": "tyt-din-ahlaki-tutum-davranislar", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Din Kültürü", "ad": "Ahlaki Tutum ve Davranışlar", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.625 },
-  { "id": "tyt-din-din-kultur-medeniyet", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Din Kültürü", "ad": "Din, Kültür ve Medeniyet", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": 8709, "calismaSureSaniye": 13064, "frekans": 0.5 },
-  { "id": "tyt-din-genclik-degerler", "oturum": "TYT", "grup": "Sosyal Bilimler", "ders": "Din Kültürü", "ad": "Gençlik, Değerler ve Din Kültürü", "sinif": null, "alanlar": ["sayisal", "ea", "sozel", "dil"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.5 },
-  { "id": "ayt-mat-problemler", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Problemler", "sinif": 9, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.125 },
-  { "id": "ayt-mat-temel-kavramlar-sayi-basamagi", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Temel Kavramlar, Sayı Basamakları ve Bölünebilme", "sinif": 9, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 3.125 },
-  { "id": "ayt-mat-rasyonel-sayilar", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Rasyonel Sayılar", "sinif": 9, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.125 },
-  { "id": "ayt-mat-uslu-koklu-sayilar", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Üslü ve Köklü Sayılar", "sinif": 9, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.625 },
-  { "id": "ayt-mat-mutlak-deger-esitsizlik", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Mutlak Değer ve Eşitsizlikler", "sinif": 9, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 19164, "calismaSureSaniye": 28746, "frekans": 1.25 },
-  { "id": "ayt-mat-carpanlara-ayirma", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Çarpanlara Ayırma", "sinif": 9, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.25 },
-  { "id": "ayt-mat-oran-oranti-denklem", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Oran-Orantı ve Denklem Çözme", "sinif": 9, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.625 },
-  { "id": "ayt-mat-kumeler-kartezyen-mantik", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Kümeler, Kartezyen Çarpım ve Mantık", "sinif": 9, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 2 },
-  { "id": "ayt-mat-fonksiyonlar", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Fonksiyonlar", "sinif": 10, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 18862, "calismaSureSaniye": 28293, "frekans": 2.125 },
-  { "id": "ayt-mat-polinomlar", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Polinomlar", "sinif": 10, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 18466, "calismaSureSaniye": 27699, "frekans": 1.375 },
-  { "id": "ayt-mat-ikinci-derece-denklem-esitsizlik", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "2. Dereceden Denklemler ve Eşitsizlikler", "sinif": 10, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 16105, "calismaSureSaniye": 24158, "frekans": 1 },
-  { "id": "ayt-mat-parabol", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Parabol", "sinif": 10, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 14323, "calismaSureSaniye": 21485, "frekans": 0.625 },
-  { "id": "ayt-mat-permutasyon-binom-olasilik-istatistik", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Permütasyon, Kombinasyon, Binom, Olasılık ve İstatistik", "sinif": null, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 2771, "calismaSureSaniye": 4157, "frekans": 2.625 },
-  { "id": "ayt-mat-karmasik-sayilar", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Karmaşık Sayılar", "sinif": 11, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.5 },
-  { "id": "ayt-mat-trigonometri-temel-kavramlar", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Trigonometride Temel Kavramlar", "sinif": null, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 24468, "calismaSureSaniye": 36702, "frekans": 2.125 },
-  { "id": "ayt-mat-trigonometrik-denklemler-formuller", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Trigonometrik Denklemler ve Formüller", "sinif": null, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 21568, "calismaSureSaniye": 32352, "frekans": 2.125 },
-  { "id": "ayt-mat-logaritma", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Logaritma", "sinif": 12, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 17781, "calismaSureSaniye": 26672, "frekans": 2.125 },
-  { "id": "ayt-mat-diziler-limit", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Diziler ve Limit", "sinif": 12, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 29846, "calismaSureSaniye": 44769, "frekans": 2.625 },
-  { "id": "ayt-mat-turev-tanim-kurallar", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Türev (Tanım ve Kurallar)", "sinif": 12, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 26314, "calismaSureSaniye": 39471, "frekans": 1.125 },
-  { "id": "ayt-mat-turev-uygulamalari", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "Türev Uygulamaları (Maksimum-Minimum, Grafik Çizimi)", "sinif": 12, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 15682, "calismaSureSaniye": 23523, "frekans": 1.125 },
-  { "id": "ayt-mat-integral-belirsiz", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "İntegral (Belirsiz İntegral)", "sinif": 12, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 24031, "calismaSureSaniye": 36047, "frekans": 1.438 },
-  { "id": "ayt-mat-integral-uygulamalari", "oturum": "AYT", "grup": "AYT Matematik", "ders": "Matematik", "ad": "İntegral Uygulamaları (Alan ve Hacim Hesabı)", "sinif": 12, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 15553, "calismaSureSaniye": 23330, "frekans": 1.438 },
-  { "id": "ayt-geo-ucgende-aci-kenar", "oturum": "AYT", "grup": "AYT Geometri", "ders": "Geometri", "ad": "Üçgende Açı-Kenar Bağıntıları", "sinif": null, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 41378, "calismaSureSaniye": 62067, "frekans": 0.875 },
-  { "id": "ayt-geo-ucgende-alan-benzerlik-trigonometri", "oturum": "AYT", "grup": "AYT Geometri", "ders": "Geometri", "ad": "Üçgende Alan, Benzerlik ve Trigonometri", "sinif": null, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 32532, "calismaSureSaniye": 48798, "frekans": 0.75 },
-  { "id": "ayt-geo-cokgenler", "oturum": "AYT", "grup": "AYT Geometri", "ders": "Geometri", "ad": "Çokgenler", "sinif": null, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 7960, "calismaSureSaniye": 11940, "frekans": 0.5 },
-  { "id": "ayt-geo-dortgenler", "oturum": "AYT", "grup": "AYT Geometri", "ders": "Geometri", "ad": "Dörtgenler", "sinif": null, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 42485, "calismaSureSaniye": 63728, "frekans": 0.25 },
-  { "id": "ayt-geo-cember-daire", "oturum": "AYT", "grup": "AYT Geometri", "ders": "Geometri", "ad": "Çemberde Açı-Uzunluk ve Daire", "sinif": null, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 25712, "calismaSureSaniye": 38568, "frekans": 2 },
-  { "id": "ayt-geo-analitik-geometri", "oturum": "AYT", "grup": "AYT Geometri", "ders": "Geometri", "ad": "Noktanın ve Doğrunun Analitiği", "sinif": 10, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 27821, "calismaSureSaniye": 41732, "frekans": 2.375 },
-  { "id": "ayt-geo-cemberin-analitigi", "oturum": "AYT", "grup": "AYT Geometri", "ders": "Geometri", "ad": "Çemberin Analitiği", "sinif": 11, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 6329, "calismaSureSaniye": 9494, "frekans": 0.75 },
-  { "id": "ayt-geo-donusum-geometrisi", "oturum": "AYT", "grup": "AYT Geometri", "ders": "Geometri", "ad": "Dönüşüm Geometrisi", "sinif": 10, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 9786, "calismaSureSaniye": 14679, "frekans": 0.75 },
-  { "id": "ayt-geo-kati-cisimler", "oturum": "AYT", "grup": "AYT Geometri", "ders": "Geometri", "ad": "Katı Cisimler", "sinif": 12, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": 18273, "calismaSureSaniye": 27410, "frekans": 1.125 },
-  { "id": "ayt-geo-vektorler", "oturum": "AYT", "grup": "AYT Geometri", "ders": "Geometri", "ad": "Vektörler", "sinif": 12, "alanlar": ["sayisal", "ea"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.125 },
-  { "id": "ayt-fiz-vektorler", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Vektörler", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 6011, "calismaSureSaniye": 9017, "frekans": 0.143 },
-  { "id": "ayt-fiz-kuvvet-tork-denge", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Kuvvet, Tork ve Denge", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 21661, "calismaSureSaniye": 32492, "frekans": 1.571 },
-  { "id": "ayt-fiz-hareket-itme-momentum", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Hareket, İtme ve Momentum", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 50822, "calismaSureSaniye": 76233, "frekans": 3 },
-  { "id": "ayt-fiz-basit-harmonik-hareket", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Basit Harmonik Hareket", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 6510, "calismaSureSaniye": 9765, "frekans": 1 },
-  { "id": "ayt-fiz-cembersel-hareket-kepler", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Çembersel Hareket, Kütle Çekimi ve Kepler Yasaları", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 24511, "calismaSureSaniye": 36767, "frekans": 2.143 },
-  { "id": "ayt-fiz-elektrik-alan-potansiyel", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Elektrik Alanı ve Elektriksel Potansiyel", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 10109, "calismaSureSaniye": 15164, "frekans": 0.714 },
-  { "id": "ayt-fiz-siga-kondansatorler", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Sığa ve Kondansatörler", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 3061, "calismaSureSaniye": 4592, "frekans": 0.286 },
-  { "id": "ayt-fiz-manyetik-alan-kuvvet", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Manyetik Alan ve Manyetik Kuvvet", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 8226, "calismaSureSaniye": 12339, "frekans": 0.35 },
-  { "id": "ayt-fiz-elektromanyetik-induksiyon-alternatif-akim", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Elektromanyetik İndüksiyon ve Alternatif Akım", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 12029, "calismaSureSaniye": 18044, "frekans": 1.793 },
-  { "id": "ayt-fiz-dalga-mekanigi", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Dalga Mekaniği ve Elektromanyetik Dalgalar", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 10844, "calismaSureSaniye": 16266, "frekans": 1.143 },
-  { "id": "ayt-fiz-modern-fizigin-dogusu", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Modern Fiziğin Doğuşu (Özel Görelilik, Kuantum Fiziği)", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 14505, "calismaSureSaniye": 21758, "frekans": 0.714 },
-  { "id": "ayt-fiz-atom-fizigi-radyoaktivite-teknoloji", "oturum": "AYT", "grup": "AYT Fizik", "ders": "Fizik", "ad": "Atom Fiziği, Radyoaktivite ve Teknolojik Uygulamalar", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 10388, "calismaSureSaniye": 15582, "frekans": 1.143 },
-  { "id": "ayt-kim-modern-atom-teorisi", "oturum": "AYT", "grup": "AYT Kimya", "ders": "Kimya", "ad": "Modern Atom Teorisi", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 21375, "calismaSureSaniye": 32063, "frekans": 1 },
-  { "id": "ayt-kim-gazlar", "oturum": "AYT", "grup": "AYT Kimya", "ders": "Kimya", "ad": "Gazlar", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 19407, "calismaSureSaniye": 29111, "frekans": 1.429 },
-  { "id": "ayt-kim-sivi-cozeltiler-cozunurluk", "oturum": "AYT", "grup": "AYT Kimya", "ders": "Kimya", "ad": "Sıvı Çözeltiler ve Çözünürlük", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 24444, "calismaSureSaniye": 36666, "frekans": 1.714 },
-  { "id": "ayt-kim-tepkimelerde-enerji", "oturum": "AYT", "grup": "AYT Kimya", "ders": "Kimya", "ad": "Kimyasal Tepkimelerde Enerji", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 9479, "calismaSureSaniye": 14219, "frekans": 1.286 },
-  { "id": "ayt-kim-tepkime-hizi", "oturum": "AYT", "grup": "AYT Kimya", "ders": "Kimya", "ad": "Kimyasal Tepkimelerde Hız", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 8873, "calismaSureSaniye": 13310, "frekans": 1 },
-  { "id": "ayt-kim-tepkime-dengesi", "oturum": "AYT", "grup": "AYT Kimya", "ders": "Kimya", "ad": "Kimyasal Tepkimelerde Denge", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 10363, "calismaSureSaniye": 15545, "frekans": 1.857 },
-  { "id": "ayt-kim-kimya-ve-elektrik", "oturum": "AYT", "grup": "AYT Kimya", "ders": "Kimya", "ad": "Kimya ve Elektrik", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 27693, "calismaSureSaniye": 41540, "frekans": 2.572 },
-  { "id": "ayt-kim-organik-kimyaya-giris-hidrokarbonlar", "oturum": "AYT", "grup": "AYT Kimya", "ders": "Kimya", "ad": "Organik Kimyaya Giriş ve Hidrokarbonlar", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 24678, "calismaSureSaniye": 37017, "frekans": 1.714 },
-  { "id": "ayt-kim-organik-bilesikler-fonksiyonel-gruplar", "oturum": "AYT", "grup": "AYT Kimya", "ders": "Kimya", "ad": "Organik Bileşikler (Fonksiyonel Gruplar)", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 11164, "calismaSureSaniye": 16746, "frekans": 1.286 },
-  { "id": "ayt-kim-enerji-kaynaklari", "oturum": "AYT", "grup": "AYT Kimya", "ders": "Kimya", "ad": "Enerji Kaynakları ve Bilimsel Gelişmeler", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.5 },
-  { "id": "ayt-biy-sinir-sistemi", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Sinir Sistemi", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 8670, "calismaSureSaniye": 13005, "frekans": 0.476 },
-  { "id": "ayt-biy-endokrin-sistem", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Endokrin Sistem", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 7699, "calismaSureSaniye": 11549, "frekans": 0.476 },
-  { "id": "ayt-biy-duyu-organlari", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Duyu Organları", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 4120, "calismaSureSaniye": 6180, "frekans": 0.476 },
-  { "id": "ayt-biy-destek-hareket", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Destek ve Hareket Sistemi", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 5992, "calismaSureSaniye": 8988, "frekans": 0.286 },
-  { "id": "ayt-biy-sindirim-sistemi", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Sindirim Sistemi", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 7959, "calismaSureSaniye": 11939, "frekans": 0.714 },
-  { "id": "ayt-biy-dolasim-bagisiklik", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Dolaşım ve Bağışıklık Sistemi", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 8070, "calismaSureSaniye": 12105, "frekans": 1 },
-  { "id": "ayt-biy-solunum-sistemi", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Solunum Sistemi", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 3982, "calismaSureSaniye": 5973, "frekans": 0.857 },
-  { "id": "ayt-biy-bosaltim-sistemi", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Boşaltım Sistemi", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 2392, "calismaSureSaniye": 3588, "frekans": 0.714 },
-  { "id": "ayt-biy-ureme-gelisme", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Üreme Sistemi ve Embriyonik Gelişim", "sinif": 11, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 6534, "calismaSureSaniye": 9801, "frekans": 0.286 },
-  { "id": "ayt-biy-genden-proteine", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Genden Proteine (Nükleik Asitler ve Protein Sentezi)", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 4660, "calismaSureSaniye": 6990, "frekans": 2 },
-  { "id": "ayt-biy-canlilarda-enerji-donusumleri", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Canlılarda Enerji Dönüşümleri (Fotosentez, Kemosentez, Hücresel Solunum)", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 11298, "calismaSureSaniye": 16947, "frekans": 2 },
-  { "id": "ayt-biy-bitki-biyolojisi", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Bitki Biyolojisi", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 14631, "calismaSureSaniye": 21947, "frekans": 1.571 },
-  { "id": "ayt-biy-komunite-populasyon-ekolojisi", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Komünite ve Popülasyon Ekolojisi", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 5020, "calismaSureSaniye": 7530, "frekans": 2.143 },
-  { "id": "ayt-biy-kalitim-biyoteknoloji", "oturum": "AYT", "grup": "AYT Biyoloji", "ders": "Biyoloji", "ad": "Kalıtım ve Biyoteknoloji", "sinif": 12, "alanlar": ["sayisal"], "konuAnlatimSureSaniye": 1668, "calismaSureSaniye": 2502, "frekans": 0.143 },
-  { "id": "ayt-tde-anlam-bilgisi", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Anlam Bilgisi (Sözcükte, Cümlede ve Paragrafta Anlam)", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 5.286 },
-  { "id": "ayt-tde-metin-turleri", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Metin Türleri (Anlatım Biçimleri ve Düşünceyi Geliştirme Yolları)", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 7592, "calismaSureSaniye": 11388, "frekans": 0.143 },
-  { "id": "ayt-tde-siir-bilgisi", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Şiir Bilgisi (Nazım Biçimi, Ölçü, Kafiye)", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 8140, "calismaSureSaniye": 12210, "frekans": 2.714 },
-  { "id": "ayt-tde-edebi-sanatlar", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Edebî Sanatlar", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 4999, "calismaSureSaniye": 7499, "frekans": 1.571 },
-  { "id": "ayt-tde-edebiyat-akimlari", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Edebiyat Akımları (Batı ve Türk Edebiyatında)", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 4688, "calismaSureSaniye": 7032, "frekans": 1 },
-  { "id": "ayt-tde-islamiyet-oncesi-turk-edebiyati", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "İslamiyet Öncesi Türk Edebiyatı", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 6763, "calismaSureSaniye": 10145, "frekans": 0.5 },
-  { "id": "ayt-tde-gecis-donemi", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Geçiş Dönemi Edebiyatı (İlk İslami Eserler)", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 3289, "calismaSureSaniye": 4934, "frekans": 0.5 },
-  { "id": "ayt-tde-divan-edebiyati", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Divan Edebiyatı", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 18019, "calismaSureSaniye": 27029, "frekans": 4 },
-  { "id": "ayt-tde-halk-edebiyati", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Halk Edebiyatı", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 17445, "calismaSureSaniye": 26168, "frekans": 2.286 },
-  { "id": "ayt-tde-tanzimat-1-donemi", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Tanzimat Edebiyatı I. Dönem", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 8380, "calismaSureSaniye": 12570, "frekans": 0.643 },
-  { "id": "ayt-tde-tanzimat-2-donemi", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Tanzimat Edebiyatı II. Dönem", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 3039, "calismaSureSaniye": 4559, "frekans": 0.643 },
-  { "id": "ayt-tde-servetifunun-edebiyati", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Servet-i Fünun Edebiyatı", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 7798, "calismaSureSaniye": 11697, "frekans": 0.571 },
-  { "id": "ayt-tde-fecriati-edebiyati", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Fecr-i Ati Edebiyatı", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 1512, "calismaSureSaniye": 2268, "frekans": 0.571 },
-  { "id": "ayt-tde-milli-edebiyat", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Milli Edebiyat", "sinif": 12, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 14327, "calismaSureSaniye": 21491, "frekans": 1 },
-  { "id": "ayt-tde-cumhuriyet-donemi-siir", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Cumhuriyet Dönemi Türk Şiiri", "sinif": 12, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 21163, "calismaSureSaniye": 31745, "frekans": 1 },
-  { "id": "ayt-tde-cumhuriyet-donemi-roman-hikaye", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Cumhuriyet Dönemi Roman ve Hikâye", "sinif": 12, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 13316, "calismaSureSaniye": 19974, "frekans": 1 },
-  { "id": "ayt-tde-turk-tiyatrosu", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Türk Tiyatrosu", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 2782, "calismaSureSaniye": 4173, "frekans": 1 },
-  { "id": "ayt-tde-dunya-edebiyati", "oturum": "AYT", "grup": "AYT Türk Dili ve Edebiyatı", "ders": "Türk Dili ve Edebiyatı", "ad": "Dünya Edebiyatından Örnekler", "sinif": 12, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 1122, "calismaSureSaniye": 1683, "frekans": 0.071 },
-  { "id": "ayt-tar1-tarih-bilimine-giris-ilkcag", "oturum": "AYT", "grup": "AYT Tarih-1", "ders": "Tarih-1", "ad": "Tarih Bilimine Giriş ve İlk Çağ Medeniyetleri", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 17144, "calismaSureSaniye": 25716, "frekans": 1.938 },
-  { "id": "ayt-tar1-islam-oncesi-turk-tarihi", "oturum": "AYT", "grup": "AYT Tarih-1", "ders": "Tarih-1", "ad": "İslam Öncesi Türk Tarihi", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 20386, "calismaSureSaniye": 30579, "frekans": 1.777 },
-  { "id": "ayt-tar1-islam-tarihi-medeniyeti", "oturum": "AYT", "grup": "AYT Tarih-1", "ders": "Tarih-1", "ad": "İslam Tarihi ve Medeniyeti", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 15203, "calismaSureSaniye": 22805, "frekans": 1.131 },
-  { "id": "ayt-tar1-ilk-turk-islam-devletleri", "oturum": "AYT", "grup": "AYT Tarih-1", "ders": "Tarih-1", "ad": "İlk Türk İslam Devletleri", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 22797, "calismaSureSaniye": 34196, "frekans": 1.454 },
-  { "id": "ayt-tar1-turkiye-tarihi-ortacag-avrupa", "oturum": "AYT", "grup": "AYT Tarih-1", "ders": "Tarih-1", "ad": "Türkiye Tarihi (Selçuklu Dönemi) ve Orta Çağ'da Avrupa", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 16539, "calismaSureSaniye": 24809, "frekans": 0.485 },
-  { "id": "ayt-tar1-beylikten-devlete-osmanli", "oturum": "AYT", "grup": "AYT Tarih-1", "ders": "Tarih-1", "ad": "Beylikten Devlete Osmanlı", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 10009, "calismaSureSaniye": 15014, "frekans": 1.131 },
-  { "id": "ayt-tar1-dunya-gucu-osmanli-arayis", "oturum": "AYT", "grup": "AYT Tarih-1", "ders": "Tarih-1", "ad": "Dünya Gücü Osmanlı Devleti ve Arayış Yılları", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 23074, "calismaSureSaniye": 34611, "frekans": 0.646 },
-  { "id": "ayt-tar1-yeni-yakincag-avrupa-diplomasi", "oturum": "AYT", "grup": "AYT Tarih-1", "ders": "Tarih-1", "ad": "Yeni ve Yakın Çağ'da Avrupa, Yüzyıl Değişim ve Diplomasi", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 22362, "calismaSureSaniye": 33543, "frekans": 0.808 },
-  { "id": "ayt-tar1-en-uzun-yuzyil", "oturum": "AYT", "grup": "AYT Tarih-1", "ders": "Tarih-1", "ad": "En Uzun Yüzyıl", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 26339, "calismaSureSaniye": 39509, "frekans": 0.969 },
-  { "id": "ayt-tar1-osmanli-kultur-medeniyeti", "oturum": "AYT", "grup": "AYT Tarih-1", "ders": "Tarih-1", "ad": "Osmanlı Kültür ve Medeniyeti", "sinif": 11, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 32076, "calismaSureSaniye": 48114, "frekans": 0.969 },
-  { "id": "ayt-tar2-yuzyil-baslarinda-osmanli", "oturum": "AYT", "grup": "AYT Tarih-2", "ders": "Tarih-2", "ad": "Yüzyıl Başlarında Osmanlı Devleti", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 8135, "calismaSureSaniye": 12203, "frekans": 2.1 },
-  { "id": "ayt-tar2-birinci-dunya-savasi", "oturum": "AYT", "grup": "AYT Tarih-2", "ders": "Tarih-2", "ad": "Birinci Dünya Savaşı", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 11709, "calismaSureSaniye": 17564, "frekans": 0.646 },
-  { "id": "ayt-tar2-mondros-isgaller-cemiyetler", "oturum": "AYT", "grup": "AYT Tarih-2", "ders": "Tarih-2", "ad": "Mondros Ateşkes Antlaşması, İşgaller ve Cemiyetler", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 10366, "calismaSureSaniye": 15549, "frekans": 1.05 },
-  { "id": "ayt-tar2-kurtulus-savasina-hazirlik", "oturum": "AYT", "grup": "AYT Tarih-2", "ders": "Tarih-2", "ad": "Kurtuluş Savaşı'na Hazırlık Dönemi (Kongreler, TBMM'nin Açılışı)", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 14291, "calismaSureSaniye": 21437, "frekans": 1.05 },
-  { "id": "ayt-tar2-tbmm-donemi-ic-ayaklanmalar", "oturum": "AYT", "grup": "AYT Tarih-2", "ders": "Tarih-2", "ad": "I. TBMM Dönemi ve İç Ayaklanmalar", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 9853, "calismaSureSaniye": 14780, "frekans": 1.05 },
-  { "id": "ayt-tar2-kurtulus-savasi-cepheleri-antlasmalar", "oturum": "AYT", "grup": "AYT Tarih-2", "ders": "Tarih-2", "ad": "Kurtuluş Savaşı Cepheleri ve Antlaşmalar", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 20109, "calismaSureSaniye": 30164, "frekans": 1.05 },
-  { "id": "ayt-tar2-ataturk-ilkeleri-inkilaplari", "oturum": "AYT", "grup": "AYT Tarih-2", "ders": "Tarih-2", "ad": "Atatürk İlkeleri ve İnkılapları", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 34497, "calismaSureSaniye": 51746, "frekans": 1.615 },
-  { "id": "ayt-tar2-ataturk-donemi-dis-politika", "oturum": "AYT", "grup": "AYT Tarih-2", "ders": "Tarih-2", "ad": "Atatürk Dönemi Türk Dış Politikası", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 9408, "calismaSureSaniye": 14112, "frekans": 0 },
-  { "id": "ayt-tar2-yuzyil-baslarinda-dunya-2savas", "oturum": "AYT", "grup": "AYT Tarih-2", "ders": "Tarih-2", "ad": "Yüzyıl Başlarında Dünya ve İkinci Dünya Savaşı", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 23972, "calismaSureSaniye": 35958, "frekans": 0.646 },
-  { "id": "ayt-tar2-soguk-savas-donemi", "oturum": "AYT", "grup": "AYT Tarih-2", "ders": "Tarih-2", "ad": "Soğuk Savaş Dönemi", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.485 },
-  { "id": "ayt-tar2-yumusama-kuresellesen-dunya", "oturum": "AYT", "grup": "AYT Tarih-2", "ders": "Tarih-2", "ad": "Yumuşama Dönemi ve Küreselleşen Dünya", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0 },
-  { "id": "ayt-cog1-ekosistem-biyomlar", "oturum": "AYT", "grup": "AYT Coğrafya-1", "ders": "Coğrafya-1", "ad": "Ekosistem ve Biyomlar", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 5683, "calismaSureSaniye": 8525, "frekans": null },
-  { "id": "ayt-cog1-nufus-yerlesme-ozellikleri", "oturum": "AYT", "grup": "AYT Coğrafya-1", "ders": "Coğrafya-1", "ad": "Nüfus ve Yerleşme Özellikleri", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 3074, "calismaSureSaniye": 4611, "frekans": null },
-  { "id": "ayt-cog1-sehirlesme", "oturum": "AYT", "grup": "AYT Coğrafya-1", "ders": "Coğrafya-1", "ad": "Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı)", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 4792, "calismaSureSaniye": 7188, "frekans": null },
-  { "id": "ayt-cog1-ekonomik-faaliyetler", "oturum": "AYT", "grup": "AYT Coğrafya-1", "ders": "Coğrafya-1", "ad": "Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret)", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 4662, "calismaSureSaniye": 6993, "frekans": null },
-  { "id": "ayt-cog1-dogal-sistemler-iklim-yer-sekilleri", "oturum": "AYT", "grup": "AYT Coğrafya-1", "ders": "Coğrafya-1", "ad": "Doğal Sistemler (İklim Tipleri ve Yer Şekilleri)", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": null },
-  { "id": "ayt-cog1-turkiyenin-cografi-ozellikleri", "oturum": "AYT", "grup": "AYT Coğrafya-1", "ders": "Coğrafya-1", "ad": "Türkiye'nin Coğrafi Özellikleri (Yer Şekilleri, İklim, Nüfus)", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": null },
-  { "id": "ayt-cog1-kultur-bolgeleri", "oturum": "AYT", "grup": "AYT Coğrafya-1", "ders": "Coğrafya-1", "ad": "Kültür Bölgeleri", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 3692, "calismaSureSaniye": 5538, "frekans": null },
-  { "id": "ayt-cog1-ulasim", "oturum": "AYT", "grup": "AYT Coğrafya-1", "ders": "Coğrafya-1", "ad": "Ulaşım", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 2065, "calismaSureSaniye": 3098, "frekans": null },
-  { "id": "ayt-cog1-dogal-afetler-cevre", "oturum": "AYT", "grup": "AYT Coğrafya-1", "ders": "Coğrafya-1", "ad": "Doğal Afetler ve Çevre", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": null },
-  { "id": "ayt-cog1-bolgeler-kalkinma-projeleri", "oturum": "AYT", "grup": "AYT Coğrafya-1", "ders": "Coğrafya-1", "ad": "Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 2028, "calismaSureSaniye": 3042, "frekans": null },
-  { "id": "ayt-cog1-kuresel-ortam-ulkeler-cografyasi", "oturum": "AYT", "grup": "AYT Coğrafya-1", "ders": "Coğrafya-1", "ad": "Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası", "sinif": null, "alanlar": ["ea", "sozel"], "konuAnlatimSureSaniye": 3188, "calismaSureSaniye": 4782, "frekans": null },
-  { "id": "ayt-cog2-ekosistem-biyocesitlilik", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Ekosistem ve Biyoçeşitlilik", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 2166, "calismaSureSaniye": 3249, "frekans": null },
-  { "id": "ayt-cog2-nufus-politikalari", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Nüfus Politikaları", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 3494, "calismaSureSaniye": 5241, "frekans": null },
-  { "id": "ayt-cog2-goc-sehirlesme", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Göç ve Şehirleşme", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 2281, "calismaSureSaniye": 3422, "frekans": null },
-  { "id": "ayt-cog2-ekonomik-faaliyetlerin-siniflandirilmasi", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Ekonomik Faaliyetlerin Sınıflandırılması (Sektörler)", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 1685, "calismaSureSaniye": 2528, "frekans": null },
-  { "id": "ayt-cog2-tarim-hayvancilik", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Türkiye'de Tarım ve Hayvancılık", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 7429, "calismaSureSaniye": 11144, "frekans": null },
-  { "id": "ayt-cog2-madenler-enerji-sanayi", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Türkiye'de Madenler, Enerji Kaynakları ve Sanayi", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 7438, "calismaSureSaniye": 11157, "frekans": null },
-  { "id": "ayt-cog2-ulasim-ticaret-turizm", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Ulaşım, Ticaret ve Turizm", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 5922, "calismaSureSaniye": 8883, "frekans": null },
-  { "id": "ayt-cog2-bolgesel-kalkinma-projeleri", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Bölgesel Kalkınma Projeleri", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": null },
-  { "id": "ayt-cog2-dogal-kaynaklar-yonetimi", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Doğal Kaynaklar ve Sürdürülebilir Yönetim", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 2877, "calismaSureSaniye": 4316, "frekans": null },
-  { "id": "ayt-cog2-cevre-ve-insan", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Çevre ve İnsan", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 7797, "calismaSureSaniye": 11696, "frekans": null },
-  { "id": "ayt-cog2-dogal-afetler-iklim-degisikligi", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Doğal Afetler, Ekstrem Doğa Olayları ve Küresel İklim Değişikliği", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 5254, "calismaSureSaniye": 7881, "frekans": null },
-  { "id": "ayt-cog2-cevre-sorunlari-geri-donusum", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Çevre Sorunları ve Geri Dönüşüm", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 6455, "calismaSureSaniye": 9683, "frekans": null },
-  { "id": "ayt-cog2-jeopolitik-konum-kuresel-ticaret", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Türkiye'nin Jeopolitik Konumu ve Küresel Ticaretteki Yeri", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 6907, "calismaSureSaniye": 10361, "frekans": null },
-  { "id": "ayt-cog2-ulkeler-arasi-etkilesim", "oturum": "AYT", "grup": "AYT Coğrafya-2", "ders": "Coğrafya-2", "ad": "Ülkeler Arası Etkileşim (Ekonomik, Kültürel, Siyasi)", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 2456, "calismaSureSaniye": 3684, "frekans": null },
-  { "id": "ayt-fel-felsefenin-alani", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Felsefe: Felsefenin Alanı (Felsefe Nedir?)", "sinif": 11, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.143 },
-  { "id": "ayt-fel-bilgi-felsefesi", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Felsefe: Bilgi Felsefesi", "sinif": 11, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 1 },
-  { "id": "ayt-fel-varlik-felsefesi", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Felsefe: Varlık Felsefesi", "sinif": 11, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.714 },
-  { "id": "ayt-fel-ahlak-felsefesi", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Felsefe: Ahlak Felsefesi", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.429 },
-  { "id": "ayt-fel-sanat-bilim-felsefesi", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Felsefe: Sanat ve Bilim Felsefesi", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.286 },
-  { "id": "ayt-fel-din-siyaset-felsefesi", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Felsefe: Din ve Siyaset Felsefesi", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.286 },
-  { "id": "ayt-fel-felsefe-tarihi", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Felsefe: Felsefe Tarihi (İlk Çağ'dan Günümüze Akımlar)", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.429 },
-  { "id": "ayt-fel-mantiga-giris-klasik-mantik", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Mantık: Mantığa Giriş ve Klasik Mantık", "sinif": 11, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 4731, "calismaSureSaniye": 7097, "frekans": 2.286 },
-  { "id": "ayt-fel-sembolik-mantik", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Mantık: Sembolik Mantık", "sinif": 11, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 4505, "calismaSureSaniye": 6758, "frekans": 0.571 },
-  { "id": "ayt-fel-sosyoloji-birey-toplum", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Sosyoloji: Birey ve Toplum", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 4290, "calismaSureSaniye": 6435, "frekans": 0.857 },
-  { "id": "ayt-fel-sosyoloji-toplumsal-yapi-kurumlar", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Sosyoloji: Toplumsal Yapı ve Kurumlar", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 6390, "calismaSureSaniye": 9585, "frekans": 0.714 },
-  { "id": "ayt-fel-sosyoloji-degisme-tabakalasma", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Sosyoloji: Toplumsal Değişme, Gelişme ve Tabakalaşma", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 2217, "calismaSureSaniye": 3326, "frekans": 1.429 },
-  { "id": "ayt-fel-psikoloji-temelleri", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Psikoloji: Psikolojinin Temelleri (Bilinç ve Davranış)", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 6401, "calismaSureSaniye": 9602, "frekans": 0.714 },
-  { "id": "ayt-fel-psikoloji-duyum-algi-ogrenme", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Psikoloji: Duyum-Algı ve Öğrenme", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 3391, "calismaSureSaniye": 5087, "frekans": 0.857 },
-  { "id": "ayt-fel-psikoloji-gudu-duygu-kisilik", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Psikoloji: Güdüler, Duygular ve Kişilik", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.857 },
-  { "id": "ayt-fel-psikoloji-ruh-sagligi", "oturum": "AYT", "grup": "AYT Felsefe Grubu", "ders": "Felsefe Grubu", "ad": "Psikoloji: Ruh Sağlığının Temelleri", "sinif": 12, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 2657, "calismaSureSaniye": 3986, "frekans": 0.571 },
-  { "id": "ayt-din-dunya-ahiret", "oturum": "AYT", "grup": "AYT Din Kültürü", "ders": "Din Kültürü", "ad": "Dünya ve Ahiret", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.214 },
-  { "id": "ayt-din-kuran-hz-muhammed-kavramlar", "oturum": "AYT", "grup": "AYT Din Kültürü", "ders": "Din Kültürü", "ad": "Kur'an'a Göre Hz. Muhammed, Kur'an'daki Kavramlar ve Mesajlar", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 7281, "calismaSureSaniye": 10922, "frekans": 1.857 },
-  { "id": "ayt-din-inancla-ilgili-meseleler", "oturum": "AYT", "grup": "AYT Din Kültürü", "ders": "Din Kültürü", "ad": "İnançla İlgili Meseleler", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 5702, "calismaSureSaniye": 8553, "frekans": 0.857 },
-  { "id": "ayt-din-islam-ve-bilim", "oturum": "AYT", "grup": "AYT Din Kültürü", "ders": "Din Kültürü", "ad": "İslam ve Bilim", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 1.429 },
-  { "id": "ayt-din-anadoluda-islam", "oturum": "AYT", "grup": "AYT Din Kültürü", "ders": "Din Kültürü", "ad": "Anadolu'da İslam", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": 0.429 },
-  { "id": "ayt-din-tasavvufi-yorumlar-mezhepler", "oturum": "AYT", "grup": "AYT Din Kültürü", "ders": "Din Kültürü", "ad": "İslam Düşüncesinde Tasavvufi Yorumlar ve Mezhepler", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 4338, "calismaSureSaniye": 6507, "frekans": 0.857 },
-  { "id": "ayt-din-yasayan-dinler-guncel-meseleler", "oturum": "AYT", "grup": "AYT Din Kültürü", "ders": "Din Kültürü", "ad": "Yaşayan Dinler ve Güncel Dini Meseleler", "sinif": null, "alanlar": ["sozel"], "konuAnlatimSureSaniye": 4371, "calismaSureSaniye": 6557, "frekans": 0.572 },
-  { "id": "ydt-kelime-bilgisi", "oturum": "YDT", "grup": "Yabancı Dil", "ders": "Yabancı Dil", "ad": "Kelime Bilgisi", "sinif": null, "alanlar": ["dil"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": null },
-  { "id": "ydt-zamanlar", "oturum": "YDT", "grup": "Yabancı Dil", "ders": "Yabancı Dil", "ad": "Zamanlar (Tenses)", "sinif": null, "alanlar": ["dil"], "konuAnlatimSureSaniye": 13408, "calismaSureSaniye": 20112, "frekans": null },
-  { "id": "ydt-kaliplasmis-yapilar", "oturum": "YDT", "grup": "Yabancı Dil", "ders": "Yabancı Dil", "ad": "Kalıplaşmış Yapılar (Modal, Pasif, Şart Cümleleri, Bağlaçlar, Edatlar)", "sinif": null, "alanlar": ["dil"], "konuAnlatimSureSaniye": 51846, "calismaSureSaniye": 77769, "frekans": null },
-  { "id": "ydt-cumle-tamamlama", "oturum": "YDT", "grup": "Yabancı Dil", "ders": "Yabancı Dil", "ad": "Cümle Tamamlama", "sinif": null, "alanlar": ["dil"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": null },
-  { "id": "ydt-cumlede-anlam-butunlugu", "oturum": "YDT", "grup": "Yabancı Dil", "ders": "Yabancı Dil", "ad": "Cümlede Anlam Bütünlüğü", "sinif": null, "alanlar": ["dil"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": null },
-  { "id": "ydt-diyalog-tamamlama", "oturum": "YDT", "grup": "Yabancı Dil", "ders": "Yabancı Dil", "ad": "Diyalog Tamamlama", "sinif": null, "alanlar": ["dil"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": null },
-  { "id": "ydt-paragraf-tamamlama", "oturum": "YDT", "grup": "Yabancı Dil", "ders": "Yabancı Dil", "ad": "Paragraf Tamamlama", "sinif": null, "alanlar": ["dil"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": null },
-  { "id": "ydt-ceviri", "oturum": "YDT", "grup": "Yabancı Dil", "ders": "Yabancı Dil", "ad": "Çeviri (İngilizce-Türkçe)", "sinif": null, "alanlar": ["dil"], "konuAnlatimSureSaniye": null, "calismaSureSaniye": null, "frekans": null }
+  {
+    "id": "tyt-tur-sozcukte-anlam",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Sözcükte Anlam",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4499,
+    "calismaSureSaniye": 6749,
+    "frekans": 3.375
+  },
+  {
+    "id": "tyt-tur-cumlede-anlam",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Cümlede Anlam",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3872,
+    "calismaSureSaniye": 5808,
+    "frekans": 4
+  },
+  {
+    "id": "tyt-tur-paragrafta-anlam-butunlugu",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Paragrafta Anlam Bütünlüğü (Giriş-Gelişme-Sonuç)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3188,
+    "calismaSureSaniye": 4782,
+    "frekans": 8.706
+  },
+  {
+    "id": "tyt-tur-paragrafta-yapi",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Paragrafta Yapı ve Anlatım Biçimleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3049,
+    "calismaSureSaniye": 4574,
+    "frekans": 6.219
+  },
+  {
+    "id": "tyt-tur-paragrafta-ana-dusunce",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Paragrafta Ana Düşünce ve Yardımcı Düşünce",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 9.95
+  },
+  {
+    "id": "tyt-tur-ses-bilgisi",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Ses Bilgisi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 9234,
+    "calismaSureSaniye": 13851,
+    "frekans": 0.75
+  },
+  {
+    "id": "tyt-tur-yazim-kurallari",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Yazım Kuralları",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 9130,
+    "calismaSureSaniye": 13695,
+    "frekans": 2
+  },
+  {
+    "id": "tyt-tur-noktalama",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Noktalama İşaretleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4601,
+    "calismaSureSaniye": 6902,
+    "frekans": 1.75
+  },
+  {
+    "id": "tyt-tur-sozcukte-yapi",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Sözcükte Yapı (Kök ve Ekler)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 11897,
+    "calismaSureSaniye": 17846,
+    "frekans": 0.284
+  },
+  {
+    "id": "tyt-tur-isim",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "İsim (Ad) ve İsim Tamlamaları",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2905,
+    "calismaSureSaniye": 4358,
+    "frekans": 0.284
+  },
+  {
+    "id": "tyt-tur-sifat",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Sıfat (Ön Ad)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2562,
+    "calismaSureSaniye": 3843,
+    "frekans": 0.284
+  },
+  {
+    "id": "tyt-tur-zamir",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Zamir (Adıl)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2979,
+    "calismaSureSaniye": 4469,
+    "frekans": 0.284
+  },
+  {
+    "id": "tyt-tur-zarf",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Zarf (Belirteç)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2647,
+    "calismaSureSaniye": 3971,
+    "frekans": 0.284
+  },
+  {
+    "id": "tyt-tur-edat-baglac-unlem",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Edat, Bağlaç ve Ünlem",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1452,
+    "calismaSureSaniye": 2178,
+    "frekans": 0.284
+  },
+  {
+    "id": "tyt-tur-fiil-kip-kisi-ekleri",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Fiil (Eylem) - Kip ve Kişi Ekleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3422,
+    "calismaSureSaniye": 5133,
+    "frekans": 0.284
+  },
+  {
+    "id": "tyt-tur-fiilimsi",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Fiilimsi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2426,
+    "calismaSureSaniye": 3639,
+    "frekans": 0.284
+  },
+  {
+    "id": "tyt-tur-cumlenin-ogeleri",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Cümlenin Öğeleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3919,
+    "calismaSureSaniye": 5879,
+    "frekans": 0.284
+  },
+  {
+    "id": "tyt-tur-cumle-turleri",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Cümle Türleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1513,
+    "calismaSureSaniye": 2270,
+    "frekans": 0.284
+  },
+  {
+    "id": "tyt-tur-fiilde-cati",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Fiilde Çatı",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3082,
+    "calismaSureSaniye": 4623,
+    "frekans": 0.284
+  },
+  {
+    "id": "tyt-tur-anlatim-bozuklugu",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Anlatım Bozukluğu",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1880,
+    "calismaSureSaniye": 2820,
+    "frekans": 0.125
+  },
+  {
+    "id": "tyt-tur-sozel-mantik",
+    "oturum": "TYT",
+    "grup": "Türkçe",
+    "ders": "Türkçe",
+    "ad": "Sözel Mantık (Akıl Yürütme, Sıralama, Gruplama)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0
+  },
+  {
+    "id": "tyt-mat-sayi-problemleri",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Sayı Problemleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4874,
+    "calismaSureSaniye": 7311,
+    "frekans": 1.484
+  },
+  {
+    "id": "tyt-mat-kesir-problemleri",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Kesir Problemleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2403,
+    "calismaSureSaniye": 3605,
+    "frekans": 1.484
+  },
+  {
+    "id": "tyt-mat-yas-problemleri",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Yaş Problemleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2504,
+    "calismaSureSaniye": 3756,
+    "frekans": 1.484
+  },
+  {
+    "id": "tyt-mat-isci-havuz-problemleri",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "İşçi-Havuz Problemleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2740,
+    "calismaSureSaniye": 4110,
+    "frekans": 1.484
+  },
+  {
+    "id": "tyt-mat-hareket-hiz-problemleri",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Hareket-Hız Problemleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 6691,
+    "calismaSureSaniye": 10037,
+    "frekans": 1.484
+  },
+  {
+    "id": "tyt-mat-yuzde-kar-zarar-problemleri",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Yüzde, Kâr-Zarar Problemleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 6290,
+    "calismaSureSaniye": 9435,
+    "frekans": 1.484
+  },
+  {
+    "id": "tyt-mat-karisim-problemleri",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Karışım Problemleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2797,
+    "calismaSureSaniye": 4196,
+    "frekans": 1.484
+  },
+  {
+    "id": "tyt-mat-grafik-problemleri",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Grafik Problemleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2421,
+    "calismaSureSaniye": 3632,
+    "frekans": 1.484
+  },
+  {
+    "id": "tyt-mat-temel-kavramlar",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Temel Kavramlar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 18083,
+    "calismaSureSaniye": 27125,
+    "frekans": 2.375
+  },
+  {
+    "id": "tyt-mat-sayi-basamaklari",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Sayı Basamakları",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2686,
+    "calismaSureSaniye": 4029,
+    "frekans": 1.375
+  },
+  {
+    "id": "tyt-mat-bolme-bolunebilme",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Bölme ve Bölünebilme Kuralları",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4529,
+    "calismaSureSaniye": 6794,
+    "frekans": 0.625
+  },
+  {
+    "id": "tyt-mat-ebob-ekok",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "EBOB - EKOK",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 7858,
+    "calismaSureSaniye": 11787,
+    "frekans": 0.375
+  },
+  {
+    "id": "tyt-mat-rasyonel-sayilar",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Rasyonel Sayılar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 8948,
+    "calismaSureSaniye": 13422,
+    "frekans": 1.625
+  },
+  {
+    "id": "tyt-mat-denklemler",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Denklemler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4047,
+    "calismaSureSaniye": 6071,
+    "frekans": 0.636
+  },
+  {
+    "id": "tyt-mat-basit-esitsizlikler",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Basit Eşitsizlikler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 7083,
+    "calismaSureSaniye": 10624,
+    "frekans": 1.114
+  },
+  {
+    "id": "tyt-mat-mutlak-deger",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Mutlak Değer",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 8997,
+    "calismaSureSaniye": 13496,
+    "frekans": 1.125
+  },
+  {
+    "id": "tyt-mat-uslu-sayilar",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Üslü Sayılar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 8830,
+    "calismaSureSaniye": 13245,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-mat-koklu-sayilar",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Köklü Sayılar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 9616,
+    "calismaSureSaniye": 14424,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-mat-carpanlara-ayirma",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Çarpanlara Ayırma",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 6507,
+    "calismaSureSaniye": 9761,
+    "frekans": 0.125
+  },
+  {
+    "id": "tyt-mat-polinomlar",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Polinomlar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 6690,
+    "calismaSureSaniye": 10035,
+    "frekans": 0.25
+  },
+  {
+    "id": "tyt-mat-oran-oranti",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Oran-Orantı",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 5993,
+    "calismaSureSaniye": 8990,
+    "frekans": 0.625
+  },
+  {
+    "id": "tyt-mat-kumeler",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Kümeler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 8628,
+    "calismaSureSaniye": 12942,
+    "frekans": 0.795
+  },
+  {
+    "id": "tyt-mat-kartezyen-carpim",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Kartezyen Çarpım",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2588,
+    "calismaSureSaniye": 3883,
+    "frekans": 0.239
+  },
+  {
+    "id": "tyt-mat-mantik",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Mantık",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 7766,
+    "calismaSureSaniye": 11648,
+    "frekans": 0.716
+  },
+  {
+    "id": "tyt-mat-fonksiyonlar",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Fonksiyonlar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 25876,
+    "calismaSureSaniye": 38814,
+    "frekans": 1.25
+  },
+  {
+    "id": "tyt-mat-permutasyon",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Permütasyon",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 9558,
+    "calismaSureSaniye": 14337,
+    "frekans": 0.931
+  },
+  {
+    "id": "tyt-mat-kombinasyon",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Kombinasyon",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 6372,
+    "calismaSureSaniye": 9558,
+    "frekans": 0.621
+  },
+  {
+    "id": "tyt-mat-olasilik",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Olasılık",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 7168,
+    "calismaSureSaniye": 10752,
+    "frekans": 0.698
+  },
+  {
+    "id": "tyt-mat-istatistik",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Matematik",
+    "ad": "Veri ve İstatistik",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3810,
+    "calismaSureSaniye": 5715,
+    "frekans": 0.625
+  },
+  {
+    "id": "tyt-geo-temel-kavramlar-dogruda-acilar",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Geometri",
+    "ad": "Temel Kavramlar ve Doğruda Açılar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 12580,
+    "calismaSureSaniye": 18870,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-geo-ucgende-aci-kenar-bagintilari",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Geometri",
+    "ad": "Üçgende Açı-Kenar Bağıntıları",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 15837,
+    "calismaSureSaniye": 23756,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-geo-ozel-ucgenler",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Geometri",
+    "ad": "Özel Üçgenler (Dik, İkizkenar, Eşkenar)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 17668,
+    "calismaSureSaniye": 26502,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-geo-ucgende-alan",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Geometri",
+    "ad": "Üçgende Alan",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 32532,
+    "calismaSureSaniye": 48798,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-geo-cokgenler",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Geometri",
+    "ad": "Çokgenler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 7960,
+    "calismaSureSaniye": 11940,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-geo-dortgenler",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Geometri",
+    "ad": "Dörtgenler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 42485,
+    "calismaSureSaniye": 63728,
+    "frekans": 2.875
+  },
+  {
+    "id": "tyt-geo-cember-daire",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Geometri",
+    "ad": "Çember ve Daire",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 25712,
+    "calismaSureSaniye": 38568,
+    "frekans": 0.375
+  },
+  {
+    "id": "tyt-geo-kati-cisimler",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Geometri",
+    "ad": "Katı Cisimler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 18273,
+    "calismaSureSaniye": 27410,
+    "frekans": 1.875
+  },
+  {
+    "id": "tyt-geo-analitik-geometri",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Geometri",
+    "ad": "Analitik Geometri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 34150,
+    "calismaSureSaniye": 51225,
+    "frekans": 0.5
+  },
+  {
+    "id": "tyt-geo-donusum-geometrisi",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Geometri",
+    "ad": "Dönüşüm Geometrisi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 9786,
+    "calismaSureSaniye": 14679,
+    "frekans": 0.188
+  },
+  {
+    "id": "tyt-fiz-bilimine-giris",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "Fizik Bilimine Giriş",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3826,
+    "calismaSureSaniye": 5739,
+    "frekans": 0.25
+  },
+  {
+    "id": "tyt-fiz-madde-ozellikleri",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "Madde ve Özellikleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 7470,
+    "calismaSureSaniye": 11205,
+    "frekans": 0.75
+  },
+  {
+    "id": "tyt-fiz-sivilarin-kaldirma-kuvveti",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "Sıvıların Kaldırma Kuvveti",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4097,
+    "calismaSureSaniye": 6146,
+    "frekans": 0.5
+  },
+  {
+    "id": "tyt-fiz-basinc",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "Basınç",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 8656,
+    "calismaSureSaniye": 12984,
+    "frekans": 0.375
+  },
+  {
+    "id": "tyt-fiz-isi-sicaklik-genlesme",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "Isı, Sıcaklık ve Genleşme",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 11019,
+    "calismaSureSaniye": 16529,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-fiz-hareket-kuvvet",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "Hareket ve Kuvvet",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 10827,
+    "calismaSureSaniye": 16241,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-fiz-is-guc-enerji",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "İş, Güç ve Enerji",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 6657,
+    "calismaSureSaniye": 9986,
+    "frekans": 0.125
+  },
+  {
+    "id": "tyt-fiz-elektrostatik",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "Elektrostatik",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 7360,
+    "calismaSureSaniye": 11040,
+    "frekans": 0.375
+  },
+  {
+    "id": "tyt-fiz-elektrik-akimi-devreler",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "Elektrik Akımı ve Devreler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 8700,
+    "calismaSureSaniye": 13050,
+    "frekans": 0.438
+  },
+  {
+    "id": "tyt-fiz-miknatislik",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "Mıknatıslık (Manyetizma)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4877,
+    "calismaSureSaniye": 7316,
+    "frekans": 0.438
+  },
+  {
+    "id": "tyt-fiz-dalgalar",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "Dalgalar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 11956,
+    "calismaSureSaniye": 17934,
+    "frekans": 0.625
+  },
+  {
+    "id": "tyt-fiz-optik",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Fizik",
+    "ad": "Optik",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 24353,
+    "calismaSureSaniye": 36530,
+    "frekans": 1.375
+  },
+  {
+    "id": "tyt-kim-kimya-bilimi",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Kimya",
+    "ad": "Kimya Bilimi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 10799,
+    "calismaSureSaniye": 16199,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-kim-atomun-yapisi-periyodik",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Kimya",
+    "ad": "Atomun Yapısı ve Periyodik Tablo",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 14635,
+    "calismaSureSaniye": 21953,
+    "frekans": 1.125
+  },
+  {
+    "id": "tyt-kim-kimyasal-turler-etkilesim",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Kimya",
+    "ad": "Kimyasal Türler Arası Etkileşimler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 15590,
+    "calismaSureSaniye": 23385,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-kim-maddenin-halleri",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Kimya",
+    "ad": "Maddenin Halleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 13224,
+    "calismaSureSaniye": 19836,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-kim-doga-ve-kimya",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Kimya",
+    "ad": "Doğa ve Kimya",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1551,
+    "calismaSureSaniye": 2327,
+    "frekans": 0.125
+  },
+  {
+    "id": "tyt-kim-karisimlar",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Kimya",
+    "ad": "Karışımlar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 12544,
+    "calismaSureSaniye": 18816,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-kim-asit-baz-tuzlar",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Kimya",
+    "ad": "Asitler, Bazlar ve Tuzlar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 7831,
+    "calismaSureSaniye": 11747,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-kim-kimya-her-yerde",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Kimya",
+    "ad": "Kimya Her Yerde",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2956,
+    "calismaSureSaniye": 4434,
+    "frekans": 0.25
+  },
+  {
+    "id": "tyt-kim-mol-kavrami-kimyasal-hesaplamalar",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Kimya",
+    "ad": "Kimyanın Temel Kanunları ve Mol Kavramı",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 19453,
+    "calismaSureSaniye": 29180,
+    "frekans": 0.75
+  },
+  {
+    "id": "tyt-biy-canlilarin-ortak-ozellikleri",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Biyoloji",
+    "ad": "Canlıların Ortak Özellikleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3515,
+    "calismaSureSaniye": 5273,
+    "frekans": 0.375
+  },
+  {
+    "id": "tyt-biy-canlilarin-temel-bilesenleri",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Biyoloji",
+    "ad": "Canlıların Temel Bileşenleri (İnorganik-Organik Moleküller)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 15478,
+    "calismaSureSaniye": 23217,
+    "frekans": 0.75
+  },
+  {
+    "id": "tyt-biy-hucre-organelleri",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Biyoloji",
+    "ad": "Hücre ve Organelleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 14097,
+    "calismaSureSaniye": 21146,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-biy-hucre-bolunmeleri-ureme",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Biyoloji",
+    "ad": "Hücre Bölünmeleri ve Üreme",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 8992,
+    "calismaSureSaniye": 13488,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-biy-kalitim",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Biyoloji",
+    "ad": "Kalıtım",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 12007,
+    "calismaSureSaniye": 18011,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-biy-siniflandirma",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Biyoloji",
+    "ad": "Canlıların Sınıflandırılması",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 9719,
+    "calismaSureSaniye": 14579,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-biy-ekosistem-ekolojisi",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Biyoloji",
+    "ad": "Ekosistem Ekolojisi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 5148,
+    "calismaSureSaniye": 7722,
+    "frekans": 0.625
+  },
+  {
+    "id": "tyt-biy-dunyamiz-guncel-cevre-sorunlari",
+    "oturum": "TYT",
+    "grup": "Fen Bilimleri",
+    "ders": "Biyoloji",
+    "ad": "Dünyamız ve Güncel Çevre Sorunları",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1525,
+    "calismaSureSaniye": 2288,
+    "frekans": 0.5
+  },
+  {
+    "id": "tyt-tar-tarih-bilimi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "Tarih Bilimi (Yöntem, Kaynaklar, Zaman-Takvim)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4932,
+    "calismaSureSaniye": 7398,
+    "frekans": 0.063
+  },
+  {
+    "id": "tyt-tar-ilkcag-ortacag-dunya",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "İlk ve Orta Çağlarda Dünya",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 5411,
+    "calismaSureSaniye": 8117,
+    "frekans": 0.063
+  },
+  {
+    "id": "tyt-tar-ilk-orta-cag-turk-dunyasi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "İlk ve Orta Çağlarda Türk Dünyası",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 7502,
+    "calismaSureSaniye": 11253,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-tar-islam-medeniyeti",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "İslam Tarihi ve Medeniyeti",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4041,
+    "calismaSureSaniye": 6062,
+    "frekans": 0.125
+  },
+  {
+    "id": "tyt-tar-islamiyet-kabulu",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "Türklerin İslamiyet'i Kabulü ve İlk Türk İslam Devletleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4832,
+    "calismaSureSaniye": 7248,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-tar-turkiye-tarihi-selcuklu-beylikler",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "Türkiye Tarihi (Selçuklu Dönemi ve Beylikler)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3247,
+    "calismaSureSaniye": 4871,
+    "frekans": 0.25
+  },
+  {
+    "id": "tyt-tar-osmanli-kurulus-yukselis",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "Osmanlı Devleti'nin Kuruluşu ve Yükseliş Dönemi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 7070,
+    "calismaSureSaniye": 10605,
+    "frekans": 0.25
+  },
+  {
+    "id": "tyt-tar-osmanli-kultur-medeniyeti",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "Osmanlı Kültür ve Medeniyeti",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 5067,
+    "calismaSureSaniye": 7601,
+    "frekans": 0.125
+  },
+  {
+    "id": "tyt-tar-osmanli-degisim-yenilesme",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "Osmanlı'da Değişim, Yenileşme ve Duraklama-Gerileme",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 14894,
+    "calismaSureSaniye": 22341,
+    "frekans": 0.5
+  },
+  {
+    "id": "tyt-tar-20-yuzyil-baslarinda-dunya",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "XX. Yüzyıl Başlarında Dünya ve I. Dünya Savaşı",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 7025,
+    "calismaSureSaniye": 10538,
+    "frekans": 0.25
+  },
+  {
+    "id": "tyt-tar-milli-mucadele",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "Milli Mücadele",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 14160,
+    "calismaSureSaniye": 21240,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-tar-ataturk-ilkeleri-inkilaplari",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Tarih",
+    "ad": "Atatürk İlkeleri ve İnkılapları",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 8540,
+    "calismaSureSaniye": 12810,
+    "frekans": 0.625
+  },
+  {
+    "id": "tyt-cog-doga-insan-etkilesimi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Coğrafya",
+    "ad": "Doğa ve İnsan Etkileşimi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 9110,
+    "calismaSureSaniye": 13665,
+    "frekans": 0.286
+  },
+  {
+    "id": "tyt-cog-harita-bilgisi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Coğrafya",
+    "ad": "Harita Bilgisi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 6924,
+    "calismaSureSaniye": 10386,
+    "frekans": 0.714
+  },
+  {
+    "id": "tyt-cog-koordinat-sistemi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Coğrafya",
+    "ad": "Koordinat Sistemi ve Saat Hesaplamaları",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 5301,
+    "calismaSureSaniye": 7952,
+    "frekans": 0.143
+  },
+  {
+    "id": "tyt-cog-iklim-bilgisi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Coğrafya",
+    "ad": "İklim Bilgisi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 19457,
+    "calismaSureSaniye": 29186,
+    "frekans": 1.143
+  },
+  {
+    "id": "tyt-cog-ic-dis-kuvvetler-yer-sekilleri",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Coğrafya",
+    "ad": "İç ve Dış Kuvvetler, Yer Şekilleri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 27247,
+    "calismaSureSaniye": 40871,
+    "frekans": 0.571
+  },
+  {
+    "id": "tyt-cog-nufus",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Coğrafya",
+    "ad": "Nüfus",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 9077,
+    "calismaSureSaniye": 13616,
+    "frekans": 0.571
+  },
+  {
+    "id": "tyt-cog-yerlesme",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Coğrafya",
+    "ad": "Yerleşme",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 2373,
+    "calismaSureSaniye": 3560,
+    "frekans": 0.571
+  },
+  {
+    "id": "tyt-cog-ekonomik-faaliyetler",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Coğrafya",
+    "ad": "Ekonomik Faaliyetler (Tarım, Sanayi, Ticaret)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4363,
+    "calismaSureSaniye": 6545,
+    "frekans": 0.143
+  },
+  {
+    "id": "tyt-cog-turkiyenin-cografi-konumu",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Coğrafya",
+    "ad": "Türkiye'nin Coğrafi Konumu",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 6083,
+    "calismaSureSaniye": 9125,
+    "frekans": 0
+  },
+  {
+    "id": "tyt-cog-cevre-dogal-afetler",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Coğrafya",
+    "ad": "Çevre ve Doğal Afetler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3336,
+    "calismaSureSaniye": 5004,
+    "frekans": 0.857
+  },
+  {
+    "id": "tyt-fel-felsefenin-alani",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Felsefe",
+    "ad": "Felsefenin Alanı (Felsefe Nedir?)",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 4023,
+    "calismaSureSaniye": 6035,
+    "frekans": 0.875
+  },
+  {
+    "id": "tyt-fel-bilgi-felsefesi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Felsefe",
+    "ad": "Bilgi Felsefesi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1358,
+    "calismaSureSaniye": 2037,
+    "frekans": 1.5
+  },
+  {
+    "id": "tyt-fel-varlik-felsefesi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Felsefe",
+    "ad": "Varlık Felsefesi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1399,
+    "calismaSureSaniye": 2099,
+    "frekans": 0.5
+  },
+  {
+    "id": "tyt-fel-ahlak-felsefesi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Felsefe",
+    "ad": "Ahlak Felsefesi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1767,
+    "calismaSureSaniye": 2651,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-fel-sanat-felsefesi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Felsefe",
+    "ad": "Sanat Felsefesi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1107,
+    "calismaSureSaniye": 1661,
+    "frekans": 0.125
+  },
+  {
+    "id": "tyt-fel-din-felsefesi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Felsefe",
+    "ad": "Din Felsefesi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1048,
+    "calismaSureSaniye": 1572,
+    "frekans": 0.375
+  },
+  {
+    "id": "tyt-fel-siyaset-felsefesi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Felsefe",
+    "ad": "Siyaset Felsefesi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1462,
+    "calismaSureSaniye": 2193,
+    "frekans": 0.375
+  },
+  {
+    "id": "tyt-fel-bilim-felsefesi",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Felsefe",
+    "ad": "Bilim Felsefesi",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 1932,
+    "calismaSureSaniye": 2898,
+    "frekans": 0.25
+  },
+  {
+    "id": "tyt-din-bilgi-inanc",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Din Kültürü",
+    "ad": "Bilgi ve İnanç",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 5702,
+    "calismaSureSaniye": 8553,
+    "frekans": 1.125
+  },
+  {
+    "id": "tyt-din-hz-muhammed",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Din Kültürü",
+    "ad": "Hz. Muhammed",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3811,
+    "calismaSureSaniye": 5717,
+    "frekans": 0.75
+  },
+  {
+    "id": "tyt-din-islam-ibadet",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Din Kültürü",
+    "ad": "Din, İslam ve İbadet",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3006,
+    "calismaSureSaniye": 4509,
+    "frekans": 1
+  },
+  {
+    "id": "tyt-din-vahiy-akil",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Din Kültürü",
+    "ad": "Vahiy ve Akıl",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 3470,
+    "calismaSureSaniye": 5205,
+    "frekans": 0.5
+  },
+  {
+    "id": "tyt-din-ahlaki-tutum-davranislar",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Din Kültürü",
+    "ad": "Ahlaki Tutum ve Davranışlar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.625
+  },
+  {
+    "id": "tyt-din-din-kultur-medeniyet",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Din Kültürü",
+    "ad": "Din, Kültür ve Medeniyet",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 8709,
+    "calismaSureSaniye": 13064,
+    "frekans": 0.5
+  },
+  {
+    "id": "tyt-din-genclik-degerler",
+    "oturum": "TYT",
+    "grup": "Sosyal Bilimler",
+    "ders": "Din Kültürü",
+    "ad": "Gençlik, Değerler ve Din Kültürü",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.5
+  },
+  {
+    "id": "ayt-mat-problemler",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Problemler",
+    "sinif": 9,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.125
+  },
+  {
+    "id": "ayt-mat-temel-kavramlar-sayi-basamagi",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Temel Kavramlar, Sayı Basamakları ve Bölünebilme",
+    "sinif": 9,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 3.125
+  },
+  {
+    "id": "ayt-mat-rasyonel-sayilar",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Rasyonel Sayılar",
+    "sinif": 9,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.125
+  },
+  {
+    "id": "ayt-mat-uslu-koklu-sayilar",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Üslü ve Köklü Sayılar",
+    "sinif": 9,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.625
+  },
+  {
+    "id": "ayt-mat-mutlak-deger-esitsizlik",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Mutlak Değer ve Eşitsizlikler",
+    "sinif": 9,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 19164,
+    "calismaSureSaniye": 28746,
+    "frekans": 1.25
+  },
+  {
+    "id": "ayt-mat-carpanlara-ayirma",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Çarpanlara Ayırma",
+    "sinif": 9,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.25
+  },
+  {
+    "id": "ayt-mat-oran-oranti-denklem",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Oran-Orantı ve Denklem Çözme",
+    "sinif": 9,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.625
+  },
+  {
+    "id": "ayt-mat-kumeler-kartezyen-mantik",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Kümeler, Kartezyen Çarpım ve Mantık",
+    "sinif": 9,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 2
+  },
+  {
+    "id": "ayt-mat-fonksiyonlar",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Fonksiyonlar",
+    "sinif": 10,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 18862,
+    "calismaSureSaniye": 28293,
+    "frekans": 2.125
+  },
+  {
+    "id": "ayt-mat-polinomlar",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Polinomlar",
+    "sinif": 10,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 18466,
+    "calismaSureSaniye": 27699,
+    "frekans": 1.375
+  },
+  {
+    "id": "ayt-mat-ikinci-derece-denklem-esitsizlik",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "2. Dereceden Denklemler ve Eşitsizlikler",
+    "sinif": 10,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 16105,
+    "calismaSureSaniye": 24158,
+    "frekans": 1
+  },
+  {
+    "id": "ayt-mat-parabol",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Parabol",
+    "sinif": 10,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 14323,
+    "calismaSureSaniye": 21485,
+    "frekans": 0.625
+  },
+  {
+    "id": "ayt-mat-permutasyon-binom-olasilik-istatistik",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Permütasyon, Kombinasyon, Binom, Olasılık ve İstatistik",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 2771,
+    "calismaSureSaniye": 4157,
+    "frekans": 2.625
+  },
+  {
+    "id": "ayt-mat-karmasik-sayilar",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Karmaşık Sayılar",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.5
+  },
+  {
+    "id": "ayt-mat-trigonometri-temel-kavramlar",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Trigonometride Temel Kavramlar",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 24468,
+    "calismaSureSaniye": 36702,
+    "frekans": 2.125
+  },
+  {
+    "id": "ayt-mat-trigonometrik-denklemler-formuller",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Trigonometrik Denklemler ve Formüller",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 21568,
+    "calismaSureSaniye": 32352,
+    "frekans": 2.125
+  },
+  {
+    "id": "ayt-mat-logaritma",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Logaritma",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 17781,
+    "calismaSureSaniye": 26672,
+    "frekans": 2.125
+  },
+  {
+    "id": "ayt-mat-diziler-limit",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Diziler ve Limit",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 29846,
+    "calismaSureSaniye": 44769,
+    "frekans": 2.625
+  },
+  {
+    "id": "ayt-mat-turev-tanim-kurallar",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Türev (Tanım ve Kurallar)",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 26314,
+    "calismaSureSaniye": 39471,
+    "frekans": 1.125
+  },
+  {
+    "id": "ayt-mat-turev-uygulamalari",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "Türev Uygulamaları (Maksimum-Minimum, Grafik Çizimi)",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 15682,
+    "calismaSureSaniye": 23523,
+    "frekans": 1.125
+  },
+  {
+    "id": "ayt-mat-integral-belirsiz",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "İntegral (Belirsiz İntegral)",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 24031,
+    "calismaSureSaniye": 36047,
+    "frekans": 1.438
+  },
+  {
+    "id": "ayt-mat-integral-uygulamalari",
+    "oturum": "AYT",
+    "grup": "AYT Matematik",
+    "ders": "Matematik",
+    "ad": "İntegral Uygulamaları (Alan ve Hacim Hesabı)",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 15553,
+    "calismaSureSaniye": 23330,
+    "frekans": 1.438
+  },
+  {
+    "id": "ayt-geo-ucgende-aci-kenar",
+    "oturum": "AYT",
+    "grup": "AYT Geometri",
+    "ders": "Geometri",
+    "ad": "Üçgende Açı-Kenar Bağıntıları",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 41378,
+    "calismaSureSaniye": 62067,
+    "frekans": 0.875
+  },
+  {
+    "id": "ayt-geo-ucgende-alan-benzerlik-trigonometri",
+    "oturum": "AYT",
+    "grup": "AYT Geometri",
+    "ders": "Geometri",
+    "ad": "Üçgende Alan, Benzerlik ve Trigonometri",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 32532,
+    "calismaSureSaniye": 48798,
+    "frekans": 0.75
+  },
+  {
+    "id": "ayt-geo-cokgenler",
+    "oturum": "AYT",
+    "grup": "AYT Geometri",
+    "ders": "Geometri",
+    "ad": "Çokgenler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 7960,
+    "calismaSureSaniye": 11940,
+    "frekans": 0.5
+  },
+  {
+    "id": "ayt-geo-dortgenler",
+    "oturum": "AYT",
+    "grup": "AYT Geometri",
+    "ders": "Geometri",
+    "ad": "Dörtgenler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 42485,
+    "calismaSureSaniye": 63728,
+    "frekans": 0.25
+  },
+  {
+    "id": "ayt-geo-cember-daire",
+    "oturum": "AYT",
+    "grup": "AYT Geometri",
+    "ders": "Geometri",
+    "ad": "Çemberde Açı-Uzunluk ve Daire",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 25712,
+    "calismaSureSaniye": 38568,
+    "frekans": 2
+  },
+  {
+    "id": "ayt-geo-analitik-geometri",
+    "oturum": "AYT",
+    "grup": "AYT Geometri",
+    "ders": "Geometri",
+    "ad": "Noktanın ve Doğrunun Analitiği",
+    "sinif": 10,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 27821,
+    "calismaSureSaniye": 41732,
+    "frekans": 2.375
+  },
+  {
+    "id": "ayt-geo-cemberin-analitigi",
+    "oturum": "AYT",
+    "grup": "AYT Geometri",
+    "ders": "Geometri",
+    "ad": "Çemberin Analitiği",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 6329,
+    "calismaSureSaniye": 9494,
+    "frekans": 0.75
+  },
+  {
+    "id": "ayt-geo-donusum-geometrisi",
+    "oturum": "AYT",
+    "grup": "AYT Geometri",
+    "ders": "Geometri",
+    "ad": "Dönüşüm Geometrisi",
+    "sinif": 10,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 9786,
+    "calismaSureSaniye": 14679,
+    "frekans": 0.75
+  },
+  {
+    "id": "ayt-geo-kati-cisimler",
+    "oturum": "AYT",
+    "grup": "AYT Geometri",
+    "ders": "Geometri",
+    "ad": "Katı Cisimler",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": 18273,
+    "calismaSureSaniye": 27410,
+    "frekans": 1.125
+  },
+  {
+    "id": "ayt-geo-vektorler",
+    "oturum": "AYT",
+    "grup": "AYT Geometri",
+    "ders": "Geometri",
+    "ad": "Vektörler",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal",
+      "ea"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.125
+  },
+  {
+    "id": "ayt-fiz-vektorler",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Vektörler",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 6011,
+    "calismaSureSaniye": 9017,
+    "frekans": 0.143
+  },
+  {
+    "id": "ayt-fiz-kuvvet-tork-denge",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Kuvvet, Tork ve Denge",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 21661,
+    "calismaSureSaniye": 32492,
+    "frekans": 1.571
+  },
+  {
+    "id": "ayt-fiz-hareket-itme-momentum",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Hareket, İtme ve Momentum",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 50822,
+    "calismaSureSaniye": 76233,
+    "frekans": 3
+  },
+  {
+    "id": "ayt-fiz-basit-harmonik-hareket",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Basit Harmonik Hareket",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 6510,
+    "calismaSureSaniye": 9765,
+    "frekans": 1
+  },
+  {
+    "id": "ayt-fiz-cembersel-hareket-kepler",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Çembersel Hareket, Kütle Çekimi ve Kepler Yasaları",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 24511,
+    "calismaSureSaniye": 36767,
+    "frekans": 2.143
+  },
+  {
+    "id": "ayt-fiz-elektrik-alan-potansiyel",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Elektrik Alanı ve Elektriksel Potansiyel",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 10109,
+    "calismaSureSaniye": 15164,
+    "frekans": 0.714
+  },
+  {
+    "id": "ayt-fiz-siga-kondansatorler",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Sığa ve Kondansatörler",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 3061,
+    "calismaSureSaniye": 4592,
+    "frekans": 0.286
+  },
+  {
+    "id": "ayt-fiz-manyetik-alan-kuvvet",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Manyetik Alan ve Manyetik Kuvvet",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 8226,
+    "calismaSureSaniye": 12339,
+    "frekans": 0.35
+  },
+  {
+    "id": "ayt-fiz-elektromanyetik-induksiyon-alternatif-akim",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Elektromanyetik İndüksiyon ve Alternatif Akım",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 12029,
+    "calismaSureSaniye": 18044,
+    "frekans": 1.793
+  },
+  {
+    "id": "ayt-fiz-dalga-mekanigi",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Dalga Mekaniği ve Elektromanyetik Dalgalar",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 10844,
+    "calismaSureSaniye": 16266,
+    "frekans": 1.143
+  },
+  {
+    "id": "ayt-fiz-modern-fizigin-dogusu",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Modern Fiziğin Doğuşu (Özel Görelilik, Kuantum Fiziği)",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 14505,
+    "calismaSureSaniye": 21758,
+    "frekans": 0.714
+  },
+  {
+    "id": "ayt-fiz-atom-fizigi-radyoaktivite-teknoloji",
+    "oturum": "AYT",
+    "grup": "AYT Fizik",
+    "ders": "Fizik",
+    "ad": "Atom Fiziği, Radyoaktivite ve Teknolojik Uygulamalar",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 10388,
+    "calismaSureSaniye": 15582,
+    "frekans": 1.143
+  },
+  {
+    "id": "ayt-kim-modern-atom-teorisi",
+    "oturum": "AYT",
+    "grup": "AYT Kimya",
+    "ders": "Kimya",
+    "ad": "Modern Atom Teorisi",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 21375,
+    "calismaSureSaniye": 32063,
+    "frekans": 1
+  },
+  {
+    "id": "ayt-kim-gazlar",
+    "oturum": "AYT",
+    "grup": "AYT Kimya",
+    "ders": "Kimya",
+    "ad": "Gazlar",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 19407,
+    "calismaSureSaniye": 29111,
+    "frekans": 1.429
+  },
+  {
+    "id": "ayt-kim-sivi-cozeltiler-cozunurluk",
+    "oturum": "AYT",
+    "grup": "AYT Kimya",
+    "ders": "Kimya",
+    "ad": "Sıvı Çözeltiler ve Çözünürlük",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 24444,
+    "calismaSureSaniye": 36666,
+    "frekans": 1.714
+  },
+  {
+    "id": "ayt-kim-tepkimelerde-enerji",
+    "oturum": "AYT",
+    "grup": "AYT Kimya",
+    "ders": "Kimya",
+    "ad": "Kimyasal Tepkimelerde Enerji",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 9479,
+    "calismaSureSaniye": 14219,
+    "frekans": 1.286
+  },
+  {
+    "id": "ayt-kim-tepkime-hizi",
+    "oturum": "AYT",
+    "grup": "AYT Kimya",
+    "ders": "Kimya",
+    "ad": "Kimyasal Tepkimelerde Hız",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 8873,
+    "calismaSureSaniye": 13310,
+    "frekans": 1
+  },
+  {
+    "id": "ayt-kim-tepkime-dengesi",
+    "oturum": "AYT",
+    "grup": "AYT Kimya",
+    "ders": "Kimya",
+    "ad": "Kimyasal Tepkimelerde Denge",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 10363,
+    "calismaSureSaniye": 15545,
+    "frekans": 1.857
+  },
+  {
+    "id": "ayt-kim-kimya-ve-elektrik",
+    "oturum": "AYT",
+    "grup": "AYT Kimya",
+    "ders": "Kimya",
+    "ad": "Kimya ve Elektrik",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 27693,
+    "calismaSureSaniye": 41540,
+    "frekans": 2.572
+  },
+  {
+    "id": "ayt-kim-organik-kimyaya-giris-hidrokarbonlar",
+    "oturum": "AYT",
+    "grup": "AYT Kimya",
+    "ders": "Kimya",
+    "ad": "Organik Kimyaya Giriş ve Hidrokarbonlar",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 24678,
+    "calismaSureSaniye": 37017,
+    "frekans": 1.714
+  },
+  {
+    "id": "ayt-kim-organik-bilesikler-fonksiyonel-gruplar",
+    "oturum": "AYT",
+    "grup": "AYT Kimya",
+    "ders": "Kimya",
+    "ad": "Organik Bileşikler (Fonksiyonel Gruplar)",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 11164,
+    "calismaSureSaniye": 16746,
+    "frekans": 1.286
+  },
+  {
+    "id": "ayt-kim-enerji-kaynaklari",
+    "oturum": "AYT",
+    "grup": "AYT Kimya",
+    "ders": "Kimya",
+    "ad": "Enerji Kaynakları ve Bilimsel Gelişmeler",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.5
+  },
+  {
+    "id": "ayt-biy-sinir-sistemi",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Sinir Sistemi",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 8670,
+    "calismaSureSaniye": 13005,
+    "frekans": 0.476
+  },
+  {
+    "id": "ayt-biy-endokrin-sistem",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Endokrin Sistem",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 7699,
+    "calismaSureSaniye": 11549,
+    "frekans": 0.476
+  },
+  {
+    "id": "ayt-biy-duyu-organlari",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Duyu Organları",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 4120,
+    "calismaSureSaniye": 6180,
+    "frekans": 0.476
+  },
+  {
+    "id": "ayt-biy-destek-hareket",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Destek ve Hareket Sistemi",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 5992,
+    "calismaSureSaniye": 8988,
+    "frekans": 0.286
+  },
+  {
+    "id": "ayt-biy-sindirim-sistemi",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Sindirim Sistemi",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 7959,
+    "calismaSureSaniye": 11939,
+    "frekans": 0.714
+  },
+  {
+    "id": "ayt-biy-dolasim-bagisiklik",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Dolaşım ve Bağışıklık Sistemi",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 8070,
+    "calismaSureSaniye": 12105,
+    "frekans": 1
+  },
+  {
+    "id": "ayt-biy-solunum-sistemi",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Solunum Sistemi",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 3982,
+    "calismaSureSaniye": 5973,
+    "frekans": 0.857
+  },
+  {
+    "id": "ayt-biy-bosaltim-sistemi",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Boşaltım Sistemi",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 2392,
+    "calismaSureSaniye": 3588,
+    "frekans": 0.714
+  },
+  {
+    "id": "ayt-biy-ureme-gelisme",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Üreme Sistemi ve Embriyonik Gelişim",
+    "sinif": 11,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 6534,
+    "calismaSureSaniye": 9801,
+    "frekans": 0.286
+  },
+  {
+    "id": "ayt-biy-genden-proteine",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Genden Proteine (Nükleik Asitler ve Protein Sentezi)",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 4660,
+    "calismaSureSaniye": 6990,
+    "frekans": 2
+  },
+  {
+    "id": "ayt-biy-canlilarda-enerji-donusumleri",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Canlılarda Enerji Dönüşümleri (Fotosentez, Kemosentez, Hücresel Solunum)",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 11298,
+    "calismaSureSaniye": 16947,
+    "frekans": 2
+  },
+  {
+    "id": "ayt-biy-bitki-biyolojisi",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Bitki Biyolojisi",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 14631,
+    "calismaSureSaniye": 21947,
+    "frekans": 1.571
+  },
+  {
+    "id": "ayt-biy-komunite-populasyon-ekolojisi",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Komünite ve Popülasyon Ekolojisi",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 5020,
+    "calismaSureSaniye": 7530,
+    "frekans": 2.143
+  },
+  {
+    "id": "ayt-biy-kalitim-biyoteknoloji",
+    "oturum": "AYT",
+    "grup": "AYT Biyoloji",
+    "ders": "Biyoloji",
+    "ad": "Kalıtım ve Biyoteknoloji",
+    "sinif": 12,
+    "alanlar": [
+      "sayisal"
+    ],
+    "konuAnlatimSureSaniye": 1668,
+    "calismaSureSaniye": 2502,
+    "frekans": 0.143
+  },
+  {
+    "id": "ayt-tde-anlam-bilgisi",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Anlam Bilgisi (Sözcükte, Cümlede ve Paragrafta Anlam)",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 5.286
+  },
+  {
+    "id": "ayt-tde-metin-turleri",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Metin Türleri (Anlatım Biçimleri ve Düşünceyi Geliştirme Yolları)",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 7592,
+    "calismaSureSaniye": 11388,
+    "frekans": 0.143
+  },
+  {
+    "id": "ayt-tde-siir-bilgisi",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Şiir Bilgisi (Nazım Biçimi, Ölçü, Kafiye)",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 8140,
+    "calismaSureSaniye": 12210,
+    "frekans": 2.714
+  },
+  {
+    "id": "ayt-tde-edebi-sanatlar",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Edebî Sanatlar",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 4999,
+    "calismaSureSaniye": 7499,
+    "frekans": 1.571
+  },
+  {
+    "id": "ayt-tde-edebiyat-akimlari",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Edebiyat Akımları (Batı ve Türk Edebiyatında)",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 4688,
+    "calismaSureSaniye": 7032,
+    "frekans": 1
+  },
+  {
+    "id": "ayt-tde-islamiyet-oncesi-turk-edebiyati",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "İslamiyet Öncesi Türk Edebiyatı",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 6763,
+    "calismaSureSaniye": 10145,
+    "frekans": 0.5
+  },
+  {
+    "id": "ayt-tde-gecis-donemi",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Geçiş Dönemi Edebiyatı (İlk İslami Eserler)",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 3289,
+    "calismaSureSaniye": 4934,
+    "frekans": 0.5
+  },
+  {
+    "id": "ayt-tde-divan-edebiyati",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Divan Edebiyatı",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 18019,
+    "calismaSureSaniye": 27029,
+    "frekans": 4
+  },
+  {
+    "id": "ayt-tde-halk-edebiyati",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Halk Edebiyatı",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 17445,
+    "calismaSureSaniye": 26168,
+    "frekans": 2.286
+  },
+  {
+    "id": "ayt-tde-tanzimat-1-donemi",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Tanzimat Edebiyatı I. Dönem",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 8380,
+    "calismaSureSaniye": 12570,
+    "frekans": 0.643
+  },
+  {
+    "id": "ayt-tde-tanzimat-2-donemi",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Tanzimat Edebiyatı II. Dönem",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 3039,
+    "calismaSureSaniye": 4559,
+    "frekans": 0.643
+  },
+  {
+    "id": "ayt-tde-servetifunun-edebiyati",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Servet-i Fünun Edebiyatı",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 7798,
+    "calismaSureSaniye": 11697,
+    "frekans": 0.571
+  },
+  {
+    "id": "ayt-tde-fecriati-edebiyati",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Fecr-i Ati Edebiyatı",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 1512,
+    "calismaSureSaniye": 2268,
+    "frekans": 0.571
+  },
+  {
+    "id": "ayt-tde-milli-edebiyat",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Milli Edebiyat",
+    "sinif": 12,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 14327,
+    "calismaSureSaniye": 21491,
+    "frekans": 1
+  },
+  {
+    "id": "ayt-tde-cumhuriyet-donemi-siir",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Cumhuriyet Dönemi Türk Şiiri",
+    "sinif": 12,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 21163,
+    "calismaSureSaniye": 31745,
+    "frekans": 1
+  },
+  {
+    "id": "ayt-tde-cumhuriyet-donemi-roman-hikaye",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Cumhuriyet Dönemi Roman ve Hikâye",
+    "sinif": 12,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 13316,
+    "calismaSureSaniye": 19974,
+    "frekans": 1
+  },
+  {
+    "id": "ayt-tde-turk-tiyatrosu",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Türk Tiyatrosu",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 2782,
+    "calismaSureSaniye": 4173,
+    "frekans": 1
+  },
+  {
+    "id": "ayt-tde-dunya-edebiyati",
+    "oturum": "AYT",
+    "grup": "AYT Türk Dili ve Edebiyatı",
+    "ders": "Türk Dili ve Edebiyatı",
+    "ad": "Dünya Edebiyatından Örnekler",
+    "sinif": 12,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 1122,
+    "calismaSureSaniye": 1683,
+    "frekans": 0.071
+  },
+  {
+    "id": "ayt-tar1-tarih-bilimine-giris-ilkcag",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-1",
+    "ders": "Tarih-1",
+    "ad": "Tarih Bilimine Giriş ve İlk Çağ Medeniyetleri",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 17144,
+    "calismaSureSaniye": 25716,
+    "frekans": 1.938
+  },
+  {
+    "id": "ayt-tar1-islam-oncesi-turk-tarihi",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-1",
+    "ders": "Tarih-1",
+    "ad": "İslam Öncesi Türk Tarihi",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 20386,
+    "calismaSureSaniye": 30579,
+    "frekans": 1.777
+  },
+  {
+    "id": "ayt-tar1-islam-tarihi-medeniyeti",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-1",
+    "ders": "Tarih-1",
+    "ad": "İslam Tarihi ve Medeniyeti",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 15203,
+    "calismaSureSaniye": 22805,
+    "frekans": 1.131
+  },
+  {
+    "id": "ayt-tar1-ilk-turk-islam-devletleri",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-1",
+    "ders": "Tarih-1",
+    "ad": "İlk Türk İslam Devletleri",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 22797,
+    "calismaSureSaniye": 34196,
+    "frekans": 1.454
+  },
+  {
+    "id": "ayt-tar1-turkiye-tarihi-ortacag-avrupa",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-1",
+    "ders": "Tarih-1",
+    "ad": "Türkiye Tarihi (Selçuklu Dönemi) ve Orta Çağ'da Avrupa",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 16539,
+    "calismaSureSaniye": 24809,
+    "frekans": 0.485
+  },
+  {
+    "id": "ayt-tar1-beylikten-devlete-osmanli",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-1",
+    "ders": "Tarih-1",
+    "ad": "Beylikten Devlete Osmanlı",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 10009,
+    "calismaSureSaniye": 15014,
+    "frekans": 1.131
+  },
+  {
+    "id": "ayt-tar1-dunya-gucu-osmanli-arayis",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-1",
+    "ders": "Tarih-1",
+    "ad": "Dünya Gücü Osmanlı Devleti ve Arayış Yılları",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 23074,
+    "calismaSureSaniye": 34611,
+    "frekans": 0.646
+  },
+  {
+    "id": "ayt-tar1-yeni-yakincag-avrupa-diplomasi",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-1",
+    "ders": "Tarih-1",
+    "ad": "Yeni ve Yakın Çağ'da Avrupa, Yüzyıl Değişim ve Diplomasi",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 22362,
+    "calismaSureSaniye": 33543,
+    "frekans": 0.808
+  },
+  {
+    "id": "ayt-tar1-en-uzun-yuzyil",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-1",
+    "ders": "Tarih-1",
+    "ad": "En Uzun Yüzyıl",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 26339,
+    "calismaSureSaniye": 39509,
+    "frekans": 0.969
+  },
+  {
+    "id": "ayt-tar1-osmanli-kultur-medeniyeti",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-1",
+    "ders": "Tarih-1",
+    "ad": "Osmanlı Kültür ve Medeniyeti",
+    "sinif": 11,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 32076,
+    "calismaSureSaniye": 48114,
+    "frekans": 0.969
+  },
+  {
+    "id": "ayt-tar2-yuzyil-baslarinda-osmanli",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-2",
+    "ders": "Tarih-2",
+    "ad": "Yüzyıl Başlarında Osmanlı Devleti",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 8135,
+    "calismaSureSaniye": 12203,
+    "frekans": 2.1
+  },
+  {
+    "id": "ayt-tar2-birinci-dunya-savasi",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-2",
+    "ders": "Tarih-2",
+    "ad": "Birinci Dünya Savaşı",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 11709,
+    "calismaSureSaniye": 17564,
+    "frekans": 0.646
+  },
+  {
+    "id": "ayt-tar2-mondros-isgaller-cemiyetler",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-2",
+    "ders": "Tarih-2",
+    "ad": "Mondros Ateşkes Antlaşması, İşgaller ve Cemiyetler",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 10366,
+    "calismaSureSaniye": 15549,
+    "frekans": 1.05
+  },
+  {
+    "id": "ayt-tar2-kurtulus-savasina-hazirlik",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-2",
+    "ders": "Tarih-2",
+    "ad": "Kurtuluş Savaşı'na Hazırlık Dönemi (Kongreler, TBMM'nin Açılışı)",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 14291,
+    "calismaSureSaniye": 21437,
+    "frekans": 1.05
+  },
+  {
+    "id": "ayt-tar2-tbmm-donemi-ic-ayaklanmalar",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-2",
+    "ders": "Tarih-2",
+    "ad": "I. TBMM Dönemi ve İç Ayaklanmalar",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 9853,
+    "calismaSureSaniye": 14780,
+    "frekans": 1.05
+  },
+  {
+    "id": "ayt-tar2-kurtulus-savasi-cepheleri-antlasmalar",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-2",
+    "ders": "Tarih-2",
+    "ad": "Kurtuluş Savaşı Cepheleri ve Antlaşmalar",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 20109,
+    "calismaSureSaniye": 30164,
+    "frekans": 1.05
+  },
+  {
+    "id": "ayt-tar2-ataturk-ilkeleri-inkilaplari",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-2",
+    "ders": "Tarih-2",
+    "ad": "Atatürk İlkeleri ve İnkılapları",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 34497,
+    "calismaSureSaniye": 51746,
+    "frekans": 1.615
+  },
+  {
+    "id": "ayt-tar2-ataturk-donemi-dis-politika",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-2",
+    "ders": "Tarih-2",
+    "ad": "Atatürk Dönemi Türk Dış Politikası",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 9408,
+    "calismaSureSaniye": 14112,
+    "frekans": 0
+  },
+  {
+    "id": "ayt-tar2-yuzyil-baslarinda-dunya-2savas",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-2",
+    "ders": "Tarih-2",
+    "ad": "Yüzyıl Başlarında Dünya ve İkinci Dünya Savaşı",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 23972,
+    "calismaSureSaniye": 35958,
+    "frekans": 0.646
+  },
+  {
+    "id": "ayt-tar2-soguk-savas-donemi",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-2",
+    "ders": "Tarih-2",
+    "ad": "Soğuk Savaş Dönemi",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.485
+  },
+  {
+    "id": "ayt-tar2-yumusama-kuresellesen-dunya",
+    "oturum": "AYT",
+    "grup": "AYT Tarih-2",
+    "ders": "Tarih-2",
+    "ad": "Yumuşama Dönemi ve Küreselleşen Dünya",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0
+  },
+  {
+    "id": "ayt-cog1-ekosistem-biyomlar",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-1",
+    "ders": "Coğrafya-1",
+    "ad": "Ekosistem ve Biyomlar",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 5683,
+    "calismaSureSaniye": 8525,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog1-nufus-yerlesme-ozellikleri",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-1",
+    "ders": "Coğrafya-1",
+    "ad": "Nüfus ve Yerleşme Özellikleri",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 3074,
+    "calismaSureSaniye": 4611,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog1-sehirlesme",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-1",
+    "ders": "Coğrafya-1",
+    "ad": "Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı)",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 4792,
+    "calismaSureSaniye": 7188,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog1-ekonomik-faaliyetler",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-1",
+    "ders": "Coğrafya-1",
+    "ad": "Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret)",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 4662,
+    "calismaSureSaniye": 6993,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog1-dogal-sistemler-iklim-yer-sekilleri",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-1",
+    "ders": "Coğrafya-1",
+    "ad": "Doğal Sistemler (İklim Tipleri ve Yer Şekilleri)",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog1-turkiyenin-cografi-ozellikleri",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-1",
+    "ders": "Coğrafya-1",
+    "ad": "Türkiye'nin Coğrafi Özellikleri (Yer Şekilleri, İklim, Nüfus)",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog1-kultur-bolgeleri",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-1",
+    "ders": "Coğrafya-1",
+    "ad": "Kültür Bölgeleri",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 3692,
+    "calismaSureSaniye": 5538,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog1-ulasim",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-1",
+    "ders": "Coğrafya-1",
+    "ad": "Ulaşım",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 2065,
+    "calismaSureSaniye": 3098,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog1-dogal-afetler-cevre",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-1",
+    "ders": "Coğrafya-1",
+    "ad": "Doğal Afetler ve Çevre",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog1-bolgeler-kalkinma-projeleri",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-1",
+    "ders": "Coğrafya-1",
+    "ad": "Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 2028,
+    "calismaSureSaniye": 3042,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog1-kuresel-ortam-ulkeler-cografyasi",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-1",
+    "ders": "Coğrafya-1",
+    "ad": "Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası",
+    "sinif": null,
+    "alanlar": [
+      "ea",
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 3188,
+    "calismaSureSaniye": 4782,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-ekosistem-biyocesitlilik",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Ekosistem ve Biyoçeşitlilik",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 2166,
+    "calismaSureSaniye": 3249,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-nufus-politikalari",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Nüfus Politikaları",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 3494,
+    "calismaSureSaniye": 5241,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-goc-sehirlesme",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Göç ve Şehirleşme",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 2281,
+    "calismaSureSaniye": 3422,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-ekonomik-faaliyetlerin-siniflandirilmasi",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Ekonomik Faaliyetlerin Sınıflandırılması (Sektörler)",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 1685,
+    "calismaSureSaniye": 2528,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-tarim-hayvancilik",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Türkiye'de Tarım ve Hayvancılık",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 7429,
+    "calismaSureSaniye": 11144,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-madenler-enerji-sanayi",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Türkiye'de Madenler, Enerji Kaynakları ve Sanayi",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 7438,
+    "calismaSureSaniye": 11157,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-ulasim-ticaret-turizm",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Ulaşım, Ticaret ve Turizm",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 5922,
+    "calismaSureSaniye": 8883,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-bolgesel-kalkinma-projeleri",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Bölgesel Kalkınma Projeleri",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-dogal-kaynaklar-yonetimi",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Doğal Kaynaklar ve Sürdürülebilir Yönetim",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 2877,
+    "calismaSureSaniye": 4316,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-cevre-ve-insan",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Çevre ve İnsan",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 7797,
+    "calismaSureSaniye": 11696,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-dogal-afetler-iklim-degisikligi",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Doğal Afetler, Ekstrem Doğa Olayları ve Küresel İklim Değişikliği",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 5254,
+    "calismaSureSaniye": 7881,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-cevre-sorunlari-geri-donusum",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Çevre Sorunları ve Geri Dönüşüm",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 6455,
+    "calismaSureSaniye": 9683,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-jeopolitik-konum-kuresel-ticaret",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Türkiye'nin Jeopolitik Konumu ve Küresel Ticaretteki Yeri",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 6907,
+    "calismaSureSaniye": 10361,
+    "frekans": null
+  },
+  {
+    "id": "ayt-cog2-ulkeler-arasi-etkilesim",
+    "oturum": "AYT",
+    "grup": "AYT Coğrafya-2",
+    "ders": "Coğrafya-2",
+    "ad": "Ülkeler Arası Etkileşim (Ekonomik, Kültürel, Siyasi)",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 2456,
+    "calismaSureSaniye": 3684,
+    "frekans": null
+  },
+  {
+    "id": "ayt-fel-felsefenin-alani",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Felsefe: Felsefenin Alanı (Felsefe Nedir?)",
+    "sinif": 11,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.143
+  },
+  {
+    "id": "ayt-fel-bilgi-felsefesi",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Felsefe: Bilgi Felsefesi",
+    "sinif": 11,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 1
+  },
+  {
+    "id": "ayt-fel-varlik-felsefesi",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Felsefe: Varlık Felsefesi",
+    "sinif": 11,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.714
+  },
+  {
+    "id": "ayt-fel-ahlak-felsefesi",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Felsefe: Ahlak Felsefesi",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.429
+  },
+  {
+    "id": "ayt-fel-sanat-bilim-felsefesi",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Felsefe: Sanat ve Bilim Felsefesi",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.286
+  },
+  {
+    "id": "ayt-fel-din-siyaset-felsefesi",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Felsefe: Din ve Siyaset Felsefesi",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.286
+  },
+  {
+    "id": "ayt-fel-felsefe-tarihi",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Felsefe: Felsefe Tarihi (İlk Çağ'dan Günümüze Akımlar)",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.429
+  },
+  {
+    "id": "ayt-fel-mantiga-giris-klasik-mantik",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Mantık: Mantığa Giriş ve Klasik Mantık",
+    "sinif": 11,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 4731,
+    "calismaSureSaniye": 7097,
+    "frekans": 2.286
+  },
+  {
+    "id": "ayt-fel-sembolik-mantik",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Mantık: Sembolik Mantık",
+    "sinif": 11,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 4505,
+    "calismaSureSaniye": 6758,
+    "frekans": 0.571
+  },
+  {
+    "id": "ayt-fel-sosyoloji-birey-toplum",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Sosyoloji: Birey ve Toplum",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 4290,
+    "calismaSureSaniye": 6435,
+    "frekans": 0.857
+  },
+  {
+    "id": "ayt-fel-sosyoloji-toplumsal-yapi-kurumlar",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Sosyoloji: Toplumsal Yapı ve Kurumlar",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 6390,
+    "calismaSureSaniye": 9585,
+    "frekans": 0.714
+  },
+  {
+    "id": "ayt-fel-sosyoloji-degisme-tabakalasma",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Sosyoloji: Toplumsal Değişme, Gelişme ve Tabakalaşma",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 2217,
+    "calismaSureSaniye": 3326,
+    "frekans": 1.429
+  },
+  {
+    "id": "ayt-fel-psikoloji-temelleri",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Psikoloji: Psikolojinin Temelleri (Bilinç ve Davranış)",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 6401,
+    "calismaSureSaniye": 9602,
+    "frekans": 0.714
+  },
+  {
+    "id": "ayt-fel-psikoloji-duyum-algi-ogrenme",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Psikoloji: Duyum-Algı ve Öğrenme",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 3391,
+    "calismaSureSaniye": 5087,
+    "frekans": 0.857
+  },
+  {
+    "id": "ayt-fel-psikoloji-gudu-duygu-kisilik",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Psikoloji: Güdüler, Duygular ve Kişilik",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.857
+  },
+  {
+    "id": "ayt-fel-psikoloji-ruh-sagligi",
+    "oturum": "AYT",
+    "grup": "AYT Felsefe Grubu",
+    "ders": "Felsefe Grubu",
+    "ad": "Psikoloji: Ruh Sağlığının Temelleri",
+    "sinif": 12,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 2657,
+    "calismaSureSaniye": 3986,
+    "frekans": 0.571
+  },
+  {
+    "id": "ayt-din-dunya-ahiret",
+    "oturum": "AYT",
+    "grup": "AYT Din Kültürü",
+    "ders": "Din Kültürü",
+    "ad": "Dünya ve Ahiret",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.214
+  },
+  {
+    "id": "ayt-din-kuran-hz-muhammed-kavramlar",
+    "oturum": "AYT",
+    "grup": "AYT Din Kültürü",
+    "ders": "Din Kültürü",
+    "ad": "Kur'an'a Göre Hz. Muhammed, Kur'an'daki Kavramlar ve Mesajlar",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 7281,
+    "calismaSureSaniye": 10922,
+    "frekans": 1.857
+  },
+  {
+    "id": "ayt-din-inancla-ilgili-meseleler",
+    "oturum": "AYT",
+    "grup": "AYT Din Kültürü",
+    "ders": "Din Kültürü",
+    "ad": "İnançla İlgili Meseleler",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 5702,
+    "calismaSureSaniye": 8553,
+    "frekans": 0.857
+  },
+  {
+    "id": "ayt-din-islam-ve-bilim",
+    "oturum": "AYT",
+    "grup": "AYT Din Kültürü",
+    "ders": "Din Kültürü",
+    "ad": "İslam ve Bilim",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 1.429
+  },
+  {
+    "id": "ayt-din-anadoluda-islam",
+    "oturum": "AYT",
+    "grup": "AYT Din Kültürü",
+    "ders": "Din Kültürü",
+    "ad": "Anadolu'da İslam",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": 0.429
+  },
+  {
+    "id": "ayt-din-tasavvufi-yorumlar-mezhepler",
+    "oturum": "AYT",
+    "grup": "AYT Din Kültürü",
+    "ders": "Din Kültürü",
+    "ad": "İslam Düşüncesinde Tasavvufi Yorumlar ve Mezhepler",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 4338,
+    "calismaSureSaniye": 6507,
+    "frekans": 0.857
+  },
+  {
+    "id": "ayt-din-yasayan-dinler-guncel-meseleler",
+    "oturum": "AYT",
+    "grup": "AYT Din Kültürü",
+    "ders": "Din Kültürü",
+    "ad": "Yaşayan Dinler ve Güncel Dini Meseleler",
+    "sinif": null,
+    "alanlar": [
+      "sozel"
+    ],
+    "konuAnlatimSureSaniye": 4371,
+    "calismaSureSaniye": 6557,
+    "frekans": 0.572
+  },
+  {
+    "id": "ydt-kelime-bilgisi",
+    "oturum": "YDT",
+    "grup": "Yabancı Dil",
+    "ders": "Yabancı Dil",
+    "ad": "Kelime Bilgisi",
+    "sinif": null,
+    "alanlar": [
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": null
+  },
+  {
+    "id": "ydt-zamanlar",
+    "oturum": "YDT",
+    "grup": "Yabancı Dil",
+    "ders": "Yabancı Dil",
+    "ad": "Zamanlar (Tenses)",
+    "sinif": null,
+    "alanlar": [
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 13408,
+    "calismaSureSaniye": 20112,
+    "frekans": null
+  },
+  {
+    "id": "ydt-kaliplasmis-yapilar",
+    "oturum": "YDT",
+    "grup": "Yabancı Dil",
+    "ders": "Yabancı Dil",
+    "ad": "Kalıplaşmış Yapılar (Modal, Pasif, Şart Cümleleri, Bağlaçlar, Edatlar)",
+    "sinif": null,
+    "alanlar": [
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 51846,
+    "calismaSureSaniye": 77769,
+    "frekans": null
+  },
+  {
+    "id": "ydt-cumle-tamamlama",
+    "oturum": "YDT",
+    "grup": "Yabancı Dil",
+    "ders": "Yabancı Dil",
+    "ad": "Cümle Tamamlama",
+    "sinif": null,
+    "alanlar": [
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": null
+  },
+  {
+    "id": "ydt-cumlede-anlam-butunlugu",
+    "oturum": "YDT",
+    "grup": "Yabancı Dil",
+    "ders": "Yabancı Dil",
+    "ad": "Cümlede Anlam Bütünlüğü",
+    "sinif": null,
+    "alanlar": [
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": null
+  },
+  {
+    "id": "ydt-diyalog-tamamlama",
+    "oturum": "YDT",
+    "grup": "Yabancı Dil",
+    "ders": "Yabancı Dil",
+    "ad": "Diyalog Tamamlama",
+    "sinif": null,
+    "alanlar": [
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": null
+  },
+  {
+    "id": "ydt-paragraf-tamamlama",
+    "oturum": "YDT",
+    "grup": "Yabancı Dil",
+    "ders": "Yabancı Dil",
+    "ad": "Paragraf Tamamlama",
+    "sinif": null,
+    "alanlar": [
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": null
+  },
+  {
+    "id": "ydt-ceviri",
+    "oturum": "YDT",
+    "grup": "Yabancı Dil",
+    "ders": "Yabancı Dil",
+    "ad": "Çeviri (İngilizce-Türkçe)",
+    "sinif": null,
+    "alanlar": [
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": null,
+    "calismaSureSaniye": null,
+    "frekans": null
+  }
 ]

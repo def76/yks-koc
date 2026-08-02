@@ -1,107 +1,695 @@
 [
-  { "konuId": "tyt-mat-temel-kavramlar", "onkosullar": [] },
-  { "konuId": "tyt-mat-sayi-basamaklari", "onkosullar": ["tyt-mat-temel-kavramlar"] },
-  { "konuId": "tyt-mat-bolme-bolunebilme", "onkosullar": ["tyt-mat-sayi-basamaklari"] },
-  { "konuId": "tyt-mat-rasyonel-sayilar", "onkosullar": ["tyt-mat-bolme-bolunebilme"] },
-  { "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik", "onkosullar": ["tyt-mat-rasyonel-sayilar"] },
-  { "konuId": "tyt-mat-sayi-problemleri", "onkosullar": ["tyt-mat-birinci-derece-denklem-esitsizlik"] },
-  { "konuId": "tyt-mat-kesir-problemleri", "onkosullar": ["tyt-mat-sayi-problemleri"] },
-  { "konuId": "tyt-mat-yas-problemleri", "onkosullar": ["tyt-mat-kesir-problemleri"] },
-  { "konuId": "tyt-mat-isci-havuz-problemleri", "onkosullar": ["tyt-mat-yas-problemleri"] },
-  { "konuId": "tyt-mat-hareket-hiz-problemleri", "onkosullar": ["tyt-mat-isci-havuz-problemleri"] },
-  { "konuId": "tyt-mat-yuzde-kar-zarar-problemleri", "onkosullar": ["tyt-mat-hareket-hiz-problemleri"] },
-  { "konuId": "tyt-mat-karisim-problemleri", "onkosullar": ["tyt-mat-yuzde-kar-zarar-problemleri"] },
-  { "konuId": "tyt-mat-grafik-problemleri", "onkosullar": ["tyt-mat-karisim-problemleri"] },
-
-  { "konuId": "ayt-mat-temel-kavramlar-sayi-basamagi", "onkosullar": ["tyt-mat-temel-kavramlar", "tyt-mat-sayi-basamaklari", "tyt-mat-bolme-bolunebilme"] },
-  { "konuId": "ayt-mat-rasyonel-sayilar", "onkosullar": ["tyt-mat-rasyonel-sayilar"] },
-  { "konuId": "ayt-mat-uslu-koklu-sayilar", "onkosullar": ["tyt-mat-uslu-sayilar", "tyt-mat-koklu-sayilar"] },
-  { "konuId": "ayt-mat-mutlak-deger-esitsizlik", "onkosullar": ["tyt-mat-mutlak-deger", "tyt-mat-birinci-derece-denklem-esitsizlik"] },
-  { "konuId": "ayt-mat-carpanlara-ayirma", "onkosullar": ["tyt-mat-carpanlara-ayirma"] },
-  { "konuId": "ayt-mat-oran-oranti-denklem", "onkosullar": ["tyt-mat-oran-oranti", "tyt-mat-birinci-derece-denklem-esitsizlik"] },
-  { "konuId": "ayt-mat-kumeler-kartezyen-mantik", "onkosullar": ["tyt-mat-kumeler-mantik"] },
-  { "konuId": "ayt-mat-fonksiyonlar", "onkosullar": ["tyt-mat-fonksiyonlar", "tyt-mat-temel-kavramlar"] },
-  { "konuId": "ayt-mat-polinomlar", "onkosullar": ["tyt-mat-polinomlar", "tyt-mat-carpanlara-ayirma"] },
-  { "konuId": "ayt-mat-ikinci-derece-denklem-esitsizlik", "onkosullar": ["tyt-mat-birinci-derece-denklem-esitsizlik", "tyt-mat-carpanlara-ayirma"] },
-  { "konuId": "ayt-mat-parabol", "onkosullar": ["ayt-mat-ikinci-derece-denklem-esitsizlik"] },
-  { "konuId": "ayt-mat-permutasyon-binom-olasilik-istatistik", "onkosullar": ["tyt-mat-permutasyon-olasilik", "tyt-mat-istatistik"] },
-
-  { "konuId": "ayt-mat-trigonometrik-denklemler-formuller", "onkosullar": ["ayt-mat-trigonometri-temel-kavramlar"] },
-  { "konuId": "ayt-mat-turev-tanim-kurallar", "onkosullar": ["ayt-mat-fonksiyonlar", "ayt-mat-diziler-limit"] },
-  { "konuId": "ayt-mat-turev-uygulamalari", "onkosullar": ["ayt-mat-turev-tanim-kurallar"] },
-  { "konuId": "ayt-mat-integral-belirsiz", "onkosullar": ["ayt-mat-turev-tanim-kurallar"] },
-  { "konuId": "ayt-mat-integral-uygulamalari", "onkosullar": ["ayt-mat-integral-belirsiz"] },
-  { "konuId": "ayt-mat-logaritma", "onkosullar": [] },
-  { "konuId": "ayt-mat-diziler-limit", "onkosullar": [] },
-  { "konuId": "ayt-mat-karmasik-sayilar", "onkosullar": [] },
-  { "konuId": "ayt-mat-trigonometri-temel-kavramlar", "onkosullar": [] },
-
-  { "konuId": "tyt-geo-temel-kavramlar-dogruda-acilar", "onkosullar": [] },
-  { "konuId": "tyt-geo-ucgende-aci-kenar-bagintilari", "onkosullar": ["tyt-geo-temel-kavramlar-dogruda-acilar"] },
-  { "konuId": "tyt-geo-ozel-ucgenler", "onkosullar": ["tyt-geo-ucgende-aci-kenar-bagintilari"] },
-  { "konuId": "tyt-geo-ucgende-alan", "onkosullar": ["tyt-geo-ozel-ucgenler"] },
-  { "konuId": "tyt-geo-cokgenler", "onkosullar": ["tyt-geo-ucgende-alan"] },
-  { "konuId": "tyt-geo-dortgenler", "onkosullar": ["tyt-geo-cokgenler"] },
-  { "konuId": "tyt-geo-cember-daire", "onkosullar": ["tyt-geo-dortgenler"] },
-  { "konuId": "tyt-geo-kati-cisimler", "onkosullar": ["tyt-geo-cember-daire"] },
-  { "konuId": "tyt-geo-analitik-geometri", "onkosullar": ["tyt-geo-kati-cisimler"] },
-  { "konuId": "tyt-geo-donusum-geometrisi", "onkosullar": ["tyt-geo-analitik-geometri"] },
-
-  { "konuId": "ayt-geo-ucgende-aci-kenar", "onkosullar": ["tyt-geo-ucgende-aci-kenar-bagintilari"] },
-  { "konuId": "ayt-geo-ucgende-alan-benzerlik-trigonometri", "onkosullar": ["ayt-geo-ucgende-aci-kenar", "tyt-geo-ucgende-alan"] },
-  { "konuId": "ayt-geo-cokgenler", "onkosullar": ["ayt-geo-ucgende-alan-benzerlik-trigonometri", "tyt-geo-cokgenler"] },
-  { "konuId": "ayt-geo-dortgenler", "onkosullar": ["ayt-geo-cokgenler", "tyt-geo-dortgenler"] },
-  { "konuId": "ayt-geo-cember-daire", "onkosullar": ["ayt-geo-dortgenler", "tyt-geo-cember-daire"] },
-  { "konuId": "ayt-geo-analitik-geometri", "onkosullar": ["ayt-geo-cember-daire"] },
-  { "konuId": "ayt-geo-cemberin-analitigi", "onkosullar": ["ayt-geo-analitik-geometri"] },
-  { "konuId": "ayt-geo-donusum-geometrisi", "onkosullar": ["ayt-geo-cemberin-analitigi", "tyt-geo-donusum-geometrisi"] },
-  { "konuId": "ayt-geo-kati-cisimler", "onkosullar": ["ayt-geo-donusum-geometrisi", "tyt-geo-kati-cisimler"] },
-  { "konuId": "ayt-geo-vektorler", "onkosullar": ["ayt-geo-kati-cisimler"] },
-
-  { "konuId": "tyt-fiz-bilimine-giris", "onkosullar": [] },
-  { "konuId": "tyt-fiz-madde-ozellikleri", "onkosullar": ["tyt-fiz-bilimine-giris"] },
-  { "konuId": "tyt-fiz-basinc", "onkosullar": ["tyt-fiz-madde-ozellikleri"] },
-  { "konuId": "tyt-fiz-sivilarin-kaldirma-kuvveti", "onkosullar": ["tyt-fiz-basinc"] },
-  { "konuId": "tyt-fiz-isi-sicaklik-genlesme", "onkosullar": ["tyt-fiz-sivilarin-kaldirma-kuvveti"] },
-  { "konuId": "tyt-fiz-hareket-kuvvet", "onkosullar": ["tyt-fiz-isi-sicaklik-genlesme"] },
-  { "konuId": "tyt-fiz-is-guc-enerji", "onkosullar": ["tyt-fiz-hareket-kuvvet"] },
-  { "konuId": "tyt-fiz-elektrostatik", "onkosullar": ["tyt-fiz-is-guc-enerji"] },
-  { "konuId": "tyt-fiz-elektrik-akimi-devreler", "onkosullar": ["tyt-fiz-elektrostatik"] },
-  { "konuId": "tyt-fiz-miknatislik", "onkosullar": ["tyt-fiz-elektrik-akimi-devreler"] },
-  { "konuId": "tyt-fiz-dalgalar", "onkosullar": ["tyt-fiz-miknatislik"] },
-  { "konuId": "tyt-fiz-optik", "onkosullar": ["tyt-fiz-dalgalar"] },
-
-  { "konuId": "ayt-fiz-vektorler", "onkosullar": ["ayt-geo-vektorler"] },
-  { "konuId": "ayt-fiz-kuvvet-tork-denge", "onkosullar": ["ayt-fiz-vektorler", "ayt-geo-vektorler", "ayt-mat-trigonometrik-denklemler-formuller"] },
-  { "konuId": "ayt-fiz-hareket-itme-momentum", "onkosullar": ["ayt-fiz-kuvvet-tork-denge"] },
-  { "konuId": "ayt-fiz-basit-harmonik-hareket", "onkosullar": ["ayt-fiz-hareket-itme-momentum", "ayt-mat-trigonometrik-denklemler-formuller"] },
-  { "konuId": "ayt-fiz-cembersel-hareket-kepler", "onkosullar": ["ayt-fiz-basit-harmonik-hareket", "ayt-mat-trigonometrik-denklemler-formuller"] },
-  { "konuId": "ayt-fiz-elektrik-alan-potansiyel", "onkosullar": ["ayt-fiz-cembersel-hareket-kepler", "ayt-geo-vektorler"] },
-  { "konuId": "ayt-fiz-siga-kondansatorler", "onkosullar": ["ayt-fiz-elektrik-alan-potansiyel"] },
-  { "konuId": "ayt-fiz-manyetik-alan-kuvvet", "onkosullar": ["ayt-fiz-siga-kondansatorler", "ayt-geo-vektorler"] },
-  { "konuId": "ayt-fiz-elektromanyetik-induksiyon-alternatif-akim", "onkosullar": ["ayt-fiz-manyetik-alan-kuvvet", "ayt-mat-trigonometrik-denklemler-formuller"] },
-  { "konuId": "ayt-fiz-dalga-mekanigi", "onkosullar": ["ayt-fiz-elektromanyetik-induksiyon-alternatif-akim", "ayt-mat-trigonometrik-denklemler-formuller"] },
-  { "konuId": "ayt-fiz-modern-fizigin-dogusu", "onkosullar": ["ayt-fiz-dalga-mekanigi"] },
-  { "konuId": "ayt-fiz-atom-fizigi-radyoaktivite-teknoloji", "onkosullar": ["ayt-fiz-modern-fizigin-dogusu"] },
-
-  { "konuId": "tyt-kim-kimya-bilimi", "onkosullar": [] },
-  { "konuId": "tyt-kim-atomun-yapisi-periyodik", "onkosullar": ["tyt-kim-kimya-bilimi"] },
-  { "konuId": "tyt-kim-kimyasal-turler-etkilesim", "onkosullar": ["tyt-kim-atomun-yapisi-periyodik"] },
-  { "konuId": "tyt-kim-maddenin-halleri", "onkosullar": ["tyt-kim-kimyasal-turler-etkilesim"] },
-  { "konuId": "tyt-kim-doga-ve-kimya", "onkosullar": ["tyt-kim-maddenin-halleri"] },
-  { "konuId": "tyt-kim-mol-kavrami-kimyasal-hesaplamalar", "onkosullar": ["tyt-kim-doga-ve-kimya"] },
-  { "konuId": "tyt-kim-karisimlar", "onkosullar": ["tyt-kim-mol-kavrami-kimyasal-hesaplamalar"] },
-  { "konuId": "tyt-kim-asit-baz-tuzlar", "onkosullar": ["tyt-kim-karisimlar"] },
-  { "konuId": "tyt-kim-kimya-her-yerde", "onkosullar": ["tyt-kim-asit-baz-tuzlar"] },
-
-  { "konuId": "ayt-kim-modern-atom-teorisi", "onkosullar": [] },
-  { "konuId": "ayt-kim-gazlar", "onkosullar": ["ayt-kim-modern-atom-teorisi"] },
-  { "konuId": "ayt-kim-sivi-cozeltiler-cozunurluk", "onkosullar": ["ayt-kim-gazlar"] },
-  { "konuId": "ayt-kim-tepkimelerde-enerji", "onkosullar": ["ayt-kim-sivi-cozeltiler-cozunurluk"] },
-  { "konuId": "ayt-kim-tepkime-hizi", "onkosullar": ["ayt-kim-tepkimelerde-enerji"] },
-  { "konuId": "ayt-kim-tepkime-dengesi", "onkosullar": ["ayt-kim-tepkime-hizi", "ayt-mat-logaritma"] },
-  { "konuId": "ayt-kim-kimya-ve-elektrik", "onkosullar": ["ayt-kim-tepkime-dengesi"] },
-  { "konuId": "ayt-kim-organik-kimyaya-giris-hidrokarbonlar", "onkosullar": ["ayt-kim-kimya-ve-elektrik"] },
-  { "konuId": "ayt-kim-organik-bilesikler-fonksiyonel-gruplar", "onkosullar": ["ayt-kim-organik-kimyaya-giris-hidrokarbonlar"] },
-  { "konuId": "ayt-kim-enerji-kaynaklari", "onkosullar": ["ayt-kim-organik-bilesikler-fonksiyonel-gruplar"] }
+  {
+    "konuId": "tyt-mat-temel-kavramlar",
+    "onkosullar": []
+  },
+  {
+    "konuId": "tyt-mat-sayi-basamaklari",
+    "onkosullar": [
+      "tyt-mat-temel-kavramlar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-bolme-bolunebilme",
+    "onkosullar": [
+      "tyt-mat-temel-kavramlar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-rasyonel-sayilar",
+    "onkosullar": [
+      "tyt-mat-temel-kavramlar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-kesir-problemleri",
+    "onkosullar": [
+      "tyt-mat-sayi-problemleri"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-yas-problemleri",
+    "onkosullar": [
+      "tyt-mat-kesir-problemleri"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-isci-havuz-problemleri",
+    "onkosullar": [
+      "tyt-mat-yas-problemleri"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-hareket-hiz-problemleri",
+    "onkosullar": [
+      "tyt-mat-isci-havuz-problemleri"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-yuzde-kar-zarar-problemleri",
+    "onkosullar": [
+      "tyt-mat-hareket-hiz-problemleri"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-karisim-problemleri",
+    "onkosullar": [
+      "tyt-mat-yuzde-kar-zarar-problemleri"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-grafik-problemleri",
+    "onkosullar": [
+      "tyt-mat-karisim-problemleri"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-temel-kavramlar-sayi-basamagi",
+    "onkosullar": [
+      "tyt-mat-temel-kavramlar",
+      "tyt-mat-sayi-basamaklari",
+      "tyt-mat-bolme-bolunebilme"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-rasyonel-sayilar",
+    "onkosullar": [
+      "tyt-mat-rasyonel-sayilar"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-uslu-koklu-sayilar",
+    "onkosullar": [
+      "tyt-mat-uslu-sayilar",
+      "tyt-mat-koklu-sayilar"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-mutlak-deger-esitsizlik",
+    "onkosullar": [
+      "tyt-mat-mutlak-deger",
+      "tyt-mat-denklemler",
+      "tyt-mat-basit-esitsizlikler"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-carpanlara-ayirma",
+    "onkosullar": [
+      "tyt-mat-carpanlara-ayirma"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-oran-oranti-denklem",
+    "onkosullar": [
+      "tyt-mat-oran-oranti",
+      "tyt-mat-denklemler",
+      "tyt-mat-basit-esitsizlikler"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-kumeler-kartezyen-mantik",
+    "onkosullar": [
+      "tyt-mat-kumeler",
+      "tyt-mat-kartezyen-carpim",
+      "tyt-mat-mantik"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-fonksiyonlar",
+    "onkosullar": [
+      "tyt-mat-fonksiyonlar",
+      "tyt-mat-temel-kavramlar"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-polinomlar",
+    "onkosullar": [
+      "tyt-mat-polinomlar",
+      "tyt-mat-carpanlara-ayirma"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-ikinci-derece-denklem-esitsizlik",
+    "onkosullar": [
+      "tyt-mat-denklemler",
+      "tyt-mat-basit-esitsizlikler",
+      "tyt-mat-carpanlara-ayirma"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-parabol",
+    "onkosullar": [
+      "ayt-mat-ikinci-derece-denklem-esitsizlik"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-permutasyon-binom-olasilik-istatistik",
+    "onkosullar": [
+      "tyt-mat-permutasyon",
+      "tyt-mat-kombinasyon",
+      "tyt-mat-olasilik",
+      "tyt-mat-istatistik"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-trigonometrik-denklemler-formuller",
+    "onkosullar": [
+      "ayt-mat-trigonometri-temel-kavramlar"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-turev-tanim-kurallar",
+    "onkosullar": [
+      "ayt-mat-fonksiyonlar",
+      "ayt-mat-diziler-limit"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-turev-uygulamalari",
+    "onkosullar": [
+      "ayt-mat-turev-tanim-kurallar"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-integral-belirsiz",
+    "onkosullar": [
+      "ayt-mat-turev-tanim-kurallar"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-integral-uygulamalari",
+    "onkosullar": [
+      "ayt-mat-integral-belirsiz"
+    ]
+  },
+  {
+    "konuId": "ayt-mat-logaritma",
+    "onkosullar": []
+  },
+  {
+    "konuId": "ayt-mat-diziler-limit",
+    "onkosullar": []
+  },
+  {
+    "konuId": "ayt-mat-karmasik-sayilar",
+    "onkosullar": []
+  },
+  {
+    "konuId": "ayt-mat-trigonometri-temel-kavramlar",
+    "onkosullar": []
+  },
+  {
+    "konuId": "tyt-geo-temel-kavramlar-dogruda-acilar",
+    "onkosullar": []
+  },
+  {
+    "konuId": "tyt-geo-ucgende-aci-kenar-bagintilari",
+    "onkosullar": [
+      "tyt-geo-temel-kavramlar-dogruda-acilar"
+    ]
+  },
+  {
+    "konuId": "tyt-geo-ozel-ucgenler",
+    "onkosullar": [
+      "tyt-geo-ucgende-aci-kenar-bagintilari"
+    ]
+  },
+  {
+    "konuId": "tyt-geo-ucgende-alan",
+    "onkosullar": [
+      "tyt-geo-ozel-ucgenler"
+    ]
+  },
+  {
+    "konuId": "tyt-geo-cokgenler",
+    "onkosullar": [
+      "tyt-geo-ucgende-alan"
+    ]
+  },
+  {
+    "konuId": "tyt-geo-dortgenler",
+    "onkosullar": [
+      "tyt-geo-cokgenler"
+    ]
+  },
+  {
+    "konuId": "tyt-geo-cember-daire",
+    "onkosullar": [
+      "tyt-geo-dortgenler"
+    ]
+  },
+  {
+    "konuId": "tyt-geo-kati-cisimler",
+    "onkosullar": [
+      "tyt-geo-cember-daire"
+    ]
+  },
+  {
+    "konuId": "tyt-geo-analitik-geometri",
+    "onkosullar": [
+      "tyt-geo-kati-cisimler"
+    ]
+  },
+  {
+    "konuId": "tyt-geo-donusum-geometrisi",
+    "onkosullar": [
+      "tyt-geo-analitik-geometri"
+    ]
+  },
+  {
+    "konuId": "ayt-geo-ucgende-aci-kenar",
+    "onkosullar": [
+      "tyt-geo-ucgende-aci-kenar-bagintilari"
+    ]
+  },
+  {
+    "konuId": "ayt-geo-ucgende-alan-benzerlik-trigonometri",
+    "onkosullar": [
+      "ayt-geo-ucgende-aci-kenar",
+      "tyt-geo-ucgende-alan"
+    ]
+  },
+  {
+    "konuId": "ayt-geo-cokgenler",
+    "onkosullar": [
+      "ayt-geo-ucgende-alan-benzerlik-trigonometri",
+      "tyt-geo-cokgenler"
+    ]
+  },
+  {
+    "konuId": "ayt-geo-dortgenler",
+    "onkosullar": [
+      "ayt-geo-cokgenler",
+      "tyt-geo-dortgenler"
+    ]
+  },
+  {
+    "konuId": "ayt-geo-cember-daire",
+    "onkosullar": [
+      "ayt-geo-dortgenler",
+      "tyt-geo-cember-daire"
+    ]
+  },
+  {
+    "konuId": "ayt-geo-analitik-geometri",
+    "onkosullar": [
+      "ayt-geo-cember-daire"
+    ]
+  },
+  {
+    "konuId": "ayt-geo-cemberin-analitigi",
+    "onkosullar": [
+      "ayt-geo-analitik-geometri"
+    ]
+  },
+  {
+    "konuId": "ayt-geo-donusum-geometrisi",
+    "onkosullar": [
+      "ayt-geo-cemberin-analitigi",
+      "tyt-geo-donusum-geometrisi"
+    ]
+  },
+  {
+    "konuId": "ayt-geo-kati-cisimler",
+    "onkosullar": [
+      "ayt-geo-donusum-geometrisi",
+      "tyt-geo-kati-cisimler"
+    ]
+  },
+  {
+    "konuId": "ayt-geo-vektorler",
+    "onkosullar": [
+      "ayt-geo-kati-cisimler"
+    ]
+  },
+  {
+    "konuId": "tyt-fiz-bilimine-giris",
+    "onkosullar": []
+  },
+  {
+    "konuId": "tyt-fiz-madde-ozellikleri",
+    "onkosullar": [
+      "tyt-fiz-bilimine-giris"
+    ]
+  },
+  {
+    "konuId": "tyt-fiz-basinc",
+    "onkosullar": [
+      "tyt-fiz-madde-ozellikleri"
+    ]
+  },
+  {
+    "konuId": "tyt-fiz-sivilarin-kaldirma-kuvveti",
+    "onkosullar": [
+      "tyt-fiz-basinc"
+    ]
+  },
+  {
+    "konuId": "tyt-fiz-isi-sicaklik-genlesme",
+    "onkosullar": [
+      "tyt-fiz-sivilarin-kaldirma-kuvveti"
+    ]
+  },
+  {
+    "konuId": "tyt-fiz-hareket-kuvvet",
+    "onkosullar": [
+      "tyt-fiz-isi-sicaklik-genlesme"
+    ]
+  },
+  {
+    "konuId": "tyt-fiz-is-guc-enerji",
+    "onkosullar": [
+      "tyt-fiz-hareket-kuvvet"
+    ]
+  },
+  {
+    "konuId": "tyt-fiz-elektrostatik",
+    "onkosullar": [
+      "tyt-fiz-is-guc-enerji"
+    ]
+  },
+  {
+    "konuId": "tyt-fiz-elektrik-akimi-devreler",
+    "onkosullar": [
+      "tyt-fiz-elektrostatik"
+    ]
+  },
+  {
+    "konuId": "tyt-fiz-miknatislik",
+    "onkosullar": [
+      "tyt-fiz-elektrik-akimi-devreler"
+    ]
+  },
+  {
+    "konuId": "tyt-fiz-dalgalar",
+    "onkosullar": [
+      "tyt-fiz-miknatislik"
+    ]
+  },
+  {
+    "konuId": "tyt-fiz-optik",
+    "onkosullar": [
+      "tyt-fiz-dalgalar"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-vektorler",
+    "onkosullar": [
+      "ayt-geo-vektorler"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-kuvvet-tork-denge",
+    "onkosullar": [
+      "ayt-fiz-vektorler",
+      "ayt-geo-vektorler",
+      "ayt-mat-trigonometrik-denklemler-formuller"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-hareket-itme-momentum",
+    "onkosullar": [
+      "ayt-fiz-kuvvet-tork-denge"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-basit-harmonik-hareket",
+    "onkosullar": [
+      "ayt-fiz-hareket-itme-momentum",
+      "ayt-mat-trigonometrik-denklemler-formuller"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-cembersel-hareket-kepler",
+    "onkosullar": [
+      "ayt-fiz-basit-harmonik-hareket",
+      "ayt-mat-trigonometrik-denklemler-formuller"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-elektrik-alan-potansiyel",
+    "onkosullar": [
+      "ayt-fiz-cembersel-hareket-kepler",
+      "ayt-geo-vektorler"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-siga-kondansatorler",
+    "onkosullar": [
+      "ayt-fiz-elektrik-alan-potansiyel"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-manyetik-alan-kuvvet",
+    "onkosullar": [
+      "ayt-fiz-siga-kondansatorler",
+      "ayt-geo-vektorler"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-elektromanyetik-induksiyon-alternatif-akim",
+    "onkosullar": [
+      "ayt-fiz-manyetik-alan-kuvvet",
+      "ayt-mat-trigonometrik-denklemler-formuller"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-dalga-mekanigi",
+    "onkosullar": [
+      "ayt-fiz-elektromanyetik-induksiyon-alternatif-akim",
+      "ayt-mat-trigonometrik-denklemler-formuller"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-modern-fizigin-dogusu",
+    "onkosullar": [
+      "ayt-fiz-dalga-mekanigi"
+    ]
+  },
+  {
+    "konuId": "ayt-fiz-atom-fizigi-radyoaktivite-teknoloji",
+    "onkosullar": [
+      "ayt-fiz-modern-fizigin-dogusu"
+    ]
+  },
+  {
+    "konuId": "tyt-kim-kimya-bilimi",
+    "onkosullar": []
+  },
+  {
+    "konuId": "tyt-kim-atomun-yapisi-periyodik",
+    "onkosullar": [
+      "tyt-kim-kimya-bilimi"
+    ]
+  },
+  {
+    "konuId": "tyt-kim-kimyasal-turler-etkilesim",
+    "onkosullar": [
+      "tyt-kim-atomun-yapisi-periyodik"
+    ]
+  },
+  {
+    "konuId": "tyt-kim-maddenin-halleri",
+    "onkosullar": [
+      "tyt-kim-kimyasal-turler-etkilesim"
+    ]
+  },
+  {
+    "konuId": "tyt-kim-doga-ve-kimya",
+    "onkosullar": [
+      "tyt-kim-maddenin-halleri"
+    ]
+  },
+  {
+    "konuId": "tyt-kim-mol-kavrami-kimyasal-hesaplamalar",
+    "onkosullar": [
+      "tyt-kim-doga-ve-kimya"
+    ]
+  },
+  {
+    "konuId": "tyt-kim-karisimlar",
+    "onkosullar": [
+      "tyt-kim-mol-kavrami-kimyasal-hesaplamalar"
+    ]
+  },
+  {
+    "konuId": "tyt-kim-asit-baz-tuzlar",
+    "onkosullar": [
+      "tyt-kim-karisimlar"
+    ]
+  },
+  {
+    "konuId": "tyt-kim-kimya-her-yerde",
+    "onkosullar": [
+      "tyt-kim-asit-baz-tuzlar"
+    ]
+  },
+  {
+    "konuId": "ayt-kim-modern-atom-teorisi",
+    "onkosullar": []
+  },
+  {
+    "konuId": "ayt-kim-gazlar",
+    "onkosullar": [
+      "ayt-kim-modern-atom-teorisi"
+    ]
+  },
+  {
+    "konuId": "ayt-kim-sivi-cozeltiler-cozunurluk",
+    "onkosullar": [
+      "ayt-kim-gazlar"
+    ]
+  },
+  {
+    "konuId": "ayt-kim-tepkimelerde-enerji",
+    "onkosullar": [
+      "ayt-kim-sivi-cozeltiler-cozunurluk"
+    ]
+  },
+  {
+    "konuId": "ayt-kim-tepkime-hizi",
+    "onkosullar": [
+      "ayt-kim-tepkimelerde-enerji"
+    ]
+  },
+  {
+    "konuId": "ayt-kim-tepkime-dengesi",
+    "onkosullar": [
+      "ayt-kim-tepkime-hizi",
+      "ayt-mat-logaritma"
+    ]
+  },
+  {
+    "konuId": "ayt-kim-kimya-ve-elektrik",
+    "onkosullar": [
+      "ayt-kim-tepkime-dengesi"
+    ]
+  },
+  {
+    "konuId": "ayt-kim-organik-kimyaya-giris-hidrokarbonlar",
+    "onkosullar": [
+      "ayt-kim-kimya-ve-elektrik"
+    ]
+  },
+  {
+    "konuId": "ayt-kim-organik-bilesikler-fonksiyonel-gruplar",
+    "onkosullar": [
+      "ayt-kim-organik-kimyaya-giris-hidrokarbonlar"
+    ]
+  },
+  {
+    "konuId": "ayt-kim-enerji-kaynaklari",
+    "onkosullar": [
+      "ayt-kim-organik-bilesikler-fonksiyonel-gruplar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-ebob-ekok",
+    "onkosullar": [
+      "tyt-mat-bolme-bolunebilme"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-basit-esitsizlikler",
+    "onkosullar": [
+      "tyt-mat-rasyonel-sayilar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-mutlak-deger",
+    "onkosullar": [
+      "tyt-mat-rasyonel-sayilar",
+      "tyt-mat-basit-esitsizlikler"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-uslu-sayilar",
+    "onkosullar": [
+      "tyt-mat-temel-kavramlar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-koklu-sayilar",
+    "onkosullar": [
+      "tyt-mat-uslu-sayilar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-carpanlara-ayirma",
+    "onkosullar": [
+      "tyt-mat-temel-kavramlar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-oran-oranti",
+    "onkosullar": [
+      "tyt-mat-rasyonel-sayilar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-denklemler",
+    "onkosullar": [
+      "tyt-mat-temel-kavramlar",
+      "tyt-mat-rasyonel-sayilar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-kumeler",
+    "onkosullar": [
+      "tyt-mat-temel-kavramlar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-kartezyen-carpim",
+    "onkosullar": [
+      "tyt-mat-kumeler"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-mantik",
+    "onkosullar": []
+  },
+  {
+    "konuId": "tyt-mat-fonksiyonlar",
+    "onkosullar": [
+      "tyt-mat-kumeler",
+      "tyt-mat-kartezyen-carpim"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-polinomlar",
+    "onkosullar": [
+      "tyt-mat-carpanlara-ayirma"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-istatistik",
+    "onkosullar": [
+      "tyt-mat-temel-kavramlar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-permutasyon",
+    "onkosullar": [
+      "tyt-mat-temel-kavramlar"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-kombinasyon",
+    "onkosullar": [
+      "tyt-mat-permutasyon"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-olasilik",
+    "onkosullar": [
+      "tyt-mat-kombinasyon"
+    ]
+  },
+  {
+    "konuId": "tyt-mat-sayi-problemleri",
+    "onkosullar": [
+      "tyt-mat-temel-kavramlar"
+    ]
+  }
 ]

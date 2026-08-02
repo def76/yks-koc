@@ -12854,7 +12854,7 @@
     "sureSaniye": 3471,
     "sira": 14,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13063,7 +13063,7 @@
     "sureSaniye": 2900,
     "sira": 33,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik",
+    "konuId": "tyt-mat-denklemler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13074,7 +13074,7 @@
     "sureSaniye": 1944,
     "sira": 34,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik",
+    "konuId": "tyt-mat-denklemler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13096,7 +13096,7 @@
     "sureSaniye": 3125,
     "sira": 36,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik",
+    "konuId": "tyt-mat-basit-esitsizlikler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13107,7 +13107,7 @@
     "sureSaniye": 2328,
     "sira": 37,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik",
+    "konuId": "tyt-mat-basit-esitsizlikler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13118,7 +13118,7 @@
     "sureSaniye": 2284,
     "sira": 38,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik",
+    "konuId": "tyt-mat-basit-esitsizlikler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13558,7 +13558,7 @@
     "sureSaniye": 3480,
     "sira": 78,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-mantik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13569,7 +13569,7 @@
     "sureSaniye": 2724,
     "sira": 79,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-mantik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13580,7 +13580,7 @@
     "sureSaniye": 1963,
     "sira": 80,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-mantik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13602,7 +13602,7 @@
     "sureSaniye": 4067,
     "sira": 82,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kumeler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13613,7 +13613,7 @@
     "sureSaniye": 3015,
     "sira": 83,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kumeler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13624,7 +13624,7 @@
     "sureSaniye": 1864,
     "sira": 84,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kumeler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13635,7 +13635,7 @@
     "sureSaniye": 1869,
     "sira": 85,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kartezyen-carpim",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13844,7 +13844,7 @@
     "sureSaniye": 3375,
     "sira": 104,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13855,7 +13855,7 @@
     "sureSaniye": 2245,
     "sira": 105,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13866,7 +13866,7 @@
     "sureSaniye": 2215,
     "sira": 106,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13888,7 +13888,7 @@
     "sureSaniye": 1945,
     "sira": 108,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-kombinasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13899,7 +13899,7 @@
     "sureSaniye": 1215,
     "sira": 109,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-kombinasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13910,7 +13910,7 @@
     "sureSaniye": 2539,
     "sira": 110,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-kombinasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13954,7 +13954,7 @@
     "sureSaniye": 2001,
     "sira": 114,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-olasilik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13965,7 +13965,7 @@
     "sureSaniye": 992,
     "sira": 115,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-olasilik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13976,7 +13976,7 @@
     "sureSaniye": 2111,
     "sira": 116,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-olasilik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -13987,7 +13987,7 @@
     "sureSaniye": 989,
     "sira": 117,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-olasilik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -23513,7 +23513,7 @@
     "sureSaniye": 2347,
     "sira": 18,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -23942,7 +23942,7 @@
     "sureSaniye": 2311,
     "sira": 57,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik",
+    "konuId": "tyt-mat-denklemler",
     "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
@@ -23986,7 +23986,7 @@
     "sureSaniye": 1641,
     "sira": 61,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik",
+    "konuId": "tyt-mat-basit-esitsizlikler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -24008,7 +24008,7 @@
     "sureSaniye": 2000,
     "sira": 63,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik",
+    "konuId": "tyt-mat-basit-esitsizlikler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -24932,7 +24932,7 @@
     "sureSaniye": 1269,
     "sira": 147,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kumeler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -24943,7 +24943,7 @@
     "sureSaniye": 1796,
     "sira": 148,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kumeler",
     "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
@@ -24954,7 +24954,7 @@
     "sureSaniye": 780,
     "sira": 149,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kumeler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -24976,7 +24976,7 @@
     "sureSaniye": 1933,
     "sira": 151,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kumeler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25020,7 +25020,7 @@
     "sureSaniye": 2106,
     "sira": 155,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kartezyen-carpim",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25416,7 +25416,7 @@
     "sureSaniye": 1439,
     "sira": 191,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25427,7 +25427,7 @@
     "sureSaniye": 1449,
     "sira": 192,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25449,7 +25449,7 @@
     "sureSaniye": 755,
     "sira": 194,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25471,7 +25471,7 @@
     "sureSaniye": 1136,
     "sira": 196,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25537,7 +25537,7 @@
     "sureSaniye": 1556,
     "sira": 202,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-kombinasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25559,7 +25559,7 @@
     "sureSaniye": 996,
     "sira": 204,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-kombinasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25581,7 +25581,7 @@
     "sureSaniye": 2283,
     "sira": 206,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-kombinasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25702,7 +25702,7 @@
     "sureSaniye": 1279,
     "sira": 217,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-olasilik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25713,7 +25713,7 @@
     "sureSaniye": 850,
     "sira": 218,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-olasilik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25735,7 +25735,7 @@
     "sureSaniye": 703,
     "sira": 220,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-olasilik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25779,7 +25779,7 @@
     "sureSaniye": 1113,
     "sira": 224,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-mantik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25790,7 +25790,7 @@
     "sureSaniye": 834,
     "sira": 225,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-mantik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25801,7 +25801,7 @@
     "sureSaniye": 991,
     "sira": 226,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-mantik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -25812,7 +25812,7 @@
     "sureSaniye": 503,
     "sira": 227,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-mantik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36273,7 +36273,7 @@
     "sureSaniye": 5119,
     "sira": 10,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36394,7 +36394,7 @@
     "sureSaniye": 3848,
     "sira": 21,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik",
+    "konuId": "tyt-mat-denklemler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36405,7 +36405,7 @@
     "sureSaniye": 4015,
     "sira": 22,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik",
+    "konuId": "tyt-mat-basit-esitsizlikler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36416,7 +36416,7 @@
     "sureSaniye": 3267,
     "sira": 23,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-birinci-derece-denklem-esitsizlik",
+    "konuId": "tyt-mat-basit-esitsizlikler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36724,7 +36724,7 @@
     "sureSaniye": 3406,
     "sira": 51,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-mantik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36735,7 +36735,7 @@
     "sureSaniye": 2827,
     "sira": 52,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-mantik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36746,7 +36746,7 @@
     "sureSaniye": 3920,
     "sira": 53,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kumeler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36757,7 +36757,7 @@
     "sureSaniye": 2636,
     "sira": 54,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kumeler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36768,7 +36768,7 @@
     "sureSaniye": 4009,
     "sira": 55,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kumeler",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36779,7 +36779,7 @@
     "sureSaniye": 3253,
     "sira": 56,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-kumeler-mantik",
+    "konuId": "tyt-mat-kartezyen-carpim",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36944,7 +36944,7 @@
     "sureSaniye": 4320,
     "sira": 71,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36955,7 +36955,7 @@
     "sureSaniye": 4783,
     "sira": 72,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-permutasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36966,7 +36966,7 @@
     "sureSaniye": 2819,
     "sira": 73,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-kombinasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36977,7 +36977,7 @@
     "sureSaniye": 2320,
     "sira": 74,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-kombinasyon",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -36999,7 +36999,7 @@
     "sureSaniye": 3409,
     "sira": 76,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-olasilik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
@@ -37010,7 +37010,7 @@
     "sureSaniye": 2595,
     "sira": 77,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-permutasyon-olasilik",
+    "konuId": "tyt-mat-olasilik",
     "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
