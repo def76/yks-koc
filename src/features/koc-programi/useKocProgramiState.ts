@@ -7,7 +7,7 @@ import { netEntriesService, latestNetsBySubject } from "@/services/netEntriesSer
 import { TRACKS, TYT_SUBJECTS, AYT_ENTRY_SUBJECTS } from "@/constants/tracks";
 import { DEFAULT_EXAM_DATE } from "@/constants/examSessions";
 import { calculatePlacementScore, calculateRanking, calculateOBP, DAGILIM } from "@/services/puanHesaplama";
-import { combineTrackNetler, deriveLegacyAytNet, TRACK_TO_PUAN_TURU } from "@/utils/netCombine";
+import { combineTrackNetler, TRACK_TO_PUAN_TURU } from "@/utils/netCombine";
 import { computeOncelikSkoru } from "@/utils/oncelikSkoru";
 import { computeWeeklyDenemeSayisi } from "@/utils/denemeSayisi";
 import { computeDersKilitleri, toplamSiraliGun } from "@/utils/dersKilidi";
@@ -246,9 +246,6 @@ export function useKocProgramiState() {
     for (const [k, v] of Object.entries(aytTarget)) out[k] = v === "" || v == null ? 0 : Number(v);
     return out;
   }, [aytTarget]);
-  const combinedAytNet = useMemo(() => deriveLegacyAytNet(track, numericAyt), [track, numericAyt]);
-  const combinedAytTarget = useMemo(() => deriveLegacyAytNet(track, numericAytTarget), [track, numericAytTarget]);
-
   const planList = useMemo(() => {
     const t = TYT_SUBJECTS.map((s) => ({
       ...s,
@@ -256,14 +253,17 @@ export function useKocProgramiState() {
       net: tyt[s.key] === "" || tyt[s.key] == null ? null : Number(tyt[s.key]),
       target: tytTarget[s.key] === "" || tytTarget[s.key] == null ? null : Number(tytTarget[s.key]),
     }));
+    // planSubjects (TRACKS[track].subjects) artık net girişiyle (AYT_ENTRY_SUBJECTS)
+    // birebir aynı ham ders anahtarlarını kullanıyor — numericAyt/numericAytTarget
+    // doğrudan okunabilir, ayrı bir birleştirme adımına gerek yok.
     const a = planSubjects.map((s) => ({
       ...s,
       section: "AYT" as const,
-      net: combinedAytNet[s.key] ?? null,
-      target: combinedAytTarget[s.key] ?? null,
+      net: numericAyt[s.key] ?? null,
+      target: numericAytTarget[s.key] ?? null,
     }));
     return [...t, ...a];
-  }, [tyt, tytTarget, planSubjects, combinedAytNet, combinedAytTarget]);
+  }, [tyt, tytTarget, planSubjects, numericAyt, numericAytTarget]);
 
   let toplamKonu = 0;
   let tamamlananKonu = 0;

@@ -5,9 +5,8 @@ import type { PuanTuru } from "@/services/puanHesaplama/types";
  * Ders bazlı "net kazanmanın göreli zorluğu" sabiti — aynı 1 netlik artışın
  * her derste eşit emek gerektirmediğini yansıtır (ör. Sosyal Bilimler'de 1 net
  * almak Fizik'te 1 net almaktan çok daha ucuzdur). Kullanıcıyla birlikte
- * belirlendi; edebiyat_sosyal1/sosyal2/ydt (ea/sözel/dil'in birleşik ders
- * anahtarları) için kesin ölçüm yok, kalibre edilene kadar makul tahmini
- * değerler kullanılıyor.
+ * belirlendi; ea/sözel/dil'in ham dersleri (edebiyat, tarih1, cografya1, ...,
+ * ydt) için kesin ölçüm yok, kalibre edilene kadar VARSAYILAN_ZORLUK kullanılır.
  */
 export const DERS_ZORLUK: Record<string, number> = {
   turkce: 1.5,
@@ -18,18 +17,8 @@ export const DERS_ZORLUK: Record<string, number> = {
   fizik: 1.2,
   kimya: 0.9,
   biyoloji: 0.8,
-  // Aşağıdakiler için ayrı ölçüm yok — tahmini/kalibre edilebilir.
-  edebiyat_sosyal1: 1.0,
-  sosyal2: 0.7,
-  ydt: 1.3,
 };
 const VARSAYILAN_ZORLUK = 1.0;
-
-/** ea/sözel'in "birleşik" plan derslerini oluşturan ham ders anahtarları (bkz. utils/netCombine.ts). */
-const BIRLESIK_DERS_BILESENLERI: Record<string, string[]> = {
-  edebiyat_sosyal1: ["edebiyat", "tarih1", "cografya1"],
-  sosyal2: ["tarih2", "cografya2", "felsefe", "din"],
-};
 
 /** Bölüm ağırlığı: TYT netleri yerleştirme puanına AYT netlerinden daha az katkı yapar. */
 const BOLUM_AGIRLIGI: Record<"TYT" | "AYT", number> = { TYT: 0.4, AYT: 0.6 };
@@ -37,22 +26,15 @@ const BOLUM_AGIRLIGI: Record<"TYT" | "AYT", number> = { TYT: 0.4, AYT: 0.6 };
 /**
  * Bir dersin 1 netlik artışının puan formülündeki gerçek (uydurma olmayan)
  * duyarlılığı — TYT dersleri için TYT_NET_KATSAYI, AYT dersleri için ilgili
- * puan türünün aytKatsayilar'ı kullanılır. Birleşik derslerde (edebiyat_sosyal1,
- * sosyal2) bileşen derslerin katsayı ortalaması alınır (net hangi alt derse
- * gittiği belirsiz olduğu için).
+ * puan türünün aytKatsayilar'ı kullanılır. Her ham ders (Adım 3
+ * granülerleştirmesinden sonra edebiyat/tarih1/cografya1/tarih2/cografya2/
+ * felsefe/din dahil) artık kendi gerçek katsayısıyla doğrudan hesaplanıyor —
+ * eskiden birleşik kartlar (edebiyat_sosyal1, sosyal2) için bileşenlerin
+ * katsayı ortalaması alınıyordu, o yaklaşıklık artık gerekmiyor.
  */
 function gercekKatsayi(section: "TYT" | "AYT", key: string, puanTuru: PuanTuru): number {
   if (section === "TYT") return TYT_NET_KATSAYI[key] ?? 1;
-
-  const katsayilar = PUAN_TURU_FORMUL[puanTuru].aytKatsayilar;
-  if (key in katsayilar) return katsayilar[key];
-
-  const bilesenler = BIRLESIK_DERS_BILESENLERI[key];
-  if (bilesenler) {
-    const degerler = bilesenler.map((k) => katsayilar[k]).filter((v): v is number => v != null);
-    if (degerler.length > 0) return degerler.reduce((a, b) => a + b, 0) / degerler.length;
-  }
-  return 1;
+  return PUAN_TURU_FORMUL[puanTuru].aytKatsayilar[key] ?? 1;
 }
 
 /** puanAgirligi = bölüm ağırlığı × dersin gerçek puan katsayısı. */

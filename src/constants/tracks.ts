@@ -30,21 +30,14 @@ const AYT_MAT_TOPICS = mergeTopTopics(
   [AYT_TOPIC_DAGILIMI.matematik.konular, "matematik"],
   [AYT_TOPIC_DAGILIMI.geometri.konular, "geometri"]
 );
-const AYT_EDEBIYAT_SOSYAL1_TOPICS = mergeTopTopics(
-  "AYT",
-  10,
-  [AYT_TOPIC_DAGILIMI.edebiyat.konular, "edebiyat"],
-  [AYT_TOPIC_DAGILIMI.tarih.konular, "tarih"],
-  [AYT_TOPIC_DAGILIMI.cografya.konular, "cografya"]
-);
-const AYT_SOSYAL2_TOPICS = mergeTopTopics(
-  "AYT",
-  10,
-  [AYT_TOPIC_DAGILIMI.tarih.konular, "tarih"],
-  [AYT_TOPIC_DAGILIMI.cografya.konular, "cografya"],
-  [AYT_TOPIC_DAGILIMI.felsefe.konular, "felsefe"],
-  [AYT_TOPIC_DAGILIMI.din.konular, "din"]
-);
+// EA/Sözel'in "Edebiyat-Sosyal 1"/"Sosyal Bilimler 2" birleşik kartları kaldırıldı —
+// her ham ders (Edebiyat, Tarih, Coğrafya, Felsefe, Din) artık kendi granüler kartı
+// ve konu listesiyle ayrı ayrı planlanıyor (bkz. TRACKS.ea/sozel.subjects altında).
+const AYT_EDEBIYAT_TOPICS = topTopics(AYT_TOPIC_DAGILIMI.edebiyat.konular, "edebiyat", "AYT");
+const AYT_TARIH_TOPICS = topTopics(AYT_TOPIC_DAGILIMI.tarih.konular, "tarih", "AYT");
+const AYT_COGRAFYA_TOPICS = topTopics(AYT_TOPIC_DAGILIMI.cografya.konular, "cografya", "AYT");
+const AYT_FELSEFE_TOPICS = topTopics(AYT_TOPIC_DAGILIMI.felsefe.konular, "felsefe", "AYT");
+const AYT_DIN_TOPICS = topTopics(AYT_TOPIC_DAGILIMI.din.konular, "din", "AYT");
 
 export const TRACKS: Record<TrackKey, TrackDef> = {
   sayisal: {
@@ -62,15 +55,22 @@ export const TRACKS: Record<TrackKey, TrackDef> = {
     pool: 850000,
     subjects: [
       { key: "mat_ayt", label: "AYT Matematik", total: 40, topics: AYT_MAT_TOPICS },
-      { key: "edebiyat_sosyal1", label: "Edebiyat - Sosyal 1", total: 40, topics: AYT_EDEBIYAT_SOSYAL1_TOPICS },
+      { key: "edebiyat", label: "Edebiyat (AYT)", total: 24, topics: AYT_EDEBIYAT_TOPICS },
+      { key: "tarih1", label: "Tarih-1 (AYT)", total: 10, topics: AYT_TARIH_TOPICS },
+      { key: "cografya1", label: "Coğrafya-1 (AYT)", total: 6, topics: AYT_COGRAFYA_TOPICS },
     ],
   },
   sozel: {
     label: "Sözel (TS)",
     pool: 550000,
     subjects: [
-      { key: "edebiyat_sosyal1", label: "Edebiyat - Sosyal 1", total: 40, topics: AYT_EDEBIYAT_SOSYAL1_TOPICS },
-      { key: "sosyal2", label: "Sosyal Bilimler 2", total: 40, topics: AYT_SOSYAL2_TOPICS },
+      { key: "edebiyat", label: "Edebiyat (AYT)", total: 24, topics: AYT_EDEBIYAT_TOPICS },
+      { key: "tarih1", label: "Tarih-1 (AYT)", total: 10, topics: AYT_TARIH_TOPICS },
+      { key: "cografya1", label: "Coğrafya-1 (AYT)", total: 6, topics: AYT_COGRAFYA_TOPICS },
+      { key: "tarih2", label: "Tarih-2 (AYT)", total: 11, topics: AYT_TARIH_TOPICS },
+      { key: "cografya2", label: "Coğrafya-2 (AYT)", total: 11, topics: AYT_COGRAFYA_TOPICS },
+      { key: "felsefe", label: "Felsefe (AYT)", total: 12, topics: AYT_FELSEFE_TOPICS },
+      { key: "din", label: "Din Kültürü (AYT)", total: 6, topics: AYT_DIN_TOPICS },
     ],
   },
   dil: {
