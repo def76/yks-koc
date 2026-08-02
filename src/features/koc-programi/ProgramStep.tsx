@@ -31,7 +31,6 @@ interface ProgramStepProps {
   dailyHours: number;
   setDailyHours: (v: number) => void;
   examDateStr: string;
-  setExamDate: (v: string) => void;
   examDateGecmiste: boolean;
   programGenerated: boolean;
   setProgramGenerated: (v: boolean) => void;
@@ -70,7 +69,6 @@ export function ProgramStep({
   dailyHours,
   setDailyHours,
   examDateStr,
-  setExamDate,
   examDateGecmiste,
   programGenerated,
   setProgramGenerated,
@@ -131,15 +129,12 @@ export function ProgramStep({
         />
 
         <label className="mt-3.5 block text-[13px] font-medium text-textSecondary">Sınava ne kadar kaldı?</label>
-        <input
-          type="date"
-          value={examDateStr}
-          onChange={(e) => e.target.value && setExamDate(e.target.value)}
-          className="mt-1.5 block w-full rounded-input border-[1.5px] border-borderStrong bg-cardRaised px-2.5 py-2.5 text-sm text-textPrimary"
-        />
+        <div className="mt-1.5 block w-full rounded-input border-[1.5px] border-borderStrong bg-cardRaised px-2.5 py-2.5 text-sm text-textPrimary">
+          {new Date(`${examDateStr}T00:00:00`).toLocaleDateString("tr-TR")}
+        </div>
         {examDateGecmiste ? (
           <div className="mt-1.5 text-[11px] leading-relaxed text-negative">
-            Seçtiğin tarih geçmişte kalıyor — lütfen ileri bir tarih seç, yoksa program 1 günlük süreye göre hesaplanır.
+            Bu tarih geçmişte kalmış — program 1 günlük süreye göre hesaplanıyor.
           </div>
         ) : (
           <div className="mt-1.5 text-[11px] leading-relaxed text-textMuted">
