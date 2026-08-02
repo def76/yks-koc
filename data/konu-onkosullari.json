@@ -336,54 +336,57 @@
   {
     "konuId": "ayt-geo-dortgenler",
     "zorunlu": [
-      "ayt-geo-cokgenler",
       "tyt-geo-dortgenler",
       "tyt-geo-ozel-dortgenler"
     ],
-    "onerilen": []
+    "onerilen": [
+      "ayt-geo-cokgenler"
+    ]
   },
   {
     "konuId": "ayt-geo-cember-daire",
     "zorunlu": [
-      "ayt-geo-dortgenler",
       "tyt-geo-cember-daire"
     ],
-    "onerilen": []
+    "onerilen": [
+      "ayt-geo-dortgenler"
+    ]
   },
   {
     "konuId": "ayt-geo-analitik-geometri",
     "zorunlu": [
-      "ayt-geo-cember-daire"
+      "tyt-geo-analitik-geometri"
     ],
     "onerilen": []
   },
   {
     "konuId": "ayt-geo-cemberin-analitigi",
     "zorunlu": [
-      "ayt-geo-analitik-geometri"
+      "ayt-geo-analitik-geometri",
+      "ayt-geo-cember-daire"
     ],
     "onerilen": []
   },
   {
     "konuId": "ayt-geo-donusum-geometrisi",
     "zorunlu": [
-      "ayt-geo-cemberin-analitigi",
-      "tyt-geo-donusum-geometrisi"
+      "tyt-geo-donusum-geometrisi",
+      "ayt-geo-analitik-geometri"
     ],
     "onerilen": []
   },
   {
     "konuId": "ayt-geo-kati-cisimler",
     "zorunlu": [
-      "ayt-geo-donusum-geometrisi",
-      "tyt-geo-kati-cisimler"
+      "tyt-geo-kati-cisimler",
+      "ayt-geo-cokgenler"
     ],
     "onerilen": []
   },
   {
     "konuId": "ayt-geo-vektorler",
     "zorunlu": [
-      "ayt-geo-kati-cisimler"
+      "tyt-geo-temel-kavramlar-dogruda-acilar"
     ],
     "onerilen": []
   },
@@ -416,14 +419,14 @@
   {
     "konuId": "tyt-fiz-isi-sicaklik-genlesme",
     "zorunlu": [
-      "tyt-fiz-sivilarin-kaldirma-kuvveti"
+      "tyt-fiz-madde-ozellikleri"
     ],
     "onerilen": []
   },
   {
     "konuId": "tyt-fiz-hareket-kuvvet",
     "zorunlu": [
-      "tyt-fiz-isi-sicaklik-genlesme"
+      "tyt-fiz-bilimine-giris"
     ],
     "onerilen": []
   },
@@ -437,7 +440,7 @@
   {
     "konuId": "tyt-fiz-elektrostatik",
     "zorunlu": [
-      "tyt-fiz-is-guc-enerji"
+      "tyt-fiz-bilimine-giris"
     ],
     "onerilen": []
   },
@@ -458,7 +461,7 @@
   {
     "konuId": "tyt-fiz-dalgalar",
     "zorunlu": [
-      "tyt-fiz-miknatislik"
+      "tyt-fiz-bilimine-giris"
     ],
     "onerilen": []
   },
@@ -503,7 +506,7 @@
   {
     "konuId": "ayt-fiz-cembersel-hareket-kepler",
     "zorunlu": [
-      "ayt-fiz-basit-harmonik-hareket",
+      "ayt-fiz-kuvvet-tork-denge",
       "ayt-mat-trigonometrik-denklemler-formuller"
     ],
     "onerilen": []
@@ -511,7 +514,7 @@
   {
     "konuId": "ayt-fiz-elektrik-alan-potansiyel",
     "zorunlu": [
-      "ayt-fiz-cembersel-hareket-kepler",
+      "ayt-fiz-vektorler",
       "ayt-geo-vektorler"
     ],
     "onerilen": []
@@ -526,8 +529,8 @@
   {
     "konuId": "ayt-fiz-manyetik-alan-kuvvet",
     "zorunlu": [
-      "ayt-fiz-siga-kondansatorler",
-      "ayt-geo-vektorler"
+      "ayt-geo-vektorler",
+      "tyt-fiz-elektrik-akimi-devreler"
     ],
     "onerilen": []
   },
@@ -542,10 +545,11 @@
   {
     "konuId": "ayt-fiz-dalga-mekanigi",
     "zorunlu": [
-      "ayt-fiz-elektromanyetik-induksiyon-alternatif-akim",
       "ayt-mat-trigonometrik-denklemler-formuller"
     ],
-    "onerilen": []
+    "onerilen": [
+      "ayt-fiz-elektromanyetik-induksiyon-alternatif-akim"
+    ]
   },
   {
     "konuId": "ayt-fiz-modern-fizigin-dogusu",
@@ -590,14 +594,14 @@
   {
     "konuId": "tyt-kim-doga-ve-kimya",
     "zorunlu": [
-      "tyt-kim-maddenin-halleri"
+      "tyt-kim-kimya-bilimi"
     ],
     "onerilen": []
   },
   {
     "konuId": "tyt-kim-mol-kavrami-kimyasal-hesaplamalar",
     "zorunlu": [
-      "tyt-kim-doga-ve-kimya"
+      "tyt-kim-atomun-yapisi-periyodik"
     ],
     "onerilen": []
   },
@@ -618,9 +622,11 @@
   {
     "konuId": "tyt-kim-kimya-her-yerde",
     "zorunlu": [
-      "tyt-kim-asit-baz-tuzlar"
+      "tyt-kim-kimya-bilimi"
     ],
-    "onerilen": []
+    "onerilen": [
+      "tyt-kim-asit-baz-tuzlar"
+    ]
   },
   {
     "konuId": "ayt-kim-modern-atom-teorisi",
@@ -637,14 +643,14 @@
   {
     "konuId": "ayt-kim-sivi-cozeltiler-cozunurluk",
     "zorunlu": [
-      "ayt-kim-gazlar"
+      "ayt-kim-modern-atom-teorisi"
     ],
     "onerilen": []
   },
   {
     "konuId": "ayt-kim-tepkimelerde-enerji",
     "zorunlu": [
-      "ayt-kim-sivi-cozeltiler-cozunurluk"
+      "ayt-kim-modern-atom-teorisi"
     ],
     "onerilen": []
   },
@@ -673,9 +679,12 @@
   {
     "konuId": "ayt-kim-organik-kimyaya-giris-hidrokarbonlar",
     "zorunlu": [
-      "ayt-kim-kimya-ve-elektrik"
+      "ayt-kim-modern-atom-teorisi",
+      "tyt-kim-kimyasal-turler-etkilesim"
     ],
-    "onerilen": []
+    "onerilen": [
+      "ayt-kim-kimya-ve-elektrik"
+    ]
   },
   {
     "konuId": "ayt-kim-organik-bilesikler-fonksiyonel-gruplar",
@@ -687,9 +696,11 @@
   {
     "konuId": "ayt-kim-enerji-kaynaklari",
     "zorunlu": [
-      "ayt-kim-organik-bilesikler-fonksiyonel-gruplar"
+      "ayt-kim-modern-atom-teorisi"
     ],
-    "onerilen": []
+    "onerilen": [
+      "ayt-kim-organik-bilesikler-fonksiyonel-gruplar"
+    ]
   },
   {
     "konuId": "tyt-mat-ebob-ekok",

@@ -14,7 +14,10 @@
     ],
     "konuAnlatimSureSaniye": 4499,
     "calismaSureSaniye": 6749,
-    "frekans": 3.375
+    "frekans": 3.375,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-tur-cumlede-anlam",
@@ -31,7 +34,10 @@
     ],
     "konuAnlatimSureSaniye": 3872,
     "calismaSureSaniye": 5808,
-    "frekans": 4
+    "frekans": 4,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-tur-paragrafta-anlam-butunlugu",
@@ -48,7 +54,10 @@
     ],
     "konuAnlatimSureSaniye": 3188,
     "calismaSureSaniye": 4782,
-    "frekans": 8.706
+    "frekans": 8.706,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-tur-paragrafta-yapi",
@@ -65,7 +74,10 @@
     ],
     "konuAnlatimSureSaniye": 3049,
     "calismaSureSaniye": 4574,
-    "frekans": 6.219
+    "frekans": 6.219,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-tur-paragrafta-ana-dusunce",
@@ -82,7 +94,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 9.95
+    "frekans": 9.95,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-tur-ses-bilgisi",
@@ -99,7 +114,10 @@
     ],
     "konuAnlatimSureSaniye": 9234,
     "calismaSureSaniye": 13851,
-    "frekans": 0.75
+    "frekans": 0.75,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "tyt-tur-yazim-kurallari",
@@ -116,7 +134,10 @@
     ],
     "konuAnlatimSureSaniye": 9130,
     "calismaSureSaniye": 13695,
-    "frekans": 2
+    "frekans": 2,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "tyt-tur-noktalama",
@@ -133,7 +154,10 @@
     ],
     "konuAnlatimSureSaniye": 4601,
     "calismaSureSaniye": 6902,
-    "frekans": 1.75
+    "frekans": 1.75,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-tur-sozcukte-yapi",
@@ -150,7 +174,10 @@
     ],
     "konuAnlatimSureSaniye": 11897,
     "calismaSureSaniye": 17846,
-    "frekans": 0.284
+    "frekans": 0.284,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 300
   },
   {
     "id": "tyt-tur-isim",
@@ -167,7 +194,10 @@
     ],
     "konuAnlatimSureSaniye": 2905,
     "calismaSureSaniye": 4358,
-    "frekans": 0.284
+    "frekans": 0.284,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-tur-sifat",
@@ -184,7 +214,10 @@
     ],
     "konuAnlatimSureSaniye": 2562,
     "calismaSureSaniye": 3843,
-    "frekans": 0.284
+    "frekans": 0.284,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-tur-zamir",
@@ -201,7 +234,10 @@
     ],
     "konuAnlatimSureSaniye": 2979,
     "calismaSureSaniye": 4469,
-    "frekans": 0.284
+    "frekans": 0.284,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-tur-zarf",
@@ -218,7 +254,10 @@
     ],
     "konuAnlatimSureSaniye": 2647,
     "calismaSureSaniye": 3971,
-    "frekans": 0.284
+    "frekans": 0.284,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-tur-edat-baglac-unlem",
@@ -235,7 +274,10 @@
     ],
     "konuAnlatimSureSaniye": 1452,
     "calismaSureSaniye": 2178,
-    "frekans": 0.284
+    "frekans": 0.284,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 30
   },
   {
     "id": "tyt-tur-fiil-kip-kisi-ekleri",
@@ -252,7 +294,10 @@
     ],
     "konuAnlatimSureSaniye": 3422,
     "calismaSureSaniye": 5133,
-    "frekans": 0.284
+    "frekans": 0.284,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-tur-fiilimsi",
@@ -269,7 +314,10 @@
     ],
     "konuAnlatimSureSaniye": 2426,
     "calismaSureSaniye": 3639,
-    "frekans": 0.284
+    "frekans": 0.284,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-tur-cumlenin-ogeleri",
@@ -286,7 +334,10 @@
     ],
     "konuAnlatimSureSaniye": 3919,
     "calismaSureSaniye": 5879,
-    "frekans": 0.284
+    "frekans": 0.284,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-tur-cumle-turleri",
@@ -303,7 +354,10 @@
     ],
     "konuAnlatimSureSaniye": 1513,
     "calismaSureSaniye": 2270,
-    "frekans": 0.284
+    "frekans": 0.284,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 30
   },
   {
     "id": "tyt-tur-fiilde-cati",
@@ -320,7 +374,10 @@
     ],
     "konuAnlatimSureSaniye": 3082,
     "calismaSureSaniye": 4623,
-    "frekans": 0.284
+    "frekans": 0.284,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-tur-anlatim-bozuklugu",
@@ -337,7 +394,10 @@
     ],
     "konuAnlatimSureSaniye": 1880,
     "calismaSureSaniye": 2820,
-    "frekans": 0.125
+    "frekans": 0.125,
+    "difficulty": 4,
+    "importance": 1,
+    "estimatedStudyMinutes": 75
   },
   {
     "id": "tyt-tur-sozel-mantik",
@@ -354,7 +414,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0
+    "frekans": 0,
+    "difficulty": 5,
+    "importance": 1,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "tyt-mat-sayi-problemleri",
@@ -371,7 +434,10 @@
     ],
     "konuAnlatimSureSaniye": 4874,
     "calismaSureSaniye": 7311,
-    "frekans": 1.484
+    "frekans": 1.484,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-mat-kesir-problemleri",
@@ -388,7 +454,10 @@
     ],
     "konuAnlatimSureSaniye": 2403,
     "calismaSureSaniye": 3605,
-    "frekans": 1.484
+    "frekans": 1.484,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-mat-yas-problemleri",
@@ -405,7 +474,10 @@
     ],
     "konuAnlatimSureSaniye": 2504,
     "calismaSureSaniye": 3756,
-    "frekans": 1.484
+    "frekans": 1.484,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-mat-isci-havuz-problemleri",
@@ -422,7 +494,10 @@
     ],
     "konuAnlatimSureSaniye": 2739,
     "calismaSureSaniye": 4109,
-    "frekans": 1.484
+    "frekans": 1.484,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 75
   },
   {
     "id": "tyt-mat-hareket-hiz-problemleri",
@@ -439,7 +514,10 @@
     ],
     "konuAnlatimSureSaniye": 5612,
     "calismaSureSaniye": 8418,
-    "frekans": 1.484
+    "frekans": 1.484,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "tyt-mat-yuzde-kar-zarar-problemleri",
@@ -456,7 +534,10 @@
     ],
     "konuAnlatimSureSaniye": 6139,
     "calismaSureSaniye": 9209,
-    "frekans": 1.484
+    "frekans": 1.484,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "tyt-mat-karisim-problemleri",
@@ -473,7 +554,10 @@
     ],
     "konuAnlatimSureSaniye": 2797,
     "calismaSureSaniye": 4196,
-    "frekans": 1.484
+    "frekans": 1.484,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 75
   },
   {
     "id": "tyt-mat-grafik-problemleri",
@@ -490,7 +574,10 @@
     ],
     "konuAnlatimSureSaniye": 1156,
     "calismaSureSaniye": 1734,
-    "frekans": 1.484
+    "frekans": 1.484,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 30
   },
   {
     "id": "tyt-mat-temel-kavramlar",
@@ -507,7 +594,10 @@
     ],
     "konuAnlatimSureSaniye": 18083,
     "calismaSureSaniye": 27125,
-    "frekans": 2.375
+    "frekans": 2.375,
+    "difficulty": 2,
+    "importance": 5,
+    "estimatedStudyMinutes": 450
   },
   {
     "id": "tyt-mat-sayi-basamaklari",
@@ -524,7 +614,10 @@
     ],
     "konuAnlatimSureSaniye": 2686,
     "calismaSureSaniye": 4029,
-    "frekans": 1.375
+    "frekans": 1.375,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-mat-bolme-bolunebilme",
@@ -541,7 +634,10 @@
     ],
     "konuAnlatimSureSaniye": 4529,
     "calismaSureSaniye": 6794,
-    "frekans": 0.625
+    "frekans": 0.625,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-mat-ebob-ekok",
@@ -558,7 +654,10 @@
     ],
     "konuAnlatimSureSaniye": 7858,
     "calismaSureSaniye": 11787,
-    "frekans": 0.375
+    "frekans": 0.375,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "tyt-mat-rasyonel-sayilar",
@@ -575,7 +674,10 @@
     ],
     "konuAnlatimSureSaniye": 8948,
     "calismaSureSaniye": 13422,
-    "frekans": 1.625
+    "frekans": 1.625,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "tyt-mat-denklemler",
@@ -592,7 +694,10 @@
     ],
     "konuAnlatimSureSaniye": 4047,
     "calismaSureSaniye": 6071,
-    "frekans": 0.636
+    "frekans": 0.636,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-mat-basit-esitsizlikler",
@@ -609,7 +714,10 @@
     ],
     "konuAnlatimSureSaniye": 7083,
     "calismaSureSaniye": 10624,
-    "frekans": 1.114
+    "frekans": 1.114,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "tyt-mat-mutlak-deger",
@@ -626,7 +734,10 @@
     ],
     "konuAnlatimSureSaniye": 8997,
     "calismaSureSaniye": 13496,
-    "frekans": 1.125
+    "frekans": 1.125,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "tyt-mat-uslu-sayilar",
@@ -643,7 +754,10 @@
     ],
     "konuAnlatimSureSaniye": 8830,
     "calismaSureSaniye": 13245,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "tyt-mat-koklu-sayilar",
@@ -660,7 +774,10 @@
     ],
     "konuAnlatimSureSaniye": 9616,
     "calismaSureSaniye": 14424,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "tyt-mat-carpanlara-ayirma",
@@ -677,7 +794,10 @@
     ],
     "konuAnlatimSureSaniye": 6507,
     "calismaSureSaniye": 9761,
-    "frekans": 0.125
+    "frekans": 0.125,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "tyt-mat-polinomlar",
@@ -694,7 +814,10 @@
     ],
     "konuAnlatimSureSaniye": 6690,
     "calismaSureSaniye": 10035,
-    "frekans": 0.25
+    "frekans": 0.25,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "tyt-mat-oran-oranti",
@@ -711,7 +834,10 @@
     ],
     "konuAnlatimSureSaniye": 5993,
     "calismaSureSaniye": 8990,
-    "frekans": 0.625
+    "frekans": 0.625,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "tyt-mat-kumeler",
@@ -728,7 +854,10 @@
     ],
     "konuAnlatimSureSaniye": 8628,
     "calismaSureSaniye": 12942,
-    "frekans": 0.795
+    "frekans": 0.795,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "tyt-mat-kartezyen-carpim",
@@ -745,7 +874,10 @@
     ],
     "konuAnlatimSureSaniye": 2588,
     "calismaSureSaniye": 3883,
-    "frekans": 0.239
+    "frekans": 0.239,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-mat-mantik",
@@ -762,7 +894,10 @@
     ],
     "konuAnlatimSureSaniye": 7766,
     "calismaSureSaniye": 11648,
-    "frekans": 0.716
+    "frekans": 0.716,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "tyt-mat-fonksiyonlar",
@@ -779,7 +914,10 @@
     ],
     "konuAnlatimSureSaniye": 25876,
     "calismaSureSaniye": 38814,
-    "frekans": 1.25
+    "frekans": 1.25,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 660
   },
   {
     "id": "tyt-mat-permutasyon",
@@ -796,7 +934,10 @@
     ],
     "konuAnlatimSureSaniye": 9558,
     "calismaSureSaniye": 14337,
-    "frekans": 0.931
+    "frekans": 0.931,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "tyt-mat-kombinasyon",
@@ -813,7 +954,10 @@
     ],
     "konuAnlatimSureSaniye": 6372,
     "calismaSureSaniye": 9558,
-    "frekans": 0.621
+    "frekans": 0.621,
+    "difficulty": 4,
+    "importance": 2,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "tyt-mat-olasilik",
@@ -830,7 +974,10 @@
     ],
     "konuAnlatimSureSaniye": 7168,
     "calismaSureSaniye": 10752,
-    "frekans": 0.698
+    "frekans": 0.698,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "tyt-mat-istatistik",
@@ -847,7 +994,10 @@
     ],
     "konuAnlatimSureSaniye": 3810,
     "calismaSureSaniye": 5715,
-    "frekans": 0.625
+    "frekans": 0.625,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-geo-temel-kavramlar-dogruda-acilar",
@@ -864,7 +1014,10 @@
     ],
     "konuAnlatimSureSaniye": 12580,
     "calismaSureSaniye": 18870,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 300
   },
   {
     "id": "tyt-geo-ucgende-aci-kenar-bagintilari",
@@ -881,7 +1034,10 @@
     ],
     "konuAnlatimSureSaniye": 15837,
     "calismaSureSaniye": 23756,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 390
   },
   {
     "id": "tyt-geo-ozel-ucgenler",
@@ -898,7 +1054,10 @@
     ],
     "konuAnlatimSureSaniye": 17668,
     "calismaSureSaniye": 26502,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 450
   },
   {
     "id": "tyt-geo-ucgende-alan",
@@ -915,7 +1074,10 @@
     ],
     "konuAnlatimSureSaniye": 32532,
     "calismaSureSaniye": 48798,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 810
   },
   {
     "id": "tyt-geo-cokgenler",
@@ -932,7 +1094,10 @@
     ],
     "konuAnlatimSureSaniye": 7960,
     "calismaSureSaniye": 11940,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "tyt-geo-dortgenler",
@@ -949,7 +1114,10 @@
     ],
     "konuAnlatimSureSaniye": 5447,
     "calismaSureSaniye": 8170,
-    "frekans": 0.369
+    "frekans": 0.369,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "tyt-geo-ozel-dortgenler",
@@ -966,7 +1134,10 @@
     ],
     "konuAnlatimSureSaniye": 37038,
     "calismaSureSaniye": 55558,
-    "frekans": 2.506
+    "frekans": 2.506,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 930
   },
   {
     "id": "tyt-geo-cember-daire",
@@ -983,7 +1154,10 @@
     ],
     "konuAnlatimSureSaniye": 25712,
     "calismaSureSaniye": 38568,
-    "frekans": 0.375
+    "frekans": 0.375,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 630
   },
   {
     "id": "tyt-geo-kati-cisimler",
@@ -1000,7 +1174,10 @@
     ],
     "konuAnlatimSureSaniye": 18273,
     "calismaSureSaniye": 27410,
-    "frekans": 1.875
+    "frekans": 1.875,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 450
   },
   {
     "id": "tyt-geo-analitik-geometri",
@@ -1017,7 +1194,10 @@
     ],
     "konuAnlatimSureSaniye": 34150,
     "calismaSureSaniye": 51225,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 5,
+    "importance": 3,
+    "estimatedStudyMinutes": 840
   },
   {
     "id": "tyt-geo-donusum-geometrisi",
@@ -1034,7 +1214,10 @@
     ],
     "konuAnlatimSureSaniye": 9786,
     "calismaSureSaniye": 14679,
-    "frekans": 0.188
+    "frekans": 0.188,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "tyt-fiz-bilimine-giris",
@@ -1051,7 +1234,10 @@
     ],
     "konuAnlatimSureSaniye": 3826,
     "calismaSureSaniye": 5739,
-    "frekans": 0.25
+    "frekans": 0.25,
+    "difficulty": 1,
+    "importance": 1,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-fiz-madde-ozellikleri",
@@ -1068,7 +1254,10 @@
     ],
     "konuAnlatimSureSaniye": 7470,
     "calismaSureSaniye": 11205,
-    "frekans": 0.75
+    "frekans": 0.75,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "tyt-fiz-sivilarin-kaldirma-kuvveti",
@@ -1085,7 +1274,10 @@
     ],
     "konuAnlatimSureSaniye": 4097,
     "calismaSureSaniye": 6146,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-fiz-basinc",
@@ -1102,7 +1294,10 @@
     ],
     "konuAnlatimSureSaniye": 8656,
     "calismaSureSaniye": 12984,
-    "frekans": 0.375
+    "frekans": 0.375,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "tyt-fiz-isi-sicaklik-genlesme",
@@ -1119,7 +1314,10 @@
     ],
     "konuAnlatimSureSaniye": 11019,
     "calismaSureSaniye": 16529,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 270
   },
   {
     "id": "tyt-fiz-hareket-kuvvet",
@@ -1136,7 +1334,10 @@
     ],
     "konuAnlatimSureSaniye": 10827,
     "calismaSureSaniye": 16241,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 270
   },
   {
     "id": "tyt-fiz-is-guc-enerji",
@@ -1153,7 +1354,10 @@
     ],
     "konuAnlatimSureSaniye": 6657,
     "calismaSureSaniye": 9986,
-    "frekans": 0.125
+    "frekans": 0.125,
+    "difficulty": 3,
+    "importance": 1,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "tyt-fiz-elektrostatik",
@@ -1170,7 +1374,10 @@
     ],
     "konuAnlatimSureSaniye": 7360,
     "calismaSureSaniye": 11040,
-    "frekans": 0.375
+    "frekans": 0.375,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "tyt-fiz-elektrik-akimi-devreler",
@@ -1187,7 +1394,10 @@
     ],
     "konuAnlatimSureSaniye": 8700,
     "calismaSureSaniye": 13050,
-    "frekans": 0.438
+    "frekans": 0.438,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "tyt-fiz-miknatislik",
@@ -1204,7 +1414,10 @@
     ],
     "konuAnlatimSureSaniye": 4877,
     "calismaSureSaniye": 7316,
-    "frekans": 0.438
+    "frekans": 0.438,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-fiz-dalgalar",
@@ -1221,7 +1434,10 @@
     ],
     "konuAnlatimSureSaniye": 11956,
     "calismaSureSaniye": 17934,
-    "frekans": 0.625
+    "frekans": 0.625,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 300
   },
   {
     "id": "tyt-fiz-optik",
@@ -1238,7 +1454,10 @@
     ],
     "konuAnlatimSureSaniye": 24353,
     "calismaSureSaniye": 36530,
-    "frekans": 1.375
+    "frekans": 1.375,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 600
   },
   {
     "id": "tyt-kim-kimya-bilimi",
@@ -1255,7 +1474,10 @@
     ],
     "konuAnlatimSureSaniye": 10799,
     "calismaSureSaniye": 16199,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 270
   },
   {
     "id": "tyt-kim-atomun-yapisi-periyodik",
@@ -1272,7 +1494,10 @@
     ],
     "konuAnlatimSureSaniye": 14635,
     "calismaSureSaniye": 21953,
-    "frekans": 1.125
+    "frekans": 1.125,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 360
   },
   {
     "id": "tyt-kim-kimyasal-turler-etkilesim",
@@ -1289,7 +1514,10 @@
     ],
     "konuAnlatimSureSaniye": 15590,
     "calismaSureSaniye": 23385,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 390
   },
   {
     "id": "tyt-kim-maddenin-halleri",
@@ -1306,7 +1534,10 @@
     ],
     "konuAnlatimSureSaniye": 13224,
     "calismaSureSaniye": 19836,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 330
   },
   {
     "id": "tyt-kim-doga-ve-kimya",
@@ -1323,7 +1554,10 @@
     ],
     "konuAnlatimSureSaniye": 1551,
     "calismaSureSaniye": 2327,
-    "frekans": 0.125
+    "frekans": 0.125,
+    "difficulty": 1,
+    "importance": 1,
+    "estimatedStudyMinutes": 30
   },
   {
     "id": "tyt-kim-karisimlar",
@@ -1340,7 +1574,10 @@
     ],
     "konuAnlatimSureSaniye": 12544,
     "calismaSureSaniye": 18816,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 300
   },
   {
     "id": "tyt-kim-asit-baz-tuzlar",
@@ -1357,7 +1594,10 @@
     ],
     "konuAnlatimSureSaniye": 7831,
     "calismaSureSaniye": 11747,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "tyt-kim-kimya-her-yerde",
@@ -1374,7 +1614,10 @@
     ],
     "konuAnlatimSureSaniye": 2956,
     "calismaSureSaniye": 4434,
-    "frekans": 0.25
+    "frekans": 0.25,
+    "difficulty": 1,
+    "importance": 1,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-kim-mol-kavrami-kimyasal-hesaplamalar",
@@ -1391,7 +1634,10 @@
     ],
     "konuAnlatimSureSaniye": 19453,
     "calismaSureSaniye": 29180,
-    "frekans": 0.75
+    "frekans": 0.75,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 480
   },
   {
     "id": "tyt-biy-canlilarin-ortak-ozellikleri",
@@ -1408,7 +1654,10 @@
     ],
     "konuAnlatimSureSaniye": 3515,
     "calismaSureSaniye": 5273,
-    "frekans": 0.375
+    "frekans": 0.375,
+    "difficulty": 1,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-biy-canlilarin-temel-bilesenleri",
@@ -1425,7 +1674,10 @@
     ],
     "konuAnlatimSureSaniye": 15478,
     "calismaSureSaniye": 23217,
-    "frekans": 0.75
+    "frekans": 0.75,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 390
   },
   {
     "id": "tyt-biy-hucre-organelleri",
@@ -1442,7 +1694,10 @@
     ],
     "konuAnlatimSureSaniye": 14097,
     "calismaSureSaniye": 21146,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 360
   },
   {
     "id": "tyt-biy-hucre-bolunmeleri-ureme",
@@ -1459,7 +1714,10 @@
     ],
     "konuAnlatimSureSaniye": 8992,
     "calismaSureSaniye": 13488,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "tyt-biy-kalitim",
@@ -1476,7 +1734,10 @@
     ],
     "konuAnlatimSureSaniye": 12007,
     "calismaSureSaniye": 18011,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 300
   },
   {
     "id": "tyt-biy-siniflandirma",
@@ -1493,7 +1754,10 @@
     ],
     "konuAnlatimSureSaniye": 9719,
     "calismaSureSaniye": 14579,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "tyt-biy-ekosistem-ekolojisi",
@@ -1510,7 +1774,10 @@
     ],
     "konuAnlatimSureSaniye": 5148,
     "calismaSureSaniye": 7722,
-    "frekans": 0.625
+    "frekans": 0.625,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-biy-dunyamiz-guncel-cevre-sorunlari",
@@ -1527,7 +1794,10 @@
     ],
     "konuAnlatimSureSaniye": 1525,
     "calismaSureSaniye": 2288,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 1,
+    "importance": 2,
+    "estimatedStudyMinutes": 30
   },
   {
     "id": "tyt-tar-tarih-bilimi",
@@ -1544,7 +1814,10 @@
     ],
     "konuAnlatimSureSaniye": 4932,
     "calismaSureSaniye": 7398,
-    "frekans": 0.063
+    "frekans": 0.063,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-tar-ilkcag-ortacag-dunya",
@@ -1561,7 +1834,10 @@
     ],
     "konuAnlatimSureSaniye": 5411,
     "calismaSureSaniye": 8117,
-    "frekans": 0.063
+    "frekans": 0.063,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-tar-ilk-orta-cag-turk-dunyasi",
@@ -1578,7 +1854,10 @@
     ],
     "konuAnlatimSureSaniye": 7502,
     "calismaSureSaniye": 11253,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "tyt-tar-islam-medeniyeti",
@@ -1595,7 +1874,10 @@
     ],
     "konuAnlatimSureSaniye": 4041,
     "calismaSureSaniye": 6062,
-    "frekans": 0.125
+    "frekans": 0.125,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-tar-islamiyet-kabulu",
@@ -1612,7 +1894,10 @@
     ],
     "konuAnlatimSureSaniye": 4832,
     "calismaSureSaniye": 7248,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-tar-turkiye-tarihi-selcuklu-beylikler",
@@ -1629,7 +1914,10 @@
     ],
     "konuAnlatimSureSaniye": 3247,
     "calismaSureSaniye": 4871,
-    "frekans": 0.25
+    "frekans": 0.25,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-tar-osmanli-kurulus-yukselis",
@@ -1646,7 +1934,10 @@
     ],
     "konuAnlatimSureSaniye": 7070,
     "calismaSureSaniye": 10605,
-    "frekans": 0.25
+    "frekans": 0.25,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "tyt-tar-osmanli-kultur-medeniyeti",
@@ -1663,7 +1954,10 @@
     ],
     "konuAnlatimSureSaniye": 5067,
     "calismaSureSaniye": 7601,
-    "frekans": 0.125
+    "frekans": 0.125,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-tar-osmanli-degisim-yenilesme",
@@ -1680,7 +1974,10 @@
     ],
     "konuAnlatimSureSaniye": 14894,
     "calismaSureSaniye": 22341,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 360
   },
   {
     "id": "tyt-tar-20-yuzyil-baslarinda-dunya",
@@ -1697,7 +1994,10 @@
     ],
     "konuAnlatimSureSaniye": 7025,
     "calismaSureSaniye": 10538,
-    "frekans": 0.25
+    "frekans": 0.25,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "tyt-tar-milli-mucadele",
@@ -1714,7 +2014,10 @@
     ],
     "konuAnlatimSureSaniye": 14160,
     "calismaSureSaniye": 21240,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 360
   },
   {
     "id": "tyt-tar-ataturk-ilkeleri-inkilaplari",
@@ -1731,7 +2034,10 @@
     ],
     "konuAnlatimSureSaniye": 8540,
     "calismaSureSaniye": 12810,
-    "frekans": 0.625
+    "frekans": 0.625,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "tyt-cog-doga-insan-etkilesimi",
@@ -1748,7 +2054,10 @@
     ],
     "konuAnlatimSureSaniye": 9110,
     "calismaSureSaniye": 13665,
-    "frekans": 0.286
+    "frekans": 0.286,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "tyt-cog-harita-bilgisi",
@@ -1765,7 +2074,10 @@
     ],
     "konuAnlatimSureSaniye": 6924,
     "calismaSureSaniye": 10386,
-    "frekans": 0.714
+    "frekans": 0.714,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "tyt-cog-koordinat-sistemi",
@@ -1782,7 +2094,10 @@
     ],
     "konuAnlatimSureSaniye": 5301,
     "calismaSureSaniye": 7952,
-    "frekans": 0.143
+    "frekans": 0.143,
+    "difficulty": 4,
+    "importance": 2,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-cog-iklim-bilgisi",
@@ -1799,7 +2114,10 @@
     ],
     "konuAnlatimSureSaniye": 19457,
     "calismaSureSaniye": 29186,
-    "frekans": 1.143
+    "frekans": 1.143,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 480
   },
   {
     "id": "tyt-cog-ic-dis-kuvvetler-yer-sekilleri",
@@ -1816,7 +2134,10 @@
     ],
     "konuAnlatimSureSaniye": 27247,
     "calismaSureSaniye": 40871,
-    "frekans": 0.571
+    "frekans": 0.571,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 690
   },
   {
     "id": "tyt-cog-nufus",
@@ -1833,7 +2154,10 @@
     ],
     "konuAnlatimSureSaniye": 9077,
     "calismaSureSaniye": 13616,
-    "frekans": 0.571
+    "frekans": 0.571,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "tyt-cog-yerlesme",
@@ -1850,7 +2174,10 @@
     ],
     "konuAnlatimSureSaniye": 2373,
     "calismaSureSaniye": 3560,
-    "frekans": 0.571
+    "frekans": 0.571,
+    "difficulty": 1,
+    "importance": 3,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-cog-ekonomik-faaliyetler",
@@ -1867,7 +2194,10 @@
     ],
     "konuAnlatimSureSaniye": 4363,
     "calismaSureSaniye": 6545,
-    "frekans": 0.143
+    "frekans": 0.143,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-cog-turkiyenin-cografi-konumu",
@@ -1884,7 +2214,10 @@
     ],
     "konuAnlatimSureSaniye": 6083,
     "calismaSureSaniye": 9125,
-    "frekans": 0
+    "frekans": 0,
+    "difficulty": 1,
+    "importance": 1,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-cog-cevre-dogal-afetler",
@@ -1901,7 +2234,10 @@
     ],
     "konuAnlatimSureSaniye": 3336,
     "calismaSureSaniye": 5004,
-    "frekans": 0.857
+    "frekans": 0.857,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-fel-felsefenin-alani",
@@ -1918,7 +2254,10 @@
     ],
     "konuAnlatimSureSaniye": 4023,
     "calismaSureSaniye": 6035,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-fel-bilgi-felsefesi",
@@ -1935,7 +2274,10 @@
     ],
     "konuAnlatimSureSaniye": 1358,
     "calismaSureSaniye": 2037,
-    "frekans": 1.5
+    "frekans": 1.5,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "tyt-fel-varlik-felsefesi",
@@ -1952,7 +2294,10 @@
     ],
     "konuAnlatimSureSaniye": 1399,
     "calismaSureSaniye": 2099,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-fel-ahlak-felsefesi",
@@ -1969,7 +2314,10 @@
     ],
     "konuAnlatimSureSaniye": 1767,
     "calismaSureSaniye": 2651,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-fel-sanat-felsefesi",
@@ -1986,7 +2334,10 @@
     ],
     "konuAnlatimSureSaniye": 1107,
     "calismaSureSaniye": 1661,
-    "frekans": 0.125
+    "frekans": 0.125,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-fel-din-felsefesi",
@@ -2003,7 +2354,10 @@
     ],
     "konuAnlatimSureSaniye": 1048,
     "calismaSureSaniye": 1572,
-    "frekans": 0.375
+    "frekans": 0.375,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-fel-siyaset-felsefesi",
@@ -2020,7 +2374,10 @@
     ],
     "konuAnlatimSureSaniye": 1462,
     "calismaSureSaniye": 2193,
-    "frekans": 0.375
+    "frekans": 0.375,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "tyt-fel-bilim-felsefesi",
@@ -2037,7 +2394,10 @@
     ],
     "konuAnlatimSureSaniye": 1932,
     "calismaSureSaniye": 2898,
-    "frekans": 0.25
+    "frekans": 0.25,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-din-bilgi-inanc",
@@ -2054,7 +2414,10 @@
     ],
     "konuAnlatimSureSaniye": 5702,
     "calismaSureSaniye": 8553,
-    "frekans": 1.125
+    "frekans": 1.125,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "tyt-din-hz-muhammed",
@@ -2071,7 +2434,10 @@
     ],
     "konuAnlatimSureSaniye": 3811,
     "calismaSureSaniye": 5717,
-    "frekans": 0.75
+    "frekans": 0.75,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-din-islam-ibadet",
@@ -2088,7 +2454,10 @@
     ],
     "konuAnlatimSureSaniye": 3006,
     "calismaSureSaniye": 4509,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-din-vahiy-akil",
@@ -2105,7 +2474,10 @@
     ],
     "konuAnlatimSureSaniye": 3470,
     "calismaSureSaniye": 5205,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-din-ahlaki-tutum-davranislar",
@@ -2122,7 +2494,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.625
+    "frekans": 0.625,
+    "difficulty": 1,
+    "importance": 3,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "tyt-din-din-kultur-medeniyet",
@@ -2139,7 +2514,10 @@
     ],
     "konuAnlatimSureSaniye": 8709,
     "calismaSureSaniye": 13064,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "tyt-din-genclik-degerler",
@@ -2156,7 +2534,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 1,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-mat-problemler",
@@ -2171,7 +2552,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.125
+    "frekans": 0.125,
+    "difficulty": 3,
+    "importance": 1,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-mat-temel-kavramlar-sayi-basamagi",
@@ -2186,7 +2570,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 3.125
+    "frekans": 3.125,
+    "difficulty": 2,
+    "importance": 5,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-mat-rasyonel-sayilar",
@@ -2201,7 +2588,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.125
+    "frekans": 0.125,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-mat-uslu-koklu-sayilar",
@@ -2216,7 +2606,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.625
+    "frekans": 0.625,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-mat-mutlak-deger-esitsizlik",
@@ -2231,7 +2624,10 @@
     ],
     "konuAnlatimSureSaniye": 19164,
     "calismaSureSaniye": 28746,
-    "frekans": 1.25
+    "frekans": 1.25,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 480
   },
   {
     "id": "ayt-mat-carpanlara-ayirma",
@@ -2246,7 +2642,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.25
+    "frekans": 0.25,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-mat-oran-oranti-denklem",
@@ -2261,7 +2660,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.625
+    "frekans": 0.625,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-mat-kumeler-kartezyen-mantik",
@@ -2276,7 +2678,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 2
+    "frekans": 2,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-mat-fonksiyonlar",
@@ -2291,7 +2696,10 @@
     ],
     "konuAnlatimSureSaniye": 18862,
     "calismaSureSaniye": 28293,
-    "frekans": 2.125
+    "frekans": 2.125,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 480
   },
   {
     "id": "ayt-mat-polinomlar",
@@ -2306,7 +2714,10 @@
     ],
     "konuAnlatimSureSaniye": 18466,
     "calismaSureSaniye": 27699,
-    "frekans": 1.375
+    "frekans": 1.375,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 450
   },
   {
     "id": "ayt-mat-ikinci-derece-denklem-esitsizlik",
@@ -2321,7 +2732,10 @@
     ],
     "konuAnlatimSureSaniye": 16105,
     "calismaSureSaniye": 24158,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 390
   },
   {
     "id": "ayt-mat-parabol",
@@ -2336,7 +2750,10 @@
     ],
     "konuAnlatimSureSaniye": 14323,
     "calismaSureSaniye": 21485,
-    "frekans": 0.625
+    "frekans": 0.625,
+    "difficulty": 4,
+    "importance": 2,
+    "estimatedStudyMinutes": 360
   },
   {
     "id": "ayt-mat-permutasyon-binom-olasilik-istatistik",
@@ -2351,7 +2768,10 @@
     ],
     "konuAnlatimSureSaniye": 2771,
     "calismaSureSaniye": 4157,
-    "frekans": 2.625
+    "frekans": 2.625,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 600
   },
   {
     "id": "ayt-mat-karmasik-sayilar",
@@ -2366,7 +2786,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-mat-trigonometri-temel-kavramlar",
@@ -2381,7 +2804,10 @@
     ],
     "konuAnlatimSureSaniye": 24468,
     "calismaSureSaniye": 36702,
-    "frekans": 2.125
+    "frekans": 2.125,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 600
   },
   {
     "id": "ayt-mat-trigonometrik-denklemler-formuller",
@@ -2396,7 +2822,10 @@
     ],
     "konuAnlatimSureSaniye": 21568,
     "calismaSureSaniye": 32352,
-    "frekans": 2.125
+    "frekans": 2.125,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 540
   },
   {
     "id": "ayt-mat-logaritma",
@@ -2411,7 +2840,10 @@
     ],
     "konuAnlatimSureSaniye": 17781,
     "calismaSureSaniye": 26672,
-    "frekans": 2.125
+    "frekans": 2.125,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 450
   },
   {
     "id": "ayt-mat-diziler-limit",
@@ -2426,7 +2858,10 @@
     ],
     "konuAnlatimSureSaniye": 29846,
     "calismaSureSaniye": 44769,
-    "frekans": 2.625
+    "frekans": 2.625,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 750
   },
   {
     "id": "ayt-mat-turev-tanim-kurallar",
@@ -2441,7 +2876,10 @@
     ],
     "konuAnlatimSureSaniye": 26314,
     "calismaSureSaniye": 39471,
-    "frekans": 1.125
+    "frekans": 1.125,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 660
   },
   {
     "id": "ayt-mat-turev-uygulamalari",
@@ -2456,7 +2894,10 @@
     ],
     "konuAnlatimSureSaniye": 15682,
     "calismaSureSaniye": 23523,
-    "frekans": 1.125
+    "frekans": 1.125,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 390
   },
   {
     "id": "ayt-mat-integral-belirsiz",
@@ -2471,7 +2912,10 @@
     ],
     "konuAnlatimSureSaniye": 24031,
     "calismaSureSaniye": 36047,
-    "frekans": 1.438
+    "frekans": 1.438,
+    "difficulty": 5,
+    "importance": 4,
+    "estimatedStudyMinutes": 600
   },
   {
     "id": "ayt-mat-integral-uygulamalari",
@@ -2486,7 +2930,10 @@
     ],
     "konuAnlatimSureSaniye": 15553,
     "calismaSureSaniye": 23330,
-    "frekans": 1.438
+    "frekans": 1.438,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 390
   },
   {
     "id": "ayt-geo-ucgende-aci-kenar",
@@ -2501,7 +2948,10 @@
     ],
     "konuAnlatimSureSaniye": 41378,
     "calismaSureSaniye": 62067,
-    "frekans": 0.875
+    "frekans": 0.875,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 600
   },
   {
     "id": "ayt-geo-ucgende-alan-benzerlik-trigonometri",
@@ -2516,7 +2966,10 @@
     ],
     "konuAnlatimSureSaniye": 32532,
     "calismaSureSaniye": 48798,
-    "frekans": 0.75
+    "frekans": 0.75,
+    "difficulty": 5,
+    "importance": 4,
+    "estimatedStudyMinutes": 810
   },
   {
     "id": "ayt-geo-cokgenler",
@@ -2531,7 +2984,10 @@
     ],
     "konuAnlatimSureSaniye": 7960,
     "calismaSureSaniye": 11940,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "ayt-geo-dortgenler",
@@ -2546,7 +3002,10 @@
     ],
     "konuAnlatimSureSaniye": 42485,
     "calismaSureSaniye": 63728,
-    "frekans": 0.25
+    "frekans": 0.25,
+    "difficulty": 4,
+    "importance": 2,
+    "estimatedStudyMinutes": 360
   },
   {
     "id": "ayt-geo-cember-daire",
@@ -2561,7 +3020,10 @@
     ],
     "konuAnlatimSureSaniye": 25712,
     "calismaSureSaniye": 38568,
-    "frekans": 2
+    "frekans": 2,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 630
   },
   {
     "id": "ayt-geo-analitik-geometri",
@@ -2576,7 +3038,10 @@
     ],
     "konuAnlatimSureSaniye": 27821,
     "calismaSureSaniye": 41732,
-    "frekans": 2.375
+    "frekans": 2.375,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 690
   },
   {
     "id": "ayt-geo-cemberin-analitigi",
@@ -2591,7 +3056,10 @@
     ],
     "konuAnlatimSureSaniye": 6329,
     "calismaSureSaniye": 9494,
-    "frekans": 0.75
+    "frekans": 0.75,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-geo-donusum-geometrisi",
@@ -2606,7 +3074,10 @@
     ],
     "konuAnlatimSureSaniye": 9786,
     "calismaSureSaniye": 14679,
-    "frekans": 0.75
+    "frekans": 0.75,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "ayt-geo-kati-cisimler",
@@ -2621,7 +3092,10 @@
     ],
     "konuAnlatimSureSaniye": 18273,
     "calismaSureSaniye": 27410,
-    "frekans": 1.125
+    "frekans": 1.125,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 450
   },
   {
     "id": "ayt-geo-vektorler",
@@ -2636,7 +3110,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.125
+    "frekans": 0.125,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-fiz-vektorler",
@@ -2650,7 +3127,10 @@
     ],
     "konuAnlatimSureSaniye": 6011,
     "calismaSureSaniye": 9017,
-    "frekans": 0.143
+    "frekans": 0.143,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-fiz-kuvvet-tork-denge",
@@ -2664,7 +3144,10 @@
     ],
     "konuAnlatimSureSaniye": 21661,
     "calismaSureSaniye": 32492,
-    "frekans": 1.571
+    "frekans": 1.571,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 540
   },
   {
     "id": "ayt-fiz-hareket-itme-momentum",
@@ -2678,7 +3161,10 @@
     ],
     "konuAnlatimSureSaniye": 50822,
     "calismaSureSaniye": 76233,
-    "frekans": 3
+    "frekans": 3,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 1260
   },
   {
     "id": "ayt-fiz-basit-harmonik-hareket",
@@ -2692,7 +3178,10 @@
     ],
     "konuAnlatimSureSaniye": 6510,
     "calismaSureSaniye": 9765,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-fiz-cembersel-hareket-kepler",
@@ -2706,7 +3195,10 @@
     ],
     "konuAnlatimSureSaniye": 24511,
     "calismaSureSaniye": 36767,
-    "frekans": 2.143
+    "frekans": 2.143,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 600
   },
   {
     "id": "ayt-fiz-elektrik-alan-potansiyel",
@@ -2720,7 +3212,10 @@
     ],
     "konuAnlatimSureSaniye": 10109,
     "calismaSureSaniye": 15164,
-    "frekans": 0.714
+    "frekans": 0.714,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "ayt-fiz-siga-kondansatorler",
@@ -2734,7 +3229,10 @@
     ],
     "konuAnlatimSureSaniye": 3061,
     "calismaSureSaniye": 4592,
-    "frekans": 0.286
+    "frekans": 0.286,
+    "difficulty": 3,
+    "importance": 1,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-fiz-manyetik-alan-kuvvet",
@@ -2748,7 +3246,10 @@
     ],
     "konuAnlatimSureSaniye": 8226,
     "calismaSureSaniye": 12339,
-    "frekans": 0.35
+    "frekans": 0.35,
+    "difficulty": 4,
+    "importance": 2,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "ayt-fiz-elektromanyetik-induksiyon-alternatif-akim",
@@ -2762,7 +3263,10 @@
     ],
     "konuAnlatimSureSaniye": 12029,
     "calismaSureSaniye": 18044,
-    "frekans": 1.793
+    "frekans": 1.793,
+    "difficulty": 5,
+    "importance": 4,
+    "estimatedStudyMinutes": 300
   },
   {
     "id": "ayt-fiz-dalga-mekanigi",
@@ -2776,7 +3280,10 @@
     ],
     "konuAnlatimSureSaniye": 10844,
     "calismaSureSaniye": 16266,
-    "frekans": 1.143
+    "frekans": 1.143,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 270
   },
   {
     "id": "ayt-fiz-modern-fizigin-dogusu",
@@ -2790,7 +3297,10 @@
     ],
     "konuAnlatimSureSaniye": 14505,
     "calismaSureSaniye": 21758,
-    "frekans": 0.714
+    "frekans": 0.714,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 360
   },
   {
     "id": "ayt-fiz-atom-fizigi-radyoaktivite-teknoloji",
@@ -2804,7 +3314,10 @@
     ],
     "konuAnlatimSureSaniye": 10388,
     "calismaSureSaniye": 15582,
-    "frekans": 1.143
+    "frekans": 1.143,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 270
   },
   {
     "id": "ayt-kim-modern-atom-teorisi",
@@ -2818,7 +3331,10 @@
     ],
     "konuAnlatimSureSaniye": 21375,
     "calismaSureSaniye": 32063,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 540
   },
   {
     "id": "ayt-kim-gazlar",
@@ -2832,7 +3348,10 @@
     ],
     "konuAnlatimSureSaniye": 19407,
     "calismaSureSaniye": 29111,
-    "frekans": 1.429
+    "frekans": 1.429,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 480
   },
   {
     "id": "ayt-kim-sivi-cozeltiler-cozunurluk",
@@ -2846,7 +3365,10 @@
     ],
     "konuAnlatimSureSaniye": 24444,
     "calismaSureSaniye": 36666,
-    "frekans": 1.714
+    "frekans": 1.714,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 600
   },
   {
     "id": "ayt-kim-tepkimelerde-enerji",
@@ -2860,7 +3382,10 @@
     ],
     "konuAnlatimSureSaniye": 9479,
     "calismaSureSaniye": 14219,
-    "frekans": 1.286
+    "frekans": 1.286,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "ayt-kim-tepkime-hizi",
@@ -2874,7 +3399,10 @@
     ],
     "konuAnlatimSureSaniye": 8873,
     "calismaSureSaniye": 13310,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "ayt-kim-tepkime-dengesi",
@@ -2888,7 +3416,10 @@
     ],
     "konuAnlatimSureSaniye": 10363,
     "calismaSureSaniye": 15545,
-    "frekans": 1.857
+    "frekans": 1.857,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 270
   },
   {
     "id": "ayt-kim-kimya-ve-elektrik",
@@ -2902,7 +3433,10 @@
     ],
     "konuAnlatimSureSaniye": 27693,
     "calismaSureSaniye": 41540,
-    "frekans": 2.572
+    "frekans": 2.572,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 690
   },
   {
     "id": "ayt-kim-organik-kimyaya-giris-hidrokarbonlar",
@@ -2916,7 +3450,10 @@
     ],
     "konuAnlatimSureSaniye": 24678,
     "calismaSureSaniye": 37017,
-    "frekans": 1.714
+    "frekans": 1.714,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 630
   },
   {
     "id": "ayt-kim-organik-bilesikler-fonksiyonel-gruplar",
@@ -2930,7 +3467,10 @@
     ],
     "konuAnlatimSureSaniye": 11164,
     "calismaSureSaniye": 16746,
-    "frekans": 1.286
+    "frekans": 1.286,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 270
   },
   {
     "id": "ayt-kim-enerji-kaynaklari",
@@ -2944,7 +3484,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-biy-sinir-sistemi",
@@ -2958,7 +3501,10 @@
     ],
     "konuAnlatimSureSaniye": 8670,
     "calismaSureSaniye": 13005,
-    "frekans": 0.476
+    "frekans": 0.476,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "ayt-biy-endokrin-sistem",
@@ -2972,7 +3518,10 @@
     ],
     "konuAnlatimSureSaniye": 7699,
     "calismaSureSaniye": 11549,
-    "frekans": 0.476
+    "frekans": 0.476,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-biy-duyu-organlari",
@@ -2986,7 +3535,10 @@
     ],
     "konuAnlatimSureSaniye": 4120,
     "calismaSureSaniye": 6180,
-    "frekans": 0.476
+    "frekans": 0.476,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-biy-destek-hareket",
@@ -3000,7 +3552,10 @@
     ],
     "konuAnlatimSureSaniye": 5992,
     "calismaSureSaniye": 8988,
-    "frekans": 0.286
+    "frekans": 0.286,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-biy-sindirim-sistemi",
@@ -3014,7 +3569,10 @@
     ],
     "konuAnlatimSureSaniye": 7959,
     "calismaSureSaniye": 11939,
-    "frekans": 0.714
+    "frekans": 0.714,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "ayt-biy-dolasim-bagisiklik",
@@ -3028,7 +3586,10 @@
     ],
     "konuAnlatimSureSaniye": 8070,
     "calismaSureSaniye": 12105,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "ayt-biy-solunum-sistemi",
@@ -3042,7 +3603,10 @@
     ],
     "konuAnlatimSureSaniye": 3982,
     "calismaSureSaniye": 5973,
-    "frekans": 0.857
+    "frekans": 0.857,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-biy-bosaltim-sistemi",
@@ -3056,7 +3620,10 @@
     ],
     "konuAnlatimSureSaniye": 2392,
     "calismaSureSaniye": 3588,
-    "frekans": 0.714
+    "frekans": 0.714,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "ayt-biy-ureme-gelisme",
@@ -3070,7 +3637,10 @@
     ],
     "konuAnlatimSureSaniye": 6534,
     "calismaSureSaniye": 9801,
-    "frekans": 0.286
+    "frekans": 0.286,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-biy-genden-proteine",
@@ -3084,7 +3654,10 @@
     ],
     "konuAnlatimSureSaniye": 4660,
     "calismaSureSaniye": 6990,
-    "frekans": 2
+    "frekans": 2,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-biy-canlilarda-enerji-donusumleri",
@@ -3098,7 +3671,10 @@
     ],
     "konuAnlatimSureSaniye": 11298,
     "calismaSureSaniye": 16947,
-    "frekans": 2
+    "frekans": 2,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 270
   },
   {
     "id": "ayt-biy-bitki-biyolojisi",
@@ -3112,7 +3688,10 @@
     ],
     "konuAnlatimSureSaniye": 14631,
     "calismaSureSaniye": 21947,
-    "frekans": 1.571
+    "frekans": 1.571,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 360
   },
   {
     "id": "ayt-biy-komunite-populasyon-ekolojisi",
@@ -3126,7 +3705,10 @@
     ],
     "konuAnlatimSureSaniye": 5020,
     "calismaSureSaniye": 7530,
-    "frekans": 2.143
+    "frekans": 2.143,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-biy-kalitim-biyoteknoloji",
@@ -3140,7 +3722,10 @@
     ],
     "konuAnlatimSureSaniye": 1668,
     "calismaSureSaniye": 2502,
-    "frekans": 0.143
+    "frekans": 0.143,
+    "difficulty": 4,
+    "importance": 1,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-tde-anlam-bilgisi",
@@ -3155,7 +3740,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 5.286
+    "frekans": 5.286,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "ayt-tde-metin-turleri",
@@ -3170,7 +3758,10 @@
     ],
     "konuAnlatimSureSaniye": 7592,
     "calismaSureSaniye": 11388,
-    "frekans": 0.143
+    "frekans": 0.143,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-tde-siir-bilgisi",
@@ -3185,7 +3776,10 @@
     ],
     "konuAnlatimSureSaniye": 8140,
     "calismaSureSaniye": 12210,
-    "frekans": 2.714
+    "frekans": 2.714,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "ayt-tde-edebi-sanatlar",
@@ -3200,7 +3794,10 @@
     ],
     "konuAnlatimSureSaniye": 4999,
     "calismaSureSaniye": 7499,
-    "frekans": 1.571
+    "frekans": 1.571,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-tde-edebiyat-akimlari",
@@ -3215,7 +3812,10 @@
     ],
     "konuAnlatimSureSaniye": 4688,
     "calismaSureSaniye": 7032,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-tde-islamiyet-oncesi-turk-edebiyati",
@@ -3230,7 +3830,10 @@
     ],
     "konuAnlatimSureSaniye": 6763,
     "calismaSureSaniye": 10145,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-tde-gecis-donemi",
@@ -3245,7 +3848,10 @@
     ],
     "konuAnlatimSureSaniye": 3289,
     "calismaSureSaniye": 4934,
-    "frekans": 0.5
+    "frekans": 0.5,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-tde-divan-edebiyati",
@@ -3260,7 +3866,10 @@
     ],
     "konuAnlatimSureSaniye": 18019,
     "calismaSureSaniye": 27029,
-    "frekans": 4
+    "frekans": 4,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 450
   },
   {
     "id": "ayt-tde-halk-edebiyati",
@@ -3275,7 +3884,10 @@
     ],
     "konuAnlatimSureSaniye": 17445,
     "calismaSureSaniye": 26168,
-    "frekans": 2.286
+    "frekans": 2.286,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 450
   },
   {
     "id": "ayt-tde-tanzimat-1-donemi",
@@ -3290,7 +3902,10 @@
     ],
     "konuAnlatimSureSaniye": 8380,
     "calismaSureSaniye": 12570,
-    "frekans": 0.643
+    "frekans": 0.643,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "ayt-tde-tanzimat-2-donemi",
@@ -3305,7 +3920,10 @@
     ],
     "konuAnlatimSureSaniye": 3039,
     "calismaSureSaniye": 4559,
-    "frekans": 0.643
+    "frekans": 0.643,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-tde-servetifunun-edebiyati",
@@ -3320,7 +3938,10 @@
     ],
     "konuAnlatimSureSaniye": 7798,
     "calismaSureSaniye": 11697,
-    "frekans": 0.571
+    "frekans": 0.571,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-tde-fecriati-edebiyati",
@@ -3335,7 +3956,10 @@
     ],
     "konuAnlatimSureSaniye": 1512,
     "calismaSureSaniye": 2268,
-    "frekans": 0.571
+    "frekans": 0.571,
+    "difficulty": 1,
+    "importance": 2,
+    "estimatedStudyMinutes": 30
   },
   {
     "id": "ayt-tde-milli-edebiyat",
@@ -3350,7 +3974,10 @@
     ],
     "konuAnlatimSureSaniye": 14327,
     "calismaSureSaniye": 21491,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 360
   },
   {
     "id": "ayt-tde-cumhuriyet-donemi-siir",
@@ -3365,7 +3992,10 @@
     ],
     "konuAnlatimSureSaniye": 21163,
     "calismaSureSaniye": 31745,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 540
   },
   {
     "id": "ayt-tde-cumhuriyet-donemi-roman-hikaye",
@@ -3380,7 +4010,10 @@
     ],
     "konuAnlatimSureSaniye": 13316,
     "calismaSureSaniye": 19974,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 330
   },
   {
     "id": "ayt-tde-turk-tiyatrosu",
@@ -3395,7 +4028,10 @@
     ],
     "konuAnlatimSureSaniye": 2782,
     "calismaSureSaniye": 4173,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "ayt-tde-dunya-edebiyati",
@@ -3410,7 +4046,10 @@
     ],
     "konuAnlatimSureSaniye": 1122,
     "calismaSureSaniye": 1683,
-    "frekans": 0.071
+    "frekans": 0.071,
+    "difficulty": 1,
+    "importance": 1,
+    "estimatedStudyMinutes": 30
   },
   {
     "id": "ayt-tar1-tarih-bilimine-giris-ilkcag",
@@ -3425,7 +4064,10 @@
     ],
     "konuAnlatimSureSaniye": 17144,
     "calismaSureSaniye": 25716,
-    "frekans": 1.938
+    "frekans": 1.938,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 420
   },
   {
     "id": "ayt-tar1-islam-oncesi-turk-tarihi",
@@ -3440,7 +4082,10 @@
     ],
     "konuAnlatimSureSaniye": 20386,
     "calismaSureSaniye": 30579,
-    "frekans": 1.777
+    "frekans": 1.777,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 510
   },
   {
     "id": "ayt-tar1-islam-tarihi-medeniyeti",
@@ -3455,7 +4100,10 @@
     ],
     "konuAnlatimSureSaniye": 15203,
     "calismaSureSaniye": 22805,
-    "frekans": 1.131
+    "frekans": 1.131,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 390
   },
   {
     "id": "ayt-tar1-ilk-turk-islam-devletleri",
@@ -3470,7 +4118,10 @@
     ],
     "konuAnlatimSureSaniye": 22797,
     "calismaSureSaniye": 34196,
-    "frekans": 1.454
+    "frekans": 1.454,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 570
   },
   {
     "id": "ayt-tar1-turkiye-tarihi-ortacag-avrupa",
@@ -3485,7 +4136,10 @@
     ],
     "konuAnlatimSureSaniye": 16539,
     "calismaSureSaniye": 24809,
-    "frekans": 0.485
+    "frekans": 0.485,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 420
   },
   {
     "id": "ayt-tar1-beylikten-devlete-osmanli",
@@ -3500,7 +4154,10 @@
     ],
     "konuAnlatimSureSaniye": 10009,
     "calismaSureSaniye": 15014,
-    "frekans": 1.131
+    "frekans": 1.131,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "ayt-tar1-dunya-gucu-osmanli-arayis",
@@ -3515,7 +4172,10 @@
     ],
     "konuAnlatimSureSaniye": 23074,
     "calismaSureSaniye": 34611,
-    "frekans": 0.646
+    "frekans": 0.646,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 570
   },
   {
     "id": "ayt-tar1-yeni-yakincag-avrupa-diplomasi",
@@ -3530,7 +4190,10 @@
     ],
     "konuAnlatimSureSaniye": 22362,
     "calismaSureSaniye": 33543,
-    "frekans": 0.808
+    "frekans": 0.808,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 570
   },
   {
     "id": "ayt-tar1-en-uzun-yuzyil",
@@ -3545,7 +4208,10 @@
     ],
     "konuAnlatimSureSaniye": 26339,
     "calismaSureSaniye": 39509,
-    "frekans": 0.969
+    "frekans": 0.969,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 660
   },
   {
     "id": "ayt-tar1-osmanli-kultur-medeniyeti",
@@ -3560,7 +4226,10 @@
     ],
     "konuAnlatimSureSaniye": 32076,
     "calismaSureSaniye": 48114,
-    "frekans": 0.969
+    "frekans": 0.969,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 810
   },
   {
     "id": "ayt-tar2-yuzyil-baslarinda-osmanli",
@@ -3574,7 +4243,10 @@
     ],
     "konuAnlatimSureSaniye": 8135,
     "calismaSureSaniye": 12203,
-    "frekans": 2.1
+    "frekans": 2.1,
+    "difficulty": 2,
+    "importance": 5,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "ayt-tar2-birinci-dunya-savasi",
@@ -3588,7 +4260,10 @@
     ],
     "konuAnlatimSureSaniye": 11709,
     "calismaSureSaniye": 17564,
-    "frekans": 0.646
+    "frekans": 0.646,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 300
   },
   {
     "id": "ayt-tar2-mondros-isgaller-cemiyetler",
@@ -3602,7 +4277,10 @@
     ],
     "konuAnlatimSureSaniye": 10366,
     "calismaSureSaniye": 15549,
-    "frekans": 1.05
+    "frekans": 1.05,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 270
   },
   {
     "id": "ayt-tar2-kurtulus-savasina-hazirlik",
@@ -3616,7 +4294,10 @@
     ],
     "konuAnlatimSureSaniye": 14291,
     "calismaSureSaniye": 21437,
-    "frekans": 1.05
+    "frekans": 1.05,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 360
   },
   {
     "id": "ayt-tar2-tbmm-donemi-ic-ayaklanmalar",
@@ -3630,7 +4311,10 @@
     ],
     "konuAnlatimSureSaniye": 9853,
     "calismaSureSaniye": 14780,
-    "frekans": 1.05
+    "frekans": 1.05,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "ayt-tar2-kurtulus-savasi-cepheleri-antlasmalar",
@@ -3644,7 +4328,10 @@
     ],
     "konuAnlatimSureSaniye": 20109,
     "calismaSureSaniye": 30164,
-    "frekans": 1.05
+    "frekans": 1.05,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 510
   },
   {
     "id": "ayt-tar2-ataturk-ilkeleri-inkilaplari",
@@ -3658,7 +4345,10 @@
     ],
     "konuAnlatimSureSaniye": 34497,
     "calismaSureSaniye": 51746,
-    "frekans": 1.615
+    "frekans": 1.615,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 870
   },
   {
     "id": "ayt-tar2-ataturk-donemi-dis-politika",
@@ -3672,7 +4362,10 @@
     ],
     "konuAnlatimSureSaniye": 9408,
     "calismaSureSaniye": 14112,
-    "frekans": 0
+    "frekans": 0,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "ayt-tar2-yuzyil-baslarinda-dunya-2savas",
@@ -3686,7 +4379,10 @@
     ],
     "konuAnlatimSureSaniye": 23972,
     "calismaSureSaniye": 35958,
-    "frekans": 0.646
+    "frekans": 0.646,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 600
   },
   {
     "id": "ayt-tar2-soguk-savas-donemi",
@@ -3700,7 +4396,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.485
+    "frekans": 0.485,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "ayt-tar2-yumusama-kuresellesen-dunya",
@@ -3714,7 +4413,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0
+    "frekans": 0,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-cog1-ekosistem-biyomlar",
@@ -3729,7 +4431,10 @@
     ],
     "konuAnlatimSureSaniye": 5683,
     "calismaSureSaniye": 8525,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-cog1-nufus-yerlesme-ozellikleri",
@@ -3744,7 +4449,10 @@
     ],
     "konuAnlatimSureSaniye": 3074,
     "calismaSureSaniye": 4611,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-cog1-sehirlesme",
@@ -3759,7 +4467,10 @@
     ],
     "konuAnlatimSureSaniye": 4792,
     "calismaSureSaniye": 7188,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-cog1-ekonomik-faaliyetler",
@@ -3774,7 +4485,10 @@
     ],
     "konuAnlatimSureSaniye": 4662,
     "calismaSureSaniye": 6993,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-cog1-dogal-sistemler-iklim-yer-sekilleri",
@@ -3789,7 +4503,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 4,
+    "importance": 5,
+    "estimatedStudyMinutes": 360
   },
   {
     "id": "ayt-cog1-turkiyenin-cografi-ozellikleri",
@@ -3804,7 +4521,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 300
   },
   {
     "id": "ayt-cog1-kultur-bolgeleri",
@@ -3819,7 +4539,10 @@
     ],
     "konuAnlatimSureSaniye": 3692,
     "calismaSureSaniye": 5538,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-cog1-ulasim",
@@ -3834,7 +4557,10 @@
     ],
     "konuAnlatimSureSaniye": 2065,
     "calismaSureSaniye": 3098,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 1,
+    "importance": 1,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "ayt-cog1-dogal-afetler-cevre",
@@ -3849,7 +4575,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-cog1-bolgeler-kalkinma-projeleri",
@@ -3864,7 +4593,10 @@
     ],
     "konuAnlatimSureSaniye": 2028,
     "calismaSureSaniye": 3042,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "ayt-cog1-kuresel-ortam-ulkeler-cografyasi",
@@ -3879,7 +4611,10 @@
     ],
     "konuAnlatimSureSaniye": 3188,
     "calismaSureSaniye": 4782,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-cog2-ekosistem-biyocesitlilik",
@@ -3893,7 +4628,10 @@
     ],
     "konuAnlatimSureSaniye": 2166,
     "calismaSureSaniye": 3249,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "ayt-cog2-nufus-politikalari",
@@ -3907,7 +4645,10 @@
     ],
     "konuAnlatimSureSaniye": 3494,
     "calismaSureSaniye": 5241,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-cog2-goc-sehirlesme",
@@ -3921,7 +4662,10 @@
     ],
     "konuAnlatimSureSaniye": 2281,
     "calismaSureSaniye": 3422,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "ayt-cog2-ekonomik-faaliyetlerin-siniflandirilmasi",
@@ -3935,7 +4679,10 @@
     ],
     "konuAnlatimSureSaniye": 1685,
     "calismaSureSaniye": 2528,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 1,
+    "importance": 2,
+    "estimatedStudyMinutes": 30
   },
   {
     "id": "ayt-cog2-tarim-hayvancilik",
@@ -3949,7 +4696,10 @@
     ],
     "konuAnlatimSureSaniye": 7429,
     "calismaSureSaniye": 11144,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-cog2-madenler-enerji-sanayi",
@@ -3963,7 +4713,10 @@
     ],
     "konuAnlatimSureSaniye": 7438,
     "calismaSureSaniye": 11157,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-cog2-ulasim-ticaret-turizm",
@@ -3977,7 +4730,10 @@
     ],
     "konuAnlatimSureSaniye": 5922,
     "calismaSureSaniye": 8883,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-cog2-bolgesel-kalkinma-projeleri",
@@ -3991,7 +4747,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-cog2-dogal-kaynaklar-yonetimi",
@@ -4005,7 +4764,10 @@
     ],
     "konuAnlatimSureSaniye": 2877,
     "calismaSureSaniye": 4316,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "ayt-cog2-cevre-ve-insan",
@@ -4019,7 +4781,10 @@
     ],
     "konuAnlatimSureSaniye": 7797,
     "calismaSureSaniye": 11696,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-cog2-dogal-afetler-iklim-degisikligi",
@@ -4033,7 +4798,10 @@
     ],
     "konuAnlatimSureSaniye": 5254,
     "calismaSureSaniye": 7881,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-cog2-cevre-sorunlari-geri-donusum",
@@ -4047,7 +4815,10 @@
     ],
     "konuAnlatimSureSaniye": 6455,
     "calismaSureSaniye": 9683,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-cog2-jeopolitik-konum-kuresel-ticaret",
@@ -4061,7 +4832,10 @@
     ],
     "konuAnlatimSureSaniye": 6907,
     "calismaSureSaniye": 10361,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-cog2-ulkeler-arasi-etkilesim",
@@ -4075,7 +4849,10 @@
     ],
     "konuAnlatimSureSaniye": 2456,
     "calismaSureSaniye": 3684,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 60
   },
   {
     "id": "ayt-fel-felsefenin-alani",
@@ -4089,7 +4866,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.143
+    "frekans": 0.143,
+    "difficulty": 2,
+    "importance": 1,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-fel-bilgi-felsefesi",
@@ -4103,7 +4883,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 1
+    "frekans": 1,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-fel-varlik-felsefesi",
@@ -4117,7 +4900,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.714
+    "frekans": 0.714,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-fel-ahlak-felsefesi",
@@ -4131,7 +4917,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.429
+    "frekans": 0.429,
+    "difficulty": 3,
+    "importance": 2,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-fel-sanat-bilim-felsefesi",
@@ -4145,7 +4934,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.286
+    "frekans": 0.286,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-fel-din-siyaset-felsefesi",
@@ -4159,7 +4951,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.286
+    "frekans": 0.286,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-fel-felsefe-tarihi",
@@ -4173,7 +4968,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.429
+    "frekans": 0.429,
+    "difficulty": 4,
+    "importance": 3,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "ayt-fel-mantiga-giris-klasik-mantik",
@@ -4187,7 +4985,10 @@
     ],
     "konuAnlatimSureSaniye": 4731,
     "calismaSureSaniye": 7097,
-    "frekans": 2.286
+    "frekans": 2.286,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 210
   },
   {
     "id": "ayt-fel-sembolik-mantik",
@@ -4201,7 +5002,10 @@
     ],
     "konuAnlatimSureSaniye": 4505,
     "calismaSureSaniye": 6758,
-    "frekans": 0.571
+    "frekans": 0.571,
+    "difficulty": 5,
+    "importance": 2,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "ayt-fel-sosyoloji-birey-toplum",
@@ -4215,7 +5019,10 @@
     ],
     "konuAnlatimSureSaniye": 4290,
     "calismaSureSaniye": 6435,
-    "frekans": 0.857
+    "frekans": 0.857,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-fel-sosyoloji-toplumsal-yapi-kurumlar",
@@ -4229,7 +5036,10 @@
     ],
     "konuAnlatimSureSaniye": 6390,
     "calismaSureSaniye": 9585,
-    "frekans": 0.714
+    "frekans": 0.714,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-fel-sosyoloji-degisme-tabakalasma",
@@ -4243,7 +5053,10 @@
     ],
     "konuAnlatimSureSaniye": 2217,
     "calismaSureSaniye": 3326,
-    "frekans": 1.429
+    "frekans": 1.429,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-fel-psikoloji-temelleri",
@@ -4257,7 +5070,10 @@
     ],
     "konuAnlatimSureSaniye": 6401,
     "calismaSureSaniye": 9602,
-    "frekans": 0.714
+    "frekans": 0.714,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-fel-psikoloji-duyum-algi-ogrenme",
@@ -4271,7 +5087,10 @@
     ],
     "konuAnlatimSureSaniye": 3391,
     "calismaSureSaniye": 5087,
-    "frekans": 0.857
+    "frekans": 0.857,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-fel-psikoloji-gudu-duygu-kisilik",
@@ -4285,7 +5104,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.857
+    "frekans": 0.857,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-fel-psikoloji-ruh-sagligi",
@@ -4299,7 +5121,10 @@
     ],
     "konuAnlatimSureSaniye": 2657,
     "calismaSureSaniye": 3986,
-    "frekans": 0.571
+    "frekans": 0.571,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 90
   },
   {
     "id": "ayt-din-dunya-ahiret",
@@ -4313,7 +5138,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.214
+    "frekans": 0.214,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-din-kuran-hz-muhammed-kavramlar",
@@ -4327,7 +5155,10 @@
     ],
     "konuAnlatimSureSaniye": 7281,
     "calismaSureSaniye": 10922,
-    "frekans": 1.857
+    "frekans": 1.857,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ayt-din-inancla-ilgili-meseleler",
@@ -4341,7 +5172,10 @@
     ],
     "konuAnlatimSureSaniye": 5702,
     "calismaSureSaniye": 8553,
-    "frekans": 0.857
+    "frekans": 0.857,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 150
   },
   {
     "id": "ayt-din-islam-ve-bilim",
@@ -4355,7 +5189,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 1.429
+    "frekans": 1.429,
+    "difficulty": 2,
+    "importance": 4,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-din-anadoluda-islam",
@@ -4369,7 +5206,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": 0.429
+    "frekans": 0.429,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-din-tasavvufi-yorumlar-mezhepler",
@@ -4383,7 +5223,10 @@
     ],
     "konuAnlatimSureSaniye": 4338,
     "calismaSureSaniye": 6507,
-    "frekans": 0.857
+    "frekans": 0.857,
+    "difficulty": 3,
+    "importance": 3,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ayt-din-yasayan-dinler-guncel-meseleler",
@@ -4397,7 +5240,10 @@
     ],
     "konuAnlatimSureSaniye": 4371,
     "calismaSureSaniye": 6557,
-    "frekans": 0.572
+    "frekans": 0.572,
+    "difficulty": 2,
+    "importance": 2,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ydt-kelime-bilgisi",
@@ -4411,7 +5257,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 480
   },
   {
     "id": "ydt-zamanlar",
@@ -4425,7 +5274,10 @@
     ],
     "konuAnlatimSureSaniye": 13408,
     "calismaSureSaniye": 20112,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 3,
+    "importance": 5,
+    "estimatedStudyMinutes": 330
   },
   {
     "id": "ydt-kaliplasmis-yapilar",
@@ -4439,7 +5291,10 @@
     ],
     "konuAnlatimSureSaniye": 51846,
     "calismaSureSaniye": 77769,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 5,
+    "importance": 5,
+    "estimatedStudyMinutes": 960
   },
   {
     "id": "ydt-cumle-tamamlama",
@@ -4453,7 +5308,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ydt-cumlede-anlam-butunlugu",
@@ -4467,7 +5325,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 3,
+    "importance": 4,
+    "estimatedStudyMinutes": 180
   },
   {
     "id": "ydt-diyalog-tamamlama",
@@ -4481,7 +5342,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 2,
+    "importance": 3,
+    "estimatedStudyMinutes": 120
   },
   {
     "id": "ydt-paragraf-tamamlama",
@@ -4495,7 +5359,10 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 4,
+    "importance": 4,
+    "estimatedStudyMinutes": 240
   },
   {
     "id": "ydt-ceviri",
@@ -4509,6 +5376,9 @@
     ],
     "konuAnlatimSureSaniye": null,
     "calismaSureSaniye": null,
-    "frekans": null
+    "frekans": null,
+    "difficulty": 4,
+    "importance": 2,
+    "estimatedStudyMinutes": 240
   }
 ]

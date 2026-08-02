@@ -429,6 +429,11 @@ export function useKocProgramiState() {
     const notDone = s.topics.filter((t) => getStatus(s.section, t.subjectKey, t.topic) !== "tamamlandi");
 
     let remainingTopicsBase: typeof notDone;
+    // Kullanıcının Adım 3'te bizzat "eksik" olarak işaretlediği konular — bunlar önkoşul
+    // kapısına takılmamalı: kullanıcı bu konuda gerçekten eksik olduğunu beyan etmişken,
+    // sırf uygulama içi getStatus takibinde önkoşulu "tamamlandı" işaretlenmemiş diye konu
+    // sessizce plandan düşerse kullanıcı kendi belirttiği eksiğini asla göremez.
+    const kullaniciBeyanliEksikKeys = new Set<string>();
     if (oncelikYolu === "detayli") {
       const altDersler = s.section === "TYT" ? TYT_ALT_DERS_HARITASI[s.key] : undefined;
       if (altDersler) {
@@ -446,7 +451,9 @@ export function useKocProgramiState() {
           if (altDurum === "bitirdim") return [];
           if (altDurum === "eksik-var") {
             const eksikSet = new Set(altDurumEntry?.eksikKonuIdler ?? []);
-            return altTopics.filter((t) => eksikSet.has(t.topic));
+            const eksikTopics = altTopics.filter((t) => eksikSet.has(t.topic));
+            for (const t of eksikTopics) kullaniciBeyanliEksikKeys.add(t.subjectKey + t.topic);
+            return eksikTopics;
           }
           return altTopics.filter((t) => getStatus(s.section, t.subjectKey, t.topic) !== "tamamlandi");
         });
@@ -470,15 +477,20 @@ export function useKocProgramiState() {
         } else if (durum === "eksik-var") {
           const eksikSet = new Set(durumEntry?.eksikKonuIdler ?? []);
           remainingTopicsBase = s.topics.filter((t) => eksikSet.has(t.topic));
+          for (const t of remainingTopicsBase) kullaniciBeyanliEksikKeys.add(t.subjectKey + t.topic);
         } else {
           remainingTopicsBase = notDone;
         }
       }
-      // Önkoşul kontrolü: SADECE detaylı yolda anlamlı (kullanıcı gerçek konu beyanı verdiğinde) —
-      // sade yolda kimse hiç konu işaretlemediği için "tamamlandi" hep false dönüp her şeyi
-      // yanlışlıkla engellerdi (bkz. utils/onkosulKontrolu.ts). Önkoşulu bitmemiş bir konu
-      // kaybolmadan sadece bu turda listeye girmez — önkoşul bitince otomatik uygun hale gelir.
-      remainingTopicsBase = remainingTopicsBase.filter((t) => onkosullarTamamlandiMi(s.section, t.subjectKey, t.topic, getStatus));
+      // Önkoşul kontrolü: SADECE detaylı yolda ve SADECE uygulamanın kendi çıkardığı
+      // ("hiç başlamadım") listede anlamlı — kullanıcının Adım 3'te bizzat "eksik" diye
+      // işaretlediği konular bu kapıya tabi tutulmaz (yukarıdaki not). Sade yolda da kimse
+      // hiç konu işaretlemediği için "tamamlandi" hep false dönüp her şeyi yanlışlıkla
+      // engellerdi (bkz. utils/onkosulKontrolu.ts). Önkoşulu bitmemiş bir konu kaybolmadan
+      // sadece bu turda listeye girmez — önkoşul bitince otomatik uygun hale gelir.
+      remainingTopicsBase = remainingTopicsBase.filter(
+        (t) => kullaniciBeyanliEksikKeys.has(t.subjectKey + t.topic) || onkosullarTamamlandiMi(s.section, t.subjectKey, t.topic, getStatus)
+      );
       // Önerilen (recommended) önkoşulları bitmemiş konular listeden ÇIKARILMAZ, sadece
       // sırada geriye atılır (bkz. utils/onkosulKontrolu.ts) — hazır olanlar önce gelir.
       remainingTopicsBase = [...remainingTopicsBase].sort((a, b) => {
