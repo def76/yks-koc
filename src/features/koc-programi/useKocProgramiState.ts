@@ -12,7 +12,7 @@ import { computeOncelikSkoru } from "@/utils/oncelikSkoru";
 import { computeWeeklyDenemeSayisi } from "@/utils/denemeSayisi";
 import { computeDersKilitleri, toplamSiraliGun } from "@/utils/dersKilidi";
 import { computeHedefNetler } from "@/utils/hedefNetHesaplama";
-import { estimateTopicSeconds, estimateTopicFrekans } from "@/utils/topicDurations";
+import { estimateTopicSeconds, estimateTopicFrekans, estimateTopicImportance, estimateTopicDifficulty } from "@/utils/topicDurations";
 import { onkosullarTamamlandiMi, onerilenOnkosullarTamamlandiMi } from "@/utils/onkosulKontrolu";
 import type { PuanTuru } from "@/services/puanHesaplama/types";
 import type { TrackKey, NetMap } from "@/types/track";
@@ -491,12 +491,26 @@ export function useKocProgramiState() {
       remainingTopicsBase = remainingTopicsBase.filter(
         (t) => kullaniciBeyanliEksikKeys.has(t.subjectKey + t.topic) || onkosullarTamamlandiMi(s.section, t.subjectKey, t.topic, getStatus)
       );
-      // Önerilen (recommended) önkoşulları bitmemiş konular listeden ÇIKARILMAZ, sadece
-      // sırada geriye atılır (bkz. utils/onkosulKontrolu.ts) — hazır olanlar önce gelir.
+      // Sıralama katmanları (kademeli — üstteki eşitse bir alttakine bakılır):
+      //   1) onerilen (recommended) hazır mı — bkz. utils/onkosulKontrolu.ts, davranışı
+      //      DEĞİŞMEDİ: hazır olmayanlar çıkarılmaz, sadece geriye atılır.
+      //   2) importance (yüksek önce) — data/konular.json, FAZ 1: konu sıralamasına dahil edildi.
+      //   3) difficulty (düşük önce) — aynı önem seviyesinde kolay konuyla başlanır.
+      //   4) hiçbiri ayırt etmiyorsa orijinal (dagilim) sıra korunur — Array.sort stabildir.
       remainingTopicsBase = [...remainingTopicsBase].sort((a, b) => {
         const aHazir = onerilenOnkosullarTamamlandiMi(s.section, a.subjectKey, a.topic, getStatus);
         const bHazir = onerilenOnkosullarTamamlandiMi(s.section, b.subjectKey, b.topic, getStatus);
-        return aHazir === bHazir ? 0 : aHazir ? -1 : 1;
+        if (aHazir !== bHazir) return aHazir ? -1 : 1;
+
+        const aOnem = estimateTopicImportance(s.section, a.subjectKey, a.topic) ?? 0;
+        const bOnem = estimateTopicImportance(s.section, b.subjectKey, b.topic) ?? 0;
+        if (aOnem !== bOnem) return bOnem - aOnem;
+
+        const aZorluk = estimateTopicDifficulty(s.section, a.subjectKey, a.topic) ?? 3;
+        const bZorluk = estimateTopicDifficulty(s.section, b.subjectKey, b.topic) ?? 3;
+        if (aZorluk !== bZorluk) return aZorluk - bZorluk;
+
+        return 0;
       });
     } else {
       const remainingCount = Math.min(notDone.length, Math.max(1, Math.round(s.topics.length * Math.min(1, s.gap / s.total))));

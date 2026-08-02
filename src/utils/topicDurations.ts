@@ -7,9 +7,10 @@ interface Konu {
   grup: string;
   ders: string;
   ad: string;
-  konuAnlatimSureSaniye: number | null;
-  calismaSureSaniye: number | null;
   frekans: number | null;
+  difficulty: number | null;
+  importance: number | null;
+  estimatedStudyMinutes: number | null;
 }
 
 interface KonuGrubu {
@@ -20,11 +21,13 @@ interface KonuGrubu {
 }
 
 export interface SureDagilimi {
-  /** Konu anlatım videosunu izleme süresi (sn). */
-  videoSaniye: number;
-  /** Video hariç, soru çözümü + tekrar süresi (sn) — calismaSureSaniye - konuAnlatimSureSaniye. */
-  soruCozumSaniye: number;
-  /** Toplam (video + soru çözümü) — calismaSureSaniye ile aynı. */
+  /**
+   * Toplam çalışma süresi (sn) — estimatedStudyMinutes × 60 ile aynı.
+   * Video izleme ile soru çözümü şu an AYRI verilmiyor (bkz. FAZ 2 notu):
+   * data/konular.json'a `estimatedVideoMinutes`/`estimatedPracticeMinutes`
+   * gibi ayrı alanlar eklenene kadar yapay bir oranla bölmüyoruz, sistem
+   * TEK bir toplam süreyle çalışıyor.
+   */
   toplamSaniye: number;
 }
 
@@ -70,10 +73,16 @@ function ortalama(degerler: number[]): number {
   return degerler.reduce((a, b) => a + b, 0) / degerler.length;
 }
 
+/**
+ * `estimatedStudyMinutes` — video izleme + not çıkarma + ilk öğrenme + temel
+ * soru çözümü için TEK bir toplam dakika değeri (tekrar hariç, bkz.
+ * data/konular.json) — sistemin TEK süre kaynağı. Eski
+ * `konuAnlatimSureSaniye`/`calismaSureSaniye` çifti artık hiçbir
+ * hesaplamada okunmuyor.
+ */
 function grupOrtalamasi(konular: Konu[]): SureDagilimi {
-  const video = ortalama(konular.map((k) => k.konuAnlatimSureSaniye).filter((v): v is number => v != null));
-  const toplam = ortalama(konular.map((k) => k.calismaSureSaniye).filter((v): v is number => v != null));
-  return { videoSaniye: video, soruCozumSaniye: Math.max(0, toplam - video), toplamSaniye: toplam };
+  const dakikaOrt = ortalama(konular.map((k) => k.estimatedStudyMinutes).filter((v): v is number => v != null));
+  return { toplamSaniye: dakikaOrt * 60 };
 }
 
 const GENEL_ORTALAMA = grupOrtalamasi(KONULAR);
@@ -100,11 +109,12 @@ function eslesenKonular(section: "TYT" | "AYT", subjectKey: string, topicName: s
 }
 
 /**
- * Bir dagilim konusunun (ör. tytDagilim.ts'teki "Paragraf") tahmini video
- * izleme + soru çözümü süresini `data/konular.json`'dan getirir. Konu adı
- * `eslesenKonular()` ile bulunur (açık grup tanımı → tam isim eşleşmesi)
- * ve eşleşenlerin süreleri toplanır. Eşleşme yoksa dersin ortalamasına, o
- * da yoksa genel ortalamaya düşer.
+ * Bir dagilim konusunun (ör. tytDagilim.ts'teki "Paragraf") tahmini toplam
+ * çalışma süresini `data/konular.json`'dan getirir. Konu adı
+ * `eslesenKonular()` ile bulunur (açık grup tanımı → tam isim eşleşmesi);
+ * eşleşenlerin `estimatedStudyMinutes` toplamı tek süre kaynağı olarak
+ * kullanılır. Eşleşme yoksa dersin ortalamasına, o da yoksa genel
+ * ortalamaya düşer.
  */
 export function estimateTopicDuration(section: "TYT" | "AYT", subjectKey: string, topicName: string): SureDagilimi {
   const gruplar = konuGruplariIcin(section, subjectKey);
@@ -114,12 +124,9 @@ export function estimateTopicDuration(section: "TYT" | "AYT", subjectKey: string
   if (grupKonulari.length === 0) return GENEL_ORTALAMA;
 
   const eslesenler = eslesenKonular(section, subjectKey, topicName);
-  const videoToplam = eslesenler.reduce((sum, k) => sum + (k.konuAnlatimSureSaniye ?? 0), 0);
-  const calismaToplam = eslesenler.reduce((sum, k) => sum + (k.calismaSureSaniye ?? 0), 0);
+  const dakikaToplam = eslesenler.reduce((sum, k) => sum + (k.estimatedStudyMinutes ?? 0), 0);
 
-  if (calismaToplam > 0) {
-    return { videoSaniye: videoToplam, soruCozumSaniye: Math.max(0, calismaToplam - videoToplam), toplamSaniye: calismaToplam };
-  }
+  if (dakikaToplam > 0) return { toplamSaniye: dakikaToplam * 60 };
 
   const grupOrt = grupOrtalamasi(grupKonulari);
   return grupOrt.toplamSaniye > 0 ? grupOrt : GENEL_ORTALAMA;
@@ -143,6 +150,33 @@ export function estimateTopicFrekans(section: "TYT" | "AYT", subjectKey: string,
   const degerler = eslesenler.map((k) => k.frekans).filter((v): v is number => v != null);
   if (degerler.length === 0) return null;
   return degerler.reduce((a, b) => a + b, 0);
+}
+
+/**
+ * Bir dagilim konusunun `data/konular.json`'daki `difficulty` (1-5) değeri.
+ * Bir dagilim konusu birden fazla konular.json kaydına bölünmüşse (ör.
+ * çok parçalı gruplar) MAKSİMUM alınır — grubun en zor alt başlığı, günlük
+ * planlamada (bkz. utils/weeklyProgram.ts) gruba haksız yere "kolay"
+ * muamelesi yapılmasını engeller. Eşleşme yoksa `null` (çağıran taraf
+ * nötr bir varsayılana düşer).
+ */
+export function estimateTopicDifficulty(section: "TYT" | "AYT", subjectKey: string, topicName: string): number | null {
+  const eslesenler = eslesenKonular(section, subjectKey, topicName);
+  const degerler = eslesenler.map((k) => k.difficulty).filter((v): v is number => v != null);
+  if (degerler.length === 0) return null;
+  return Math.max(...degerler);
+}
+
+/**
+ * Bir dagilim konusunun `data/konular.json`'daki `importance` (1-5) değeri.
+ * `estimateTopicDifficulty` ile aynı gerekçeyle, çok parçalı gruplarda
+ * MAKSİMUM alınır. Eşleşme yoksa `null`.
+ */
+export function estimateTopicImportance(section: "TYT" | "AYT", subjectKey: string, topicName: string): number | null {
+  const eslesenler = eslesenKonular(section, subjectKey, topicName);
+  const degerler = eslesenler.map((k) => k.importance).filter((v): v is number => v != null);
+  if (degerler.length === 0) return null;
+  return Math.max(...degerler);
 }
 
 /** Geliştirme sırasında hiç eşleşme bulamayan dagilim konularını tespit etmek için. */

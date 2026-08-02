@@ -396,7 +396,7 @@ export function ProgramStep({
                         const yanlisMi = isYanlis(s.section, t.subjectKey, t.topic);
                         const sure = estimateTopicDuration(s.section, t.subjectKey, t.topic);
                         const frekansNotu = frekansMetni(estimateTopicFrekans(s.section, t.subjectKey, t.topic));
-                        const sureBaslik = `Konu videosu: ${fmtSaat(sure.videoSaniye)} · Soru çözümü: ${fmtSaat(sure.soruCozumSaniye)}${frekansNotu ? ` · ${frekansNotu}` : ""}`;
+                        const sureBaslik = `Toplam çalışma süresi: ${fmtSaat(sure.toplamSaniye)}${frekansNotu ? ` · ${frekansNotu}` : ""}`;
                         return (
                           <div
                             key={t.subjectKey + t.topic}

@@ -1,5 +1,5 @@
 import { SURE_SABITLERI, DENEME_SURESI_DK } from "@/constants/sureConfig";
-import { estimateTopicDuration } from "@/utils/topicDurations";
+import { estimateTopicDuration, estimateTopicDifficulty } from "@/utils/topicDurations";
 
 export type HaftalikGunTuru = "calisma" | "deneme" | "tekrar";
 
@@ -50,65 +50,93 @@ function saatToDk(saat: number) {
   return Math.round(saat * 60);
 }
 
-type GorevTuru = "video" | "soru";
-
 /**
- * Bir konunun video ya da soru-çözümü parçasının kendi süresi (saniye) — konu
- * bitirme planındaki gerçek tahminden (bkz. utils/topicDurations.ts).
+ * Bir konunun toplam süresi (saniye) — konu bitirme planındaki gerçek
+ * tahminden (bkz. utils/topicDurations.ts). Video/soru ayrımı yapılmıyor
+ * (bkz. FAZ 2 notu: estimatedVideoMinutes/estimatedPracticeMinutes
+ * eklenene kadar tek bir toplam süreyle çalışılıyor).
  */
-function gorevSuresiSn(subj: PlanSubjectLike, topicIdx: number, tur: GorevTuru): number {
+function gorevSuresiSn(subj: PlanSubjectLike, topicIdx: number): number {
   const t = subj.remainingTopics[topicIdx];
-  const sure = estimateTopicDuration(subj.section, t.subjectKey, t.topic);
-  return tur === "video" ? sure.videoSaniye : sure.soruCozumSaniye;
+  return estimateTopicDuration(subj.section, t.subjectKey, t.topic).toplamSaniye;
 }
 
 /**
- * `baslangicTopicIdx`/`baslangicTur`'dan (dahil) başlayarak süresi 0 olmayan bir
- * sonraki görevi bulur — sırayla video → soru → bir sonraki konunun videosu diye
- * ilerler. Süresi 0 olan parçalar (ör. eşleşme bulunamadığı için soruCozumSaniye=0)
+ * difficulty (1-5) → kullanıcının GÜNLÜK ÇALIŞMA SÜRESİNİN (dailyHours) ne
+ * kadarı TEK bir konuya ayrılabilir (oran, sabit dakika DEĞİL). Kolay bir
+ * konu (d1) günün büyük bölümünü rahatça doldurup az günde biter; zor bir
+ * konu (d5) aynı toplam süreye sahip olsa bile günden daha küçük bir PAY
+ * alır — kalan otomatik ertesi güne taşınır. Oran kullanmamızın nedeni:
+ * günde 2 saat çalışan biriyle günde 8 saat çalışan biri aynı zor konu için
+ * aynı MUTLAK dakika tavanını almamalı — herkes kendi bütçesinin orantılı
+ * bir dilimini alır (bkz. FAZ 2 refactor notu). Taban, `minGorevDk`'nin
+ * altına düşüp anlamsız mikro-görevler üretmesin diye sınırlanır. Eşleşme
+ * bulunamazsa difficulty=3 (nötr/orta) varsayılır.
+ */
+const ZORLUK_GUNLUK_ORANI: Record<number, number> = {
+  1: 0.65,
+  2: 0.55,
+  3: 0.45,
+  4: 0.35,
+  5: 0.25,
+};
+const VARSAYILAN_ZORLUK_ORANI = ZORLUK_GUNLUK_ORANI[3];
+
+function gunlukTopicTavaniSn(subj: PlanSubjectLike, topicIdx: number, dailyHours: number): number {
+  const t = subj.remainingTopics[topicIdx];
+  const zorluk = estimateTopicDifficulty(subj.section, t.subjectKey, t.topic) ?? 3;
+  const oran = ZORLUK_GUNLUK_ORANI[zorluk] ?? VARSAYILAN_ZORLUK_ORANI;
+  const tavanDk = Math.max(SURE_SABITLERI.minGorevDk, dailyHours * 60 * oran);
+  return tavanDk * 60;
+}
+
+/**
+ * `baslangicTopicIdx`'ten (dahil) başlayarak süresi 0 olmayan bir sonraki
+ * konuyu bulur — süresi 0 olan konular (ör. eşleşme bulunamadığı için)
  * atlanır ki boş bir "0 dakika" görevi hiç üretilmesin.
  */
-function sonrakiGecerliGorev(
-  subj: PlanSubjectLike,
-  baslangicTopicIdx: number,
-  baslangicTur: GorevTuru
-): { topicIdx: number; tur: GorevTuru } | null {
+function sonrakiGecerliGorev(subj: PlanSubjectLike, baslangicTopicIdx: number): number | null {
   let topicIdx = baslangicTopicIdx;
-  let tur = baslangicTur;
   while (topicIdx < subj.remainingTopics.length) {
-    if (gorevSuresiSn(subj, topicIdx, tur) > 0) return { topicIdx, tur };
-    if (tur === "video") tur = "soru";
-    else {
-      tur = "video";
-      topicIdx++;
-    }
+    if (gorevSuresiSn(subj, topicIdx) > 0) return topicIdx;
+    topicIdx++;
   }
   return null;
 }
 
 interface KonuIlerlemeDurumu {
   topicIdx: number;
-  tur: GorevTuru;
-  /** Bu görevden kalan (henüz bir güne yerleştirilmemiş) süre — saniye. Bir günün
-   * bütçesi bu görevin tamamını karşılamıyorsa görev BÖLÜNÜR: o gün bütçe kadarı
-   * yerleştirilir, kalanSaniye azaltılır; tükenince bir sonraki göreve geçilir. */
+  /** Bu konudan kalan (henüz bir güne yerleştirilmemiş) süre — saniye. Bir günün
+   * bütçesi konunun tamamını karşılamıyorsa görev BÖLÜNÜR: o gün bütçe kadarı
+   * yerleştirilir, kalanSaniye azaltılır; tükenince bir sonraki konuya geçilir. */
   kalanSaniye: number;
 }
 
 /**
  * O günkü "konu çalışması" bloğuna, dersin kalan-konu kuyruğundan (öncelik sırasına
  * göre) günün bütçesine sığacak kadar görev seçer — kuyruk `konuKuyrukIndex` üzerinden
- * derse özel, video/soru-çözümü GRANÜLERLİĞİNDE ilerler (haftalar arasında da; bkz.
- * `buildMonthlyProgram`, aynı Map birden fazla haftalık çağrıya taşınır).
+ * derse özel ilerler (haftalar arasında da; bkz. `buildMonthlyProgram`, aynı Map birden
+ * fazla haftalık çağrıya taşınır).
  *
- * Günlük bütçe, o anki görevin TAMAMINI karşılamıyorsa görev BÖLÜNÜR: bugün bütçe
- * kadarı yerleştirilir (ör. "konu videosu — devamı, 45 dk"), kalanı bir sonraki güne
+ * Günlük bütçe, o anki konunun TAMAMINI karşılamıyorsa görev BÖLÜNÜR: bugün bütçe
+ * kadarı yerleştirilir (ör. "Fonksiyonlar — devamı, 45 dk"), kalanı bir sonraki güne
  * (aynı derse denk gelen) taşınır — hiçbir zaman günün bütçesinden fazla eklenmez ve
  * hiçbir konu, tek başına büyük diye tamamen atlanmaz ya da zorla tek güne sığdırılmaz.
+ *
+ * Ayrıca her konunun kendi `difficulty`'sine ve kullanıcının `dailyHours`'una göre
+ * GÜNLÜK bir tavanı vardır (bkz. `gunlukTopicTavaniSn`): zor bir konu, günün geri
+ * kalan bütçesi müsait olsa bile o gün için tavanına ulaşınca durur — kalan bütçe o
+ * gün bu konuya verilmez, bir sonraki çağrıda (ertesi gün) aynı konudan devam edilir.
+ * Böylece aynı toplam süre, zor konularda daha fazla güne yayılmış olur; kolay konular
+ * (yüksek tavan) tek/az günde bitebilir — ve bu tavan kullanıcının günlük bütçesiyle
+ * orantılı olduğu için 2 saatlik ile 8 saatlik kullanıcı aynı mutlak dakikaya
+ * kilitlenmez. Bir konudan diğerine geçildiğinde tavan sıfırlanır — tavan kişiye
+ * değil GÜNE-KONUYA özeldir.
  */
 function konuBlokGorevleri(
   subj: PlanSubjectLike,
   konuDk: number,
+  dailyHours: number,
   konuKuyrukIndex: Map<string, KonuIlerlemeDurumu>
 ): { gorevler: HaftalikGorev[]; konular: string[] } {
   const topics = subj.remainingTopics;
@@ -116,42 +144,50 @@ function konuBlokGorevleri(
 
   let durum = konuKuyrukIndex.get(subj.key);
   if (!durum || durum.topicIdx >= topics.length) {
-    const ilk = sonrakiGecerliGorev(subj, 0, "video");
-    if (!ilk) return { gorevler: [], konular: [] };
-    durum = { topicIdx: ilk.topicIdx, tur: ilk.tur, kalanSaniye: gorevSuresiSn(subj, ilk.topicIdx, ilk.tur) };
+    const ilkIdx = sonrakiGecerliGorev(subj, 0);
+    if (ilkIdx == null) return { gorevler: [], konular: [] };
+    durum = { topicIdx: ilkIdx, kalanSaniye: gorevSuresiSn(subj, ilkIdx) };
   }
 
   const gorevler: HaftalikGorev[] = [];
   const konularSet = new Set<string>();
   let kalanBudgetSn = Math.max(0, konuDk) * 60;
+  let tavanliTopicIdx = durum.topicIdx;
+  let buGunBuKonuyaVerilenSn = 0;
+  let topicTavanSn = gunlukTopicTavaniSn(subj, tavanliTopicIdx, dailyHours);
 
   while (kalanBudgetSn > 0 && durum.topicIdx < topics.length) {
-    const tamSureSn = gorevSuresiSn(subj, durum.topicIdx, durum.tur);
+    if (durum.topicIdx !== tavanliTopicIdx) {
+      tavanliTopicIdx = durum.topicIdx;
+      buGunBuKonuyaVerilenSn = 0;
+      topicTavanSn = gunlukTopicTavaniSn(subj, tavanliTopicIdx, dailyHours);
+    }
+    const tavandaKalanSn = topicTavanSn - buGunBuKonuyaVerilenSn;
+    if (tavandaKalanSn <= 0) break; // bu konu bugünkü zorluk tavanına ulaştı — kalanı ertesi güne
+
+    const tamSureSn = gorevSuresiSn(subj, durum.topicIdx);
     const devamMi = durum.kalanSaniye < tamSureSn - 0.5;
-    const alinacakSn = Math.min(durum.kalanSaniye, kalanBudgetSn);
+    const alinacakSn = Math.min(durum.kalanSaniye, kalanBudgetSn, tavandaKalanSn);
     if (alinacakSn <= 0) break;
 
     const dakika = Math.round(alinacakSn / 60);
     if (dakika > 0) {
       const t = topics[durum.topicIdx];
-      const turEtiketi = durum.tur === "video" ? "konu videosu" : "soru çözümü";
-      gorevler.push({ label: `${subj.label} — ${t.topic} (${turEtiketi}${devamMi ? ", devamı" : ""})`, dakika });
+      gorevler.push({ label: `${subj.label} — ${t.topic}${devamMi ? " (devamı)" : ""}`, dakika });
       konularSet.add(t.topic);
     }
 
     kalanBudgetSn -= alinacakSn;
     durum.kalanSaniye -= alinacakSn;
+    buGunBuKonuyaVerilenSn += alinacakSn;
 
     if (durum.kalanSaniye <= 0.5) {
-      const sonraki: { topicIdx: number; tur: GorevTuru } | null =
-        durum.tur === "video"
-          ? sonrakiGecerliGorev(subj, durum.topicIdx, "soru")
-          : sonrakiGecerliGorev(subj, durum.topicIdx + 1, "video");
-      if (!sonraki) {
-        durum = { topicIdx: topics.length, tur: "video", kalanSaniye: 0 };
+      const sonrakiIdx = sonrakiGecerliGorev(subj, durum.topicIdx + 1);
+      if (sonrakiIdx == null) {
+        durum = { topicIdx: topics.length, kalanSaniye: 0 };
         break;
       }
-      durum = { topicIdx: sonraki.topicIdx, tur: sonraki.tur, kalanSaniye: gorevSuresiSn(subj, sonraki.topicIdx, sonraki.tur) };
+      durum = { topicIdx: sonrakiIdx, kalanSaniye: gorevSuresiSn(subj, sonrakiIdx) };
     }
   }
 
@@ -280,7 +316,7 @@ function buildWeekDays(
       }
 
       for (const s of secimler) {
-        const { gorevler: konuGorevleri, konular } = konuBlokGorevleri(s.subj, s.dakika, konuKuyrukIndex);
+        const { gorevler: konuGorevleri, konular } = konuBlokGorevleri(s.subj, s.dakika, dailyHours, konuKuyrukIndex);
         gorevler.push(...konuGorevleri);
         if (konuAccumulator) for (const k of konular) konuAccumulator.add(`${s.subj.label}: ${k}`);
       }
