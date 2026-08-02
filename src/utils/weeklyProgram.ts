@@ -50,47 +50,113 @@ function saatToDk(saat: number) {
   return Math.round(saat * 60);
 }
 
+type GorevTuru = "video" | "soru";
+
 /**
- * O günkü "konu çalışması" bloğuna, dersin kalan-konu kuyruğundan (öncelik
- * sırasına göre) o günün süresine sığacak kadar konu seçer — kuyruk imleci
- * `konuKuyrukIndex` üzerinden derse özel ilerler, aynı derse denk gelen
- * sonraki gün kaldığı yerden devam eder (haftalar arasında da — bkz.
+ * Bir konunun video ya da soru-çözümü parçasının kendi süresi (saniye) — konu
+ * bitirme planındaki gerçek tahminden (bkz. utils/topicDurations.ts).
+ */
+function gorevSuresiSn(subj: PlanSubjectLike, topicIdx: number, tur: GorevTuru): number {
+  const t = subj.remainingTopics[topicIdx];
+  const sure = estimateTopicDuration(subj.section, t.subjectKey, t.topic);
+  return tur === "video" ? sure.videoSaniye : sure.soruCozumSaniye;
+}
+
+/**
+ * `baslangicTopicIdx`/`baslangicTur`'dan (dahil) başlayarak süresi 0 olmayan bir
+ * sonraki görevi bulur — sırayla video → soru → bir sonraki konunun videosu diye
+ * ilerler. Süresi 0 olan parçalar (ör. eşleşme bulunamadığı için soruCozumSaniye=0)
+ * atlanır ki boş bir "0 dakika" görevi hiç üretilmesin.
+ */
+function sonrakiGecerliGorev(
+  subj: PlanSubjectLike,
+  baslangicTopicIdx: number,
+  baslangicTur: GorevTuru
+): { topicIdx: number; tur: GorevTuru } | null {
+  let topicIdx = baslangicTopicIdx;
+  let tur = baslangicTur;
+  while (topicIdx < subj.remainingTopics.length) {
+    if (gorevSuresiSn(subj, topicIdx, tur) > 0) return { topicIdx, tur };
+    if (tur === "video") tur = "soru";
+    else {
+      tur = "video";
+      topicIdx++;
+    }
+  }
+  return null;
+}
+
+interface KonuIlerlemeDurumu {
+  topicIdx: number;
+  tur: GorevTuru;
+  /** Bu görevden kalan (henüz bir güne yerleştirilmemiş) süre — saniye. Bir günün
+   * bütçesi bu görevin tamamını karşılamıyorsa görev BÖLÜNÜR: o gün bütçe kadarı
+   * yerleştirilir, kalanSaniye azaltılır; tükenince bir sonraki göreve geçilir. */
+  kalanSaniye: number;
+}
+
+/**
+ * O günkü "konu çalışması" bloğuna, dersin kalan-konu kuyruğundan (öncelik sırasına
+ * göre) günün bütçesine sığacak kadar görev seçer — kuyruk `konuKuyrukIndex` üzerinden
+ * derse özel, video/soru-çözümü GRANÜLERLİĞİNDE ilerler (haftalar arasında da; bkz.
  * `buildMonthlyProgram`, aynı Map birden fazla haftalık çağrıya taşınır).
- * Her seçilen konu için ayrı "konu videosu" ve "soru çözümü" görevi üretir
- * (bkz. utils/topicDurations.ts); ayrıca hangi konuların seçildiğini de
- * (aylık özet görünümü için) ayrıca döner.
+ *
+ * Günlük bütçe, o anki görevin TAMAMINI karşılamıyorsa görev BÖLÜNÜR: bugün bütçe
+ * kadarı yerleştirilir (ör. "konu videosu — devamı, 45 dk"), kalanı bir sonraki güne
+ * (aynı derse denk gelen) taşınır — hiçbir zaman günün bütçesinden fazla eklenmez ve
+ * hiçbir konu, tek başına büyük diye tamamen atlanmaz ya da zorla tek güne sığdırılmaz.
  */
 function konuBlokGorevleri(
   subj: PlanSubjectLike,
   konuDk: number,
-  konuKuyrukIndex: Map<string, number>
+  konuKuyrukIndex: Map<string, KonuIlerlemeDurumu>
 ): { gorevler: HaftalikGorev[]; konular: string[] } {
   const topics = subj.remainingTopics;
   if (topics.length === 0) return { gorevler: [{ label: `${subj.label} — konu çalışması`, dakika: konuDk }], konular: [] };
 
-  let idx = konuKuyrukIndex.get(subj.key) ?? 0;
-  if (idx >= topics.length) idx = 0;
-
-  const secilenler: { t: PlanTopicLike; sureDk: number; videoDk: number; soruDk: number }[] = [];
-  let toplamDk = 0;
-  while (idx < topics.length) {
-    const t = topics[idx];
-    const sure = estimateTopicDuration(subj.section, t.subjectKey, t.topic);
-    const sureDk = sure.toplamSaniye / 60;
-    if (secilenler.length > 0 && toplamDk + sureDk > konuDk) break;
-    secilenler.push({ t, sureDk, videoDk: sure.videoSaniye / 60, soruDk: sure.soruCozumSaniye / 60 });
-    toplamDk += sureDk;
-    idx++;
+  let durum = konuKuyrukIndex.get(subj.key);
+  if (!durum || durum.topicIdx >= topics.length) {
+    const ilk = sonrakiGecerliGorev(subj, 0, "video");
+    if (!ilk) return { gorevler: [], konular: [] };
+    durum = { topicIdx: ilk.topicIdx, tur: ilk.tur, kalanSaniye: gorevSuresiSn(subj, ilk.topicIdx, ilk.tur) };
   }
-  konuKuyrukIndex.set(subj.key, idx);
 
-  return {
-    gorevler: secilenler.flatMap(({ t, videoDk, soruDk }) => [
-      { label: `${subj.label} — ${t.topic} (konu videosu)`, dakika: Math.round(videoDk) },
-      { label: `${subj.label} — ${t.topic} (soru çözümü)`, dakika: Math.round(soruDk) },
-    ]),
-    konular: secilenler.map(({ t }) => t.topic),
-  };
+  const gorevler: HaftalikGorev[] = [];
+  const konularSet = new Set<string>();
+  let kalanBudgetSn = Math.max(0, konuDk) * 60;
+
+  while (kalanBudgetSn > 0 && durum.topicIdx < topics.length) {
+    const tamSureSn = gorevSuresiSn(subj, durum.topicIdx, durum.tur);
+    const devamMi = durum.kalanSaniye < tamSureSn - 0.5;
+    const alinacakSn = Math.min(durum.kalanSaniye, kalanBudgetSn);
+    if (alinacakSn <= 0) break;
+
+    const dakika = Math.round(alinacakSn / 60);
+    if (dakika > 0) {
+      const t = topics[durum.topicIdx];
+      const turEtiketi = durum.tur === "video" ? "konu videosu" : "soru çözümü";
+      gorevler.push({ label: `${subj.label} — ${t.topic} (${turEtiketi}${devamMi ? ", devamı" : ""})`, dakika });
+      konularSet.add(t.topic);
+    }
+
+    kalanBudgetSn -= alinacakSn;
+    durum.kalanSaniye -= alinacakSn;
+
+    if (durum.kalanSaniye <= 0.5) {
+      const sonraki: { topicIdx: number; tur: GorevTuru } | null =
+        durum.tur === "video"
+          ? sonrakiGecerliGorev(subj, durum.topicIdx, "soru")
+          : sonrakiGecerliGorev(subj, durum.topicIdx + 1, "video");
+      if (!sonraki) {
+        durum = { topicIdx: topics.length, tur: "video", kalanSaniye: 0 };
+        break;
+      }
+      durum = { topicIdx: sonraki.topicIdx, tur: sonraki.tur, kalanSaniye: gorevSuresiSn(subj, sonraki.topicIdx, sonraki.tur) };
+    }
+  }
+
+  konuKuyrukIndex.set(subj.key, durum);
+  return { gorevler, konular: [...konularSet] };
 }
 
 /**
@@ -113,7 +179,7 @@ function buildWeekDays(
   dailyHours: number,
   okulaGidiyor: boolean,
   yanlisGorevleri: HaftalikGorev[],
-  konuKuyrukIndex: Map<string, number>,
+  konuKuyrukIndex: Map<string, KonuIlerlemeDurumu>,
   rotasyonState: { imlec: number },
   konuAccumulator?: Set<string>
 ): HaftalikGun[] {
@@ -254,7 +320,7 @@ export function buildMonthlyProgram(
   yanlisGorevleri: HaftalikGorev[] = [],
   haftaSayisi = 4
 ): AylikHafta[] {
-  const konuKuyrukIndex = new Map<string, number>();
+  const konuKuyrukIndex = new Map<string, KonuIlerlemeDurumu>();
   const rotasyonState = { imlec: 0 };
   const haftalar: AylikHafta[] = [];
 
