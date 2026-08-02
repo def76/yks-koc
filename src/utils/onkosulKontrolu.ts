@@ -26,8 +26,8 @@ interface DagilimKonuRef {
  * id'nin TAMAMLANMIŞ sayılması için karşılık gelen dagilim kartlarının HEPSİNİN
  * "tamamlandi" olması aranır (bkz. onkosullarTamamlandiMi).
  *
- * Sadece Matematik/Geometri (TYT+AYT) taranıyor — önkoşul sistemi şimdilik
- * sadece bu iki dersin pilotu (bkz. data/konu-onkosullari.json).
+ * Matematik/Geometri/Fizik/Kimya (TYT+AYT) taranıyor — önkoşul sistemi
+ * şimdilik bu dört dersin pilotu (bkz. data/konu-onkosullari.json).
  */
 const ID_TO_DAGILIM_KONULARI = new Map<string, DagilimKonuRef[]>();
 function indexle(section: "TYT" | "AYT", subjectKey: string, konular: { konu: string }[]) {
@@ -42,8 +42,12 @@ function indexle(section: "TYT" | "AYT", subjectKey: string, konular: { konu: st
 }
 indexle("TYT", "matematik", TYT_TOPIC_DAGILIMI.matematik.konular);
 indexle("TYT", "geometri", TYT_TOPIC_DAGILIMI.geometri.konular);
+indexle("TYT", "fizik", TYT_TOPIC_DAGILIMI.fizik.konular);
+indexle("TYT", "kimya", TYT_TOPIC_DAGILIMI.kimya.konular);
 indexle("AYT", "matematik", AYT_TOPIC_DAGILIMI.matematik.konular);
 indexle("AYT", "geometri", AYT_TOPIC_DAGILIMI.geometri.konular);
+indexle("AYT", "fizik", AYT_TOPIC_DAGILIMI.fizik.konular);
+indexle("AYT", "kimya", AYT_TOPIC_DAGILIMI.kimya.konular);
 
 function ayniKonuMu(a: DagilimKonuRef, b: DagilimKonuRef): boolean {
   return a.section === b.section && a.subjectKey === b.subjectKey && a.topicName === b.topicName;
