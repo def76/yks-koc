@@ -125,3 +125,44 @@ export function onerilenOnkosullarTamamlandiMi(
 ): boolean {
   return haritadanTamamlandiMi(ONERILEN_MAP, section, subjectKey, topicName, getStatusFn);
 }
+
+export interface PrereqHubSonucu {
+  topicId: string;
+  prereqHubCount: number;
+}
+
+/**
+ * FAZ 3.1 — "prerequisite hub" sayacı: her konuId için, data/konu-onkosullari.json'da
+ * o id'yi ZORUNLU ya da ÖNERİLEN önkoşul olarak gösteren FARKLI konu sayısı (birleşim —
+ * bir konu hem zorunlu hem önerilen olarak aynı id'yi gösterse bile bir kez sayılır).
+ * `data/konular.json`'ın kendisinde satılık DEĞİL — konu-onkosullari.json değiştiğinde
+ * otomatik güncel kalması için modül yüklenirken BİR KEZ türetilir, hiçbir yere yazılmaz.
+ * Bu, öncelik motorunun (FAZ 3.2) "kaç konuyu açan bir düğüm" sinyalini okuyacağı yer.
+ */
+const PREREQ_HUB_SAYILARI: Map<string, number> = (() => {
+  const hub = new Map<string, number>();
+  for (const row of konuOnkosullariData as OnkosulSatiri[]) {
+    const bagimliOlunanlar = new Set<string>([...(row.zorunlu ?? []), ...(row.onerilen ?? [])]);
+    for (const id of bagimliOlunanlar) hub.set(id, (hub.get(id) ?? 0) + 1);
+  }
+  return hub;
+})();
+
+/**
+ * Bir konuId'nin kaç FARKLI konunun zorunlu/önerilen önkoşulu olduğunu döner.
+ * Saf fonksiyon: konu-onkosullari.json sabit veri olduğu için aynı konuId için
+ * her çağrıda her zaman aynı sonucu üretir. Hiç önkoşul kaydında geçmiyorsa 0.
+ */
+export function konuPrereqHubSayisi(konuId: string): number {
+  return PREREQ_HUB_SAYILARI.get(konuId) ?? 0;
+}
+
+/** `konuPrereqHubSayisi`'nin FAZ 3.2 için hazır `{ topicId, prereqHubCount }` biçimi. */
+export function konuPrereqHubSonucu(konuId: string): PrereqHubSonucu {
+  return { topicId: konuId, prereqHubCount: konuPrereqHubSayisi(konuId) };
+}
+
+/** Sistemdeki (konu-onkosullari.json'da satırı olan) tüm konular için hub sayıları. */
+export function tumKonularinPrereqHubSayilari(): PrereqHubSonucu[] {
+  return (konuOnkosullariData as OnkosulSatiri[]).map((r) => konuPrereqHubSonucu(r.konuId));
+}
