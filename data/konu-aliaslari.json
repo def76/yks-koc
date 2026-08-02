@@ -1,12 +1,193 @@
 {
-  "tyt-mat-sayi-problemleri": ["sayi problemleri", "denklem kurma problemleri"],
-  "tyt-mat-kesir-problemleri": ["kesir problemleri"],
-  "tyt-mat-yas-problemleri": ["yas problemleri"],
-  "tyt-mat-isci-havuz-problemleri": ["isci havuz problemleri", "isci problemleri"],
-  "tyt-mat-hareket-hiz-problemleri": ["hareket hiz problemleri", "hareket problemleri"],
-  "tyt-mat-yuzde-kar-zarar-problemleri": ["yuzde kar zarar problemleri", "yuzde problemleri", "kar zarar problemleri"],
-  "tyt-mat-karisim-problemleri": ["karisim problemleri"],
-  "tyt-mat-grafik-problemleri": ["grafik problemleri"],
+  "tyt-fel-felsefenin-alani": [
+    "felsefenin alani felsefe nedir",
+    "tyt felsefe kampi felsefeyi tanima",
+    "tyt felsefe kampi felsefe ile dusunme",
+    "tyt felsefe kampi felsefi okuma ve yazma"
+  ],
+  "tyt-fel-bilgi-felsefesi": [
+    "bilgi felsefesi",
+    "tyt felsefe kampi bilgi felsefesi"
+  ],
+  "tyt-fel-varlik-felsefesi": [
+    "varlik felsefesi",
+    "tyt felsefe kampi varlik felsefesi"
+  ],
+  "tyt-fel-ahlak-felsefesi": [
+    "ahlak felsefesi",
+    "tyt felsefe kampi ahlak felsefesi"
+  ],
+  "tyt-fel-sanat-felsefesi": [
+    "sanat felsefesi",
+    "tyt felsefe kampi sanat felsefesi"
+  ],
+  "tyt-fel-din-felsefesi": [
+    "din felsefesi",
+    "tyt felsefe kampi din felsefesi"
+  ],
+  "tyt-fel-siyaset-felsefesi": [
+    "siyaset felsefesi",
+    "tyt felsefe kampi siyaset felsefesi"
+  ],
+  "tyt-fel-bilim-felsefesi": [
+    "bilim felsefesi",
+    "tyt felsefe kampi bilim felsefesi"
+  ],
+  "tyt-din-bilgi-inanc": [
+    "bilgi ve inanc",
+    "tyt ayt din kulturu ve ahlak bilgisi inanc"
+  ],
+  "tyt-din-hz-muhammed": [
+    "hz muhammed",
+    "tyt ayt din kulturu ve ahlak bilgisi kur an a gore hz muhammed"
+  ],
+  "tyt-din-islam-ibadet": [
+    "din islam ve ibadet",
+    "tyt ayt din kulturu ve ahlak bilgisi temizlik ve ibadet"
+  ],
+  "tyt-din-vahiy-akil": [
+    "vahiy ve akil",
+    "tyt ayt din kulturu ve ahlak bilgisi kur an"
+  ],
+  "tyt-din-ahlaki-tutum-davranislar": [
+    "ahlaki tutum ve davranislar"
+  ],
+  "tyt-din-din-kultur-medeniyet": [
+    "din kultur ve medeniyet",
+    "tyt ayt din kulturu ve ahlak bilgisi yasayan dunya dinleri hristiyanlik",
+    "tyt ayt din kulturu ve ahlak bilgisi yasayan dunya dinleri yahudilik",
+    "tyt ayt din kulturu ve ahlak bilgisi yasayan dunya dinleri hint dinleri",
+    "tyt ayt din kulturu ve ahlak bilgisi islam dusuncesi ve yorumu"
+  ],
+  "tyt-din-genclik-degerler": [
+    "genclik degerler ve din kulturu"
+  ],
+  "tyt-cog-doga-insan-etkilesimi": [
+    "doga ve insan etkilesimi",
+    "doga ve insan",
+    "doga ve insan cografyanin bolumleri",
+    "cografyanin konusu ve bolumleri",
+    "cografya biliminin gelisimi",
+    "cografyanin tarihi gelisimi",
+    "insan ve dogal cevre",
+    "beseri sistemler",
+    "cografyaya giris ve harita calismasi"
+  ],
+  "tyt-cog-harita-bilgisi": [
+    "harita bilgisi",
+    "haritalarin siniflandirilmasi ve olcek",
+    "haritada yuzey sekillerini gosterme yontemi",
+    "haritadan uzunluk hesaplamalari"
+  ],
+  "tyt-cog-koordinat-sistemi": [
+    "koordinat sistemi ve saat hesaplamalari",
+    "dunyanin sekli",
+    "dunyanin gunluk hareketi",
+    "dunyanin yillik hareketi ve eksen egikligi",
+    "dunya nin sekli ve hareketleri"
+  ],
+  "tyt-cog-iklim-bilgisi": [
+    "iklim bilgisi",
+    "sicaklik",
+    "basinc",
+    "basinc ve ruzgarlar",
+    "ruzgarlar",
+    "nem ve yagis",
+    "buyuk iklim tipleri",
+    "turkiye de iklim",
+    "turkiye de basinc ve ruzgarlar",
+    "turkiye de nem yagis ve iklim tipleri",
+    "turkiye iklimi",
+    "atmosferin katmanlari ve ozellikleri"
+  ],
+  "tyt-cog-ic-dis-kuvvetler-yer-sekilleri": [
+    "ic ve dis kuvvetler yer sekilleri",
+    "yerin yapisi olusumu ve jeolojik zamanlar",
+    "dunyanin tektonik olusumu",
+    "ic kuvvetler 1 orojenez epirojenez volkanizma",
+    "ic kuvvetler 2 depremler ve kayac turleri",
+    "ic kuvvetler",
+    "kayaclar",
+    "turkiye de ic kuvvetler",
+    "dis kuvvetler akarsu ve ruzgar sekilleri",
+    "dis kuvvetler 2 karstik ve buzul sekiller",
+    "dis kuvvetler 3 dalga asindirma",
+    "dis kuvvetler akarsular konu anlatim ve soru cozum",
+    "dis kuvvetler karstik sekiller konu soru cozum",
+    "ruzgar ve buzul konu anlatim ve soru cozum",
+    "dalga ve akintilar kiyi tipleri",
+    "turkiye de dis kuvvetler konu anlatim ve soru cozum",
+    "turkiye nin gorunen yuzu daglar",
+    "turkiye nin gorunen yuzu platolar",
+    "turkiye nin gorunen yuzu ovalar",
+    "turkiye nin yer sekilleri",
+    "dogadaki uc unsur su goller",
+    "dogadaki uc unsur su akarsu",
+    "dogadaki uc unsur toprak",
+    "dogadaki uc unsur bitki",
+    "dunya da sular konu anlatimi ve soru cozum"
+  ],
+  "tyt-cog-nufus": [
+    "nufus",
+    "nufusun dagilisi goc ve yerlesme",
+    "turkiye de nufus",
+    "turkiye de nufus hareketleri ve yerlesme",
+    "nufusun onemi ve ozellikleri konu soru",
+    "dunya da nufusun dagilisi konu soru",
+    "nufus piramitleri konu soru",
+    "dunya ve turkiye de gocler"
+  ],
+  "tyt-cog-yerlesme": [
+    "yerlesme",
+    "turkiye de yerlesmeler konu anlatimi ve soru cozum"
+  ],
+  "tyt-cog-ekonomik-faaliyetler": [
+    "ekonomik faaliyetler tarim sanayi ticaret",
+    "ekonomik faaliyetler konu soru",
+    "uluslararasi ulasim aglari",
+    "kuresel ortam bolgeler ve ulkeler",
+    "bolge ve bolge turleri konu soru"
+  ],
+  "tyt-cog-turkiyenin-cografi-konumu": [
+    "turkiye nin cografi konumu",
+    "turkiye nin cografi konumu goreceli konum",
+    "turkiye nin cografi konumu mutlak konum",
+    "cografi konum"
+  ],
+  "tyt-cog-cevre-dogal-afetler": [
+    "cevre ve dogal afetler",
+    "cevre ve toplum dogal afetler",
+    "afetler"
+  ],
+  "tyt-mat-sayi-problemleri": [
+    "sayi problemleri",
+    "denklem kurma problemleri"
+  ],
+  "tyt-mat-kesir-problemleri": [
+    "kesir problemleri"
+  ],
+  "tyt-mat-yas-problemleri": [
+    "yas problemleri"
+  ],
+  "tyt-mat-isci-havuz-problemleri": [
+    "isci havuz problemleri",
+    "isci problemleri"
+  ],
+  "tyt-mat-hareket-hiz-problemleri": [
+    "hareket hiz problemleri",
+    "hareket problemleri"
+  ],
+  "tyt-mat-yuzde-kar-zarar-problemleri": [
+    "yuzde kar zarar problemleri",
+    "yuzde problemleri",
+    "kar zarar problemleri"
+  ],
+  "tyt-mat-karisim-problemleri": [
+    "karisim problemleri"
+  ],
+  "tyt-mat-grafik-problemleri": [
+    "grafik problemleri"
+  ],
   "tyt-mat-temel-kavramlar": [
     "temel kavramlar",
     "temel islem aritmetigi",
@@ -20,7 +201,9 @@
     "temel kavramlar sayi kumeleri",
     "temel kavramlar ozdeslikler"
   ],
-  "tyt-mat-sayi-basamaklari": ["sayi basamaklari"],
+  "tyt-mat-sayi-basamaklari": [
+    "sayi basamaklari"
+  ],
   "tyt-mat-bolme-bolunebilme": [
     "bolme ve bolunebilme kurallari",
     "bolme bolunebilme",
@@ -30,18 +213,38 @@
     "bolme",
     "bolme islemi"
   ],
-  "tyt-mat-ebob-ekok": ["ebob ekok", "ebob ekok problemleri", "ebob ekok kurallari"],
-  "tyt-mat-rasyonel-sayilar": ["rasyonel sayilar", "ondalikli sayilar"],
+  "tyt-mat-ebob-ekok": [
+    "ebob ekok",
+    "ebob ekok problemleri",
+    "ebob ekok kurallari"
+  ],
+  "tyt-mat-rasyonel-sayilar": [
+    "rasyonel sayilar",
+    "ondalikli sayilar"
+  ],
   "tyt-mat-birinci-derece-denklem-esitsizlik": [
     "birinci dereceden denklemler ve esitsizlikler",
     "1 dereceden denklemler",
     "i dereceden denklemler",
     "basit esitsizlikler"
   ],
-  "tyt-mat-mutlak-deger": ["mutlak deger", "mutlak deger denklemler", "mutlak deger esitsizlikler"],
-  "tyt-mat-uslu-sayilar": ["uslu sayilar", "uslu denklemler", "uslu esitsizlikler", "uslu esitsizliler"],
-  "tyt-mat-koklu-sayilar": ["koklu sayilar"],
-  "tyt-mat-carpanlara-ayirma": ["carpanlara ayirma"],
+  "tyt-mat-mutlak-deger": [
+    "mutlak deger",
+    "mutlak deger denklemler",
+    "mutlak deger esitsizlikler"
+  ],
+  "tyt-mat-uslu-sayilar": [
+    "uslu sayilar",
+    "uslu denklemler",
+    "uslu esitsizlikler",
+    "uslu esitsizliler"
+  ],
+  "tyt-mat-koklu-sayilar": [
+    "koklu sayilar"
+  ],
+  "tyt-mat-carpanlara-ayirma": [
+    "carpanlara ayirma"
+  ],
   "tyt-mat-polinomlar": [
     "polinom",
     "polinomlar",
@@ -54,7 +257,11 @@
     "polinomda bolme ve kalan bulma",
     "polinomda kalan bulma"
   ],
-  "tyt-mat-oran-oranti": ["oran oranti", "dogru oranti", "ters oranti"],
+  "tyt-mat-oran-oranti": [
+    "oran oranti",
+    "dogru oranti",
+    "ters oranti"
+  ],
   "tyt-mat-kumeler-mantik": [
     "kumeler kartezyen carpim ve mantik",
     "mantik",
@@ -88,14 +295,36 @@
     "sayma",
     "sayma yontemleri"
   ],
-  "tyt-mat-istatistik": ["veri ve istatistik", "veri istatistik grafik problemleri", "veri", "veri analiz", "ortalamalar"],
-  "tyt-tur-sozcukte-anlam": ["sozcukte anlam"],
-  "tyt-tur-cumlede-anlam": ["cumlede anlam"],
-  "tyt-tur-paragrafta-anlam-butunlugu": ["paragrafta anlam"],
-  "tyt-tur-paragrafta-yapi": ["paragrafta yapi", "anlatim bicimleri ve ozellikleri", "paragrafta anlatim bicimleri"],
-  "tyt-tur-ses-bilgisi": ["ses bilgisi"],
-  "tyt-tur-yazim-kurallari": ["yazim kurallari"],
-  "tyt-tur-noktalama": ["noktalama isaretleri"],
+  "tyt-mat-istatistik": [
+    "veri ve istatistik",
+    "veri istatistik grafik problemleri",
+    "veri",
+    "veri analiz",
+    "ortalamalar"
+  ],
+  "tyt-tur-sozcukte-anlam": [
+    "sozcukte anlam"
+  ],
+  "tyt-tur-cumlede-anlam": [
+    "cumlede anlam"
+  ],
+  "tyt-tur-paragrafta-anlam-butunlugu": [
+    "paragrafta anlam"
+  ],
+  "tyt-tur-paragrafta-yapi": [
+    "paragrafta yapi",
+    "anlatim bicimleri ve ozellikleri",
+    "paragrafta anlatim bicimleri"
+  ],
+  "tyt-tur-ses-bilgisi": [
+    "ses bilgisi"
+  ],
+  "tyt-tur-yazim-kurallari": [
+    "yazim kurallari"
+  ],
+  "tyt-tur-noktalama": [
+    "noktalama isaretleri"
+  ],
   "tyt-tur-sozcukte-yapi": [
     "sozcukte yapi",
     "kok bilgisi",
@@ -106,18 +335,58 @@
     "sozcukte yapi 4 yapim ekleri",
     "sozcukte yapi 5 sozcugun yapisi"
   ],
-  "tyt-tur-isim": ["isim", "isim ve tamlamalar", "isim ad", "tamlamalar"],
-  "tyt-tur-sifat": ["sifat", "sifatlar on adlar"],
-  "tyt-tur-zamir": ["zamir", "zamir adil"],
-  "tyt-tur-zarf": ["zarf", "zarf belirtec"],
-  "tyt-tur-edat-baglac-unlem": ["edat baglac unlem", "edat ilgec ve baglac", "edat ilgec", "baglac unlem"],
-  "tyt-tur-fiil-kip-kisi-ekleri": ["kip ve cekim", "fiiller"],
-  "tyt-tur-fiilimsi": ["eylemsi", "fiilimsiler", "fiilde yapi ek fiil"],
-  "tyt-tur-cumlenin-ogeleri": ["cumlenin ogeleri"],
-  "tyt-tur-cumle-turleri": ["cumle cesitleri", "cumle turleri"],
-  "tyt-tur-fiilde-cati": ["fiilde cati"],
-  "tyt-tur-anlatim-bozuklugu": ["anlatim bozuklugu", "anlatim bozukluklari"],
-  "tyt-fiz-bilimine-giris": ["fizik bilimine giris", "turetilmis buyuklukler", "skaler ve vektorel buyuklukler"],
+  "tyt-tur-isim": [
+    "isim",
+    "isim ve tamlamalar",
+    "isim ad",
+    "tamlamalar"
+  ],
+  "tyt-tur-sifat": [
+    "sifat",
+    "sifatlar on adlar"
+  ],
+  "tyt-tur-zamir": [
+    "zamir",
+    "zamir adil"
+  ],
+  "tyt-tur-zarf": [
+    "zarf",
+    "zarf belirtec"
+  ],
+  "tyt-tur-edat-baglac-unlem": [
+    "edat baglac unlem",
+    "edat ilgec ve baglac",
+    "edat ilgec",
+    "baglac unlem"
+  ],
+  "tyt-tur-fiil-kip-kisi-ekleri": [
+    "kip ve cekim",
+    "fiiller"
+  ],
+  "tyt-tur-fiilimsi": [
+    "eylemsi",
+    "fiilimsiler",
+    "fiilde yapi ek fiil"
+  ],
+  "tyt-tur-cumlenin-ogeleri": [
+    "cumlenin ogeleri"
+  ],
+  "tyt-tur-cumle-turleri": [
+    "cumle cesitleri",
+    "cumle turleri"
+  ],
+  "tyt-tur-fiilde-cati": [
+    "fiilde cati"
+  ],
+  "tyt-tur-anlatim-bozuklugu": [
+    "anlatim bozuklugu",
+    "anlatim bozukluklari"
+  ],
+  "tyt-fiz-bilimine-giris": [
+    "fizik bilimine giris",
+    "turetilmis buyuklukler",
+    "skaler ve vektorel buyuklukler"
+  ],
   "tyt-fiz-madde-ozellikleri": [
     "madde ve ozellikleri",
     "madde ozellikleri",
@@ -377,7 +646,9 @@
     "2027 tyt kimya kampi maddenin halleri doga ve kimya ayrintili konu anlatimi tek video",
     "konunun ozu maddenin halleri 2027 tyt kimya kampi 29 gunde tyt kimya"
   ],
-  "tyt-kim-doga-ve-kimya": ["doga ve kimya"],
+  "tyt-kim-doga-ve-kimya": [
+    "doga ve kimya"
+  ],
   "tyt-kim-karisimlar": [
     "karisimlar",
     "karisim problemleri",
@@ -443,5 +714,1587 @@
     "kimyasal tepkimelerde hesaplamalar",
     "2027 tyt kimya kampi kimyanin temel kanunlari ve kimyasal hesaplamalar ayrintili konu anlatimi",
     "konunun ozu kimyanin temel kanunlari ve kimyasal hesaplamalar 2027 tyt kimya kampi"
+  ],
+  "tyt-biy-canlilarin-ortak-ozellikleri": [
+    "canlilarin ortak ozellikleri",
+    "canlilarin genel ozellikleri",
+    "bilimsel yontem basamaklari",
+    "bilimsel yontem",
+    "bilimsel yontem ve calisma basamaklari",
+    "canlilarin karakteristik ozellikleri",
+    "canlilarin karakteristik ozellikleri ve virusler checkpoint"
+  ],
+  "tyt-biy-canlilarin-temel-bilesenleri": [
+    "inorganik bilesikler organik bilesikler",
+    "karbohidratlar",
+    "yaglar ve proteinler",
+    "enzimler",
+    "vitaminler hormonlar atp",
+    "nukleik asitler dna rna",
+    "inorganik bilesikler",
+    "lipitler yaglar",
+    "proteinler",
+    "hormonlar",
+    "vitaminler",
+    "enzimleri etkileyen faktorler",
+    "nukleik asitler",
+    "dna",
+    "rna",
+    "atp metabolizma",
+    "canlilarin temel bilesenleri full tekrar",
+    "mineraller",
+    "su asit baz ve tuz",
+    "inorganik bilesikler checkpoint",
+    "organik bilesikler checkpoint",
+    "enzimler 1 kisim",
+    "enzimler 2 kisim",
+    "enzimler ve vitaminler checkpoint",
+    "nukleik asitler dna ve rna",
+    "atp ve metabolizma",
+    "nukleik asitler ve atp checkpoint"
+  ],
+  "tyt-biy-hucre-organelleri": [
+    "hucre",
+    "zarsiz ve tek zarli organeller",
+    "cift zarli organeller",
+    "hucre zari hucre duvari",
+    "hucre zarindan madde gecisleri",
+    "hucre hucre zari",
+    "pasif tasima",
+    "aktif tasima endositoz ekzositoz",
+    "ribozom sentrozom",
+    "tek zarli organeller",
+    "cekirdek hucre iskeleti",
+    "hucre organelleri 1 kisim",
+    "hucre organelleri 2 kisim",
+    "organeller checkpoint",
+    "hucre zarinda madde alisverisleri 1 kisim",
+    "hucre zarinda madde alisverisleri 2 kisim",
+    "hucre zari ve bilimsel calisma checkpoint"
+  ],
+  "tyt-biy-hucre-bolunmeleri-ureme": [
+    "hucre bolunmeleri mitoz bolunme",
+    "eseysiz ureme",
+    "mayoz bolunme eseyli ureme",
+    "mitoz",
+    "mayoz",
+    "eseyli ureme",
+    "hucre bolunmeleri full tekrar",
+    "bolunme ile ilgili kavramlar",
+    "hucre bolunmeleri mitoz",
+    "mitoz checkpoint",
+    "hucre bolunmeleri mayoz",
+    "mayoz checkpoint",
+    "eseysiz ve eseyli ureme checkpoint"
+  ],
+  "tyt-biy-kalitim": [
+    "kalitsal kavramlar gamet hesaplama",
+    "monohibrit dihibrit es baskinlik cok alellik",
+    "soyagaclari kan gruplari",
+    "eseye bagli kalitim genetik cesitlilik",
+    "kalitimla ilgili kavramlar gamet cesiti bulma",
+    "es baskinlik cok alellik",
+    "kan gruplari",
+    "eseye bagli kalitim",
+    "otozomal cekinik baskin",
+    "x ve y ye bagli kalitim",
+    "caprazlamalar",
+    "kalitima giris",
+    "mendel genetigi",
+    "mendel den sapmalar",
+    "eseyin belirlenmesi x ve y kromozomlari",
+    "genetik cesitlilik",
+    "kalitim checkpoint"
+  ],
+  "tyt-biy-siniflandirma": [
+    "canlilarin cesitliligi ve siniflandirilmasi",
+    "bakteriler alemi arkeler alemi",
+    "protista bitkiler ve mantarlar alemi",
+    "hayvanlar alemi ve virusler",
+    "ikili adlandirma",
+    "bakteriler alemi",
+    "protista bitki mantar alemi",
+    "omurgasiz hayvanlar",
+    "omurgali hayvanlar ve virusler",
+    "canlilarin siniflandirilmasi",
+    "bakteri ve arke",
+    "bakteri ve arke checkpoint",
+    "protista",
+    "bitki",
+    "mantar",
+    "protista bitki ve mantar checkpoint",
+    "omurgasizlar",
+    "omurgalilar",
+    "hayvanlar checkpoint",
+    "virusler"
+  ],
+  "tyt-biy-ekosistem-ekolojisi": [
+    "ekosistem ekolojisi kavramlari",
+    "madde ve enerji akisi madde donguleri",
+    "ekoloji ile ilgili kavramlar",
+    "ekosistemi olusturan bilesenler",
+    "besin zinciri besin piramidi",
+    "madde donguleri",
+    "ekoloji giris",
+    "besin piramidi",
+    "besin zinciri ve agi",
+    "ekoloji checkpoint"
+  ],
+  "tyt-biy-dunyamiz-guncel-cevre-sorunlari": [
+    "guncel cevre sorunlari ve insan",
+    "guncel cevre sorunlari",
+    "madde donguleri ve guncel cevre sorunlari",
+    "donguler ve kirlilik checkpoint"
+  ],
+  "tyt-tar-tarih-bilimi": [
+    "tarih ve zaman"
+  ],
+  "tyt-tar-ilkcag-ortacag-dunya": [
+    "insanligin ilk donemleri",
+    "orta cag da dunya"
+  ],
+  "tyt-tar-ilk-orta-cag-turk-dunyasi": [
+    "ilk ve orta caglarda turk dunyasi",
+    "ilk ve orta caglarda turk dunyasi ii",
+    "ilk ve orta caglarda turk dunyasi iii"
+  ],
+  "tyt-tar-islam-medeniyeti": [
+    "islamiyetin dogusu ve ilk islam devletleri",
+    "islam medeniyetinin dogusu"
+  ],
+  "tyt-tar-islamiyet-kabulu": [
+    "turklerin islamiyeti kabulu ve ilk turk islam devletleri",
+    "turklerin islamiyet i kabulu ve ilk turk islam devletleri"
+  ],
+  "tyt-tar-turkiye-tarihi-selcuklu-beylikler": [
+    "yerlesme ve devletlesme surecinde selcuklu turkiyesi"
+  ],
+  "tyt-tar-osmanli-kurulus-yukselis": [
+    "beylikten devlete osmanli siyaseti",
+    "dunya gucu osmanli",
+    "beylikten devlete osmanli siyaseti osmanli kurulus donemi",
+    "dunya gucu osmanli osmanli yukselme donemi"
+  ],
+  "tyt-tar-osmanli-kultur-medeniyeti": [
+    "osmanli devleti kultur ve medeniyeti",
+    "osmanli devleti kultur ve uygarligi"
+  ],
+  "tyt-tar-osmanli-degisim-yenilesme": [
+    "degisim cagi nda avrupa ve osmanli",
+    "degisen dunya dengeleri karsisinda osmanli devleti duraklama donemi",
+    "degisen dunya dengeleri karsisinda osmanli siyaseti gerileme donemi",
+    "devrimler cagi nda degisen devlet toplum iliskileri sermaye ve emek",
+    "uluslararasi iliskilerde denge stratejisi dagilma donemi",
+    "yeni cag da avrupa",
+    "osmanli devleti duraklama donemi",
+    "osmanli devleti gerileme donemi",
+    "yakin cag da avrupa",
+    "osmanli devleti dagilma donemi",
+    "osmanli devleti dagilma donemi ii"
+  ],
+  "tyt-tar-20-yuzyil-baslarinda-dunya": [
+    "20 yuzyil baslarinda osmanli devleti ve dunya",
+    "xx yuzyil baslarinda osmanli devleti i",
+    "xx yuzyil baslarinda osmanli devleti ii",
+    "xx yuzyil baslarinda osmanli devleti iii"
+  ],
+  "tyt-tar-milli-mucadele": [
+    "mondros ateskes antlasmasi ve cemiyetler milli mucadele hazirlik donemi gokhan oz",
+    "i tbmm donemi",
+    "kurtulus savasi muharebeler donemi",
+    "isgallerin baslamasi ve milli mucadele ye hazirlik",
+    "buyuk millet meclisinin acilmasi ve sevr baris antlasmasi",
+    "milli mucadele muharebeler donemi",
+    "mudanya ateskes antlasmasi ve lozan baris antlasmasi"
+  ],
+  "tyt-tar-ataturk-ilkeleri-inkilaplari": [
+    "mustafa kemal ataturk un hayati iki savas arasi donemde turkiye",
+    "ataturkculuk ve turk inkilabi",
+    "iki savas arasi donemde turkiye ve dunya",
+    "ataturk donemi ic politika ve ataturk ilkeleri",
+    "ataturk donemi turk dis politikasi"
+  ],
+  "ayt-tar1-tarih-bilimine-giris-ilkcag": [
+    "tarih ve zaman",
+    "insanligin ilk donemleri"
+  ],
+  "ayt-tar1-islam-oncesi-turk-tarihi": [
+    "ilk ve orta caglarda turk dunyasi",
+    "ilk ve orta caglarda turk dunyasi kultur ve medeniyeti"
+  ],
+  "ayt-tar1-islam-tarihi-medeniyeti": [
+    "islamiyetin dogusu ve ilk islam devletleri"
+  ],
+  "ayt-tar1-ilk-turk-islam-devletleri": [
+    "turklerin islamiyeti kabulu ve ilk turk islam devletleri",
+    "ilk musluman turk devletleri kultur ve medeniyeti"
+  ],
+  "ayt-tar1-turkiye-tarihi-ortacag-avrupa": [
+    "yerlesme ve devletlesme surecinde selcuklu turkiyesi 1075",
+    "orta cag da avrupa tarihi"
+  ],
+  "ayt-tar1-beylikten-devlete-osmanli": [
+    "beylikten devlete osmanli siyaseti 1299"
+  ],
+  "ayt-tar1-dunya-gucu-osmanli-arayis": [
+    "dunya gucu osmanli 1453",
+    "degisen dunya dengeleri karsisinda osmanli siyaseti 1595 1699 ramazan yetgin"
+  ],
+  "ayt-tar1-yeni-yakincag-avrupa-diplomasi": [
+    "degisim caginda avrupa ve osmanli",
+    "devrimler caginda degisen devlet toplum iliskileri",
+    "degisen dunya dengeleri karsisinda osmanli siyaseti 1699 1792 gerileme donemi"
+  ],
+  "ayt-tar1-en-uzun-yuzyil": [
+    "uluslararasi iliskilerde denge stratejisi 1792 1909 osmanli devleti dagilma donemi",
+    "uluslararasi iliskilerde denge stratejisi ii 1792 1909 osmanli devleti dagilma donemi"
+  ],
+  "ayt-tar1-osmanli-kultur-medeniyeti": [
+    "osmanli devleti kultur ve medeniyeti i",
+    "osmanli devleti kultur ve medeniyeti ii",
+    "osmanli devleti kultur ve medeniyeti iii"
+  ],
+  "ayt-tar2-yuzyil-baslarinda-osmanli": [
+    "inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya i ramazan yetgin"
+  ],
+  "ayt-tar2-birinci-dunya-savasi": [
+    "inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya ii ramazan yetgin"
+  ],
+  "ayt-tar2-mondros-isgaller-cemiyetler": [
+    "mondros ateskes antlasmasi ve cemiyetler"
+  ],
+  "ayt-tar2-kurtulus-savasina-hazirlik": [
+    "milli mucadele hazirlik donemi"
+  ],
+  "ayt-tar2-tbmm-donemi-ic-ayaklanmalar": [
+    "i tbmm donemi 1920"
+  ],
+  "ayt-tar2-kurtulus-savasi-cepheleri-antlasmalar": [
+    "kurtulus savasi muharebeler donemi i",
+    "kurtulus savasi muharebeler donemi ii"
+  ],
+  "ayt-tar2-ataturk-ilkeleri-inkilaplari": [
+    "ataturk un hayati ve ic politika gelismeleri",
+    "ataturk inkilaplari i",
+    "ataturk inkilaplari ii",
+    "ataturk inkilaplari iii"
+  ],
+  "ayt-tar2-ataturk-donemi-dis-politika": [
+    "ataturk donemi dis politika ve cumhuriyet donemi kultur ve medeniyet ramazan yetgin"
+  ],
+  "ayt-tar2-yuzyil-baslarinda-dunya-2savas": [
+    "cagdas turk ve dunya tarihi"
+  ],
+  "ayt-cog1-ekosistem-biyomlar": [
+    "biyomlar",
+    "ekosistem ve madde donguleri",
+    "ekosistem ve madde donguleri soru cozum",
+    "ekosistem ve unsurlari",
+    "su ekosistemleri"
+  ],
+  "ayt-cog1-nufus-yerlesme-ozellikleri": [
+    "turkiye de kirsal yerlesmeler konu soru",
+    "yerlesmenin ortaya cikisi ve sehir yerlesmeleri"
+  ],
+  "ayt-cog1-sehirlesme": [
+    "sehirlerin fonksiyonlari ve etki alanlari",
+    "sehirlerin foksiyonlari ve etki alanlari soru cozum",
+    "turkiye de sehirlerin fonksiyonlari konu soru",
+    "gecmisten gelecege sehir ve ekonomi"
+  ],
+  "ayt-cog1-ekonomik-faaliyetler": [
+    "ekonomik faaliyet turleri",
+    "turkiye nin ekonomi politikalari konu soru",
+    "turkiye nin ekonomik politikalari",
+    "uretim dagitim ve tuketim konu soru"
+  ],
+  "ayt-cog1-kultur-bolgeleri": [
+    "ilk kultur merkezleri",
+    "kultur bolgeleri ve turk kulturu"
+  ],
+  "ayt-cog1-ulasim": [
+    "turkiye de ulasim"
+  ],
+  "ayt-cog1-bolgeler-kalkinma-projeleri": [
+    "turkiye de bolgesel kalkinma projeleri",
+    "turkiye nin islevsel bolgeleri"
+  ],
+  "ayt-cog1-kuresel-ortam-ulkeler-cografyasi": [
+    "kuresel ve bolgesel orgutler",
+    "ulkelerin konumu ve etkileri konu anlatimi ve soru cozum"
+  ],
+  "ayt-cog2-ekosistem-biyocesitlilik": [
+    "biyocesitlilik"
+  ],
+  "ayt-cog2-nufus-politikalari": [
+    "nufus politikalari",
+    "nufus politikalari soru cozum",
+    "turkiye nin nufus politikalari konu soru"
+  ],
+  "ayt-cog2-goc-sehirlesme": [
+    "sehirlesme ve gelecegin dunyasi"
+  ],
+  "ayt-cog2-ekonomik-faaliyetlerin-siniflandirilmasi": [
+    "turkiye ekonomisinin sektorel dagilimi"
+  ],
+  "ayt-cog2-tarim-hayvancilik": [
+    "tarim ekonomi iliskisi fransa somali",
+    "turkiye de hayvancilik",
+    "turkiye de tarim"
+  ],
+  "ayt-cog2-madenler-enerji-sanayi": [
+    "sanayilesme sureci almanya",
+    "turkiye de enerji kaynaklari konu soru",
+    "turkiye de madenler",
+    "turkiye de sanayi"
+  ],
+  "ayt-cog2-ulasim-ticaret-turizm": [
+    "dunya ve turkiye de ticaret",
+    "kuresel turizm",
+    "turizm ve sanayilesme",
+    "turkiye de ticaret ve turizm",
+    "turkiye de turizm konu anlatimi ve soru cozum"
+  ],
+  "ayt-cog2-dogal-kaynaklar-yonetimi": [
+    "dogal kaynak ekonomi iliskisi"
+  ],
+  "ayt-cog2-cevre-ve-insan": [
+    "cevre ve toplum",
+    "cevre ve toplum soru cozum"
+  ],
+  "ayt-cog2-dogal-afetler-iklim-degisikligi": [
+    "dogadaki ekstrem olaylar",
+    "ekstrem doga olaylari konu anlatim soru cozum",
+    "kuresel iklim degisimi",
+    "kuresel iklim degisimi konu anlatim soru cozum"
+  ],
+  "ayt-cog2-cevre-sorunlari-geri-donusum": [
+    "cevre sorunlari ve turleri",
+    "cevresel orgutler cevre koruma antlasmalari",
+    "kuresel cevre sorunlari"
+  ],
+  "ayt-cog2-jeopolitik-konum-kuresel-ticaret": [
+    "catisma bolgeleri ve enerji guzergahlari",
+    "enerji guzergahlari ve etkileri",
+    "jeopolitik konum ve turkiye nin jeopolitigi",
+    "kuresel ticaret ham madde uretim ve pazar",
+    "sicak catisma bolgeleri",
+    "turkiye nin jeopolitik konumu konu anlatimi ve soru cozum"
+  ],
+  "ayt-cog2-ulkeler-arasi-etkilesim": [
+    "ulkeler arasi etkilesim",
+    "ulkelerin gelismislik seviyeleri konu anlatimi ve soru cozum"
+  ],
+  "ayt-fel-mantiga-giris-klasik-mantik": [
+    "ayt felsefe kampi klasik mantik",
+    "ayt felsefe kampi mantiga giris"
+  ],
+  "ayt-fel-sembolik-mantik": [
+    "ayt felsefe kampi sembolik mantik",
+    "ayt felsefe kampi mantik ve dil"
+  ],
+  "ayt-fel-sosyoloji-birey-toplum": [
+    "ayt felsefe kampi birey ve toplum",
+    "ayt felsefe kampi sosyolojiye giris"
+  ],
+  "ayt-fel-sosyoloji-toplumsal-yapi-kurumlar": [
+    "ayt felsefe kampi toplum ve kultur",
+    "ayt felsefe kampi toplumsal kurumlar",
+    "ayt felsefe kampi toplumsal yapi"
+  ],
+  "ayt-fel-sosyoloji-degisme-tabakalasma": [
+    "ayt felsefe kampi toplumsal degisme ve gelisme"
+  ],
+  "ayt-fel-psikoloji-temelleri": [
+    "ayt felsefe kampi psikoloji bilimini taniyalim",
+    "ayt felsefe kampi psikolojinin temel surecleri"
+  ],
+  "ayt-fel-psikoloji-duyum-algi-ogrenme": [
+    "ayt felsefe kampi ogrenme bellek ve dusunce"
+  ],
+  "ayt-fel-psikoloji-ruh-sagligi": [
+    "ayt felsefe kampi ruh sagliginin temelleri"
+  ],
+  "ayt-din-inancla-ilgili-meseleler": [
+    "tyt ayt din kulturu ve ahlak bilgisi inanc"
+  ],
+  "ayt-din-tasavvufi-yorumlar-mezhepler": [
+    "tyt ayt din kulturu ve ahlak bilgisi islam dusuncesi ve yorumu"
+  ],
+  "ayt-din-kuran-hz-muhammed-kavramlar": [
+    "tyt ayt din kulturu ve ahlak bilgisi kur an",
+    "tyt ayt din kulturu ve ahlak bilgisi kur an a gore hz muhammed"
+  ],
+  "ayt-din-yasayan-dinler-guncel-meseleler": [
+    "tyt ayt din kulturu ve ahlak bilgisi yasayan dunya dinleri hint dinleri",
+    "tyt ayt din kulturu ve ahlak bilgisi yasayan dunya dinleri hristiyanlik",
+    "tyt ayt din kulturu ve ahlak bilgisi yasayan dunya dinleri yahudilik"
+  ],
+  "ayt-tde-metin-turleri": [
+    "ayt turk dili ve edebiyati cumhuriyet donemi ogretici metin turleri",
+    "ayt turk dili ve edebiyati edebi ogretici metinler",
+    "ayt turk dili ve edebiyati roman hikaye anlatim teknikleri",
+    "anlatmaya bagli metinler",
+    "cumhuriyet donemi ogretici metinler",
+    "gostermeye bagli metinler",
+    "kisisel hayati konu alan metinler",
+    "metinlerin siniflandirilmasi",
+    "sozlu anlatim turleri"
+  ],
+  "ayt-tde-siir-bilgisi": [
+    "ayt turk dili ve edebiyati siir bilgisi 1 nazim birimi olcu durak",
+    "ayt turk dili ve edebiyati siir bilgisi 2 kafiye redif kafiye semasi",
+    "ayt turk dili ve edebiyati siir bilgisi 3 kafiye redif uygulamalari",
+    "ayt turk dili ve edebiyati siir kime aittir etkinligi",
+    "siir bilgisi 4 siirde icerik bati kaynakli nazim sekilleri manzum hikaye mensur siir",
+    "siir bilgisi",
+    "siir bilgisi 1 nazim bicimi nazim birimi olcu",
+    "siir bilgisi 2 l kafiye ve redif bulma"
+  ],
+  "ayt-tde-edebi-sanatlar": [
+    "ayt turk dili ve edebiyati edebi sanatlar soz sanatlari",
+    "soz sanatlari"
+  ],
+  "ayt-tde-edebiyat-akimlari": [
+    "ayt turk dili ve edebiyati bati edebiyati akimlari",
+    "edebi akimlar 1 net"
+  ],
+  "ayt-tde-islamiyet-oncesi-turk-edebiyati": [
+    "ayt turk dili ve edebiyati destanlar",
+    "ayt turk dili ve edebiyati islamiyet oncesi turk edebiyati sozlu donem",
+    "ayt turk dili ve edebiyati islamiyet oncesi turk edebiyati yazili donem",
+    "islamiyet oncesi turk edebiyati",
+    "dede korkut hikayeleri",
+    "destan ve halk hikayesi ozetleri"
+  ],
+  "ayt-tde-gecis-donemi": [
+    "ayt turk dili ve edebiyati gecis donemi",
+    "gecis donemi eserleri"
+  ],
+  "ayt-tde-divan-edebiyati": [
+    "ayt turk dili ve edebiyati divan edebiyati giris akimlar",
+    "ayt turk dili ve edebiyati divan edebiyati nazim bicimleri sekilleri",
+    "ayt turk dili ve edebiyati divan edebiyati nazim turleri",
+    "ayt turk dili ve edebiyati divan edebiyati sanatcilari eserleri nesir",
+    "divan edebiyati akimlari",
+    "divan edebiyati duzyazi turleri",
+    "divan edebiyati nazim bicimleri",
+    "divan edebiyati sanatcilari ve eserleri full 3 net",
+    "divan edebiyatina giris ve ozellikleri"
+  ],
+  "ayt-tde-halk-edebiyati": [
+    "ayt turk dili ve edebiyati anonim halk edebiyati 1 siir",
+    "ayt turk dili ve edebiyati anonim halk edebiyati 2 duzyazi",
+    "ayt turk dili ve edebiyati anonim halk edebiyati 3 geleneksel tiyatro",
+    "ayt turk dili ve edebiyati asik tarzi halk edb 1 nazim bicimleri",
+    "ayt turk dili ve edebiyati asik tarzi halk edebiyati 2 sanatcilari",
+    "ayt turk dili ve edebiyati tekke tasavvuf halk edb ozellikleri ve nazim turleri kadir gumus",
+    "ayt turk dili ve edebiyati tekke tasavvuf halk edebiyati sanatcilari",
+    "anonim halk edebiyati",
+    "asik tarzi halk edebiyati",
+    "dini tasavvufi halk edebiyati",
+    "halk edebiyati ozellikleri ve giris",
+    "halk edebiyati sairleri i 22 gun"
+  ],
+  "ayt-tde-tanzimat-1-donemi": [
+    "ayt turk dili ve edebiyati tanzimata hazirlik ve tanzimat i donem",
+    "gazete cevresinde gelisen metinler",
+    "tanzimat 1 donem sanatcilari",
+    "tanzimat donemi ne giris",
+    "tanzimat doneminin ozellikleri"
+  ],
+  "ayt-tde-tanzimat-2-donemi": [
+    "ayt turk dili ve edebiyati tanzimat ii donem",
+    "tanzimat 2 donem sanatcilari"
+  ],
+  "ayt-tde-servetifunun-edebiyati": [
+    "ayt turk dili ve edebiyati servetifunun donemi turk edebiyati",
+    "ayt turk dili ve edebiyati servetifunun doneminde iki bagimsiz sanatci",
+    "servetifunun donemi roman ve sanatcilari",
+    "servetifunun donemi siiri ve sairleri",
+    "servetifunun edebiyati ozellikleri"
+  ],
+  "ayt-tde-fecriati-edebiyati": [
+    "ayt turk dili ve edebiyati fecriati donemi turk edebiyati",
+    "fecriati edebiyati"
+  ],
+  "ayt-tde-milli-edebiyat": [
+    "ayt turk dili ve edebiyati bes hececiler",
+    "ayt turk dili ve edebiyati milli edebiyat donemi",
+    "ayt turk dili ve edebiyati milli edebiyat donemi hikaye ve roman",
+    "ayt turk dili ve edebiyati milli edebiyat donemi siir",
+    "bes hececiler",
+    "milli edebiyat donemi",
+    "milli edebiyat donemi sanatcilari",
+    "milli edebiyat zevk anlayisini devam ettiren siir",
+    "yedi mesaleciler"
+  ],
+  "ayt-tde-cumhuriyet-donemi-siir": [
+    "ayt turk dili ve edebiyati cumhuriyet donemi siir",
+    "1980 sonrasi siir",
+    "bireyin ic dunyasini esas alan sanatcilar ve eserleri",
+    "cumhuriyet donemi halk siiri",
+    "dini degerlere ve geleneklere bagli siir",
+    "garip akimi",
+    "garip disinda yeniligi surduren siir",
+    "hisarcilar ve ozellikleri",
+    "ikinci yeni sairleri ve eserleri",
+    "ikinci yeni sonrasi toplumcu egilmci siir",
+    "maviciler ve ozellikleri",
+    "milli ve dini duyarliligi yansitan eserler",
+    "saf siir ve sanatcilari",
+    "toplumcu siir ve sairleri"
+  ],
+  "ayt-tde-cumhuriyet-donemi-roman-hikaye": [
+    "ayt turk dili ve edebiyati cumhuriyet donemi roman hikaye",
+    "cumhuriyet donemi roman",
+    "modernizmi esas alan sanatcilari ve eserleri",
+    "toplumcu gercekci sanatcilar ve eserleri",
+    "toplumcu gercekci sanatcilar ve eserleri 1 i 53 gun"
+  ],
+  "ayt-tde-turk-tiyatrosu": [
+    "ayt turk dili ve edebiyati cumhuriyet donemi tiyatro",
+    "cumhuriyet donemi tiyatrosu ve sanatcilari"
+  ],
+  "ayt-tde-dunya-edebiyati": [
+    "ayt turk dili ve edebiyati dunya edebiyati ve turkiye disindan cagdas turk edebiyati kadir gumus"
+  ],
+  "ayt-mat-mutlak-deger-esitsizlik": [
+    "esitsizlikler",
+    "esitsizlikle",
+    "osym yaklasim esitsizlik"
+  ],
+  "ayt-mat-fonksiyonlar": [
+    "fonksiyonlar",
+    "fonksiyon uygulamalari",
+    "fonksiyon uygulamalari artan azalan fonksiyon",
+    "fonksiyon uygulamalari beceri temelli sorular",
+    "fonksiyon uygulamalari bire bir osym",
+    "fonksiyon uygulamalari oteleme",
+    "fonksiyon uygulamalari simetri",
+    "osym yaklasim fonksiyon uygulamalari"
+  ],
+  "ayt-mat-polinomlar": [
+    "polinomlar",
+    "polinomlar beceri temelli sorular",
+    "polinomlar bire bir osym",
+    "polinomlarda bolme",
+    "polinomlarda bolme beceri temelli sorular",
+    "polinomlarda bolme bire bir osym",
+    "polinom fonksiyonlarin grafikleri",
+    "osym yaklasim polinomlar"
+  ],
+  "ayt-mat-ikinci-derece-denklem-esitsizlik": [
+    "2 dereceden denklemler",
+    "ikinci dereceden denklemler",
+    "ikinci dereceden denklemler beceri temelli sorular",
+    "ikinci dereceden denklemler bire bir osym",
+    "ikinci dereceden bir bilinmeyenli esitsizlikler",
+    "ikinci dereceden bir bilinmeyenli esitsizlikler beceri temelli sorular",
+    "ikinci dereceden bir bilinmeyenli esitsizlikler bire bir osym",
+    "osym yaklasim 2 dereceden denk"
+  ],
+  "ayt-mat-parabol": [
+    "parabol",
+    "parabol beceri temelli sorular",
+    "parabol bire bir osym",
+    "osym yaklasim parabol"
+  ],
+  "ayt-mat-permutasyon-binom-olasilik-istatistik": [
+    "kosullu olasilik",
+    "kosullu olasilik beceri temelli sorular",
+    "kosullu olasilik bire bir osym",
+    "kosulluk olasilik"
+  ],
+  "ayt-mat-karmasik-sayilar": [
+    "karmasik sayilar"
+  ],
+  "ayt-mat-trigonometri-temel-kavramlar": [
+    "trigonometri",
+    "trigonometri beceri temelli sorular",
+    "trigonometri bire bir osym",
+    "trigonometri birim cember",
+    "trigonometri dik ucgende trigonometrik oranlar",
+    "trigonometri siralama",
+    "trigonometri yonlu aci",
+    "trigonometrik ifadelerde siralama",
+    "trigonometrik fonksiyonlarin isaretleri",
+    "genis acilarin trigonometrik oranlari",
+    "sinus kosinus fonksiyonlari",
+    "tanjant kotanjant fonksiyonlari",
+    "ters trigonometrik fonksiyonlar",
+    "trigonometri ters trigonometrik fonksiyonlar",
+    "osym yaklasim trigonometri"
+  ],
+  "ayt-mat-trigonometrik-denklemler-formuller": [
+    "trigonometrik denklemler",
+    "trigonometri indirgeme",
+    "trigonometri periyot bulma ve grafik",
+    "trigonometri periyot grafik",
+    "trigonometri cos ve sin teoremleri",
+    "trigonometri toplam fark formulleri",
+    "toplam fark formulleri",
+    "trigonometri yarim aci formulleri",
+    "yarim aci formulleri",
+    "trigonometrik ozdeslikler"
+  ],
+  "ayt-mat-logaritma": [
+    "logaritma beceri temelli sorular",
+    "logaritma bire bir osym",
+    "logaritma fonksiyonu",
+    "logaritma fonksiyonunun ozellikleri",
+    "logaritma grafigi",
+    "logaritma grafikleri",
+    "logaritma ozellikleri",
+    "logaritma taban degistirme",
+    "logaritma ustel fonksiyon",
+    "logaritma uygulamalari",
+    "logaritmali denklemler",
+    "logaritmali esitsizlikler",
+    "logaritmik denklemler",
+    "logaritmik esitsizlikler",
+    "osym yaklasim logaritma",
+    "ustel fonksiyon"
+  ],
+  "ayt-mat-diziler-limit": [
+    "diziler",
+    "diziler aritmetik dizi",
+    "diziler beceri temelli sorular",
+    "diziler bire bir osym",
+    "diziler dizi ozellikleri",
+    "diziler geometrik dizi",
+    "aritmetik dizi",
+    "geometrik dizi",
+    "dizi sorulari",
+    "dizi tanimi",
+    "dizi toplam sembolu",
+    "limit beceri temelli sorular",
+    "limit bire bir osym",
+    "limit mutlak deger fonksiyonunun limiti",
+    "limit ozellikleri",
+    "limit parcali fonksiyonlarin limiti",
+    "limit sureklilik",
+    "limit tanimi",
+    "limit ve sureklilik",
+    "limitte belirsizlik",
+    "limitte sureklilik",
+    "bileske fonksiyon limit",
+    "parcali fonksiyon limit",
+    "osym yaklasim diziler",
+    "osym yaklasim limit sureklilik",
+    "l hospital"
+  ],
+  "ayt-mat-turev-tanim-kurallar": [
+    "turev alma kurallari",
+    "turev tanimi",
+    "turev bire bir osym",
+    "turev beceri temelli sorular",
+    "bileske fonksiyon turevi",
+    "parcali fonksiyon turevi",
+    "mutlak deger turevi",
+    "turev parametrik turev",
+    "turev parcali fonksiyonlarin turevi",
+    "turevin fiziksel yorumu",
+    "turevin geometrik yorumu",
+    "turevin sureklilik iiiskisi",
+    "turev turevli olma sarti",
+    "zincir kurali",
+    "fonksiyonun kuvvetinin turevi",
+    "fonksiyonunun turevinin grafigi",
+    "osym yaklasim turev"
+  ],
+  "ayt-mat-turev-uygulamalari": [
+    "turev artan azalanlik",
+    "turev artan azalanlik incelemesi",
+    "turev ekstremum noktalari",
+    "ekstremum noktalari",
+    "turev maksimum minimum problemleri",
+    "maksimum minimum problemleri",
+    "turev ortalama deger teoremi",
+    "turev polinom grafikleri"
+  ],
+  "ayt-mat-integral-belirsiz": [
+    "belirli integral",
+    "instegral ozellikleri",
+    "integral alma kurallari",
+    "integral alma ozellikleri",
+    "integral belirli integral",
+    "integral degisken degistirme",
+    "integral diferansiyel kavrami",
+    "integral riemann toplami",
+    "degisken degistirme",
+    "diferansiyel kavrami",
+    "turev integral iliskisi",
+    "osym yaklasim integral"
+  ],
+  "ayt-mat-integral-uygulamalari": [
+    "integral alan",
+    "integralde alan",
+    "parcali ve mutlak deger fonksiyonlar integrali"
+  ],
+  "ayt-fiz-vektorler": [
+    "vektorler",
+    "vektorler soru cozumu",
+    "vektorlerin bilesenlerine ayrilmasi",
+    "vektorlerin bileskesi",
+    "vektorlerin genel ozellikleri",
+    "fizik icin trigonometri"
+  ],
+  "ayt-fiz-kuvvet-tork-denge": [
+    "denge",
+    "kesisen kuvvetlerin dengesi",
+    "kuvvet kazanci ve verim",
+    "kuvvet tork ve denge",
+    "tork",
+    "tork ve denge soru cozumu",
+    "paralel kuvvetlerin dengesi",
+    "basit makineler",
+    "basit makineler soru cozumu",
+    "disli carklar ve kasnaklar",
+    "egik duzlem ve cikrik",
+    "sabit ve hareketli makaralar",
+    "ust uste cisimler ve makarali sistemler",
+    "kutle ve agirlik merkezi",
+    "kutle ve agirlik merkezi soru cozumu",
+    "net kuvvet etkisinde cisimler"
+  ],
+  "ayt-fiz-hareket-itme-momentum": [
+    "atislar",
+    "asagidan yukariya dusey atis hareketi",
+    "yukaridan asagiya dusey atis hareketi",
+    "bir boyutta atis hareketi soru cozumu",
+    "iki boyutta atis hareketi soru cozumu",
+    "egik atis",
+    "yatay atis",
+    "serbest dusme",
+    "bagil hareket",
+    "bagil hareket soru cozumu",
+    "bir boyutta nehirde hareket",
+    "iki boyutta nehirde hareket",
+    "bir boyutta sabit ivmeli hareket",
+    "bir boyutta sabit ivmeli hareket soru cozumu",
+    "egik duzlemde ivmeli hareket",
+    "ivme konum ve hiz konum iliskisi",
+    "itme ve cizgisel momentum iliskisi",
+    "itme ve momentum",
+    "itme ve momentum soru cozumu",
+    "cizgisel momentumun korunumu",
+    "bir boyutta esnek carpismalar",
+    "bir boyutta esnek olmayan carpismalar",
+    "iki boyutta esnek carpismalar",
+    "iki boyutta esnek olmayan carpismalar",
+    "kuvvet zaman grafigi ve kuvvet konum iliskisi",
+    "kuvvet zaman ve cizgisel momentum zaman grafikleri",
+    "patlama ve firlatma sorulari",
+    "newton in hareket yasalari",
+    "newton in hareket yasalari soru cozumu",
+    "newton un hareket yasalari",
+    "enerji ve hareket",
+    "enerji ve hareket soru cozumu",
+    "is guc ve enerji",
+    "mekanik enerjinin korunumu",
+    "surtunmeli yuzeylerde mekanik enerji",
+    "kinetik ve yer cekimi potansiyel enerji",
+    "esneklik potansiyel enerjisi",
+    "limit hiz",
+    "eylemsizlik ve asansor sorulari"
+  ],
+  "ayt-fiz-basit-harmonik-hareket": [
+    "basit harmonik hareket",
+    "basit harmonik hareket duzgun cembersel hareket iliskisi",
+    "basit harmonik hareket nasil yapilir",
+    "basit harmonik hareket soru cozumu"
+  ],
+  "ayt-fiz-cembersel-hareket-kepler": [
+    "cembersel hareket",
+    "duzgun cembersel hareket",
+    "duzgun cembersel hareket soru cozumu",
+    "dusey duzlemde duzgun cembersel hareket",
+    "yatay duzlemde duzgun cembersel hareket",
+    "konik sarkac ve silindir icinde duzgun cembersel hareket",
+    "merkezcil kuvvet ve ivme",
+    "yatay viraj ve egimli viraj",
+    "acisal ivme tork iliskisi",
+    "acisal momentum",
+    "acisal momentum soru cozumu",
+    "acisal momentum yaricap ve enerji",
+    "acisal momentumun korunumu",
+    "donerek oteleme hareketi",
+    "donerek otelenen kasnaklar ve vida",
+    "donme kinetik enerjisi",
+    "donme yuvarlanma ve acisal momentum",
+    "eylemsizlik momenti",
+    "kepler kanunlari",
+    "kutle cekim kuvveti",
+    "kutle cekim kuvveti soru cozumu",
+    "kutle cekim potansiyel enerjisi",
+    "kutle cekim ve kepler yasalari"
+  ],
+  "ayt-fiz-elektrik-alan-potansiyel": [
+    "elektrik alan",
+    "elektrik alan ve potansiyel",
+    "elektriksel kuvvet coulomb kuvveti",
+    "elektriksel kuvvet ve alan soru cozumu",
+    "elektriksel potansiyel",
+    "elektriksel potansiyel enerji",
+    "elektriksel potansiyel fark ve is",
+    "elektriksel potansiyel soru cozumu",
+    "duzgun elektrik alan",
+    "yuklu taneciklerin duzgun elektrik alandaki hareketi"
+  ],
+  "ayt-fiz-siga-kondansatorler": [
+    "siga kavrami",
+    "sigaclar",
+    "paralel levhalar ve siga",
+    "duzgun elektrik alan ve sigaclar soru cozumu"
+  ],
+  "ayt-fiz-manyetik-alan-kuvvet": [
+    "manyetik aki",
+    "manyetik alan soru cozumu",
+    "manyetik alan ve manyetik kuvvet",
+    "manyetik kuvvet soru cozumu",
+    "uzerinden akim gecen akim makarasinin bobinin manyetik alani",
+    "uzerinden akim gecen duz telin manyetik alani",
+    "uzerinden akim gecen halkanin manyetik alani",
+    "uzerinden akim gecen tele etki eden manyetik kuvvet",
+    "tel cerceveye etki eden manyetik tork",
+    "yuklu parcaciklarin manyetik alandaki hareketi",
+    "lorentz kuvveti ve girdap akimlari"
+  ],
+  "ayt-fiz-elektromanyetik-induksiyon-alternatif-akim": [
+    "elektromanyetik induksiyon",
+    "hareket eden telde olusan induksiyon elektromotor kuvveti",
+    "induksiyon akimi soru cozumu",
+    "oz induksiyon akimi",
+    "faraday ve lenz yasalari",
+    "alternatif akim devrelerinde direnc ve bobinin davranisi",
+    "alternatif akim devrelerinde sigacin davranisi",
+    "alternatif akim dogru akim kiyaslamasi",
+    "alternatif akim nasil olusur",
+    "alternatif akim ve transformatorler",
+    "alternatif akim ve transformatorler soru cozumu",
+    "transformatorler",
+    "empedans ve rezonans kavramlari",
+    "kesme gerilimi ve gunluk hayat uygulamalari"
+  ],
+  "ayt-fiz-dalga-mekanigi": [
+    "dalga mekanigi",
+    "dalga mekanigi soru cozumu",
+    "dalga mekanigi ve elektromanyetik dalgalar",
+    "elektromanyetik dalgalarin olusumu ve ortak ozellikleri",
+    "elektromanyetik spektrum",
+    "cift yarikta girisim",
+    "girisim desenine etki eden faktorler",
+    "su dalgalarinda girisim",
+    "su dalgalarinda kirinim",
+    "tek yarikta kirinim",
+    "goruntuleme teknolojileri",
+    "yari iletken teknolojisi",
+    "super iletkenler"
+  ],
+  "ayt-fiz-modern-fizigin-dogusu": [
+    "ozel gorelilik",
+    "ozel gorelilik soru cozumu",
+    "goreli uzunluk ve kutle enerji esdegerligi",
+    "michelson morley deneyi",
+    "kara cisim isimasi",
+    "kesikli enerji ve planck hipotezi",
+    "siyah cisim isimasi",
+    "siyah cisim isimasi soru cozumu",
+    "fotoelektrik akimi ve doyma gerilimi",
+    "fotoelektrik denklemi ve maksimum enerji frekans grafigi",
+    "fotoelektrik olay",
+    "fotoelektrik olayi soru cozumu",
+    "hertz deneyi ve foton kavrami",
+    "compton sacilmasi",
+    "compton sacilmasi ve de broglie dalga boyu",
+    "compton sacilmasi ve de broglie dalga boyu soru cozumu",
+    "de broglie dalga boyu",
+    "buyuk patlama ve evrenin olusumu",
+    "buyuk patlama ve evrenin olusumu soru cozumu",
+    "buyuk patlama ve parcacik fizigi",
+    "higgs bozonu madde antimadde temel kuvvetler",
+    "atom alti parcaciklar ve standart model"
+  ],
+  "ayt-fiz-atom-fizigi-radyoaktivite-teknoloji": [
+    "atom modelleri",
+    "atom modelleri soru cozumu",
+    "bohr atom modeli",
+    "rutherford atom modeli",
+    "dalton ve thomson atom modelleri milikan yag damlasi deneyi",
+    "modern atom teorisi",
+    "atomun uyarilma yollari",
+    "alfa beta gama isimalari",
+    "radyoaktivite",
+    "radyoaktivite soru cozumu",
+    "neden bazi cekirdekler kararsizdir",
+    "nukleer fisyon ve fuzyon tepkimeleri",
+    "modern fizigin teknolojideki uygulamalari",
+    "nanoteknoloji laser isinlari ve soru cozumu"
+  ],
+  "ayt-kim-modern-atom-teorisi": [
+    "atomun kuantum modeli",
+    "atomun kuantum modeli i kuantum sayilari i 1 gun 1 ders",
+    "oritallerin ozellikleri ve elektron dagilimi i 1 gun 2 ders",
+    "kuresel simetri i izoelektronik tanecikler i 2 gun 1 ders",
+    "periyodik cetvel i grup i periyot i blok i 2 gun 2 ders",
+    "periyodik ozellikler",
+    "periyodik sistem ve elektronlarin orbitallere dizilimi",
+    "periyodik sistemde yer bulma",
+    "atom capi i iyonlasma enerjisi i 3 gun 1 ders",
+    "aktiflik",
+    "aktiflik i elektronegatiflik i elektron ilgisi i 3 gun 2 ders",
+    "aktiflik metalik ve ametalik i 30 gun 1 ders",
+    "gruplardaki elementlerin ozellikleri i 4 gun 1 ders",
+    "elementleri taniyalim ve yukseltgenme basamaklari",
+    "elementlerin yukseltgenme basamaklarini bulma i 4 gun 2 ders",
+    "iyonlarin elektron dagilimi kuresel simetri",
+    "modern atom teorisi test 1 test",
+    "osym ne sordu atomun kuantum modeli",
+    "bilesiklerin lewis yapilari i 35 gun 2 ders",
+    "hibritlesme vsepr molekul geometrisi i 36 gun 2 ders"
+  ],
+  "ayt-kim-gazlar": [
+    "gaz karisimlari",
+    "gaz yasalari",
+    "gaz yasalari 1 i formul uretme grafik yorumlama i 5 gun 2 ders",
+    "gaz yasalari 2 i formul uretme grafik yorumlama i 6 gun 1 ders",
+    "gazlar test 1",
+    "gazlarda kinetik teori",
+    "gazlarda yogunluk i 7 gun 2 ders",
+    "gazlarin genel ozellikleri i basinc i hacim i 5 gun 1 ders",
+    "gazlarin ozellikleri",
+    "gazlarin su ustunde toplanmasi ve gercek gazlar",
+    "gazlarin su uzerinde toplanmasi i 9 gun 2 ders",
+    "gercek gazlar i 8 gun 2 ders",
+    "ideal gaz denklemi i 6 gun 2 ders",
+    "ideal gaz yasasi",
+    "kinetik teori difuzyon efuzyon carpma sayisi i 7 gun 1 ders",
+    "kismi basinc mol kesri i 8 gun 1 ders",
+    "tepkime vermeyen gazlarin karistirilmasi i 9 gun 1 ders",
+    "osym ne sordu gazlar"
+  ],
+  "ayt-kim-sivi-cozeltiler-cozunurluk": [
+    "cozeltilerin genel ozellikleri i 10 gun 1 ders",
+    "cozeltilerin siniflandirilmasi",
+    "cozeltinin karistirilmasi",
+    "cozucu ve cozunen etkilesimleri",
+    "cozunurluge etki eden faktorler",
+    "cozunurlugu etkileyen faktorler i 28 gun 2 ders",
+    "cozunurluk",
+    "cozunurluk dengesi",
+    "cozunurluk dengesi kcc cozunurluk carpimi i 28 gun 1 ders",
+    "cozunurluk dengesi test",
+    "cozunurluk i 14 gunun dersi",
+    "derisim birimleri",
+    "koligatif ozellikler",
+    "koligatif ozellikler 1 i 13 gun 1 ders",
+    "koligatif ozellikler 2 i 13 gun 2 ders",
+    "kutlece hacimce yuzde derisim i 11 gun 1 ders",
+    "molar derisim molarite",
+    "molar derisim problemleri i 12 gun 2 ders",
+    "molarite molalite i 12 gun 1 ders",
+    "ppm mol kesri i 11 gun 2 ders",
+    "sivi cozelti turleri i 10 gun 2 ders",
+    "sivi cozeltiler ve cozunurluk test",
+    "tepkime cozeltilerin karistirilmasi",
+    "osym ne sordu sivi cozeltiler"
+  ],
+  "ayt-kim-tepkimelerde-enerji": [
+    "bag enerjileri ve hess yasasi",
+    "bag enerjilerinden faydalanarak entalpi hesaplama i 17 gunun dersi",
+    "hess yasasi tepkime isilarinin toplanabilirligi i 16 gun 2 ders",
+    "kimyasal tepkimelerde enerji",
+    "kimyasal tepkimelerde enerji test",
+    "standart olusum entalpisi",
+    "standart olusum entalpisi i 15 gun 2 ders",
+    "tepkime entalpisi i 15 gun 1 ders",
+    "yanma cozunme hal tepkime isisi turleri i 16 gun 1 ders",
+    "osym ne sordu kimyasal tepkimelerde enerji"
+  ],
+  "ayt-kim-tepkime-hizi": [
+    "hiz takip yontemleri i 19 gun 1 ders",
+    "kimyasal tepkimede hiz",
+    "mekaznizmali tepkimelerde hiz i 20 gun 1 ders",
+    "tepkime hizini etkileyen faktorler",
+    "tepkime hizini etkileyen faktorler 1 i 19 gun 2 ders",
+    "tepkime hizini etkileyen faktorler 2 i 20 gun 2 ders",
+    "tepkime hizinin ifadesi i 18 gun 1 ders",
+    "tepkime hizlari",
+    "tepkimenin gerceklesme sartlari i 18 gun 2 ders"
+  ],
+  "ayt-kim-tepkime-dengesi": [
+    "denge kesri yalanci cinmali denge sabiti i 22 gun 1 ders",
+    "denge problemleri i 21 gun 2 ders",
+    "denge sabitleri",
+    "denge sartlari denge nedir i 21 gun 1 ders",
+    "dengeye etki eden faktorler 1 i 23 gun 1 ders",
+    "dengeye etki eden faktorler 2 i 23 gun 2 ders",
+    "kimyasal denge",
+    "kimyasal dengeye etki eden faktorler",
+    "kimyasal tepkimelerde denge test 1",
+    "hess yasasi denge sabitinin yorumu i 22 gun 2 ders",
+    "osym ne sordu kimyasal tepkimelerde denge"
+  ],
+  "ayt-kim-kimya-ve-elektrik": [
+    "aktiflik ve redoks tepkimeleri",
+    "asit baz kuvvet sirasi i 25 gun 1 ders",
+    "asit baz tanimlari arhenius ve bronsted lowry i 24 gun 2 ders",
+    "asit baz titrasyonu ve tampon cozeltiler",
+    "derisim pilleri",
+    "derisim pilleri i 31 gun 2 ders",
+    "elektrokimyasal piller i 30 gun 2 ders",
+    "elektroliz",
+    "elektroliz nedir i 32 gun 1 ders",
+    "elektrolizin sayisal yorumu i 32 gun 2 ders",
+    "elektrotlar ve elektrokimyasal hucreler",
+    "indirgenme yukseltgenme redoks i 29 gun 1 ders",
+    "korozyon pil cesitleri i 33 gunun dersi",
+    "kuvvetli asit ve bazlarda ph hesabi i 25 gun 2 ders",
+    "notrallesme tepkimeleri",
+    "pil potansiyelini etkileyen faktorler i 31 gun 1 ders",
+    "redoks tepkimelerin denklestirilmesi",
+    "redoks tepkimelerinin denklestirilmesi i 29 gun 2 ders",
+    "sulu cozeltiler asit ve baz tanimlari",
+    "sulu cozeltiler asitler ve bazlar",
+    "sulu cozeltiler test 1",
+    "suyun otoiyonizasyonu ph poh hesaplama i 24 gun 1 ders",
+    "tampon hidroliz i 27 gunun dersi",
+    "titrasyon notrlesme i 26 gun 2 ders",
+    "zayif asit ve bazlarda ph hesabi i 26 gun 1 ders",
+    "zayif asit ve zayif baz cozeltilerinde ph ve poh",
+    "kimya ve elektrik osym ne sordu"
+  ],
+  "ayt-kim-organik-kimyaya-giris-hidrokarbonlar": [
+    "karbon kimyasina giris",
+    "karbonun allotroplari dogada karbon i 35 gun 1 ders",
+    "karbonun hibritlesmesi i 36 gun 1 ders",
+    "organik ve anorganik bilesiklerin ozellikleri i 34 gun 1 ders",
+    "organik bilesikler alkanlar",
+    "organik bilesik formulu bulma i 34 gun 2 ders",
+    "organik kimya test 1",
+    "dallanmis alkanlarin adlandirilmasi i 37 gun 2 ders",
+    "alkanlarin ozellikleri ve alkiller i 37 gun 1 ders",
+    "alkanlarin tepkimeleri cizgi cubuk formulu i 39 gun 1 ders",
+    "sikloalkanlar i 38 gun 1 ders",
+    "alkenler i 39 gun 2 ders",
+    "alkenler olefinler",
+    "alkenlerin tepkimeleri ve kullanim alanlari i 41 gun 1 ders",
+    "sikloalkenler i 40 gun 1 ders",
+    "alkinler",
+    "alkinler i 41 gun 2 ders",
+    "alkinlerin tepkimeleri i 42 gun 1 ders",
+    "aromatik bilesikler i 42 gun 2 ders",
+    "cis trans izomerligi geometrik izomerlik i 40 gun 2 ders",
+    "izomerlik yapi izomerligi i 38 gun 2 ders"
+  ],
+  "ayt-kim-organik-bilesikler-fonksiyonel-gruplar": [
+    "fonksiyonel gruplara genel bakis i 43 gun 1 ders",
+    "alkoller i 43 gun 2 ders",
+    "alkoller ve eterler",
+    "alkollerin eldeleri ve tepkimeleri i 44 gun 1 ders",
+    "eterler i 44 gun 2 ders",
+    "aldehit ve keton i 45 gun 1 ders",
+    "aldehit ve ketonlar",
+    "aldehit ve ketonlarin tepkimeleri kullanimlari i 45 gun 2 ders",
+    "karboksilik asitler i 46 gun 1 ders",
+    "karboksilik asitler ve esterler",
+    "esterler i 46 gun 2 ders"
+  ],
+  "ayt-biy-sinir-sistemi": [
+    "beyin",
+    "beyin yapisi ve gorevleri soru cozumu",
+    "merkezi sinir sistemi ve beyin",
+    "noron yapisi ve impuls iletimi",
+    "noron yapisi ve impuls iletimi soru cozumu",
+    "impuls olusumu ve iletimi",
+    "omurilik css soru cozumu",
+    "omurilik ve cevresel sinir sistemi",
+    "sinir sistemi hastaliklari",
+    "sinir sistemine giris"
+  ],
+  "ayt-biy-endokrin-sistem": [
+    "bobrek ustu bezi pankreas",
+    "bobrek ustu pankreas soru cozumu",
+    "endokrin bezler hipofiz bezi soru cozumu",
+    "endokrin sistem genel tekrar soru cozumu",
+    "endokrin sistem hormonlar",
+    "endokrin sisteme giris",
+    "eseysel bezler diger hormonlar soru cozumu",
+    "eseysel bezler timus ve epifiz bezi",
+    "eseysel bezler ve diger hormonlar",
+    "hipofiz bezi",
+    "hipotalamus ve hipofiz bezi",
+    "tiroit paratiroit bezi",
+    "tiroit paratiroit soru cozumu",
+    "tiroit ve paratiroit bezi"
+  ],
+  "ayt-biy-duyu-organlari": [
+    "burun dil deri",
+    "burun dil deri duyu organlari",
+    "burun dil deri soru cozumu",
+    "goz duyu organlari",
+    "goz soru cozumu",
+    "kulak duyu organlari",
+    "kulak soru cozumu"
+  ],
+  "ayt-biy-destek-hareket": [
+    "destek ve hareket sistemi",
+    "kas kasilma mekanizmasi",
+    "kas kasilmasi ve genel tekrar soru cozumu",
+    "kas kikirdak doku eklemler soru cozumu",
+    "kasilmada gerceklesen kimyasal olaylar ve hastaliklar",
+    "kemik doku",
+    "kemik doku soru cozumu",
+    "kikirdak doku ve eklemler",
+    "kikirdak ve kas doku"
+  ],
+  "ayt-biy-sindirim-sistemi": [
+    "besinlerin emilimi ve hastaliklar",
+    "besinlerin kimyasal sindirimi",
+    "emilim sindirim hastaliklari",
+    "karaciger pankreas safra kesesi",
+    "kimyasal sindirim",
+    "sindirim emilim genel tekrar soru cozumu",
+    "sindirim organlari",
+    "sindirim organlari soru cozumu",
+    "sindirim sistemi ve sindirim kanali",
+    "sindirime yardimci organlar",
+    "sindirime yardimci organlar soru cozumu"
+  ],
+  "ayt-biy-dolasim-bagisiklik": [
+    "atar toplar kilcal damar kan dolasimi",
+    "bagisiklik sistemi",
+    "bagisiklik sistemi 11 sinif biyoloji",
+    "bagisiklik sistemi soru cozumu",
+    "dolasim bagisiklik sistemi soru cozumu",
+    "kalp",
+    "kalp soru cozumu",
+    "kalp ve damarlar",
+    "kan damarlari soru cozumu",
+    "kan yapisi ve lenf dolasimi",
+    "kan yapisi ve lenf dolasimi soru cozumu",
+    "starling hipotezi ve dolasim cesitleri"
+  ],
+  "ayt-biy-solunum-sistemi": [
+    "solunum gazlarinin tasinmasi",
+    "solunum gazlarinin tasinmasi soru cozumu",
+    "solunum gazlarinin tasinmasi ve hastaliklar",
+    "solunum sistemi solunum organlari",
+    "solunum sistemi soru cozumu",
+    "solunum sistemi ve soluk alip verme"
+  ],
+  "ayt-biy-bosaltim-sistemi": [
+    "bobrek yapisi uriner sistem",
+    "bobrek yapisi uriner sistem soru cozumu",
+    "idrar olusumu soru cozumu uriner sistem",
+    "idrar olusumu uriner sistem",
+    "uriner sistem genel tekrar",
+    "uriner sistemin yapisi"
+  ],
+  "ayt-biy-ureme-gelisme": [
+    "disi ureme sistemi ve oogenez",
+    "embriyonik gelisim",
+    "embriyonik gelisim evreleri",
+    "embriyonik gelisim soru cozumu",
+    "erkek ureme sistemi ve spermatogenez",
+    "erkek ve disi ureme sistemi",
+    "erkek ve disi ureme sistemi soru cozumu",
+    "menstrual dongu"
+  ],
+  "ayt-biy-genden-proteine": [
+    "genetik sifre ve protein sentezi",
+    "nukleik asitler replikasyon",
+    "nukleik asitler replikasyon soru cozumu",
+    "nukleik asitlerin kesfi ve deneyler",
+    "protein sentezi",
+    "protein sentezi soru cozumu"
+  ],
+  "ayt-biy-canlilarda-enerji-donusumleri": [
+    "atp ve fosforilasyon cesitleri",
+    "canlilarda enerji donusumleri",
+    "ets ve anaerobik solunum",
+    "fotosentez evreleri",
+    "fotosentez hizina etki eden faktorler ve kemosentez",
+    "fotosentez kemosentez",
+    "fotosentez kemosentez soru cozumu",
+    "fotosentez ozet",
+    "fotosentez soru cozumu",
+    "fotosentez ve solunum iliskisi karsilastirma",
+    "glikoliz son urun evresi",
+    "glikoliz son urun evresi soru cozumu",
+    "hucresel solunum fermantasyon soru cozumu",
+    "hucresel solunum ozet",
+    "krebs dongusu sitrik asit dongusu",
+    "oksijensiz solunum ve fermantasyon",
+    "solunum fotosentez kemosentez soru cozumu"
+  ],
+  "ayt-biy-bitki-biyolojisi": [
+    "bitki biyolojisi 12 sinif biyoloji",
+    "bitki organlari",
+    "bitki organlari soru cozumu",
+    "bitkide hareket",
+    "bitkide hareket soru cozumu",
+    "bitkide tasima",
+    "bitkide tasima soru cozumu",
+    "bitkide ureme ve gelisme",
+    "bitkide ureme ve gelisme soru cozumu",
+    "bitkilerde eseyli ureme",
+    "bitkilerde hareket ve fotoperyodizm",
+    "bitkisel dokular",
+    "bitkisel dokular soru cozumu",
+    "bitkisel hormonlar",
+    "bitkisel hormonlar soru cozumu",
+    "bitkisel organlar"
+  ],
+  "ayt-biy-komunite-populasyon-ekolojisi": [
+    "canlilar ve cevre",
+    "komunite ekolojisi",
+    "komunite ekolojisi 1 soru cozumu",
+    "komunite ekolojisi 2 soru cozumu",
+    "populasyon ekolojisi",
+    "populasyon ekolojisi genel tekrar",
+    "populasyon ekolojisi soru cozumu"
+  ],
+  "ayt-biy-kalitim-biyoteknoloji": [
+    "biyoteknoloji gen muhendisligi soru cozumu",
+    "biyoteknoloji ve gen muhendisligi",
+    "genetik muhendisligi ve biyoteknoloji"
+  ],
+  "ayt-geo-ucgende-aci-kenar": [
+    "temel diklik teoremi",
+    "dogruda aci",
+    "dogruda aci tek parca",
+    "dar ve genis acili ucgenler",
+    "ozel acili ucgenler",
+    "ozel kenarli ugenler",
+    "ucgende aci",
+    "ucgende aci tek parca",
+    "ucgende aci kenar bagintilari tek parca",
+    "ucgende acilar 3 biyikli sorular",
+    "ucgende acilar 6 biyikli sorular",
+    "ucgende acilar konu anlatimi",
+    "eskenar ucgen",
+    "eskenar ucgen 2 biyikli sorular",
+    "eskenar ucgende aci",
+    "eskenar ozellikleri",
+    "ikizkenar ucgen",
+    "ikizkenar ucgen 3 biyikli sorular",
+    "ikizkenar ucgen tek parca",
+    "ikizkenar ucgende aci",
+    "ikizkenarlik",
+    "ikizkenar ozellikleri",
+    "dik ucgen 3 biyikli sorular",
+    "dik ucgen 6 biyikli sorular",
+    "dik ucgen konu anlatimi",
+    "dik ucgen tek parca",
+    "aci kenar aci ve kenar kenar kenar esligi",
+    "kenar aci kenar esligi",
+    "k a k ve k k k benzerligi",
+    "pisagor bagintisi",
+    "oklid bagintilari",
+    "aci kenar bagintilari",
+    "aci kenar bagintilari 3 biyikli sorular",
+    "temel kavramlar",
+    "temel oranti benzerligi"
+  ],
+  "ayt-geo-ucgende-alan-benzerlik-trigonometri": [
+    "ucgende alan",
+    "ucgende alan 2 biyikli sorular",
+    "ucgende alan 6 biyikli sorular",
+    "ucgende alan tek parca",
+    "ucgende benzerlik",
+    "ucgende benzerlik 2 biyikli sorular",
+    "ucgende benzerlik 4 biyikli sorular",
+    "ucgende merkezler",
+    "aci aci aci benzerligi",
+    "benzerlik tek parca",
+    "benzerlik alan iliskisi",
+    "kelebek benzerligi",
+    "kenarortay",
+    "kenarortay ozellikleri",
+    "kenarortay tek parca",
+    "ic aciortay",
+    "dis aciortay",
+    "aciortay",
+    "aciortay tek parca",
+    "ucgen esitsizligi",
+    "alan kaydirma ve sinus alan formulu"
+  ],
+  "ayt-geo-cokgenler": [
+    "cokgenler",
+    "cokgenler 4 biyikli sorular",
+    "cokgenler tek parca"
+  ],
+  "ayt-geo-dortgenler": [
+    "dortgen",
+    "dortgen ozellikleri",
+    "dortgenler tek parca",
+    "dikdortgen",
+    "dikdortgen konu anlatimi",
+    "dikdortgen ozellikleri",
+    "dikdortgen tek parca",
+    "kare",
+    "kare tek parca",
+    "paralelkenar",
+    "paralelkenar konu anlatimi",
+    "paralelkenar ozellikleri",
+    "paralelkenar tek parca",
+    "paralelkenarda alan",
+    "eskenar dortgen",
+    "eskenar dortgen konu anlatimi",
+    "eskenar dortgen tek parca",
+    "deltoid",
+    "deltoid konu anlatimi",
+    "deltoid tek parca",
+    "yamuk",
+    "yamuk ozellikleri",
+    "yamuk tek parca",
+    "yamukta alan",
+    "yamukta alan ozellikleri",
+    "dik ve ikizkenar yamuk",
+    "ic aci dis aci kirisler dortgeni",
+    "alan dagitma"
+  ],
+  "ayt-geo-cember-daire": [
+    "cember cizilerek yapilan sorular",
+    "cember konu anlatimi",
+    "cember tanimi",
+    "cemberde aci tek parca",
+    "cemberde merkez aci ve cevre aci",
+    "cemberde teget kiris aci",
+    "cemberde uzunluk",
+    "cemberde uzunluk tek parca",
+    "cemberin cevresi",
+    "daire parcasinin alani",
+    "dairede alan",
+    "dairede alan tek parca",
+    "dairede benzerlik",
+    "benzerlik yardimiyla cemberde uzunluk",
+    "dik ucgen yardimiyla cemberde uzunluk"
+  ],
+  "ayt-geo-analitik-geometri": [
+    "nokanin analitigi",
+    "nokta analitigi tek parca",
+    "noktanin analigi",
+    "noktanin analitigi",
+    "dogru analitigi",
+    "dogru analitigi tek parca"
+  ],
+  "ayt-geo-cemberin-analitigi": [
+    "cember analitigi tek parca",
+    "cemberin analitigi",
+    "cemberin anlitigi"
+  ],
+  "ayt-geo-donusum-geometrisi": [
+    "donme dondurme",
+    "donusumler geometri",
+    "donusumler tek parca",
+    "oteleme",
+    "simetri"
+  ],
+  "ayt-geo-kati-cisimler": [
+    "kati cisimler",
+    "kati cisimler tek parca",
+    "kati cisim alan tyt calismasi",
+    "kati cisim hacim tyt calismasi",
+    "dik prizmalar",
+    "dik prizmlara",
+    "piramit",
+    "koni",
+    "kup",
+    "kure",
+    "silindir",
+    "orta taban"
+  ],
+  "tyt-geo-temel-kavramlar-dogruda-acilar": [
+    "temel kavramlar",
+    "temel oranti benzerligi",
+    "dogruda aci",
+    "dogruda aci tek parca",
+    "temel diklik teoremi",
+    "geometri"
+  ],
+  "tyt-geo-ucgende-aci-kenar-bagintilari": [
+    "ucgende aci",
+    "ucgende aci tek parca",
+    "ucgende aci kenar bagintilari tek parca",
+    "ucgende acilar konu anlatimi",
+    "aci kenar bagintilari",
+    "aci kenar bagintilari 3 biyikli sorular",
+    "pisagor bagintisi",
+    "oklid bagintilari",
+    "aci kenar aci ve kenar kenar kenar esligi",
+    "kenar aci kenar esligi",
+    "k a k ve k k k benzerligi",
+    "ucgende acilar 3 biyikli sorular",
+    "ucgende acilar 6 biyikli sorular"
+  ],
+  "tyt-geo-ozel-ucgenler": [
+    "dar ve genis acili ucgenler",
+    "ozel acili ucgenler",
+    "ozel kenarli ugenler",
+    "eskenar ucgen",
+    "eskenar ucgen 2 biyikli sorular",
+    "eskenar ucgende aci",
+    "eskenar ozellikleri",
+    "ikizkenar ucgen",
+    "ikizkenar ucgen 3 biyikli sorular",
+    "ikizkenar ucgen tek parca",
+    "ikizkenar ucgende aci",
+    "ikizkenarlik",
+    "ikizkenar ozellikleri",
+    "dik ucgen 3 biyikli sorular",
+    "dik ucgen 6 biyikli sorular",
+    "dik ucgen konu anlatimi",
+    "dik ucgen tek parca"
+  ],
+  "tyt-geo-ucgende-alan": [
+    "ucgende alan",
+    "ucgende alan 2 biyikli sorular",
+    "ucgende alan 6 biyikli sorular",
+    "ucgende alan tek parca",
+    "ucgende benzerlik",
+    "ucgende benzerlik 2 biyikli sorular",
+    "ucgende benzerlik 4 biyikli sorular",
+    "ucgende merkezler",
+    "aci aci aci benzerligi",
+    "benzerlik tek parca",
+    "benzerlik alan iliskisi",
+    "kelebek benzerligi",
+    "kenarortay",
+    "kenarortay ozellikleri",
+    "kenarortay tek parca",
+    "ic aciortay",
+    "dis aciortay",
+    "aciortay",
+    "aciortay tek parca",
+    "ucgen esitsizligi",
+    "alan kaydirma ve sinus alan formulu"
+  ],
+  "tyt-geo-cokgenler": [
+    "cokgenler",
+    "cokgenler 4 biyikli sorular",
+    "cokgenler tek parca"
+  ],
+  "tyt-geo-dortgenler": [
+    "dortgen",
+    "dortgen ozellikleri",
+    "dortgenler tek parca",
+    "dikdortgen",
+    "dikdortgen konu anlatimi",
+    "dikdortgen ozellikleri",
+    "dikdortgen tek parca",
+    "kare",
+    "kare tek parca",
+    "paralelkenar",
+    "paralelkenar konu anlatimi",
+    "paralelkenar ozellikleri",
+    "paralelkenar tek parca",
+    "paralelkenarda alan",
+    "eskenar dortgen",
+    "eskenar dortgen konu anlatimi",
+    "eskenar dortgen tek parca",
+    "deltoid",
+    "deltoid konu anlatimi",
+    "deltoid tek parca",
+    "yamuk",
+    "yamuk ozellikleri",
+    "yamuk tek parca",
+    "yamukta alan",
+    "yamukta alan ozellikleri",
+    "dik ve ikizkenar yamuk",
+    "ic aci dis aci kirisler dortgeni",
+    "alan dagitma"
+  ],
+  "tyt-geo-cember-daire": [
+    "cember cizilerek yapilan sorular",
+    "cember konu anlatimi",
+    "cember tanimi",
+    "cemberde aci tek parca",
+    "cemberde merkez aci ve cevre aci",
+    "cemberde teget kiris aci",
+    "cemberde uzunluk",
+    "cemberde uzunluk tek parca",
+    "cemberin cevresi",
+    "daire parcasinin alani",
+    "dairede alan",
+    "dairede alan tek parca",
+    "dairede benzerlik",
+    "benzerlik yardimiyla cemberde uzunluk",
+    "dik ucgen yardimiyla cemberde uzunluk"
+  ],
+  "tyt-geo-kati-cisimler": [
+    "kati cisimler",
+    "kati cisimler tek parca",
+    "kati cisim alan tyt calismasi",
+    "kati cisim hacim tyt calismasi",
+    "dik prizmalar",
+    "dik prizmlara",
+    "piramit",
+    "koni",
+    "kup",
+    "kure",
+    "silindir",
+    "orta taban"
+  ],
+  "tyt-geo-analitik-geometri": [
+    "nokanin analitigi",
+    "nokta analitigi tek parca",
+    "noktanin analigi",
+    "noktanin analitigi",
+    "dogru analitigi",
+    "dogru analitigi tek parca",
+    "cember analitigi tek parca",
+    "cemberin analitigi",
+    "cemberin anlitigi"
+  ],
+  "tyt-geo-donusum-geometrisi": [
+    "donme dondurme",
+    "donusumler geometri",
+    "donusumler tek parca",
+    "oteleme",
+    "simetri"
+  ],
+  "ydt-zamanlar": [
+    "ydt tenses in english",
+    "ydt tenses in english simple past past continuous tense",
+    "ydt simple future tense future continuous tense",
+    "ydt simple ve continuous tense tekrari",
+    "ydt present perfect present perfect continuous tense",
+    "ydt past perfect past perfect continuous tense",
+    "ydt future perfect future perfect continuous tense",
+    "ydt tense ler neden bilinmeli",
+    "ydt check your tenses test"
+  ],
+  "ydt-kaliplasmis-yapilar": [
+    "ydt modals",
+    "ydt modals part",
+    "ydt perfect modals",
+    "ydt boost your modals test",
+    "ydt passive voice",
+    "ydt passive reduction",
+    "ydt boost your passive voice test",
+    "ydt conditionals in english",
+    "ydt omitting if in conditionals",
+    "ydt other conditionals",
+    "ydt wish clauses",
+    "ydt boost your conditionals test",
+    "ydt adverbial clauses baglaclar",
+    "ydt adverbial clauses baglaclar part",
+    "ydt boost your conjunctions test",
+    "ydt quantifiers",
+    "ydt boost your quantifiers test",
+    "ydt gerunds and infinitives",
+    "ydt boost your gerunds and infinitives test",
+    "ydt relative clauses",
+    "ydt relative clause reduction",
+    "ydt boost your relative clauses test",
+    "ydt noun clauses",
+    "ydt boost your noun clauses test",
+    "ydt adjectives and adverbs",
+    "ydt boost your adjectives adverbs test",
+    "ydt pronouns in english part",
+    "ydt pronouns in english test"
   ]
 }

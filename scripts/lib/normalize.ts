@@ -34,7 +34,11 @@ export function turkceKatla(text: string): string {
  * arayacağı için ham (ama ASCII/küçük harf) hâliyle bırakır.
  */
 export function temelNormallestir(text: string): string {
-  let t = turkceKatla(text).toLowerCase();
+  // NFC'ye normalize et: bazı kaynaklardan gelen başlıklarda Türkçe harfler ayrışık
+  // (decomposed, NFD) Unicode formunda geliyor ("ü" = "u" + combining diaeresis), bu da
+  // aşağıdaki noktalama temizliğinde combining mark'ın silinip "u kleik" gibi hatalı
+  // boşluklu segmentler üretmesine yol açıyordu.
+  let t = turkceKatla(text.normalize("NFC")).toLowerCase();
   t = t.replace(/[^a-z0-9\s]/g, " ");
   t = t.replace(/\s+/g, " ").trim();
   return t;

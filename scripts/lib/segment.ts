@@ -11,6 +11,12 @@ const GUN_VIDEO_SAYAC_DESENI = /^\d+\s*(gun(de|u|un)?(\s*dersi)?(\s+\d+\s*ders)?
 const ON_EK_DESENI = /^(\d+\)?\s*)?(tyt|ayt|ydt)\s+\S+\s*-\s*/i;
 const SON_EK_DESENI = /\s*-\s*[^-]+\s*-\s*\d{4}\s*$/;
 
+// "TYT <Ders> (N. GÜN) <konu...> - <Sunucu Adı>" kalıbı (ör. "TYT TARİH (12. GÜN) Dünya
+// Gücü Osmanlı (Osmanlı Yükselme Dönemi) - Sadettin Akyayla") — yıl EKLEMEDEN sadece
+// hoca adıyla biten başlıklar, bu yüzden SON_EK_DESENI (yıl şartlı) devreye giremiyor.
+const GUN_PARANTEZ_ON_EK_DESENI = /^(tyt|ayt|ydt)\s+\S+\s*\(\s*\d+\.?\s*g[uü]n\s*\)\s*/i;
+const GUN_PARANTEZ_SON_EK_DESENI = /\s*-\s*[^-]+\s*$/;
+
 function segmentGurultuMu(segmentHam: string, kaynak: Kaynak | undefined): boolean {
   const s = temelNormallestir(segmentHam);
   if (s === "") return true;
@@ -35,10 +41,15 @@ function segmentGurultuMu(segmentHam: string, kaynak: Kaynak | undefined): boole
     )
       return true;
   }
-  if (/konu anlatim/.test(s)) return true;
+  if (/^konu anlatim\w*(\s+\d{4})?$/.test(s)) return true; // segmentin TAMAMI "Konu Anlatımı" (yıl ekli olabilir) ise gürültü
   if (/\bkamp\w*/.test(s)) return true; // "55 Günde TYT Matematik Kampı", "...Kampı 1.Gün" gibi kamp-adı segmentleri
   if (GUN_VIDEO_SAYAC_DESENI.test(s)) return true;
   if (/^\d{4}$/.test(s)) return true; // yalnız yıl segmenti
+  if (/^donem\s+\d{4}(\s*-?\s*\d{4})?$/.test(s)) return true; // "Dönem 2026 - 2027" (Dr. Biyoloji zarfı)
+  if (kaynak) {
+    const dersNorm = temelNormallestir(kaynak.altDers ?? kaynak.ders);
+    if (dersNorm && new RegExp(`^${dersNorm}\\s+\\d{4}\\s*-\\s*\\d{4}$`).test(s)) return true; // "Biyoloji 2026-2027"
+  }
   if (s === "animasyonlu" || s === "deneyli") return true;
   return false;
 }
@@ -73,6 +84,11 @@ export function konuSegmentiCikar(baslik: string, kaynak: Kaynak | undefined): s
     if (kalanlar.length > 0) return kalanlar.reduce((a, b) => (b.length > a.length ? b : a));
   }
 
+  if (GUN_PARANTEZ_ON_EK_DESENI.test(etiketsiz)) {
+    const govdeGun = etiketsiz.replace(GUN_PARANTEZ_ON_EK_DESENI, "").replace(GUN_PARANTEZ_SON_EK_DESENI, "").trim();
+    if (govdeGun) return govdeGun;
+  }
+
   const govde = baslik.trim().replace(ON_EK_DESENI, "").replace(SON_EK_DESENI, "").trim();
   if (govde && govde !== baslik.trim()) return govde;
 
@@ -85,6 +101,8 @@ export function segmentiNormallestir(segment: string): string {
   // Denklemler" gibi konu adının PARÇASI olan sıra sayıları yanlışlıkla silinmesin, bkz. kapsam-disi-konular.json).
   const govde = segment.replace(/^\d+\)\s*/, "");
   return temelNormallestir(govde)
+    .replace(/^konu anlatim\w*\s*/, "") // "Konu Anlatımı - Karbohidratlar" gibi baştaki ek
+    .replace(/\s*konu anlatim\w*$/, "") // "Karbohidratlar - Konu Anlatımı" gibi sondaki ek
     .replace(/\s+\d+$/, "")
     .trim();
 }
