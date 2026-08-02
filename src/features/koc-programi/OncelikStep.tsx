@@ -91,31 +91,58 @@ function DersDetayliKart({
       <div className="mb-2 text-[13.5px] font-medium text-textPrimary">{ders.label}</div>
       <div className="flex flex-wrap gap-1.5">
         <DurumSecenegi label="Hiç başlamadım" active={durum === "hic-baslamadim"} onClick={() => onSetDurum("hic-baslamadim")} />
-        <DurumSecenegi label="Başladım, eksiklerim var" active={durum === "eksik-var"} onClick={() => onSetDurum("eksik-var")} />
+        <DurumSecenegi
+          label="Başladım, eksiklerim var"
+          active={durum === "eksik-var"}
+          onClick={() => {
+            // Zaten seçiliyse (ör. daha önce "Tamam" ile kapatılmış), tekrar tıklamak
+            // checklist'i yeniden açar — kullanıcı işaretlerini düzenlemek için ayrı
+            // bir yol daha (bkz. "Düzenle" linki de aynı işi yapıyor).
+            if (durum === "eksik-var") setKonulariAc(true);
+            else onSetDurum("eksik-var");
+          }}
+        />
         <DurumSecenegi label="Bitirdim" active={durum === "bitirdim"} onClick={() => onSetDurum("bitirdim")} />
       </div>
       {durum === "eksik-var" && (
         <div className="mt-2">
-          {!konulariAc && (
-            <Button variant="ghost" className="px-3 py-1.5 text-[12px]" onClick={() => setKonulariAc(true)}>
-              Lütfen eksik olduğun konuları işaretle
-            </Button>
-          )}
-          {konulariAc && (
-            <div className="mt-1.5 max-h-56 overflow-y-auto rounded-lg bg-cardRaised px-2.5 py-2">
-              {ders.topics.map((t) => (
-                <label
-                  key={t.topic}
-                  className="flex cursor-pointer items-center gap-2 py-1 text-[12.5px] text-textSecondary"
+          {!konulariAc &&
+            (eksikKonuIdler.length === 0 ? (
+              <Button variant="ghost" className="px-3 py-1.5 text-[12px]" onClick={() => setKonulariAc(true)}>
+                Lütfen eksik olduğun konuları işaretle
+              </Button>
+            ) : (
+              <div className="flex items-center gap-2 text-[12px] text-textSecondary">
+                <span>{eksikKonuIdler.length} konu işaretlendi</span>
+                <button
+                  type="button"
+                  onClick={() => setKonulariAc(true)}
+                  className="font-semibold text-textPrimary underline underline-offset-2"
                 >
-                  <input
-                    type="checkbox"
-                    checked={eksikKonuIdler.includes(t.topic)}
-                    onChange={() => onToggleTopic(t.topic)}
-                  />
-                  {t.topic}
-                </label>
-              ))}
+                  Düzenle
+                </button>
+              </div>
+            ))}
+          {konulariAc && (
+            <div>
+              <div className="mt-1.5 max-h-56 overflow-y-auto rounded-lg bg-cardRaised px-2.5 py-2">
+                {ders.topics.map((t) => (
+                  <label
+                    key={t.topic}
+                    className="flex cursor-pointer items-center gap-2 py-1 text-[12.5px] text-textSecondary"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={eksikKonuIdler.includes(t.topic)}
+                      onChange={() => onToggleTopic(t.topic)}
+                    />
+                    {t.topic}
+                  </label>
+                ))}
+              </div>
+              <Button variant="solid" className="mt-2 px-3 py-1.5 text-[12px]" onClick={() => setKonulariAc(false)}>
+                Tamam
+              </Button>
             </div>
           )}
         </div>
