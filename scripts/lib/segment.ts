@@ -102,6 +102,9 @@ export function segmentiNormallestir(segment: string): string {
   const govde = segment.replace(/^\d+\)\s*/, "");
   return temelNormallestir(govde)
     .replace(/^konu anlatim\w*\s*/, "") // "Konu Anlatımı - Karbohidratlar" gibi baştaki ek
+    // "X Konu Anlatımı 1" gibi sondaki sıra numarası önce atılmalı — yoksa "konu anlatim\w*$"
+    // deseni sondaki sayı yüzünden hiç eşleşmiyor ve "konu anlatimi" segmentin içinde kalıyor.
+    .replace(/\s+\d+$/, "")
     .replace(/\s*konu anlatim\w*$/, "") // "Karbohidratlar - Konu Anlatımı" gibi sondaki ek
     .replace(/\s+\d+$/, "")
     .trim();

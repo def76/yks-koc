@@ -609,5 +609,31 @@
     "tip": "sifirdan-kamp",
     "tempo": "hizli",
     "sonKontrol": "2026-08-01"
+  },
+  {
+    "id": "biyikli-matematik-tyt-matematik-problemler",
+    "hoca": "Bıyıklı Matematik",
+    "kanal": "Bıyıklı Matematik",
+    "kanalUrl": "",
+    "ders": "Temel Matematik",
+    "altDers": "Matematik",
+    "playlistId": "PLo1qVxK2tIOXKBFph0m4ooYUcmErfxA8L",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLo1qVxK2tIOXKBFph0m4ooYUcmErfxA8L",
+    "tip": "sifirdan-kamp",
+    "tempo": "detayli",
+    "sonKontrol": "2026-08-03"
+  },
+  {
+    "id": "eyup-b-tyt-matematik-problemler",
+    "hoca": "Eyüp B",
+    "kanal": "Eyüp B",
+    "kanalUrl": "",
+    "ders": "Temel Matematik",
+    "altDers": "Matematik",
+    "playlistId": "PLQ-dVuLhVn_aP-PjQZv1hUWtfN_DRBTG6",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLQ-dVuLhVn_aP-PjQZv1hUWtfN_DRBTG6",
+    "tip": "sifirdan-kamp",
+    "tempo": "hizli",
+    "sonKontrol": "2026-08-03"
   }
 ]

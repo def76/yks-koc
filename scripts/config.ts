@@ -41,6 +41,7 @@ export const SORU_COZUMU_DESENLERI: RegExp[] = [
   /\btest cozumu\b/,
   /\bcikmis soru\b/,
   /\bkamp sorusu\b/,
+  /\bbiyikli sorular\b/, // Bıyıklı Matematik'in kanal markası pratik/soru videoları (ör. "Kesir Problemleri Bıyıklı Sorular")
 ];
 
 /** Alias sözlüğünde tam eşleşme yoksa, fuzzy (Dice) skoru bu eşiğin altındaysa eşleşme kabul edilmez. */

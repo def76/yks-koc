@@ -1,6 +1,6 @@
 # Eşleşmeyen / Düşük Güvenli Videolar
 
-424 "konu-anlatimi" videosu yüksek güvenle eşleşmedi. Bazılarında fuzzy tahmin (konuId atanmış, eslesmeGuveni: "dusuk") var, bazılarında hiç yok. Uygunsa `data/videolar.json`'da `konuId`'yi elle düzelt/yaz ve `eslesmeGuveni`'ni `"manuel"` yap. (kapsamDisi:true işaretli videolar burada YOK — bkz. data/kapsam-disi-konular.json.)
+475 "konu-anlatimi" videosu yüksek güvenle eşleşmedi. Bazılarında fuzzy tahmin (konuId atanmış, eslesmeGuveni: "dusuk") var, bazılarında hiç yok. Uygunsa `data/videolar.json`'da `konuId`'yi elle düzelt/yaz ve `eslesmeGuveni`'ni `"manuel"` yap. (kapsamDisi:true işaretli videolar burada YOK — bkz. data/kapsam-disi-konular.json.)
 
 ## 2026 ~ Türkçe Derse Giriş / Aker KARTAL
 - videoId: `JiIDhhHGRJo` | kaynakId: `aker-kartal-tyt-turkce` (ders: Türkçe / altDers: Türkçe)
@@ -116,147 +116,147 @@
 
 ## 1) AYT Coğrafya - Biyoçeşitlilik - Bayram MERAL - 2026
 - videoId: `dbK06kbXSm8` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `biyocesitlilik` | fuzzy tahmin: **Ekosistem ve Biyoçeşitlilik**
+- çıkarılan segment: `biyocesitlilik`
   - %30 — Ekosistem ve Biyomlar (alias: "biyomlar")
   - %18 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
   - %16 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "ekonomik faaliyet turleri")
 
 ## 5) AYT Coğrafya - Doğadaki Ekstrem Olaylar - Bayram MERAL - 2026
 - videoId: `H2Td7f2EfUE` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `dogadaki ekstrem olaylar` | fuzzy tahmin: **Doğal Afetler, Ekstrem Doğa Olayları ve Küresel İklim Değişikliği**
+- çıkarılan segment: `dogadaki ekstrem olaylar`
   - %27 — Ekosistem ve Biyomlar (alias: "ekosistem ve unsurlari")
   - %24 — Ekosistem ve Biyomlar (alias: "ekosistem ve madde donguleri")
   - %23 — Ekosistem ve Biyomlar (alias: "ekosistem ve madde donguleri soru cozum")
 
 ## 6) AYT Coğrafya - Küresel İklim Değişimi - Bayram MERAL - 2026
 - videoId: `7w-uXHW4gkE` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `kuresel iklim degisimi` | fuzzy tahmin: **Doğal Afetler, Ekstrem Doğa Olayları ve Küresel İklim Değişikliği**
+- çıkarılan segment: `kuresel iklim degisimi`
   - %29 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "kuresel ve bolgesel orgutler")
   - %27 — Ulaşım (alias: "turkiye de ulasim")
   - %25 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "uretim dagitim ve tuketim konu soru")
 
 ## 7) AYT Coğrafya - Nüfus Politikaları - Bayram MERAL - 2026
 - videoId: `x4BzWgXvClQ` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `nufus politikalari` | fuzzy tahmin: **Nüfus Politikaları**
+- çıkarılan segment: `nufus politikalari`
   - %49 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
   - %45 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomi politikalari konu soru")
   - %20 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "ekonomik faaliyet turleri")
 
 ## 12) AYT Coğrafya - Türkiye Ekonomisinin Sektörel Dağılımı - Bayram MERAL - 2026
 - videoId: `2ATpN0RO00I` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye ekonomisinin sektorel dagilimi` | fuzzy tahmin: **Ekonomik Faaliyetlerin Sınıflandırılması (Sektörler)**
+- çıkarılan segment: `turkiye ekonomisinin sektorel dagilimi`
   - %52 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
   - %51 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomi politikalari konu soru")
   - %42 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye nin islevsel bolgeleri")
 
 ## 13) AYT Coğrafya - Türkiye'de Tarım - Bayram MERAL - 2026
 - videoId: `q5dIV9rNK_U` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye de tarim` | fuzzy tahmin: **Türkiye'de Tarım ve Hayvancılık**
+- çıkarılan segment: `turkiye de tarim`
   - %71 — Ulaşım (alias: "turkiye de ulasim")
   - %42 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
   - %41 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "turkiye de sehirlerin fonksiyonlari konu soru")
 
 ## 14) AYT Coğrafya - Türkiye'de Hayvancılık - Bayram MERAL - 2026
 - videoId: `t-l-O1nY4Ns` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye de hayvancilik` | fuzzy tahmin: **Türkiye'de Tarım ve Hayvancılık**
+- çıkarılan segment: `turkiye de hayvancilik`
   - %54 — Ulaşım (alias: "turkiye de ulasim")
   - %34 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
   - %34 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
 
 ## 15) AYT Coğrafya - Türkiye'de Madenler - Bayram MERAL - 2026
 - videoId: `XCGtBBEhhsI` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye de madenler` | fuzzy tahmin: **Türkiye'de Madenler, Enerji Kaynakları ve Sanayi**
+- çıkarılan segment: `turkiye de madenler`
   - %59 — Ulaşım (alias: "turkiye de ulasim")
   - %47 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
   - %43 — Nüfus ve Yerleşme Özellikleri (alias: "turkiye de kirsal yerlesmeler konu soru")
 
 ## 16) AYT Coğrafya - Türkiye'de Sanayi - Bayram MERAL - 2026
 - videoId: `E5kjO-Atwek` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye de sanayi` | fuzzy tahmin: **Türkiye'de Madenler, Enerji Kaynakları ve Sanayi**
+- çıkarılan segment: `turkiye de sanayi`
   - %63 — Ulaşım (alias: "turkiye de ulasim")
   - %44 — Nüfus ve Yerleşme Özellikleri (alias: "turkiye de kirsal yerlesmeler konu soru")
   - %38 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
 
 ## 18) AYT Coğrafya - Türkiye'de Ticaret ve Turizm - Bayram MERAL - 2026
 - videoId: `Nn0NFggaXSc` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye de ticaret ve turizm` | fuzzy tahmin: **Ulaşım, Ticaret ve Turizm**
+- çıkarılan segment: `turkiye de ticaret ve turizm`
   - %47 — Ulaşım (alias: "turkiye de ulasim")
   - %34 — Kültür Bölgeleri (alias: "kultur bolgeleri ve turk kulturu")
   - %34 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
 
 ## 22) AYT Coğrafya - Küresel Ticaret - Ham Madde - Üretim ve Pazar - Bayram MERAL - 2026
 - videoId: `TeMtyWsoDJA` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `kuresel ticaret ham madde uretim ve pazar` | fuzzy tahmin: **Türkiye'nin Jeopolitik Konumu ve Küresel Ticaretteki Yeri**
+- çıkarılan segment: `kuresel ticaret ham madde uretim ve pazar`
   - %35 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "uretim dagitim ve tuketim konu soru")
   - %30 — Ekosistem ve Biyomlar (alias: "ekosistem ve madde donguleri")
   - %30 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "kuresel ve bolgesel orgutler")
 
 ## 23) AYT Coğrafya - Küresel Turizm - Bayram MERAL - 2026
 - videoId: `ETROrpHu6y0` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `kuresel turizm` | fuzzy tahmin: **Ulaşım, Ticaret ve Turizm**
+- çıkarılan segment: `kuresel turizm`
   - %35 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "kuresel ve bolgesel orgutler")
   - %32 — Kültür Bölgeleri (alias: "kultur bolgeleri ve turk kulturu")
   - %29 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye nin islevsel bolgeleri")
 
 ## 24) AYT Coğrafya - Sanayileşme Süreci Almanya - Bayram MERAL - 2026
 - videoId: `iBJ76WLDD1w` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `sanayilesme sureci almanya` | fuzzy tahmin: **Türkiye'de Madenler, Enerji Kaynakları ve Sanayi**
+- çıkarılan segment: `sanayilesme sureci almanya`
   - %29 — Nüfus ve Yerleşme Özellikleri (alias: "turkiye de kirsal yerlesmeler konu soru")
   - %28 — Nüfus ve Yerleşme Özellikleri (alias: "yerlesmenin ortaya cikisi ve sehir yerlesmeleri")
   - %19 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
 
 ## 25) AYT Coğrafya - Tarım - Ekonomi İlişkisi (Fransa - Somali) - Bayram MERAL - 2026
 - videoId: `0QwbuU7taGI` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `tarim ekonomi iliskisi fransa somali` | fuzzy tahmin: **Türkiye'de Tarım ve Hayvancılık**
+- çıkarılan segment: `tarim ekonomi iliskisi fransa somali`
   - %42 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomi politikalari konu soru")
   - %36 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
   - %34 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "ekonomik faaliyet turleri")
 
 ## 26) AYT Coğrafya - Ülkeler Arası Etkileşim - Bayram MERAL - 2026
 - videoId: `aSwOKlSn2sI` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `ulkeler arasi etkilesim` | fuzzy tahmin: **Ülkeler Arası Etkileşim (Ekonomik, Kültürel, Siyasi)**
+- çıkarılan segment: `ulkeler arasi etkilesim`
   - %39 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "ulkelerin konumu ve etkileri konu anlatimi ve soru cozum")
   - %33 — Kültür Bölgeleri (alias: "ilk kultur merkezleri")
   - %32 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "sehirlerin fonksiyonlari ve etki alanlari")
 
 ## 27) AYT Coğrafya - Enerji Güzergahları ve Etkileri - Bayram MERAL - 2026
 - videoId: `Dc3ACqC9ou0` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `enerji guzergahlari ve etkileri` | fuzzy tahmin: **Türkiye'nin Jeopolitik Konumu ve Küresel Ticaretteki Yeri**
+- çıkarılan segment: `enerji guzergahlari ve etkileri`
   - %43 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "sehirlerin fonksiyonlari ve etki alanlari")
   - %38 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "ulkelerin konumu ve etkileri konu anlatimi ve soru cozum")
   - %38 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "sehirlerin foksiyonlari ve etki alanlari soru cozum")
 
 ## 28) AYT Coğrafya - Jeopolitik Konum ve Türkiye'nin Jeopolitiği - Bayram MERAL - 2026
 - videoId: `txbQxcm7NLA` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `jeopolitik konum ve turkiye nin jeopolitigi` | fuzzy tahmin: **Türkiye'nin Jeopolitik Konumu ve Küresel Ticaretteki Yeri**
+- çıkarılan segment: `jeopolitik konum ve turkiye nin jeopolitigi`
   - %54 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
   - %51 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomi politikalari konu soru")
   - %39 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "uretim dagitim ve tuketim konu soru")
 
 ## 29) AYT Coğrafya - Sıcak Çatışma Bölgeleri - Bayram MERAL - 2026
 - videoId: `FquNKxqfq5M` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `sicak catisma bolgeleri` | fuzzy tahmin: **Türkiye'nin Jeopolitik Konumu ve Küresel Ticaretteki Yeri**
+- çıkarılan segment: `sicak catisma bolgeleri`
   - %39 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye nin islevsel bolgeleri")
   - %38 — Kültür Bölgeleri (alias: "kultur bolgeleri ve turk kulturu")
   - %37 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
 
 ## 31) AYT Coğrafya - Çevre Sorunları ve Türleri - Bayram MERAL - 2026
 - videoId: `a0vlPriNzL0` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `cevre sorunlari ve turleri` | fuzzy tahmin: **Çevre Sorunları ve Geri Dönüşüm**
+- çıkarılan segment: `cevre sorunlari ve turleri`
   - %49 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "turkiye de sehirlerin fonksiyonlari konu soru")
   - %43 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "sehirlerin foksiyonlari ve etki alanlari soru cozum")
   - %39 — Kültür Bölgeleri (alias: "kultur bolgeleri ve turk kulturu")
 
 ## 32) AYT Coğrafya - Küresel Çevre Sorunları - Bayram MERAL - 2026
 - videoId: `AUC-G5Bo8nQ` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `kuresel cevre sorunlari` | fuzzy tahmin: **Çevre Sorunları ve Geri Dönüşüm**
+- çıkarılan segment: `kuresel cevre sorunlari`
   - %37 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "kuresel ve bolgesel orgutler")
   - %33 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "turkiye de sehirlerin fonksiyonlari konu soru")
   - %31 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "sehirlerin foksiyonlari ve etki alanlari soru cozum")
 
 ## 33) AYT Coğrafya - Çevresel Örgütler - Çevre Koruma Antlaşmaları - Bayram MERAL - 2026
 - videoId: `tbbeDYvf7U0` | kaynakId: `benim-hocam-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `cevresel orgutler cevre koruma antlasmalari` | fuzzy tahmin: **Çevre Sorunları ve Geri Dönüşüm**
+- çıkarılan segment: `cevresel orgutler cevre koruma antlasmalari`
   - %41 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "kuresel ve bolgesel orgutler")
   - %33 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "sehirlerin foksiyonlari ve etki alanlari soru cozum")
   - %33 — Nüfus ve Yerleşme Özellikleri (alias: "turkiye de kirsal yerlesmeler konu soru")
@@ -354,14 +354,14 @@
 
 ## 4) TYT - AYT Din Kültürü ve Ahlak Bilgisi - Temizlik ve İbadet 1 - Çetin ZENCİR - 2027
 - videoId: `rbC6x-sDUBA` | kaynakId: `benim-hocam-ayt-din` (ders: AYT Din Kültürü)
-- çıkarılan segment: `tyt ayt din kulturu ve ahlak bilgisi temizlik ve ibadet` | fuzzy tahmin: **Din, İslam ve İbadet**
+- çıkarılan segment: `tyt ayt din kulturu ve ahlak bilgisi temizlik ve ibadet` | fuzzy tahmin: **İnançla İlgili Meseleler**
   - %78 — İnançla İlgili Meseleler (alias: "tyt ayt din kulturu ve ahlak bilgisi inanc")
   - %75 — Kur'an'a Göre Hz. Muhammed, Kur'an'daki Kavramlar ve Mesajlar (alias: "tyt ayt din kulturu ve ahlak bilgisi kur an")
   - %70 — İslam Düşüncesinde Tasavvufi Yorumlar ve Mezhepler (alias: "tyt ayt din kulturu ve ahlak bilgisi islam dusuncesi ve yorumu")
 
 ## 5) TYT - AYT Din Kültürü ve Ahlak Bilgisi - Temizlik ve İbadet 2 - Çetin ZENCİR - 2027
 - videoId: `C8N_r6bvVtw` | kaynakId: `benim-hocam-ayt-din` (ders: AYT Din Kültürü)
-- çıkarılan segment: `tyt ayt din kulturu ve ahlak bilgisi temizlik ve ibadet` | fuzzy tahmin: **Din, İslam ve İbadet**
+- çıkarılan segment: `tyt ayt din kulturu ve ahlak bilgisi temizlik ve ibadet` | fuzzy tahmin: **İnançla İlgili Meseleler**
   - %78 — İnançla İlgili Meseleler (alias: "tyt ayt din kulturu ve ahlak bilgisi inanc")
   - %75 — Kur'an'a Göre Hz. Muhammed, Kur'an'daki Kavramlar ve Mesajlar (alias: "tyt ayt din kulturu ve ahlak bilgisi kur an")
   - %70 — İslam Düşüncesinde Tasavvufi Yorumlar ve Mezhepler (alias: "tyt ayt din kulturu ve ahlak bilgisi islam dusuncesi ve yorumu")
@@ -387,6 +387,34 @@
   - %33 — Kimya ve Elektrik (alias: "aktiflik ve redoks tepkimeleri")
   - %29 — Kimyasal Tepkimelerde Denge (alias: "denge sabitleri")
 
+## 18) AYT Kimya - Gazlar - (Test 1-2) - Görkem ŞAHİN - 2026
+- videoId: `bPU3GdJFaK0` | kaynakId: `benim-hocam-ayt-kimya` (ders: AYT Kimya)
+- çıkarılan segment: `gazlar test` | fuzzy tahmin: **Gazlar**
+  - %91 — Gazlar (alias: "gazlar test 1")
+  - %45 — Gazlar (alias: "gazlarda kinetik teori")
+  - %38 — Gazlar (alias: "gaz yasalari")
+
+## 44) AYT Kimya - Kimyasal Tepkimelerde Denge - Test 1 - 2 - Görkem ŞAHİN - 2026
+- videoId: `YuL0kajJ2os` | kaynakId: `benim-hocam-ayt-kimya` (ders: AYT Kimya)
+- çıkarılan segment: `kimyasal tepkimelerde denge test` | fuzzy tahmin: **Kimyasal Tepkimelerde Denge**
+  - %97 — Kimyasal Tepkimelerde Denge (alias: "kimyasal tepkimelerde denge test 1")
+  - %83 — Kimyasal Tepkimelerde Enerji (alias: "kimyasal tepkimelerde enerji test")
+  - %76 — Kimyasal Tepkimelerde Denge (alias: "osym ne sordu kimyasal tepkimelerde denge")
+
+## 51) AYT Kimya - Sulu Çözeltiler Test 1-2 - Görkem ŞAHİN - 2026
+- videoId: `524TkAwh8eo` | kaynakId: `benim-hocam-ayt-kimya` (ders: AYT Kimya)
+- çıkarılan segment: `sulu cozeltiler test` | fuzzy tahmin: **Kimya ve Elektrik**
+  - %95 — Kimya ve Elektrik (alias: "sulu cozeltiler test 1")
+  - %62 — Sıvı Çözeltiler ve Çözünürlük (alias: "sivi cozeltiler ve cozunurluk test")
+  - %59 — Kimya ve Elektrik (alias: "sulu cozeltiler asitler ve bazlar")
+
+## 69) AYT Kimya - Organik Kimya - Test 1-2 - Görkem ŞAHİN - 2026
+- videoId: `T8S7YdkK-OE` | kaynakId: `benim-hocam-ayt-kimya` (ders: AYT Kimya)
+- çıkarılan segment: `organik kimya test` | fuzzy tahmin: **Organik Kimyaya Giriş ve Hidrokarbonlar**
+  - %94 — Organik Kimyaya Giriş ve Hidrokarbonlar (alias: "organik kimya test 1")
+  - %47 — Gazlar (alias: "gazlarda kinetik teori")
+  - %37 — Organik Kimyaya Giriş ve Hidrokarbonlar (alias: "organik bilesikler alkanlar")
+
 ## 70) AYT Kimya - ÖSYM Ne Sordu ? - Görkem ŞAHİN - 2026
 - videoId: `yZLS-GRjgNU` | kaynakId: `benim-hocam-ayt-kimya` (ders: AYT Kimya)
 - çıkarılan segment: `osym ne sordu` | fuzzy tahmin: **Gazlar**
@@ -394,93 +422,114 @@
   - %60 — Sıvı Çözeltiler ve Çözünürlük (alias: "osym ne sordu sivi cozeltiler")
   - %57 — Kimya ve Elektrik (alias: "kimya ve elektrik osym ne sordu")
 
+## 9) AYT Tarih -Yerleşme ve Devletleşme Sürecinde Selçuklu Türkiyesi (1075 - 1308)-Ramazan YETGİN-2025
+- videoId: `SBC5CiAZCgA` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
+- çıkarılan segment: `yerlesme ve devletlesme surecinde selcuklu turkiyesi` | fuzzy tahmin: **Türkiye Tarihi (Selçuklu Dönemi) ve Orta Çağ'da Avrupa**
+  - %95 — Türkiye Tarihi (Selçuklu Dönemi) ve Orta Çağ'da Avrupa (alias: "yerlesme ve devletlesme surecinde selcuklu turkiyesi 1075")
+  - %45 — İlk Türk İslam Devletleri (alias: "turklerin islamiyeti kabulu ve ilk turk islam devletleri")
+  - %44 — İlk Türk İslam Devletleri (alias: "ilk musluman turk devletleri kultur ve medeniyeti")
+
+## 14) AYT Tarih - Beylikten Devlete Osmanlı Siyaseti (1299-1453) - Ramazan YETGİN - 2025
+- videoId: `jvkrFvQj4QU` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
+- çıkarılan segment: `beylikten devlete osmanli siyaseti` | fuzzy tahmin: **Beylikten Devlete Osmanlı**
+  - %93 — Beylikten Devlete Osmanlı (alias: "beylikten devlete osmanli siyaseti 1299")
+  - %51 — Osmanlı Kültür ve Medeniyeti (alias: "osmanli devleti kultur ve medeniyeti i")
+  - %51 — Osmanlı Kültür ve Medeniyeti (alias: "osmanli devleti kultur ve medeniyeti ii")
+
+## 15) AYT Tarih - Dünya Gücü Osmanlı (1453 - 1595) - Ramazan YETGİN - 2025
+- videoId: `CgE35tYk9Kg` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
+- çıkarılan segment: `dunya gucu osmanli` | fuzzy tahmin: **Dünya Gücü Osmanlı Devleti ve Arayış Yılları**
+  - %87 — Dünya Gücü Osmanlı Devleti ve Arayış Yılları (alias: "dunya gucu osmanli 1453")
+  - %33 — Yeni ve Yakın Çağ'da Avrupa, Yüzyıl Değişim ve Diplomasi (alias: "degisim caginda avrupa ve osmanli")
+  - %29 — Beylikten Devlete Osmanlı (alias: "beylikten devlete osmanli siyaseti 1299")
+
 ## 22) AYT Tarih - İnkılap Tarihi - XX. Yüzyıl Başlarında Osmanlı Devleti ve Dünya - I - Ramazan YETGİN
 - videoId: `o3sTAYgdS6o` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya i ramazan yetgin` | fuzzy tahmin: **Yüzyıl Başlarında Osmanlı Devleti**
+- çıkarılan segment: `inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya i ramazan yetgin`
   - %56 — Dünya Gücü Osmanlı Devleti ve Arayış Yılları (alias: "degisen dunya dengeleri karsisinda osmanli siyaseti 1595 1699 ramazan yetgin")
   - %43 — Yeni ve Yakın Çağ'da Avrupa, Yüzyıl Değişim ve Diplomasi (alias: "degisen dunya dengeleri karsisinda osmanli siyaseti 1699 1792 gerileme donemi")
   - %43 — En Uzun Yüzyıl (alias: "uluslararasi iliskilerde denge stratejisi 1792 1909 osmanli devleti dagilma donemi")
 
 ## 23) AYT Tarih - İnkılap Tarihi - XX. Yüzyıl Başlarında Osmanlı Devleti ve Dünya -II- Ramazan YETGİN
 - videoId: `vWE_xN0-ve4` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya ii ramazan yetgin` | fuzzy tahmin: **Birinci Dünya Savaşı**
+- çıkarılan segment: `inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya ii ramazan yetgin`
   - %55 — Dünya Gücü Osmanlı Devleti ve Arayış Yılları (alias: "degisen dunya dengeleri karsisinda osmanli siyaseti 1595 1699 ramazan yetgin")
   - %43 — En Uzun Yüzyıl (alias: "uluslararasi iliskilerde denge stratejisi ii 1792 1909 osmanli devleti dagilma donemi")
   - %43 — Yeni ve Yakın Çağ'da Avrupa, Yüzyıl Değişim ve Diplomasi (alias: "degisen dunya dengeleri karsisinda osmanli siyaseti 1699 1792 gerileme donemi")
 
 ## 24) AYT Tarih - Mondros Ateşkes Antlaşması ve Cemiyetler - Ramazan YETGİN - 2025
 - videoId: `8w_51qaGLxc` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `mondros ateskes antlasmasi ve cemiyetler` | fuzzy tahmin: **Mondros Ateşkes Antlaşması, İşgaller ve Cemiyetler**
+- çıkarılan segment: `mondros ateskes antlasmasi ve cemiyetler`
   - %32 — Türkiye Tarihi (Selçuklu Dönemi) ve Orta Çağ'da Avrupa (alias: "yerlesme ve devletlesme surecinde selcuklu turkiyesi 1075")
   - %32 — Osmanlı Kültür ve Medeniyeti (alias: "osmanli devleti kultur ve medeniyeti i")
   - %31 — Beylikten Devlete Osmanlı (alias: "beylikten devlete osmanli siyaseti 1299")
 
 ## 25) AYT Tarih - Milli Mücadele Hazırlık Dönemi - Ramazan YETGİN - 2025
 - videoId: `2BMTTXSg6lk` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `milli mucadele hazirlik donemi` | fuzzy tahmin: **Kurtuluş Savaşı'na Hazırlık Dönemi (Kongreler, TBMM'nin Açılışı)**
+- çıkarılan segment: `milli mucadele hazirlik donemi`
   - %35 — Tarih Bilimine Giriş ve İlk Çağ Medeniyetleri (alias: "insanligin ilk donemleri")
   - %25 — Yeni ve Yakın Çağ'da Avrupa, Yüzyıl Değişim ve Diplomasi (alias: "degisen dunya dengeleri karsisinda osmanli siyaseti 1699 1792 gerileme donemi")
   - %24 — Beylikten Devlete Osmanlı (alias: "beylikten devlete osmanli siyaseti 1299")
 
 ## 26) AYT Tarih - I.TBMM Dönemi (1920 - 1923) - Ramazan YETGİN - 2025
 - videoId: `vWGAjsb3Wr4` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `i tbmm donemi 1920` | fuzzy tahmin: **I. TBMM Dönemi ve İç Ayaklanmalar**
-  - %25 — Tarih Bilimine Giriş ve İlk Çağ Medeniyetleri (alias: "insanligin ilk donemleri")
-  - %22 — En Uzun Yüzyıl (alias: "uluslararasi iliskilerde denge stratejisi 1792 1909 osmanli devleti dagilma donemi")
-  - %22 — En Uzun Yüzyıl (alias: "uluslararasi iliskilerde denge stratejisi ii 1792 1909 osmanli devleti dagilma donemi")
+- çıkarılan segment: `i tbmm donemi`
+  - %29 — Tarih Bilimine Giriş ve İlk Çağ Medeniyetleri (alias: "insanligin ilk donemleri")
+  - %16 — Yeni ve Yakın Çağ'da Avrupa, Yüzyıl Değişim ve Diplomasi (alias: "degisen dunya dengeleri karsisinda osmanli siyaseti 1699 1792 gerileme donemi")
+  - %15 — İslam Tarihi ve Medeniyeti (alias: "islamiyetin dogusu ve ilk islam devletleri")
 
 ## 27) AYT Tarih - Kurtuluş Savaşı Muharebeler Dönemi (I) - Ramazan YETGİN - 2025
 - videoId: `SCaaGZxSWF0` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `kurtulus savasi muharebeler donemi i` | fuzzy tahmin: **Kurtuluş Savaşı Cepheleri ve Antlaşmalar**
+- çıkarılan segment: `kurtulus savasi muharebeler donemi i`
   - %31 — İlk Türk İslam Devletleri (alias: "ilk musluman turk devletleri kultur ve medeniyeti")
   - %31 — Tarih Bilimine Giriş ve İlk Çağ Medeniyetleri (alias: "insanligin ilk donemleri")
   - %31 — En Uzun Yüzyıl (alias: "uluslararasi iliskilerde denge stratejisi 1792 1909 osmanli devleti dagilma donemi")
 
 ## 28) AYT Tarih - Kurtuluş Savaşı Muharebeler Dönemi (II) - Ramazan YETGİN - 2025
 - videoId: `K-PTFPYsr5A` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `kurtulus savasi muharebeler donemi ii` | fuzzy tahmin: **Kurtuluş Savaşı Cepheleri ve Antlaşmalar**
+- çıkarılan segment: `kurtulus savasi muharebeler donemi ii`
   - %32 — Osmanlı Kültür ve Medeniyeti (alias: "osmanli devleti kultur ve medeniyeti ii")
   - %32 — Osmanlı Kültür ve Medeniyeti (alias: "osmanli devleti kultur ve medeniyeti iii")
   - %32 — En Uzun Yüzyıl (alias: "uluslararasi iliskilerde denge stratejisi ii 1792 1909 osmanli devleti dagilma donemi")
 
 ## 29) AYT Tarih - Atatürk'ün Hayatı ve İç Politika Gelişmeleri - Ramazan YETGİN - 2025
 - videoId: `weT6X1dl4Ws` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `ataturk un hayati ve ic politika gelismeleri` | fuzzy tahmin: **Atatürk İlkeleri ve İnkılapları**
+- çıkarılan segment: `ataturk un hayati ve ic politika gelismeleri`
   - %33 — İlk Türk İslam Devletleri (alias: "turklerin islamiyeti kabulu ve ilk turk islam devletleri")
   - %33 — Osmanlı Kültür ve Medeniyeti (alias: "osmanli devleti kultur ve medeniyeti i")
   - %32 — Osmanlı Kültür ve Medeniyeti (alias: "osmanli devleti kultur ve medeniyeti ii")
 
 ## 30) AYT Tarih - Atatürk İnkılapları (I) - Ramazan YETGİN - 2025
 - videoId: `JfWyjJiD2Is` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `ataturk inkilaplari i` | fuzzy tahmin: **Atatürk İlkeleri ve İnkılapları**
+- çıkarılan segment: `ataturk inkilaplari i`
   - %32 — İlk Türk İslam Devletleri (alias: "turklerin islamiyeti kabulu ve ilk turk islam devletleri")
   - %31 — İslam Öncesi Türk Tarihi (alias: "ilk ve orta caglarda turk dunyasi")
   - %26 — İslam Tarihi ve Medeniyeti (alias: "islamiyetin dogusu ve ilk islam devletleri")
 
 ## 31) AYT Tarih - Atatürk İnkılapları (II) - Ramazan YETGİN - 2025
 - videoId: `tz-tl6EOreo` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `ataturk inkilaplari ii` | fuzzy tahmin: **Atatürk İlkeleri ve İnkılapları**
+- çıkarılan segment: `ataturk inkilaplari ii`
   - %32 — İlk Türk İslam Devletleri (alias: "turklerin islamiyeti kabulu ve ilk turk islam devletleri")
   - %30 — İslam Öncesi Türk Tarihi (alias: "ilk ve orta caglarda turk dunyasi")
   - %26 — İslam Tarihi ve Medeniyeti (alias: "islamiyetin dogusu ve ilk islam devletleri")
 
 ## 32) AYT Tarih - Atatürk İnkılapları (III) - Ramazan YETGİN - 2025
 - videoId: `dPKsq8Lt5bk` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `ataturk inkilaplari iii` | fuzzy tahmin: **Atatürk İlkeleri ve İnkılapları**
+- çıkarılan segment: `ataturk inkilaplari iii`
   - %31 — İlk Türk İslam Devletleri (alias: "turklerin islamiyeti kabulu ve ilk turk islam devletleri")
   - %30 — İslam Öncesi Türk Tarihi (alias: "ilk ve orta caglarda turk dunyasi")
   - %25 — İslam Tarihi ve Medeniyeti (alias: "islamiyetin dogusu ve ilk islam devletleri")
 
 ## 33) AYT Tarih - Atatürk Dönemi Dış Politika ve Cumhuriyet Dönemi Kültür ve Medeniyet -Ramazan YETGİN
 - videoId: `KHXNwpiwRfE` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `ataturk donemi dis politika ve cumhuriyet donemi kultur ve medeniyet ramazan yetgin` | fuzzy tahmin: **Atatürk Dönemi Türk Dış Politikası**
+- çıkarılan segment: `ataturk donemi dis politika ve cumhuriyet donemi kultur ve medeniyet ramazan yetgin`
   - %49 — İlk Türk İslam Devletleri (alias: "ilk musluman turk devletleri kultur ve medeniyeti")
   - %47 — İslam Öncesi Türk Tarihi (alias: "ilk ve orta caglarda turk dunyasi kultur ve medeniyeti")
   - %45 — Osmanlı Kültür ve Medeniyeti (alias: "osmanli devleti kultur ve medeniyeti i")
 
 ## 34) AYT Tarih - Çağdaş Türk ve Dünya Tarihi - Ramazan YETGİN - 2025
 - videoId: `eBQKggiMLFw` | kaynakId: `benim-hocam-ayt-tarih-1` (ders: AYT Tarih-1)
-- çıkarılan segment: `cagdas turk ve dunya tarihi` | fuzzy tahmin: **Yüzyıl Başlarında Dünya ve İkinci Dünya Savaşı**
+- çıkarılan segment: `cagdas turk ve dunya tarihi`
   - %69 — İslam Öncesi Türk Tarihi (alias: "ilk ve orta caglarda turk dunyasi")
   - %51 — İslam Öncesi Türk Tarihi (alias: "ilk ve orta caglarda turk dunyasi kultur ve medeniyeti")
   - %44 — Türkiye Tarihi (Selçuklu Dönemi) ve Orta Çağ'da Avrupa (alias: "orta cag da avrupa tarihi")
@@ -543,8 +592,8 @@
 
 ## 9) AYT Tarih -Yerleşme ve Devletleşme Sürecinde Selçuklu Türkiyesi (1075 - 1308)-Ramazan YETGİN-2025
 - videoId: `SBC5CiAZCgA` | kaynakId: `benim-hocam-ayt-tarih-2` (ders: AYT Tarih-2)
-- çıkarılan segment: `yerlesme ve devletlesme surecinde selcuklu turkiyesi 1075`
-  - %32 — Mondros Ateşkes Antlaşması, İşgaller ve Cemiyetler (alias: "mondros ateskes antlasmasi ve cemiyetler")
+- çıkarılan segment: `yerlesme ve devletlesme surecinde selcuklu turkiyesi`
+  - %31 — Mondros Ateşkes Antlaşması, İşgaller ve Cemiyetler (alias: "mondros ateskes antlasmasi ve cemiyetler")
   - %26 — Atatürk Dönemi Türk Dış Politikası (alias: "ataturk donemi dis politika ve cumhuriyet donemi kultur ve medeniyet ramazan yetgin")
   - %24 — Yüzyıl Başlarında Osmanlı Devleti (alias: "inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya i ramazan yetgin")
 
@@ -578,17 +627,17 @@
 
 ## 14) AYT Tarih - Beylikten Devlete Osmanlı Siyaseti (1299-1453) - Ramazan YETGİN - 2025
 - videoId: `jvkrFvQj4QU` | kaynakId: `benim-hocam-ayt-tarih-2` (ders: AYT Tarih-2)
-- çıkarılan segment: `beylikten devlete osmanli siyaseti 1299`
+- çıkarılan segment: `beylikten devlete osmanli siyaseti`
   - %37 — Yüzyıl Başlarında Osmanlı Devleti (alias: "inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya i ramazan yetgin")
-  - %37 — Birinci Dünya Savaşı (alias: "inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya ii ramazan yetgin")
-  - %31 — Mondros Ateşkes Antlaşması, İşgaller ve Cemiyetler (alias: "mondros ateskes antlasmasi ve cemiyetler")
+  - %36 — Birinci Dünya Savaşı (alias: "inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya ii ramazan yetgin")
+  - %33 — Mondros Ateşkes Antlaşması, İşgaller ve Cemiyetler (alias: "mondros ateskes antlasmasi ve cemiyetler")
 
 ## 15) AYT Tarih - Dünya Gücü Osmanlı (1453 - 1595) - Ramazan YETGİN - 2025
 - videoId: `CgE35tYk9Kg` | kaynakId: `benim-hocam-ayt-tarih-2` (ders: AYT Tarih-2)
-- çıkarılan segment: `dunya gucu osmanli 1453`
-  - %27 — Yüzyıl Başlarında Osmanlı Devleti (alias: "inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya i ramazan yetgin")
+- çıkarılan segment: `dunya gucu osmanli`
+  - %26 — Yüzyıl Başlarında Osmanlı Devleti (alias: "inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya i ramazan yetgin")
   - %26 — Birinci Dünya Savaşı (alias: "inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya ii ramazan yetgin")
-  - %22 — Atatürk İlkeleri ve İnkılapları (alias: "ataturk un hayati ve ic politika gelismeleri")
+  - %23 — Yüzyıl Başlarında Dünya ve İkinci Dünya Savaşı (alias: "cagdas turk ve dunya tarihi")
 
 ## 16) AYT Tarih - Değişim Çağında Avrupa ve Osmanlı - Ramazan YETGİN - 2025
 - videoId: `7mbajRrqpOk` | kaynakId: `benim-hocam-ayt-tarih-2` (ders: AYT Tarih-2)
@@ -631,6 +680,13 @@
   - %43 — Birinci Dünya Savaşı (alias: "inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya ii ramazan yetgin")
   - %43 — Yüzyıl Başlarında Osmanlı Devleti (alias: "inkilap tarihi xx yuzyil baslarinda osmanli devleti ve dunya i ramazan yetgin")
   - %32 — Kurtuluş Savaşı Cepheleri ve Antlaşmalar (alias: "kurtulus savasi muharebeler donemi ii")
+
+## 26) AYT Tarih - I.TBMM Dönemi (1920 - 1923) - Ramazan YETGİN - 2025
+- videoId: `vWGAjsb3Wr4` | kaynakId: `benim-hocam-ayt-tarih-2` (ders: AYT Tarih-2)
+- çıkarılan segment: `i tbmm donemi` | fuzzy tahmin: **I. TBMM Dönemi ve İç Ayaklanmalar**
+  - %83 — I. TBMM Dönemi ve İç Ayaklanmalar (alias: "i tbmm donemi 1920")
+  - %34 — Kurtuluş Savaşı'na Hazırlık Dönemi (Kongreler, TBMM'nin Açılışı) (alias: "milli mucadele hazirlik donemi")
+  - %30 — Kurtuluş Savaşı Cepheleri ve Antlaşmalar (alias: "kurtulus savasi muharebeler donemi i")
 
 ## 11) TYT Felsefe Kampı - İlk Çağ Felsefesi - Erdal Aydemir - 2027
 - videoId: `ksEzsQlFDBw` | kaynakId: `benim-hocam-tyt-felsefe` (ders: Sosyal Bilimler / altDers: Felsefe)
@@ -779,19 +835,33 @@
   - %38 — Dönüşüm Geometrisi (alias: "simetri")
   - %26 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
-## Doğruda Açılar Bıyıklı Sorular | 58 Günde Geometri Kampı | TYT-AYT Geometri Konu Anlatımı Yeni Nesil
-- videoId: `N4L5e8NCaxs` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `tyt ayt geometri konu anlatimi yeni nesil`
-  - %51 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende acilar konu anlatimi")
-  - %48 — Üçgende Açı-Kenar Bağıntıları (alias: "dik ucgen konu anlatimi")
-  - %48 — Dörtgenler (alias: "dikdortgen konu anlatimi")
+## Üçgende Açılar Konu Anlatımı 1  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `cVqvgg1ULvs` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan, Benzerlik ve Trigonometri (alias: "ucgende alan")
+  - %71 — Üçgende Açı-Kenar Bağıntıları (alias: "eskenar ucgende aci")
 
-## Üçgende Açılar 6 Bıyıklı Sorular    58 Günde TYT AYT Geometri Kampı Yeni Nesil Geometri
-- videoId: `J7XytlW90ec` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `ucgende acilar 6 biyikli sorular 58 gunde tyt ayt geometri kampi yeni nesil geometri`
-  - %54 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende acilar 6 biyikli sorular")
-  - %51 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende acilar 3 biyikli sorular")
-  - %46 — Üçgende Alan, Benzerlik ve Trigonometri (alias: "ucgende alan 6 biyikli sorular")
+## Üçgende Açılar Konu Anlatımı 2  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `P-n1NCQR16I` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan, Benzerlik ve Trigonometri (alias: "ucgende alan")
+  - %71 — Üçgende Açı-Kenar Bağıntıları (alias: "eskenar ucgende aci")
+
+## Üçgende Açılar Konu Anlatımı 4  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `Y8MOg3AjrmY` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan, Benzerlik ve Trigonometri (alias: "ucgende alan")
+  - %71 — Üçgende Açı-Kenar Bağıntıları (alias: "eskenar ucgende aci")
+
+## Üçgende Açılar Konu Anlatımı 5  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `lQ5KPfphsog` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan, Benzerlik ve Trigonometri (alias: "ucgende alan")
+  - %71 — Üçgende Açı-Kenar Bağıntıları (alias: "eskenar ucgende aci")
 
 ## Kamp Programımız 58 GÜNDE TYT-AYT Geometri Kampı Başlasın
 - videoId: `UafQfm80OZY` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
@@ -800,236 +870,369 @@
   - %26 — Katı Cisimler (alias: "kati cisim alan tyt calismasi")
   - %23 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
+## Üçgende Açılar Konu Anlatımı 7  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `o8xH-0VVai0` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan, Benzerlik ve Trigonometri (alias: "ucgende alan")
+  - %71 — Üçgende Açı-Kenar Bağıntıları (alias: "eskenar ucgende aci")
+
+## Üçgende Açılar Konu Anlatımı 8  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `3V8hDW3zcx8` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan, Benzerlik ve Trigonometri (alias: "ucgende alan")
+  - %71 — Üçgende Açı-Kenar Bağıntıları (alias: "eskenar ucgende aci")
+
+## Üçgende Açılar Konu Anlatımı 9    | 58 Günde TYT AYT Geometri Kampı |Ek Çizimler
+- videoId: `P5uGCcEHtc0` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan, Benzerlik ve Trigonometri (alias: "ucgende alan")
+  - %71 — Üçgende Açı-Kenar Bağıntıları (alias: "eskenar ucgende aci")
+
+## Dik Üçgen Konu Anlatımı 1 | 58 Günde TYT AYT Geometri Kampı | Pisagor Bağıntısı
+- videoId: `bukGdSfdLrE` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `dik ucgen` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %62 — Üçgende Açı-Kenar Bağıntıları (alias: "dik ucgen tek parca")
+  - %55 — Üçgende Açı-Kenar Bağıntıları (alias: "ikizkenar ucgen")
+  - %53 — Üçgende Açı-Kenar Bağıntıları (alias: "dik ucgen konu anlatimi")
+
+## Dik Üçgen Konu Anlatımı 2   | 58 Günde TYT AYT Geometri Kampı | Pisagor Bağıntısı
+- videoId: `GF0auRxPdUA` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `dik ucgen` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %62 — Üçgende Açı-Kenar Bağıntıları (alias: "dik ucgen tek parca")
+  - %55 — Üçgende Açı-Kenar Bağıntıları (alias: "ikizkenar ucgen")
+  - %53 — Üçgende Açı-Kenar Bağıntıları (alias: "dik ucgen konu anlatimi")
+
+## Dik Üçgen Konu Anlatımı 4   | 58 Günde TYT AYT Geometri Kampı
+- videoId: `oRUnA_OZ3yU` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `dik ucgen` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %62 — Üçgende Açı-Kenar Bağıntıları (alias: "dik ucgen tek parca")
+  - %55 — Üçgende Açı-Kenar Bağıntıları (alias: "ikizkenar ucgen")
+  - %53 — Üçgende Açı-Kenar Bağıntıları (alias: "dik ucgen konu anlatimi")
+
+## Dik Üçgen Konu Anlatımı 5   | 58 Günde TYT AYT Geometri Kampı |
+- videoId: `zKJ01jGO20A` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `dik ucgen` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %62 — Üçgende Açı-Kenar Bağıntıları (alias: "dik ucgen tek parca")
+  - %55 — Üçgende Açı-Kenar Bağıntıları (alias: "ikizkenar ucgen")
+  - %53 — Üçgende Açı-Kenar Bağıntıları (alias: "dik ucgen konu anlatimi")
+
 ## İkizkenar Üçgen 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `LhrteTJtUnc` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## İkizkenar Üçgen 2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `C7Djr45mfQo` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Eşkenar Üçgen 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `B82CX5oCm88` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Açıortay 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `XVqiU_cp9NI` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Açıortay 2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `dB9BhjNsfQI` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Açıortay  3 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `5-VPQflq1mg` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Açıortay  4 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `zKmyy-lg3zQ` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Kenarortay  1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `MEmpa_4RUa0` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Kenarortay  2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `BonEvAtcmjI` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Üçgende Benzerlik 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `vgz65ibamx0` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Üçgende Benzerlik 3 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `tB6oAu8-pjg` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Üçgende Benzerlik 5 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `PQ-Xeo9pSKE` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Üçgende Benzerlik 6 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `F_fOibYOkNc` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Üçgende Alan 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `_U4MVUKBa5Q` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Üçgende Alan 3 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `-rRiQQDUqjc` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Üçgende Alan 4 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `Itkhyub6le0` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Üçgende Alan 5 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `J7s2chbjz2I` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## ÇOKGENLER 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `jSGClfUBejg` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## ÇOKGENLER 2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `mrOh2FMY2lA` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## ÇOKGENLER 3 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `VgO2G42JrPE` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## DÖRTGENLER 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `EedSTRHNHFY` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## DÖRTGENLER 2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `kKulTYhq_Rk` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## YAMUK Konu Anlatımı 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `EHO2-9fRCwE` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## YAMUK Konu Anlatımı 2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `d-XmzECtPrY` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## YAMUK Konu Anlatımı 3 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `k04XxTcRvpA` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## YAMUK Konu Anlatımı 4 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `_vjcjQqGLu4` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## YAMUK Konu Anlatımı 5 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `BoRYWxl9wFo` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## YAMUK Konu Anlatımı 6 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `4UA2G6XPLdc` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## YAMUK Konu Anlatımı 7 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `YOYvOGOr50Q` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## YAMUK Konu Anlatımı 8 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `yyw1P1ASgJw` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Kare Konu Anlatımı 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `YyuiUHZeZAk` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Kare Konu Anlatımı 2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `kkN5uWckCv4` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Kare Konu Anlatımı 3 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `LOB551W4KMo` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
+
+## Çember Konu Anlatımı 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `EdeOlbIlGK0` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `n1dBEIt784c` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 3 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `XFdmZ-q3q58` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 4 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `YDXnr8B6wKI` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 5 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `Fv1Q-mT5g3s` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 6 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `pX8R1NSdTVs` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 7 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `84AGNkoj1WE` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 9 | Çember Çevresi 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `ducryR9GK5s` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 8 | Çemberde Uzunluk 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `RU5KtvZ-oEI` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 10 | Daire Alan | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `R665mkqsO34` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 11 | Daire Alan | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `ZuXT2R3FMx0` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 12 | Daire Alan | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `uGW8KGgcZko` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çemberde Açı-Uzunluk ve Daire**
+  - %59 — Çemberde Açı-Uzunluk ve Daire (alias: "cember tanimi")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberin cevresi")
 
 ## AYT MATEMATİKTE +4 NET bunu kaçırma
 - videoId: `z4BQwUT63vg` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
@@ -1082,126 +1285,126 @@
 
 ## Noktanın Analitiği 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `X_icDUqMlXk` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Noktanın Analitiği 2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `zWwajKfhWgI` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Noktanın Analitiği 3 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `sCQfnqdKogM` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Noktanın Analitiği 4 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `XgfZJqiI9oc` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Noktanın Analitiği 5 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `1N3jYJqZYm0` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Doğrunun Analitiği 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `OkfN-OFPXNQ` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Doğrunun Analitiği  2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `NkfFPDtlvl8` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Doğrunun Analitiği  3 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `El57c3XBR5E` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Doğrunun Analitiği  4 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `hHaAsdLIDd4` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Doğrunun Analitiği  5 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `qEwNQw-8uD4` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Doğrunun Analitiği  6 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `WwtYSC3DGmM` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Doğrunun Analitiği  7 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `RiN_55f-st4` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Doğrunun Analitiği  8 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `0TmS74frA08` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Doğrunun Analitiği  9 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `tEAvAWU4Lxw` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Çemberin Analitiği  1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `-G1WIfOd07g` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Çemberin Analitiği  2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `rjieXts21Pw` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Çemberin Analitiği  3 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `-DP548v4jbk` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
 
 ## Çemberin Analitiği  4 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
 - videoId: `FkuRlXZEfFs` | kaynakId: `biyikli-matematik-ayt-geometri` (ders: AYT Geometri)
-- çıkarılan segment: `geometri` | fuzzy tahmin: **Temel Kavramlar ve Doğruda Açılar**
+- çıkarılan segment: `geometri`
   - %62 — Dönüşüm Geometrisi (alias: "simetri")
   - %56 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %20 — Çemberde Açı-Uzunluk ve Daire (alias: "cemberde teget kiris aci")
@@ -1248,19 +1451,33 @@
   - %48 — Dönüşüm Geometrisi (alias: "donusumler geometri")
   - %38 — Dönüşüm Geometrisi (alias: "simetri")
 
-## Doğruda Açılar Bıyıklı Sorular | 58 Günde Geometri Kampı | TYT-AYT Geometri Konu Anlatımı Yeni Nesil
-- videoId: `N4L5e8NCaxs` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
-- çıkarılan segment: `tyt ayt geometri konu anlatimi yeni nesil`
-  - %51 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende acilar konu anlatimi")
-  - %48 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "dik ucgen konu anlatimi")
-  - %48 — Dörtgenler (alias: "dikdortgen konu anlatimi")
+## Üçgende Açılar Konu Anlatımı 1  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `cVqvgg1ULvs` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan (alias: "ucgende alan")
+  - %71 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "eskenar ucgende aci")
 
-## Üçgende Açılar 6 Bıyıklı Sorular    58 Günde TYT AYT Geometri Kampı Yeni Nesil Geometri
-- videoId: `J7XytlW90ec` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
-- çıkarılan segment: `ucgende acilar 6 biyikli sorular 58 gunde tyt ayt geometri kampi yeni nesil geometri`
-  - %54 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende acilar 6 biyikli sorular")
-  - %51 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende acilar 3 biyikli sorular")
-  - %46 — Üçgende Alan (alias: "ucgende alan 6 biyikli sorular")
+## Üçgende Açılar Konu Anlatımı 2  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `P-n1NCQR16I` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan (alias: "ucgende alan")
+  - %71 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "eskenar ucgende aci")
+
+## Üçgende Açılar Konu Anlatımı 4  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `Y8MOg3AjrmY` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan (alias: "ucgende alan")
+  - %71 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "eskenar ucgende aci")
+
+## Üçgende Açılar Konu Anlatımı 5  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `lQ5KPfphsog` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan (alias: "ucgende alan")
+  - %71 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "eskenar ucgende aci")
 
 ## Kamp Programımız 58 GÜNDE TYT-AYT Geometri Kampı Başlasın
 - videoId: `UafQfm80OZY` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
@@ -1268,6 +1485,139 @@
   - %32 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci kenar bagintilari tek parca")
   - %26 — Katı Cisimler (alias: "kati cisim alan tyt calismasi")
   - %23 — Çember ve Daire (alias: "cemberde teget kiris aci")
+
+## Üçgende Açılar Konu Anlatımı 7  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `o8xH-0VVai0` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan (alias: "ucgende alan")
+  - %71 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "eskenar ucgende aci")
+
+## Üçgende Açılar Konu Anlatımı 8  | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri
+- videoId: `3V8hDW3zcx8` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan (alias: "ucgende alan")
+  - %71 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "eskenar ucgende aci")
+
+## Üçgende Açılar Konu Anlatımı 9    | 58 Günde TYT AYT Geometri Kampı |Ek Çizimler
+- videoId: `P5uGCcEHtc0` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `ucgende acilar` | fuzzy tahmin: **Üçgende Açı-Kenar Bağıntıları**
+  - %87 — Üçgende Açı-Kenar Bağıntıları (alias: "ucgende aci")
+  - %75 — Üçgende Alan (alias: "ucgende alan")
+  - %71 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "eskenar ucgende aci")
+
+## Dik Üçgen Konu Anlatımı 1 | 58 Günde TYT AYT Geometri Kampı | Pisagor Bağıntısı
+- videoId: `bukGdSfdLrE` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `dik ucgen` | fuzzy tahmin: **Özel Üçgenler (Dik, İkizkenar, Eşkenar)**
+  - %62 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "dik ucgen tek parca")
+  - %55 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "ikizkenar ucgen")
+  - %53 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "dik ucgen konu anlatimi")
+
+## Dik Üçgen Konu Anlatımı 2   | 58 Günde TYT AYT Geometri Kampı | Pisagor Bağıntısı
+- videoId: `GF0auRxPdUA` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `dik ucgen` | fuzzy tahmin: **Özel Üçgenler (Dik, İkizkenar, Eşkenar)**
+  - %62 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "dik ucgen tek parca")
+  - %55 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "ikizkenar ucgen")
+  - %53 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "dik ucgen konu anlatimi")
+
+## Dik Üçgen Konu Anlatımı 4   | 58 Günde TYT AYT Geometri Kampı
+- videoId: `oRUnA_OZ3yU` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `dik ucgen` | fuzzy tahmin: **Özel Üçgenler (Dik, İkizkenar, Eşkenar)**
+  - %62 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "dik ucgen tek parca")
+  - %55 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "ikizkenar ucgen")
+  - %53 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "dik ucgen konu anlatimi")
+
+## Dik Üçgen Konu Anlatımı 5   | 58 Günde TYT AYT Geometri Kampı |
+- videoId: `zKJ01jGO20A` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `dik ucgen` | fuzzy tahmin: **Özel Üçgenler (Dik, İkizkenar, Eşkenar)**
+  - %62 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "dik ucgen tek parca")
+  - %55 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "ikizkenar ucgen")
+  - %53 — Özel Üçgenler (Dik, İkizkenar, Eşkenar) (alias: "dik ucgen konu anlatimi")
+
+## Çember Konu Anlatımı 1 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `EdeOlbIlGK0` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 2 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `n1dBEIt784c` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 3 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `XFdmZ-q3q58` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 4 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `YDXnr8B6wKI` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 5 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `Fv1Q-mT5g3s` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 6 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `pX8R1NSdTVs` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 7 | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `84AGNkoj1WE` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 9 | Çember Çevresi 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `ducryR9GK5s` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 8 | Çemberde Uzunluk 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `RU5KtvZ-oEI` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 10 | Daire Alan | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `R665mkqsO34` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 11 | Daire Alan | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `ZuXT2R3FMx0` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
+
+## Çember Konu Anlatımı 12 | Daire Alan | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı
+- videoId: `uGW8KGgcZko` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
+- çıkarılan segment: `cember` | fuzzy tahmin: **Çember ve Daire**
+  - %59 — Çember ve Daire (alias: "cember tanimi")
+  - %50 — Çember ve Daire (alias: "cemberde uzunluk")
+  - %50 — Çember ve Daire (alias: "cemberin cevresi")
 
 ## AYT MATEMATİKTE +4 NET bunu kaçırma
 - videoId: `z4BQwUT63vg` | kaynakId: `biyikli-matematik-tyt-geometri` (ders: Temel Matematik / altDers: Geometri)
@@ -1418,154 +1768,154 @@
 
 ## Biyoçeşitlilik Konu Anlatımı | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf Coğrafya | ZEDUVA
 - videoId: `63f1gaqAn2k` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `biyocesitlilik` | fuzzy tahmin: **Ekosistem ve Biyoçeşitlilik**
+- çıkarılan segment: `biyocesitlilik`
   - %30 — Ekosistem ve Biyomlar (alias: "biyomlar")
   - %18 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
   - %16 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "ekonomik faaliyet turleri")
 
 ## Nüfus Politikaları | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf coğrafya | ZEDUVA
 - videoId: `9mGLs25ax88` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `nufus politikalari` | fuzzy tahmin: **Nüfus Politikaları**
+- çıkarılan segment: `nufus politikalari`
   - %49 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
   - %45 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomi politikalari konu soru")
   - %20 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "ekonomik faaliyet turleri")
 
 ## Nüfus Politikaları soru çözüm | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf coğrafya
 - videoId: `78pCsGJ4Ajw` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `nufus politikalari soru cozum` | fuzzy tahmin: **Nüfus Politikaları**
+- çıkarılan segment: `nufus politikalari soru cozum`
   - %55 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomi politikalari konu soru")
   - %40 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
   - %38 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "sehirlerin foksiyonlari ve etki alanlari soru cozum")
 
 ## Türkiye'nin Nüfus Politikaları Konu + Soru | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf coğrafya
 - videoId: `OWRp7BotMpE` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye nin nufus politikalari konu soru` | fuzzy tahmin: **Nüfus Politikaları**
+- çıkarılan segment: `turkiye nin nufus politikalari konu soru` | fuzzy tahmin: **Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret)**
   - %83 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomi politikalari konu soru")
   - %70 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
   - %53 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "turkiye de sehirlerin fonksiyonlari konu soru")
 
 ## Doğal kaynak ekonomi ilişkisi konu anlatımı | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf coğrafya
 - videoId: `bR_fAIGGqS8` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `dogal kaynak ekonomi iliskisi` | fuzzy tahmin: **Doğal Kaynaklar ve Sürdürülebilir Yönetim**
+- çıkarılan segment: `dogal kaynak ekonomi iliskisi`
   - %40 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
   - %38 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomi politikalari konu soru")
   - %35 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "ekonomik faaliyet turleri")
 
 ## Türkiye'de Tarım konu anlatımı | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf coğrafya
 - videoId: `p2HgTpXDwVY` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye de tarim` | fuzzy tahmin: **Türkiye'de Tarım ve Hayvancılık**
+- çıkarılan segment: `turkiye de tarim`
   - %71 — Ulaşım (alias: "turkiye de ulasim")
   - %42 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
   - %41 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "turkiye de sehirlerin fonksiyonlari konu soru")
 
 ## Türkiye'de Hayvancılık konu anlatımı | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf coğrafya
 - videoId: `y7uYOf3ZnIE` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye de hayvancilik` | fuzzy tahmin: **Türkiye'de Tarım ve Hayvancılık**
+- çıkarılan segment: `turkiye de hayvancilik`
   - %54 — Ulaşım (alias: "turkiye de ulasim")
   - %34 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
   - %34 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
 
 ## Türkiye'de Madenler konu anlatımı | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf coğrafya
 - videoId: `VOvDpHbK-VI` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye de madenler` | fuzzy tahmin: **Türkiye'de Madenler, Enerji Kaynakları ve Sanayi**
+- çıkarılan segment: `turkiye de madenler`
   - %59 — Ulaşım (alias: "turkiye de ulasim")
   - %47 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
   - %43 — Nüfus ve Yerleşme Özellikleri (alias: "turkiye de kirsal yerlesmeler konu soru")
 
 ## Türkiye'de Enerji Kaynakları konu + soru | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf coğrafya
 - videoId: `p1w8Fch2wZU` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye de enerji kaynaklari konu soru` | fuzzy tahmin: **Türkiye'de Madenler, Enerji Kaynakları ve Sanayi**
+- çıkarılan segment: `turkiye de enerji kaynaklari konu soru`
   - %59 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "turkiye de sehirlerin fonksiyonlari konu soru")
   - %59 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomi politikalari konu soru")
   - %56 — Nüfus ve Yerleşme Özellikleri (alias: "turkiye de kirsal yerlesmeler konu soru")
 
 ## Türkiye'de Sanayi Konu anlatımı | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf coğrafya
 - videoId: `w5ih6SR1hR8` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye de sanayi` | fuzzy tahmin: **Türkiye'de Madenler, Enerji Kaynakları ve Sanayi**
+- çıkarılan segment: `turkiye de sanayi`
   - %63 — Ulaşım (alias: "turkiye de ulasim")
   - %44 — Nüfus ve Yerleşme Özellikleri (alias: "turkiye de kirsal yerlesmeler konu soru")
   - %38 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
 
 ## Turizm ve Sanayileşme konu anlatımı | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf coğrafya
 - videoId: `WhKJJGDCD_s` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turizm ve sanayilesme` | fuzzy tahmin: **Ulaşım, Ticaret ve Turizm**
+- çıkarılan segment: `turizm ve sanayilesme`
   - %31 — Nüfus ve Yerleşme Özellikleri (alias: "turkiye de kirsal yerlesmeler konu soru")
   - %30 — Nüfus ve Yerleşme Özellikleri (alias: "yerlesmenin ortaya cikisi ve sehir yerlesmeleri")
   - %30 — Kültür Bölgeleri (alias: "ilk kultur merkezleri")
 
 ## Çevre ve Toplum konu anlatımı | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 11.sınıf coğrafya
 - videoId: `ZhAuSBdSNHI` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `cevre ve toplum` | fuzzy tahmin: **Çevre ve İnsan**
+- çıkarılan segment: `cevre ve toplum`
   - %21 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "gecmisten gelecege sehir ve ekonomi")
   - %21 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "uretim dagitim ve tuketim konu soru")
   - %20 — Ekosistem ve Biyomlar (alias: "ekosistem ve madde donguleri")
 
 ## Ekstrem Doğa Olayları Konu anlatım - soru çözüm | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 12.sınıf
 - videoId: `fl1hXBibMnQ` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `ekstrem doga olaylari konu anlatim soru cozum` | fuzzy tahmin: **Doğal Afetler, Ekstrem Doğa Olayları ve Küresel İklim Değişikliği**
+- çıkarılan segment: `ekstrem doga olaylari konu anlatim soru cozum`
   - %49 — Ekosistem ve Biyomlar (alias: "ekosistem ve madde donguleri soru cozum")
   - %48 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "ulkelerin konumu ve etkileri konu anlatimi ve soru cozum")
   - %45 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "sehirlerin foksiyonlari ve etki alanlari soru cozum")
 
 ## Küresel İklim Değişimi Konu anlatım - soru çözüm | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 12.sınıf
 - videoId: `JE1N-CwFUGM` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `kuresel iklim degisimi konu anlatim soru cozum` | fuzzy tahmin: **Doğal Afetler, Ekstrem Doğa Olayları ve Küresel İklim Değişikliği**
+- çıkarılan segment: `kuresel iklim degisimi konu anlatim soru cozum`
   - %50 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "ulkelerin konumu ve etkileri konu anlatimi ve soru cozum")
   - %48 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "uretim dagitim ve tuketim konu soru")
   - %43 — Ekosistem ve Biyomlar (alias: "ekosistem ve madde donguleri soru cozum")
 
 ## Şehirleşme ve Geleceğin Dünyası konu anlatımı | 39 GÜNDE AYT COĞRAFYA KAMPI | 12.sınıf
 - videoId: `hPCazHY6G-Y` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `sehirlesme ve gelecegin dunyasi` | fuzzy tahmin: **Göç ve Şehirleşme**
+- çıkarılan segment: `sehirlesme ve gelecegin dunyasi`
   - %50 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "gecmisten gelecege sehir ve ekonomi")
   - %47 — Nüfus ve Yerleşme Özellikleri (alias: "yerlesmenin ortaya cikisi ve sehir yerlesmeleri")
   - %34 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "sehirlerin fonksiyonlari ve etki alanlari")
 
 ## Dünya ve Türkiye'de Ticaret konu anlatımı  | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 12.sınıf
 - videoId: `beelhQgIwQg` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `dunya ve turkiye de ticaret` | fuzzy tahmin: **Ulaşım, Ticaret ve Turizm**
+- çıkarılan segment: `dunya ve turkiye de ticaret`
   - %48 — Ulaşım (alias: "turkiye de ulasim")
   - %35 — Türkiye'nin Bölgeleri ve Bölgesel Kalkınma Projeleri (alias: "turkiye de bolgesel kalkinma projeleri")
   - %33 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "uretim dagitim ve tuketim konu soru")
 
 ## Türkiye'de Turizm konu anlatımı ve soru çözüm | 39 GÜNDE AYT COĞRAFYA KAMPI 2026 | 12.sınıf
 - videoId: `BztATpubUAY` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye de turizm konu anlatimi ve soru cozum` | fuzzy tahmin: **Ulaşım, Ticaret ve Turizm**
+- çıkarılan segment: `turkiye de turizm konu anlatimi ve soru cozum`
   - %61 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "ulkelerin konumu ve etkileri konu anlatimi ve soru cozum")
   - %52 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "turkiye de sehirlerin fonksiyonlari konu soru")
   - %51 — Ekosistem ve Biyomlar (alias: "ekosistem ve madde donguleri soru cozum")
 
 ## Türkiye'nin Jeopolitik Konumu konu anlatımı ve soru çözüm | 39 GÜNDE AYT COĞRAFYA KAMPI 2026
 - videoId: `0B03bDjZHDk` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `turkiye nin jeopolitik konumu konu anlatimi ve soru cozum` | fuzzy tahmin: **Türkiye'nin Jeopolitik Konumu ve Küresel Ticaretteki Yeri**
+- çıkarılan segment: `turkiye nin jeopolitik konumu konu anlatimi ve soru cozum`
   - %68 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "ulkelerin konumu ve etkileri konu anlatimi ve soru cozum")
   - %64 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomi politikalari konu soru")
   - %50 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "turkiye nin ekonomik politikalari")
 
 ## Ülkelerin gelişmişlik seviyeleri konu anlatımı ve soru çözüm | 39 GÜNDE AYT COĞRAFYA KAMPI 2026
 - videoId: `sZH2sGQa3ho` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `ulkelerin gelismislik seviyeleri konu anlatimi ve soru cozum` | fuzzy tahmin: **Ülkeler Arası Etkileşim (Ekonomik, Kültürel, Siyasi)**
+- çıkarılan segment: `ulkelerin gelismislik seviyeleri konu anlatimi ve soru cozum`
   - %70 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "ulkelerin konumu ve etkileri konu anlatimi ve soru cozum")
   - %51 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "sehirlerin foksiyonlari ve etki alanlari soru cozum")
   - %45 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "turkiye de sehirlerin fonksiyonlari konu soru")
 
 ## Çatışma bölgeleri ve Enerji güzergahları | 39 GÜNDE AYT COĞRAFYA KAMPI
 - videoId: `DZFuxx_oUDA` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `catisma bolgeleri ve enerji guzergahlari` | fuzzy tahmin: **Türkiye'nin Jeopolitik Konumu ve Küresel Ticaretteki Yeri**
+- çıkarılan segment: `catisma bolgeleri ve enerji guzergahlari`
   - %39 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "kuresel ve bolgesel orgutler")
   - %37 — Kültür Bölgeleri (alias: "kultur bolgeleri ve turk kulturu")
   - %33 — Nüfus ve Yerleşme Özellikleri (alias: "yerlesmenin ortaya cikisi ve sehir yerlesmeleri")
 
 ## Çevre ve Toplum konu anlatımı | 39 GÜNDE AYT COĞRAFYA KAMPI
 - videoId: `liSTs8xEoCc` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `cevre ve toplum` | fuzzy tahmin: **Çevre ve İnsan**
+- çıkarılan segment: `cevre ve toplum`
   - %21 — Şehirleşme (Şehirlerin Fonksiyonları ve Etki Alanı) (alias: "gecmisten gelecege sehir ve ekonomi")
   - %21 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "uretim dagitim ve tuketim konu soru")
   - %20 — Ekosistem ve Biyomlar (alias: "ekosistem ve madde donguleri")
 
 ## Çevre ve Toplum soru çözüm | 39 GÜNDE AYT COĞRAFYA KAMPI
 - videoId: `GOZ0P0LvwdQ` | kaynakId: `cografyanin-kodlari-ayt-cografya-1` (ders: AYT Coğrafya-1)
-- çıkarılan segment: `cevre ve toplum soru cozum` | fuzzy tahmin: **Çevre ve İnsan**
+- çıkarılan segment: `cevre ve toplum soru cozum`
   - %48 — Ekosistem ve Biyomlar (alias: "ekosistem ve madde donguleri soru cozum")
   - %38 — Küresel Ortam: Bölgeler ve Ülkeler Coğrafyası (alias: "ulkelerin konumu ve etkileri konu anlatimi ve soru cozum")
   - %37 — Ekonomik Faaliyetler (Tarım, Sanayi, Hizmet, Ticaret) (alias: "uretim dagitim ve tuketim konu soru")
@@ -1789,45 +2139,24 @@
 
 ## Ders 38 - Birinci Dereceden Denklemler
 - videoId: `GtsHRuua07c` | kaynakId: `eyup-b-tyt-matematik` (ders: Temel Matematik / altDers: Matematik)
-- çıkarılan segment: `birinci dereceden denklemler` | fuzzy tahmin: **Birinci Dereceden Denklemler ve Eşitsizlikler**
-  - %88 — Birinci Dereceden Denklemler ve Eşitsizlikler (alias: "i dereceden denklemler")
-  - %83 — Birinci Dereceden Denklemler ve Eşitsizlikler (alias: "1 dereceden denklemler")
-  - %76 — Birinci Dereceden Denklemler ve Eşitsizlikler (alias: "birinci dereceden denklemler ve esitsizlikler")
-
-## Ders 85 - Hız Problemleri
-- videoId: `BVzBODvrmj4` | kaynakId: `eyup-b-tyt-matematik` (ders: Temel Matematik / altDers: Matematik)
-- çıkarılan segment: `hiz problemleri` | fuzzy tahmin: **Yaş Problemleri**
-  - %79 — Yaş Problemleri (alias: "yas problemleri")
-  - %78 — Hareket-Hız Problemleri (alias: "hareket hiz problemleri")
-  - %76 — Sayı Problemleri (alias: "sayi problemleri")
-
-## Ders 86 - Hız Problemleri
-- videoId: `REt9_5Qvsc4` | kaynakId: `eyup-b-tyt-matematik` (ders: Temel Matematik / altDers: Matematik)
-- çıkarılan segment: `hiz problemleri` | fuzzy tahmin: **Yaş Problemleri**
-  - %79 — Yaş Problemleri (alias: "yas problemleri")
-  - %78 — Hareket-Hız Problemleri (alias: "hareket hiz problemleri")
-  - %76 — Sayı Problemleri (alias: "sayi problemleri")
-
-## Ders 87 - Hız Problemleri
-- videoId: `saxFyP-qVOo` | kaynakId: `eyup-b-tyt-matematik` (ders: Temel Matematik / altDers: Matematik)
-- çıkarılan segment: `hiz problemleri` | fuzzy tahmin: **Yaş Problemleri**
-  - %79 — Yaş Problemleri (alias: "yas problemleri")
-  - %78 — Hareket-Hız Problemleri (alias: "hareket hiz problemleri")
-  - %76 — Sayı Problemleri (alias: "sayi problemleri")
+- çıkarılan segment: `birinci dereceden denklemler` | fuzzy tahmin: **Denklemler**
+  - %88 — Denklemler (alias: "i dereceden denklemler")
+  - %83 — Denklemler (alias: "1 dereceden denklemler")
+  - %76 — Denklemler (alias: "birinci dereceden denklemler ve esitsizlikler")
 
 ## Ders 107 - Alt Kümeler
 - videoId: `SapF8zivPQI` | kaynakId: `eyup-b-tyt-matematik` (ders: Temel Matematik / altDers: Matematik)
-- çıkarılan segment: `alt kumeler` | fuzzy tahmin: **Kümeler, Kartezyen Çarpım ve Mantık**
-  - %75 — Kümeler, Kartezyen Çarpım ve Mantık (alias: "kumeler")
+- çıkarılan segment: `alt kumeler` | fuzzy tahmin: **Kümeler**
+  - %75 — Kümeler (alias: "kumeler")
   - %64 — Temel Kavramlar (alias: "sayi kumeleri")
-  - %44 — Kümeler, Kartezyen Çarpım ve Mantık (alias: "kumelerde islemler")
+  - %44 — Kümeler (alias: "kumelerde islemler")
 
 ## Ders 112 - Küme Problemleri
 - videoId: `2w87cz6phos` | kaynakId: `eyup-b-tyt-matematik` (ders: Temel Matematik / altDers: Matematik)
 - çıkarılan segment: `kume problemleri` | fuzzy tahmin: **Yüzde, Kâr-Zarar Problemleri**
   - %77 — Yüzde, Kâr-Zarar Problemleri (alias: "yuzde problemleri")
   - %76 — Yaş Problemleri (alias: "yas problemleri")
-  - %73 — Sayı Problemleri (alias: "sayi problemleri")
+  - %76 — Hareket-Hız Problemleri (alias: "hiz problemleri")
 
 ## Ders 135 - Sayma Küme Fonksiyon İlişkisi
 - videoId: `wFdARhqI1FE` | kaynakId: `eyup-b-tyt-matematik` (ders: Temel Matematik / altDers: Matematik)
@@ -1846,16 +2175,16 @@
 ## Ders 142 - Tekrarlı Permütasyon
 - videoId: `QXny03IAmn8` | kaynakId: `eyup-b-tyt-matematik` (ders: Temel Matematik / altDers: Matematik)
 - çıkarılan segment: `tekrarli permutasyon`
-  - %69 — Permütasyon, Kombinasyon ve Olasılık (alias: "permutasyon")
-  - %42 — Permütasyon, Kombinasyon ve Olasılık (alias: "permutasyon kombinasyon ve olasilik")
+  - %69 — Permütasyon (alias: "permutasyon")
   - %35 — Rasyonel Sayılar (alias: "rasyonel sayilar")
+  - %31 — Fonksiyonlar (alias: "parcali ve mutlak deger fonksiyon")
 
 ## Ders 148 - Geometri Şekillerde Kombinasyon
 - videoId: `E9L4M1t4Psw` | kaynakId: `eyup-b-tyt-matematik` (ders: Temel Matematik / altDers: Matematik)
 - çıkarılan segment: `geometri sekillerde kombinasyon`
-  - %50 — Permütasyon, Kombinasyon ve Olasılık (alias: "kombinasyon")
-  - %44 — Permütasyon, Kombinasyon ve Olasılık (alias: "permutasyon kombinasyon ve olasilik")
+  - %50 — Kombinasyon (alias: "kombinasyon")
   - %29 — Temel Kavramlar (alias: "sayi kumeleri")
+  - %29 — Kümeler (alias: "kumelerde islem oncelikleri")
 
 ## TYT Kimya - Kitap Tanıtımı - Görkem ŞAHİN - 2026
 - videoId: `LoJPxme_MEY` | kaynakId: `gorkem-sahin-tyt-kimya` (ders: Fen Bilimleri / altDers: Kimya)
@@ -2786,7 +3115,7 @@
 - çıkarılan segment: `rutin olmayan problemler`
   - %59 — Yaş Problemleri (alias: "yas problemleri")
   - %58 — Sayı Problemleri (alias: "sayi problemleri")
-  - %53 — İşçi-Havuz Problemleri (alias: "isci problemleri")
+  - %54 — Hareket-Hız Problemleri (alias: "hiz problemleri")
 
 ## 49.GÜN | Deneme Avcısı -4 | 49 Günde TYT Türkçe Kampı
 - videoId: `eua00_dyw4o` | kaynakId: `rustu-hoca-tyt-turkce` (ders: Türkçe / altDers: Türkçe)
@@ -2955,6 +3284,34 @@
   - %92 — Kimyanın Temel Kanunları ve Mol Kavramı (alias: "2027 tyt kimya kampi kimyanin temel kanunlari ve kimyasal hesaplamalar ayrintili konu anlatimi")
   - %86 — Kimyanın Temel Kanunları ve Mol Kavramı (alias: "konunun ozu kimyanin temel kanunlari ve kimyasal hesaplamalar 2027 tyt kimya kampi")
   - %65 — Maddenin Halleri (alias: "2027 tyt kimya kampi maddenin halleri doga ve kimya ayrintili konu anlatimi tek video")
+
+## 2027 TYT Kimya Kampı - Karışımlar (Ayrıntılı konu anlatımı) - tek video - 29 Günde TYT Kimya
+- videoId: `8wC4x5oJ9NQ` | kaynakId: `sinan-ihtiyaroglu-tyt-kimya` (ders: Fen Bilimleri / altDers: Kimya)
+- çıkarılan segment: `2027 tyt kimya kampi karisimlar ayrintili konu anlatimi tek video 29 gunde tyt kimya` | fuzzy tahmin: **Kimya Bilimi**
+  - %88 — Kimya Bilimi (alias: "2027 tyt kimya kampi kimya bilimi ayrintili konu anlatimi tek video 29 gunde tyt kimya")
+  - %75 — Kimyasal Türler Arası Etkileşimler (alias: "2027 tyt kimya kampi kimyasal turler arasi etkilesimler ayrintili konu anlatimi tek video")
+  - %73 — Maddenin Halleri (alias: "2027 tyt kimya kampi maddenin halleri doga ve kimya ayrintili konu anlatimi tek video")
+
+## Konunun Özü - Karışımlar - 2027 TYT Kimya Kampı - 29 Günde TYT Kimya
+- videoId: `4NlqK5VhQtg` | kaynakId: `sinan-ihtiyaroglu-tyt-kimya` (ders: Fen Bilimleri / altDers: Kimya)
+- çıkarılan segment: `konunun ozu karisimlar 2027 tyt kimya kampi 29 gunde tyt kimya` | fuzzy tahmin: **Kimya Bilimi**
+  - %84 — Kimya Bilimi (alias: "konunun ozu kimya bilimi 2027 tyt kimya kampi 29 gunde tyt kimya")
+  - %80 — Maddenin Halleri (alias: "konunun ozu maddenin halleri 2027 tyt kimya kampi 29 gunde tyt kimya")
+  - %78 — Atomun Yapısı ve Periyodik Tablo (alias: "konunun ozu atom ve periyodik sistem 2027 tyt kimya kampi 29 gunde tyt kimya")
+
+## 2027 TYT Kimya Kampı - Asitler, Bazlar ve Tuzlar - Kimya Her Yerde (Konu anlatımı) - tek video
+- videoId: `kihGnNPuoB4` | kaynakId: `sinan-ihtiyaroglu-tyt-kimya` (ders: Fen Bilimleri / altDers: Kimya)
+- çıkarılan segment: `2027 tyt kimya kampi asitler bazlar ve tuzlar kimya her yerde konu anlatimi tek video`
+  - %69 — Kimyasal Türler Arası Etkileşimler (alias: "2027 tyt kimya kampi kimyasal turler arasi etkilesimler ayrintili konu anlatimi tek video")
+  - %68 — Maddenin Halleri (alias: "2027 tyt kimya kampi maddenin halleri doga ve kimya ayrintili konu anlatimi tek video")
+  - %64 — Kimya Bilimi (alias: "2027 tyt kimya kampi kimya bilimi ayrintili konu anlatimi tek video 29 gunde tyt kimya")
+
+## Konunun Özü - Asitler, Bazlar ve Tuzlar - 2027 TYT Kimya Kampı - 29 Günde TYT Kimya
+- videoId: `1g0LxboLEKg` | kaynakId: `sinan-ihtiyaroglu-tyt-kimya` (ders: Fen Bilimleri / altDers: Kimya)
+- çıkarılan segment: `konunun ozu asitler bazlar ve tuzlar 2027 tyt kimya kampi 29 gunde tyt kimya` | fuzzy tahmin: **Kimyasal Türler Arası Etkileşimler**
+  - %75 — Kimyasal Türler Arası Etkileşimler (alias: "konunun ozu kimyasal turler arasi etkilesimler 2027 tyt kimya kampi 29 gunde tyt kimya")
+  - %75 — Atomun Yapısı ve Periyodik Tablo (alias: "konunun ozu atom ve periyodik sistem 2027 tyt kimya kampi 29 gunde tyt kimya")
+  - %74 — Kimya Bilimi (alias: "konunun ozu kimya bilimi 2027 tyt kimya kampi 29 gunde tyt kimya")
 
 ## TYT Tarih - Kampı Giriş - Sadettin AKYAYLA
 - videoId: `9Uu3EZN16v0` | kaynakId: `tarihin-kodlari-tyt-tarih` (ders: Sosyal Bilimler / altDers: Tarih)

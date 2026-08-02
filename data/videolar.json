@@ -3934,7 +3934,7 @@
     "sira": 19,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-kim-gazlar",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -4220,7 +4220,7 @@
     "sira": 45,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-kim-tepkime-dengesi",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -4297,7 +4297,7 @@
     "sira": 52,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-kim-kimya-ve-elektrik",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -4495,7 +4495,7 @@
     "sira": 70,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-kim-organik-kimyaya-giris-hidrokarbonlar",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -4605,7 +4605,7 @@
     "sira": 9,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-tar1-turkiye-tarihi-ortacag-avrupa",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -4660,7 +4660,7 @@
     "sira": 14,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-tar1-beylikten-devlete-osmanli",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -4671,7 +4671,7 @@
     "sira": 15,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-tar1-dunya-gucu-osmanli-arayis",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -5166,7 +5166,7 @@
     "sira": 26,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-tar2-tbmm-donemi-ic-ayaklanmalar",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8310,9 +8310,9 @@
     "baslik": "Doğruda Açılar Bıyıklı Sorular | 58 Günde Geometri Kampı | TYT-AYT Geometri Konu Anlatımı Yeni Nesil",
     "sureSaniye": 2124,
     "sira": 4,
-    "videoTipi": "konu-anlatimi",
+    "videoTipi": "soru-cozumu",
     "konuId": null,
-    "eslesmeGuveni": "dusuk",
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8334,7 +8334,7 @@
     "sira": 6,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8345,7 +8345,7 @@
     "sira": 7,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8354,9 +8354,9 @@
     "baslik": "Üçgende Açılar 3 Bıyıklı Sorular   | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri",
     "sureSaniye": 1576,
     "sira": 8,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8367,7 +8367,7 @@
     "sira": 9,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8378,7 +8378,7 @@
     "sira": 10,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8387,9 +8387,9 @@
     "baslik": "Üçgende Açılar 6 Bıyıklı Sorular    58 Günde TYT AYT Geometri Kampı Yeni Nesil Geometri",
     "sureSaniye": 2218,
     "sira": 11,
-    "videoTipi": "konu-anlatimi",
+    "videoTipi": "soru-cozumu",
     "konuId": null,
-    "eslesmeGuveni": "dusuk",
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8411,7 +8411,7 @@
     "sira": 13,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8422,7 +8422,7 @@
     "sira": 14,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8433,7 +8433,7 @@
     "sira": 15,
     "videoTipi": "konu-anlatimi",
     "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8443,8 +8443,8 @@
     "sureSaniye": 2757,
     "sira": 16,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8454,8 +8454,8 @@
     "sureSaniye": 1292,
     "sira": 17,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8464,9 +8464,9 @@
     "baslik": "Dik Üçgen 3 Bıyıklı Sorular |58 Günde TYT AYT Geometri Kampı |",
     "sureSaniye": 2436,
     "sira": 18,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8476,8 +8476,8 @@
     "sureSaniye": 3286,
     "sira": 19,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8487,8 +8487,8 @@
     "sureSaniye": 2029,
     "sira": 20,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -8497,9 +8497,9 @@
     "baslik": "Dik Üçgen 6 Bıyıklı Sorular  |58 Günde TYT AYT Geometri Kampı |",
     "sureSaniye": 2512,
     "sira": 21,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8530,9 +8530,9 @@
     "baslik": "İkizkenar Üçgen 3 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı |",
     "sureSaniye": 1633,
     "sira": 24,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8552,9 +8552,9 @@
     "baslik": "Eşkenar Üçgen 2 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 1723,
     "sira": 26,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8651,9 +8651,9 @@
     "baslik": "Açı Kenar Bağıntıları 3 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 1886,
     "sira": 35,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-aci-kenar",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8673,9 +8673,9 @@
     "baslik": "Üçgende Benzerlik 2 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 2111,
     "sira": 37,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-alan-benzerlik-trigonometri",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8695,9 +8695,9 @@
     "baslik": "Üçgende Benzerlik 4 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 2038,
     "sira": 39,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-alan-benzerlik-trigonometri",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8739,9 +8739,9 @@
     "baslik": "Üçgende Alan 2 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 1956,
     "sira": 43,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-alan-benzerlik-trigonometri",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8783,9 +8783,9 @@
     "baslik": "Üçgende Alan 6 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 2227,
     "sira": 47,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-ucgende-alan-benzerlik-trigonometri",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -8827,9 +8827,9 @@
     "baslik": "ÇOKGENLER 4 Bıyıklı Sorular| 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 1724,
     "sira": 51,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cokgenler",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -9103,8 +9103,8 @@
     "sureSaniye": 2571,
     "sira": 76,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -9114,8 +9114,8 @@
     "sureSaniye": 2608,
     "sira": 77,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -9125,8 +9125,8 @@
     "sureSaniye": 2257,
     "sira": 78,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -9136,8 +9136,8 @@
     "sureSaniye": 2357,
     "sira": 79,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -9147,8 +9147,8 @@
     "sureSaniye": 2231,
     "sira": 80,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -9158,8 +9158,8 @@
     "sureSaniye": 1565,
     "sira": 81,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -9169,8 +9169,8 @@
     "sureSaniye": 1733,
     "sira": 82,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -9180,8 +9180,8 @@
     "sureSaniye": 2687,
     "sira": 83,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -9191,8 +9191,8 @@
     "sureSaniye": 1882,
     "sira": 84,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -9202,8 +9202,8 @@
     "sureSaniye": 1757,
     "sira": 86,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -9213,8 +9213,8 @@
     "sureSaniye": 1861,
     "sira": 87,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -9224,8 +9224,8 @@
     "sureSaniye": 2203,
     "sira": 88,
     "videoTipi": "konu-anlatimi",
-    "konuId": "ayt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11423,9 +11423,9 @@
     "baslik": "Doğruda Açılar Bıyıklı Sorular | 58 Günde Geometri Kampı | TYT-AYT Geometri Konu Anlatımı Yeni Nesil",
     "sureSaniye": 2124,
     "sira": 4,
-    "videoTipi": "konu-anlatimi",
+    "videoTipi": "soru-cozumu",
     "konuId": null,
-    "eslesmeGuveni": "dusuk",
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11447,7 +11447,7 @@
     "sira": 6,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-geo-ucgende-aci-kenar-bagintilari",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11458,7 +11458,7 @@
     "sira": 7,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-geo-ucgende-aci-kenar-bagintilari",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11467,9 +11467,9 @@
     "baslik": "Üçgende Açılar 3 Bıyıklı Sorular   | 58 Günde TYT AYT Geometri Kampı |Yeni Nesil Geometri",
     "sureSaniye": 1576,
     "sira": 8,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ucgende-aci-kenar-bagintilari",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11480,7 +11480,7 @@
     "sira": 9,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-geo-ucgende-aci-kenar-bagintilari",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11491,7 +11491,7 @@
     "sira": 10,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-geo-ucgende-aci-kenar-bagintilari",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11500,9 +11500,9 @@
     "baslik": "Üçgende Açılar 6 Bıyıklı Sorular    58 Günde TYT AYT Geometri Kampı Yeni Nesil Geometri",
     "sureSaniye": 2218,
     "sira": 11,
-    "videoTipi": "konu-anlatimi",
+    "videoTipi": "soru-cozumu",
     "konuId": null,
-    "eslesmeGuveni": "dusuk",
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11524,7 +11524,7 @@
     "sira": 13,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-geo-ucgende-aci-kenar-bagintilari",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11535,7 +11535,7 @@
     "sira": 14,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-geo-ucgende-aci-kenar-bagintilari",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11546,7 +11546,7 @@
     "sira": 15,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-geo-ucgende-aci-kenar-bagintilari",
-    "eslesmeGuveni": "yuksek",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11556,8 +11556,8 @@
     "sureSaniye": 2757,
     "sira": 16,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ozel-ucgenler",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11567,8 +11567,8 @@
     "sureSaniye": 1292,
     "sira": 17,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ozel-ucgenler",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11577,9 +11577,9 @@
     "baslik": "Dik Üçgen 3 Bıyıklı Sorular |58 Günde TYT AYT Geometri Kampı |",
     "sureSaniye": 2436,
     "sira": 18,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ozel-ucgenler",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11589,8 +11589,8 @@
     "sureSaniye": 3286,
     "sira": 19,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ozel-ucgenler",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11600,8 +11600,8 @@
     "sureSaniye": 2029,
     "sira": 20,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ozel-ucgenler",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -11610,9 +11610,9 @@
     "baslik": "Dik Üçgen 6 Bıyıklı Sorular  |58 Günde TYT AYT Geometri Kampı |",
     "sureSaniye": 2512,
     "sira": 21,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ozel-ucgenler",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11643,9 +11643,9 @@
     "baslik": "İkizkenar Üçgen 3 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı |",
     "sureSaniye": 1633,
     "sira": 24,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ozel-ucgenler",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11665,9 +11665,9 @@
     "baslik": "Eşkenar Üçgen 2 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 1723,
     "sira": 26,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ozel-ucgenler",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11764,9 +11764,9 @@
     "baslik": "Açı Kenar Bağıntıları 3 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 1886,
     "sira": 35,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ucgende-aci-kenar-bagintilari",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11786,9 +11786,9 @@
     "baslik": "Üçgende Benzerlik 2 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 2111,
     "sira": 37,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ucgende-alan",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11808,9 +11808,9 @@
     "baslik": "Üçgende Benzerlik 4 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 2038,
     "sira": 39,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ucgende-alan",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11852,9 +11852,9 @@
     "baslik": "Üçgende Alan 2 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 1956,
     "sira": 43,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ucgende-alan",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11896,9 +11896,9 @@
     "baslik": "Üçgende Alan 6 Bıyıklı Sorular | 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 2227,
     "sira": 47,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-ucgende-alan",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -11940,9 +11940,9 @@
     "baslik": "ÇOKGENLER 4 Bıyıklı Sorular| 58 Günde TYT AYT Geometri Kampı | Geometri Konu Anlatımı",
     "sureSaniye": 1724,
     "sira": 51,
-    "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cokgenler",
-    "eslesmeGuveni": "yuksek",
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
     "kapsamDisi": false
   },
   {
@@ -12216,8 +12216,8 @@
     "sureSaniye": 2571,
     "sira": 76,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -12227,8 +12227,8 @@
     "sureSaniye": 2608,
     "sira": 77,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -12238,8 +12238,8 @@
     "sureSaniye": 2257,
     "sira": 78,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -12249,8 +12249,8 @@
     "sureSaniye": 2357,
     "sira": 79,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -12260,8 +12260,8 @@
     "sureSaniye": 2231,
     "sira": 80,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -12271,8 +12271,8 @@
     "sureSaniye": 1565,
     "sira": 81,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -12282,8 +12282,8 @@
     "sureSaniye": 1733,
     "sira": 82,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -12293,8 +12293,8 @@
     "sureSaniye": 2687,
     "sira": 83,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -12304,8 +12304,8 @@
     "sureSaniye": 1882,
     "sira": 84,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -12315,8 +12315,8 @@
     "sureSaniye": 1757,
     "sira": 86,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -12326,8 +12326,8 @@
     "sureSaniye": 1861,
     "sira": 87,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -12337,8 +12337,8 @@
     "sureSaniye": 2203,
     "sira": 88,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-geo-cember-daire",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -13997,6 +13997,259 @@
     "baslik": "55 Günde TYT Matematik Kampı |55. Gün| Olasılık 5 | ÖSYM Yaklaşım Soruları",
     "sureSaniye": 3218,
     "sira": 118,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "Zgm8XSFJ8Z8",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Oran Orantı Konu Anlatımı 1  | 2024 | 55 Günde TYT Matematik Kampı |  25.  Gün | YKS |",
+    "sureSaniye": 2705,
+    "sira": 1,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-oran-oranti",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "ROQwViJIyfM",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Oran Orantı Konu Anlatımı 2  | 2024 | 55 Günde TYT Matematik Kampı |  25.  Gün | YKS |",
+    "sureSaniye": 3247,
+    "sira": 2,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-oran-oranti",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "U90upxufRXA",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Oran Orantı Bıyıklı Sorular  | 2024 | 55 Günde TYT Matematik Kampı |  25.  Gün | YKS |",
+    "sureSaniye": 2385,
+    "sira": 3,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "pR2d7dwvhn0",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Denklem Kurma Problemleri Konu Anlatımı 1  | 2024 | 55 Günde TYT Matematik Kampı |  26.  Gün | YKS |",
+    "sureSaniye": 2231,
+    "sira": 4,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-sayi-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "GpElBxHqM5k",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Denklem Kurma Problemleri Konu Anlatımı 2 |  2024 | 55 Günde TYT Matematik Kampı | 26. Gün | YKS",
+    "sureSaniye": 2753,
+    "sira": 5,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-sayi-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "gqGP6QmT918",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Denklem Kurma Problemleri 3 |  Bıyıklı Sorular | 2024 | 55 Günde TYT Matematik Kampı  27.Gün | YKS",
+    "sureSaniye": 2634,
+    "sira": 6,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "tBejeqwRsNU",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Denklem Kurma Problemleri 4 |  Bıyıklı Sorular | 2024 | 55 Günde TYT Matematik Kampı  27.Gün | YKS",
+    "sureSaniye": 3217,
+    "sira": 7,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "zk8U0FCnJhA",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Kesir Problemleri Konu Anlatımı | 2024 | 55 Günde TYT Matematik Kampı |  28.  Gün | YKS |",
+    "sureSaniye": 2624,
+    "sira": 8,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-kesir-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "gMGW3YT-MAg",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Kesir Problemleri Bıyıklı Sorular | 55 Günde TYT Matematik Kampı |  28.  Gün | YKS |",
+    "sureSaniye": 3197,
+    "sira": 9,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "aw9B1po_pC0",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Yaş Problemleri Konu Anlatımı 1  | 2024 | 55 Günde TYT Matematik Kampı |  29.  Gün | YKS |",
+    "sureSaniye": 2549,
+    "sira": 10,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-yas-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "Wrn6zBGz3jU",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Yaş Problemleri Bıyıklı Sorular  | 55 Günde TYT Matematik Kampı |  29.  Gün | YKS |",
+    "sureSaniye": 2452,
+    "sira": 11,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "edaFRiT7sU4",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Yüzde Problemleri Konu Anlatımı | 2024 | 55 Günde TYT Matematik Kampı |  30.  Gün | YKS |",
+    "sureSaniye": 2417,
+    "sira": 12,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-yuzde-kar-zarar-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "GFr37GJm5t0",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Yüzde Problemleri Bıyıklı Sorular | 55 Günde TYT Matematik Kampı |  30.  Gün | YKS |",
+    "sureSaniye": 3571,
+    "sira": 13,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "04_fYttJG0s",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Kar Zarar Problemleri Konu Anlatımı | 2024 | 55 Günde TYT Matematik Kampı |  31. Gün | YKS",
+    "sureSaniye": 3722,
+    "sira": 14,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-yuzde-kar-zarar-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "8gyWJtzxdGo",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Kar Zarar Problemleri Bıyıklı Sorular | 55 Günde TYT Matematik Kampı |  31. Gün | YKS",
+    "sureSaniye": 1738,
+    "sira": 15,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "MhFUXpgITjk",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Karışım Problemleri Konu Anlatımı | 2024 | 55 Günde TYT Matematik Kampı |  32. Gün | YKS",
+    "sureSaniye": 2891,
+    "sira": 16,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-karisim-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "ujmTgE5SZyM",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Karışım Problemleri Bıyıklı Sorular  | 55 Günde TYT Matematik Kampı |  32. Gün | YKS",
+    "sureSaniye": 2163,
+    "sira": 17,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "TuJ_KdiURkk",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "İşçi Problemleri Konu Anlatımı | 2024 | 55 Günde TYT Matematik Kampı |  33. Gün | YKS",
+    "sureSaniye": 3152,
+    "sira": 18,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-isci-havuz-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "wkidkKLB6WE",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "İşçi Problemleri Bıyıklı Sorular | 55 Günde TYT Matematik Kampı |  33. Gün | YKS",
+    "sureSaniye": 1991,
+    "sira": 19,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "rnRelbMUFSU",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Hız Problemleri Konu Anlatımı 1 | 2024 | 55 Günde TYT Matematik Kampı |  34. Gün | YKS",
+    "sureSaniye": 2255,
+    "sira": 20,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-hareket-hiz-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "1apEy7t7Vhc",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Hız Problemleri Konu Anlatımı 2 | 2024 | 55 Günde TYT Matematik Kampı |  34. Gün | YKS",
+    "sureSaniye": 2958,
+    "sira": 21,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-hareket-hiz-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "RcJ_afnGtls",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Hız Problemleri Konu Anlatımı 3 | 2024 | 55 Günde TYT Matematik Kampı |  34. Gün | YKS",
+    "sureSaniye": 1839,
+    "sira": 22,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-hareket-hiz-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "wIXSl_Qu0GY",
+    "kaynakId": "biyikli-matematik-tyt-matematik-problemler",
+    "baslik": "Hız Problemleri Bıyıklı Sorular 4 | 55 Günde TYT Matematik Kampı |  35. Gün | YKS",
+    "sureSaniye": 3184,
+    "sira": 23,
     "videoTipi": "soru-cozumu",
     "konuId": null,
     "eslesmeGuveni": null,
@@ -24646,8 +24899,8 @@
     "sureSaniye": 1469,
     "sira": 121,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-yas-problemleri",
-    "eslesmeGuveni": "dusuk",
+    "konuId": "tyt-mat-hareket-hiz-problemleri",
+    "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
   {
@@ -24657,8 +24910,8 @@
     "sureSaniye": 1692,
     "sira": 122,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-yas-problemleri",
-    "eslesmeGuveni": "dusuk",
+    "konuId": "tyt-mat-hareket-hiz-problemleri",
+    "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
   {
@@ -24668,8 +24921,8 @@
     "sureSaniye": 731,
     "sira": 123,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-mat-yas-problemleri",
-    "eslesmeGuveni": "dusuk",
+    "konuId": "tyt-mat-hareket-hiz-problemleri",
+    "eslesmeGuveni": "yuksek",
     "kapsamDisi": false
   },
   {
@@ -26163,6 +26416,424 @@
     "baslik": "Ders 186 - Karmaşık Sayılar Bire Bir ÖSYM",
     "sureSaniye": 1026,
     "sira": 259,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "nm6Hs0idx5E",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 65 - Oran Orantı",
+    "sureSaniye": 1392,
+    "sira": 1,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-oran-oranti",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "MMOLD8uC8Gs",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 66 - Doğru Orantı",
+    "sureSaniye": 1477,
+    "sira": 2,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-oran-oranti",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "EJkAqujcxjM",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 67 - Ters Orantı",
+    "sureSaniye": 1575,
+    "sira": 3,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-oran-oranti",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "S6IX1MrgdFY",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 68 - Ortalamalar",
+    "sureSaniye": 1085,
+    "sira": 4,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-istatistik",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "kURXvoH6Bdw",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 69 - Oran Orantı Bire Bir ÖSYM",
+    "sureSaniye": 1717,
+    "sira": 5,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "ReVAP7WhdSs",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 70 - Oran Orantı Beceri Temelli Sorular",
+    "sureSaniye": 2369,
+    "sira": 6,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "RQKD5x0jOLk",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 71 - Sayı Problemleri",
+    "sureSaniye": 2174,
+    "sira": 7,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-sayi-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "cIkNceS2zP8",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 72 - Sayı Problemleri Bire Bir ÖSYM",
+    "sureSaniye": 1677,
+    "sira": 8,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "8QdyLGbXYT0",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 73 - Sayı Problemleri Bire Bir ÖSYM",
+    "sureSaniye": 1543,
+    "sira": 9,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "qosny6QNWB4",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 74 - Sayı Problemleri Beceri Temelli Sorular",
+    "sureSaniye": 1092,
+    "sira": 10,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "AhTj3_d-9EI",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 75 - Sayı Problemleri Beceri Temelli Sorular",
+    "sureSaniye": 1848,
+    "sira": 11,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "j7MI6-MUfdk",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 76 - Kesir Problemleri",
+    "sureSaniye": 1854,
+    "sira": 12,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-kesir-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "mMH9AGdaJbQ",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 77 - Kesir Problemleri Bire Bir ÖSYM",
+    "sureSaniye": 1032,
+    "sira": 13,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "Jz2zdXYqtfU",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 78 - Kesir Problemleri Beceri Temelli Sorular",
+    "sureSaniye": 2418,
+    "sira": 14,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "X5b8L-TrMTI",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 79 - Yaş Problemleri",
+    "sureSaniye": 1080,
+    "sira": 15,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-yas-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "-rExxJa1Usc",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 80 - Yaş Problemleri Bire Bir ÖSYM",
+    "sureSaniye": 560,
+    "sira": 16,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "6g3HplCgdHg",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 81 - Yaş Problemleri Beceri Temelli Sorular",
+    "sureSaniye": 1009,
+    "sira": 17,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "59TnJUf7pmo",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 82 - İşçi Problemleri",
+    "sureSaniye": 2326,
+    "sira": 18,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-isci-havuz-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "BDojYgHQ6Jk",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 83 - İşçi Problemleri Bire Bir ÖSYM",
+    "sureSaniye": 734,
+    "sira": 19,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "0YHz_kSnbaU",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 84 - İşçi Problemleri Beceri Temelli Sorular",
+    "sureSaniye": 1705,
+    "sira": 20,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "BVzBODvrmj4",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 85 - Hız Problemleri",
+    "sureSaniye": 1469,
+    "sira": 21,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-hareket-hiz-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "REt9_5Qvsc4",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 86 - Hız Problemleri",
+    "sureSaniye": 1692,
+    "sira": 22,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-hareket-hiz-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "saxFyP-qVOo",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 87 - Hız Problemleri",
+    "sureSaniye": 731,
+    "sira": 23,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-hareket-hiz-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "9MOtXyyvp6c",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 88 - Hız Problemleri Bire Bir ÖSYM",
+    "sureSaniye": 1201,
+    "sira": 24,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "D7R7zW_ULMk",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 89 - Hız Problemleri Bire Bir ÖSYM",
+    "sureSaniye": 987,
+    "sira": 25,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "hPmmRSifsCs",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 90 - Hız Problemleri Beceri Temelli Sorular",
+    "sureSaniye": 1004,
+    "sira": 26,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "4K4KnXA_ER4",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 91 - Hız Problemleri Beceri Temelli Sorular",
+    "sureSaniye": 897,
+    "sira": 27,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "8m3VuHRAegI",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 92 - Yüzde Problemleri",
+    "sureSaniye": 1199,
+    "sira": 28,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-yuzde-kar-zarar-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "IOAnPCSRiuQ",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 93 - Yüzde Problemleri",
+    "sureSaniye": 2222,
+    "sira": 29,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-yuzde-kar-zarar-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "CuA-22pnJtE",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 94 - Yüzde Problemleri Bire Bir ÖSYM",
+    "sureSaniye": 1323,
+    "sira": 30,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "gJYud8z_V2o",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 95 - Yüzde Problemleri Beceri Temelli Sorular",
+    "sureSaniye": 909,
+    "sira": 31,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "iNc-SokapUQ",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 96 - Yüzde Problemleri Beceri Temelli Sorular",
+    "sureSaniye": 1136,
+    "sira": 32,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "31GhF91dkNQ",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 97 - Karışım Problemleri",
+    "sureSaniye": 1805,
+    "sira": 33,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-karisim-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "Xcex-7i0NcM",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 98 - Karışım Problemleri Bire Bir ÖSYM",
+    "sureSaniye": 939,
+    "sira": 34,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "j3pinz5mwdE",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 99 - Karışım Problemleri Beceri Temelli Sorular",
+    "sureSaniye": 1615,
+    "sira": 35,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "AySB5QFJPBY",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 100 - Grafik Problemleri",
+    "sureSaniye": 1156,
+    "sira": 36,
+    "videoTipi": "konu-anlatimi",
+    "konuId": "tyt-mat-grafik-problemleri",
+    "eslesmeGuveni": "yuksek",
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "koJp7Sr-mWM",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 101 - Grafik Problemleri Bire Bir ÖSYM",
+    "sureSaniye": 1297,
+    "sira": 37,
+    "videoTipi": "soru-cozumu",
+    "konuId": null,
+    "eslesmeGuveni": null,
+    "kapsamDisi": false
+  },
+  {
+    "videoId": "Rc7bXvTEfDA",
+    "kaynakId": "eyup-b-tyt-matematik-problemler",
+    "baslik": "Ders 102 - Grafik Problemleri Beceri Temelli Sorular",
+    "sureSaniye": 1584,
+    "sira": 38,
     "videoTipi": "soru-cozumu",
     "konuId": null,
     "eslesmeGuveni": null,
@@ -37796,21 +38467,21 @@
     "kapsamDisi": false
   },
   {
-    "videoId": "U5YKr9e1HB0",
+    "videoId": "8wC4x5oJ9NQ",
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
-    "baslik": "52- Karışımlar | 22.Gün | 7.Ünite | 29 Günde TYT Kimya Kampı 2026",
-    "sureSaniye": 2295,
+    "baslik": "2027 TYT Kimya Kampı - Karışımlar (Ayrıntılı konu anlatımı) - tek video - 29 Günde TYT Kimya",
+    "sureSaniye": 7237,
     "sira": 17,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-kim-karisimlar",
-    "eslesmeGuveni": "yuksek",
+    "konuId": "tyt-kim-kimya-bilimi",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
-    "videoId": "YsNcD2YSwD4",
+    "videoId": "gAmq8vki3Gk",
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
-    "baslik": "53- Karışımlar Soru Çözümü | 22.Gün | 7.Ünite | 29 Günde TYT Kimya Kampı 2026",
-    "sureSaniye": 1020,
+    "baslik": "2027 TYT Kimya Kampı - Karışımlar (Soru Çözümü) - tek video - 29 Günde TYT Kimya",
+    "sureSaniye": 3050,
     "sira": 18,
     "videoTipi": "soru-cozumu",
     "konuId": null,
@@ -37818,32 +38489,32 @@
     "kapsamDisi": false
   },
   {
-    "videoId": "qWT-VG4xajA",
+    "videoId": "4NlqK5VhQtg",
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
-    "baslik": "54- Çözelti Derişimleri | 23.Gün | 7.Ünite | 29 Günde TYT Kimya Kampı 2026",
-    "sureSaniye": 1753,
+    "baslik": "Konunun Özü - Karışımlar - 2027 TYT Kimya Kampı - 29 Günde TYT Kimya",
+    "sureSaniye": 3185,
     "sira": 19,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-kim-karisimlar",
-    "eslesmeGuveni": "yuksek",
+    "konuId": "tyt-kim-kimya-bilimi",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
-    "videoId": "RnMycN3jXn4",
+    "videoId": "kihGnNPuoB4",
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
-    "baslik": "55- Koligatif Özellikler | 23.Gün | 7.Ünite | 29 Günde TYT Kimya Kampı 2026",
-    "sureSaniye": 1246,
+    "baslik": "2027 TYT Kimya Kampı - Asitler, Bazlar ve Tuzlar - Kimya Her Yerde (Konu anlatımı) - tek video",
+    "sureSaniye": 7292,
     "sira": 20,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-kim-karisimlar",
-    "eslesmeGuveni": "yuksek",
+    "konuId": null,
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
-    "videoId": "FXXfjouFAt0",
+    "videoId": "MnAgu0QTk0o",
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
-    "baslik": "56- Çözelti Derişimleri - Koligatif Özellikler Soru Çözümü | 23.Gün | 29 Günde TYT Kimya Kampı 2026",
-    "sureSaniye": 1283,
+    "baslik": "2027 TYT Kimya Kampı - Asitler, Bazlar ve Tuzlar - Kimya Her Yerde (Soru çözümü) - tek video",
+    "sureSaniye": 3396,
     "sira": 21,
     "videoTipi": "soru-cozumu",
     "konuId": null,
@@ -37851,25 +38522,14 @@
     "kapsamDisi": false
   },
   {
-    "videoId": "mEO4uoZjyUA",
+    "videoId": "1g0LxboLEKg",
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
-    "baslik": "57- Karışımları Ayırma Teknikleri | 24.Gün | 29 Günde TYT Kimya Kampı 2026",
-    "sureSaniye": 2137,
+    "baslik": "Konunun Özü - Asitler, Bazlar ve Tuzlar - 2027 TYT Kimya Kampı - 29 Günde TYT Kimya",
+    "sureSaniye": 1648,
     "sira": 22,
     "videoTipi": "konu-anlatimi",
-    "konuId": "tyt-kim-karisimlar",
-    "eslesmeGuveni": "yuksek",
-    "kapsamDisi": false
-  },
-  {
-    "videoId": "j4ZYP_X1xpI",
-    "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
-    "baslik": "58- Karışımları Ayırma Teknikleri Soru Çözümü | 24.Gün | 29 Günde TYT Kimya Kampı 2026",
-    "sureSaniye": 838,
-    "sira": 23,
-    "videoTipi": "soru-cozumu",
-    "konuId": null,
-    "eslesmeGuveni": null,
+    "konuId": "tyt-kim-kimyasal-turler-etkilesim",
+    "eslesmeGuveni": "dusuk",
     "kapsamDisi": false
   },
   {
@@ -37877,7 +38537,7 @@
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
     "baslik": "59- Asit ve Bazların Genel Özellikleri | 25.Gün | 29 Günde TYT Kimya Kampı 2026",
     "sureSaniye": 1741,
-    "sira": 24,
+    "sira": 23,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-kim-asit-baz-tuzlar",
     "eslesmeGuveni": "yuksek",
@@ -37888,7 +38548,7 @@
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
     "baslik": "60- Asit ve Bazların Genel Özellikleri Soru Çözümü | 25.Gün | 29 Günde TYT Kimya Kampı 2026",
     "sureSaniye": 727,
-    "sira": 25,
+    "sira": 24,
     "videoTipi": "soru-cozumu",
     "konuId": null,
     "eslesmeGuveni": null,
@@ -37899,7 +38559,7 @@
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
     "baslik": "61- Asit-Baz Tepkimeleri | 26.Gün | 29 Günde TYT Kimya Kampı 2026",
     "sureSaniye": 1917,
-    "sira": 26,
+    "sira": 25,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-kim-asit-baz-tuzlar",
     "eslesmeGuveni": "yuksek",
@@ -37910,7 +38570,7 @@
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
     "baslik": "62- Asit-Baz Tepkimeleri Soru Çözümü | 26.Gün | 29 Günde TYT Kimya Kampı 2026",
     "sureSaniye": 1638,
-    "sira": 27,
+    "sira": 26,
     "videoTipi": "soru-cozumu",
     "konuId": null,
     "eslesmeGuveni": null,
@@ -37921,7 +38581,7 @@
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
     "baslik": "63- Tuzlar | 27.Gün | 29 Günde TYT Kimya Kampı 2026",
     "sureSaniye": 1566,
-    "sira": 28,
+    "sira": 27,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-kim-asit-baz-tuzlar",
     "eslesmeGuveni": "yuksek",
@@ -37932,7 +38592,7 @@
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
     "baslik": "64- Tuzlar Soru Çözümü | 27.Gün | 29 Günde TYT Kimya Kampı 2026",
     "sureSaniye": 553,
-    "sira": 29,
+    "sira": 28,
     "videoTipi": "soru-cozumu",
     "konuId": null,
     "eslesmeGuveni": null,
@@ -37943,7 +38603,7 @@
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
     "baslik": "65- Kimya Her Yerde 1 (Temizlik Maddeleri - Polimerler) | 28.Gün | 29 Günde TYT Kimya Kampı 2026",
     "sureSaniye": 1652,
-    "sira": 30,
+    "sira": 29,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-kim-kimya-her-yerde",
     "eslesmeGuveni": "yuksek",
@@ -37954,7 +38614,7 @@
     "kaynakId": "sinan-ihtiyaroglu-tyt-kimya",
     "baslik": "66- Kimya Her Yerde 2 (Kozmetik Malzemeler - Hazır Gıdalar) | 29.Gün | 29 Günde TYT Kimya Kampı 2026",
     "sureSaniye": 1304,
-    "sira": 31,
+    "sira": 30,
     "videoTipi": "konu-anlatimi",
     "konuId": "tyt-kim-kimya-her-yerde",
     "eslesmeGuveni": "yuksek",
