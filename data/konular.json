@@ -939,7 +939,7 @@
     "oturum": "TYT",
     "grup": "Temel Matematik",
     "ders": "Geometri",
-    "ad": "Dörtgenler",
+    "ad": "Dörtgenler ve Özellikleri",
     "sinif": null,
     "alanlar": [
       "sayisal",
@@ -947,9 +947,26 @@
       "sozel",
       "dil"
     ],
-    "konuAnlatimSureSaniye": 42485,
-    "calismaSureSaniye": 63728,
-    "frekans": 2.875
+    "konuAnlatimSureSaniye": 5447,
+    "calismaSureSaniye": 8170,
+    "frekans": 0.369
+  },
+  {
+    "id": "tyt-geo-ozel-dortgenler",
+    "oturum": "TYT",
+    "grup": "Temel Matematik",
+    "ders": "Geometri",
+    "ad": "Özel Dörtgenler",
+    "sinif": null,
+    "alanlar": [
+      "sayisal",
+      "ea",
+      "sozel",
+      "dil"
+    ],
+    "konuAnlatimSureSaniye": 37038,
+    "calismaSureSaniye": 55558,
+    "frekans": 2.506
   },
   {
     "id": "tyt-geo-cember-daire",

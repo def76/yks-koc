@@ -5,10 +5,14 @@ import { konuIdsForTopic } from "@/utils/topicDurations";
 
 interface OnkosulSatiri {
   konuId: string;
-  onkosullar: string[];
+  zorunlu: string[];
+  onerilen: string[];
 }
-const ONKOSUL_MAP = new Map<string, string[]>(
-  (konuOnkosullariData as OnkosulSatiri[]).map((r) => [r.konuId, r.onkosullar])
+const ZORUNLU_MAP = new Map<string, string[]>(
+  (konuOnkosullariData as OnkosulSatiri[]).map((r) => [r.konuId, r.zorunlu])
+);
+const ONERILEN_MAP = new Map<string, string[]>(
+  (konuOnkosullariData as OnkosulSatiri[]).map((r) => [r.konuId, r.onerilen])
 );
 
 interface DagilimKonuRef {
@@ -54,11 +58,12 @@ function ayniKonuMu(a: DagilimKonuRef, b: DagilimKonuRef): boolean {
 }
 
 /**
- * Bir (section, subjectKey, topicName) dagilim konusunun TÜM önkoşulları
- * tamamlanmış mı? getStatusFn, useTopicProgress'in getStatus'u.
+ * Bir (section, subjectKey, topicName) dagilim konusunun, verilen haritadaki
+ * (zorunlu ya da önerilen) TÜM önkoşulları tamamlanmış mı? getStatusFn,
+ * useTopicProgress'in getStatus'u.
  *
- * - Konunun konu-onkosullari.json'da (kendi konular.json id'leri üzerinden)
- *   hiç önkoşul kaydı yoksa: true (etkilenmez, normal davranış).
+ * - Konunun haritada (kendi konular.json id'leri üzerinden) hiç önkoşul
+ *   kaydı yoksa: true (etkilenmez, normal davranış).
  * - Bir önkoşul id'si hiçbir dagilim kartına karşılık gelmiyorsa (ör. henüz
  *   dagilim verisinde ayrı bir kart olarak işaretlenemeyen "Birinci Dereceden
  *   Denklemler ve Eşitsizlikler" gibi "yetim" id'ler): o önkoşul kontrolü
@@ -70,7 +75,8 @@ function ayniKonuMu(a: DagilimKonuRef, b: DagilimKonuRef): boolean {
  *   durumu atlanır — yoksa konu kendi kendini asla tamamlanmamış sayıp
  *   sonsuza dek listeye hiç girmezdi.
  */
-export function onkosullarTamamlandiMi(
+function haritadanTamamlandiMi(
+  harita: Map<string, string[]>,
   section: "TYT" | "AYT",
   subjectKey: string,
   topicName: string,
@@ -81,7 +87,7 @@ export function onkosullarTamamlandiMi(
 
   const onkosulIdSeti = new Set<string>();
   for (const id of kendiIdler) {
-    for (const onkosulId of ONKOSUL_MAP.get(id) ?? []) onkosulIdSeti.add(onkosulId);
+    for (const onkosulId of harita.get(id) ?? []) onkosulIdSeti.add(onkosulId);
   }
   if (onkosulIdSeti.size === 0) return true;
 
@@ -95,4 +101,27 @@ export function onkosullarTamamlandiMi(
     }
   }
   return true;
+}
+
+/** Zorunlu önkoşullar tamamlanmamışsa konu remainingTopics'ten tamamen çıkarılır (sert kilit). */
+export function onkosullarTamamlandiMi(
+  section: "TYT" | "AYT",
+  subjectKey: string,
+  topicName: string,
+  getStatusFn: (section: "TYT" | "AYT", subjectKey: string, topic: string) => string
+): boolean {
+  return haritadanTamamlandiMi(ZORUNLU_MAP, section, subjectKey, topicName, getStatusFn);
+}
+
+/**
+ * Önerilen (recommended) önkoşullar tamamlanmamışsa konu listeden çıkarılmaz,
+ * sadece sırada geriye atılır — bkz. kullanım yeri useKocProgramiState.ts.
+ */
+export function onerilenOnkosullarTamamlandiMi(
+  section: "TYT" | "AYT",
+  subjectKey: string,
+  topicName: string,
+  getStatusFn: (section: "TYT" | "AYT", subjectKey: string, topic: string) => string
+): boolean {
+  return haritadanTamamlandiMi(ONERILEN_MAP, section, subjectKey, topicName, getStatusFn);
 }

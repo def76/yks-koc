@@ -424,6 +424,38 @@
     },
     {
       "section": "TYT",
+      "subjectKey": "geometri",
+      "konu": "Dikdörtgen",
+      "ids": [
+        "tyt-geo-ozel-dortgenler"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "geometri",
+      "konu": "Eşkenar Dörtgen",
+      "ids": [
+        "tyt-geo-ozel-dortgenler"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "geometri",
+      "konu": "Kare",
+      "ids": [
+        "tyt-geo-ozel-dortgenler"
+      ]
+    },
+    {
+      "section": "TYT",
+      "subjectKey": "geometri",
+      "konu": "Yamuk",
+      "ids": [
+        "tyt-geo-ozel-dortgenler"
+      ]
+    },
+    {
+      "section": "TYT",
       "subjectKey": "kimya",
       "konu": "Atomun Yapısı",
       "ids": [

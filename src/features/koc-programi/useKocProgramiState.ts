@@ -13,7 +13,7 @@ import { computeWeeklyDenemeSayisi } from "@/utils/denemeSayisi";
 import { computeDersKilitleri, toplamSiraliGun } from "@/utils/dersKilidi";
 import { computeHedefNetler } from "@/utils/hedefNetHesaplama";
 import { estimateTopicSeconds, estimateTopicFrekans } from "@/utils/topicDurations";
-import { onkosullarTamamlandiMi } from "@/utils/onkosulKontrolu";
+import { onkosullarTamamlandiMi, onerilenOnkosullarTamamlandiMi } from "@/utils/onkosulKontrolu";
 import type { PuanTuru } from "@/services/puanHesaplama/types";
 import type { TrackKey, NetMap } from "@/types/track";
 
@@ -479,6 +479,13 @@ export function useKocProgramiState() {
       // yanlışlıkla engellerdi (bkz. utils/onkosulKontrolu.ts). Önkoşulu bitmemiş bir konu
       // kaybolmadan sadece bu turda listeye girmez — önkoşul bitince otomatik uygun hale gelir.
       remainingTopicsBase = remainingTopicsBase.filter((t) => onkosullarTamamlandiMi(s.section, t.subjectKey, t.topic, getStatus));
+      // Önerilen (recommended) önkoşulları bitmemiş konular listeden ÇIKARILMAZ, sadece
+      // sırada geriye atılır (bkz. utils/onkosulKontrolu.ts) — hazır olanlar önce gelir.
+      remainingTopicsBase = [...remainingTopicsBase].sort((a, b) => {
+        const aHazir = onerilenOnkosullarTamamlandiMi(s.section, a.subjectKey, a.topic, getStatus);
+        const bHazir = onerilenOnkosullarTamamlandiMi(s.section, b.subjectKey, b.topic, getStatus);
+        return aHazir === bHazir ? 0 : aHazir ? -1 : 1;
+      });
     } else {
       const remainingCount = Math.min(notDone.length, Math.max(1, Math.round(s.topics.length * Math.min(1, s.gap / s.total))));
       remainingTopicsBase = notDone.slice(0, remainingCount);

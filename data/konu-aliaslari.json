@@ -2156,6 +2156,10 @@
     "dortgen",
     "dortgen ozellikleri",
     "dortgenler tek parca",
+    "ic aci dis aci kirisler dortgeni",
+    "alan dagitma"
+  ],
+  "tyt-geo-ozel-dortgenler": [
     "dikdortgen",
     "dikdortgen konu anlatimi",
     "dikdortgen ozellikleri",
@@ -2178,9 +2182,7 @@
     "yamuk tek parca",
     "yamukta alan",
     "yamukta alan ozellikleri",
-    "dik ve ikizkenar yamuk",
-    "ic aci dis aci kirisler dortgeni",
-    "alan dagitma"
+    "dik ve ikizkenar yamuk"
   ],
   "tyt-geo-cember-daire": [
     "cember cizilerek yapilan sorular",
