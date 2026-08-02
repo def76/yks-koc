@@ -43,11 +43,41 @@ export function topTopics(konular: KonuDagilim[], subjectKey: string, section: "
   return sortByFrekans(secilenler, section);
 }
 
+/**
+ * Birden fazla ham dersi tek bir top-N listesine indirirken, tüm konuları ortak
+ * bir havuzda toplayıp ham yıllık soru toplamına göre düz bir kesim yapmak,
+ * puan formülünde (bkz. oncelikSkoru.ts'teki BIRLESIK_DERS_BILESENLERI) gerçek
+ * ağırlığı olan ama konu sayısı/frekansı düşük bir dersi (ör. Sosyal Bilimler
+ * 2'deki Felsefe) tamamen eleyebilir — kullanıcıya o ders hiç yokmuş gibi
+ * görünür. Bunun önüne geçmek için önce her bileşen derse kendi en yüksek
+ * `minPerGrup` konusu kadar taban ayrılır, kalan slotlar tüm bileşenlerin
+ * (taban dışı) konuları arasında ham toplama göre doldurulur.
+ */
 export function mergeTopTopics(section: "TYT" | "AYT", limit: number, ...gruplar: [KonuDagilim[], string][]): TopicRef[] {
-  const all = gruplar.flatMap(([konular, subjectKey]) => konular.map((k) => ({ k, subjectKey })));
-  const secilenler = all
-    .sort((a, b) => konuToplam(b.k) - konuToplam(a.k))
-    .slice(0, limit)
-    .map(({ k, subjectKey }) => ({ topic: k.konu, subjectKey }));
-  return sortByFrekans(secilenler, section);
+  if (gruplar.length === 0) return [];
+  const minPerGrup = Math.max(1, Math.floor(limit / gruplar.length / 2));
+
+  const secilenler: { k: KonuDagilim; subjectKey: string }[] = [];
+  const kullanilanlar = new Set<KonuDagilim>();
+
+  for (const [konular, subjectKey] of gruplar) {
+    const grupSirali = [...konular].sort((a, b) => konuToplam(b) - konuToplam(a));
+    const alinacak = Math.min(minPerGrup, grupSirali.length, limit - secilenler.length);
+    for (let i = 0; i < alinacak; i++) {
+      secilenler.push({ k: grupSirali[i], subjectKey });
+      kullanilanlar.add(grupSirali[i]);
+    }
+  }
+
+  const kalanSlot = limit - secilenler.length;
+  if (kalanSlot > 0) {
+    const havuz = gruplar
+      .flatMap(([konular, subjectKey]) => konular.filter((k) => !kullanilanlar.has(k)).map((k) => ({ k, subjectKey })))
+      .sort((a, b) => konuToplam(b.k) - konuToplam(a.k))
+      .slice(0, kalanSlot);
+    secilenler.push(...havuz);
+  }
+
+  const secimListesi = secilenler.map(({ k, subjectKey }) => ({ topic: k.konu, subjectKey }));
+  return sortByFrekans(secimListesi, section);
 }
