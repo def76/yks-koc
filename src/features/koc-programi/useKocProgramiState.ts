@@ -13,6 +13,7 @@ import { computeWeeklyDenemeSayisi } from "@/utils/denemeSayisi";
 import { computeDersKilitleri, toplamSiraliGun } from "@/utils/dersKilidi";
 import { computeHedefNetler } from "@/utils/hedefNetHesaplama";
 import { estimateTopicSeconds, estimateTopicFrekans } from "@/utils/topicDurations";
+import { onkosullarTamamlandiMi } from "@/utils/onkosulKontrolu";
 import type { PuanTuru } from "@/services/puanHesaplama/types";
 import type { TrackKey, NetMap } from "@/types/track";
 
@@ -473,6 +474,11 @@ export function useKocProgramiState() {
           remainingTopicsBase = notDone;
         }
       }
+      // Önkoşul kontrolü: SADECE detaylı yolda anlamlı (kullanıcı gerçek konu beyanı verdiğinde) —
+      // sade yolda kimse hiç konu işaretlemediği için "tamamlandi" hep false dönüp her şeyi
+      // yanlışlıkla engellerdi (bkz. utils/onkosulKontrolu.ts). Önkoşulu bitmemiş bir konu
+      // kaybolmadan sadece bu turda listeye girmez — önkoşul bitince otomatik uygun hale gelir.
+      remainingTopicsBase = remainingTopicsBase.filter((t) => onkosullarTamamlandiMi(s.section, t.subjectKey, t.topic, getStatus));
     } else {
       const remainingCount = Math.min(notDone.length, Math.max(1, Math.round(s.topics.length * Math.min(1, s.gap / s.total))));
       remainingTopicsBase = notDone.slice(0, remainingCount);

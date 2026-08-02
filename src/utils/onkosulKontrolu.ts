@@ -1,0 +1,94 @@
+import konuOnkosullariData from "../../data/konu-onkosullari.json";
+import { TYT_TOPIC_DAGILIMI } from "@/constants/tytDagilim";
+import { AYT_TOPIC_DAGILIMI } from "@/constants/aytDagilim";
+import { konuIdsForTopic } from "@/utils/topicDurations";
+
+interface OnkosulSatiri {
+  konuId: string;
+  onkosullar: string[];
+}
+const ONKOSUL_MAP = new Map<string, string[]>(
+  (konuOnkosullariData as OnkosulSatiri[]).map((r) => [r.konuId, r.onkosullar])
+);
+
+interface DagilimKonuRef {
+  section: "TYT" | "AYT";
+  subjectKey: string;
+  topicName: string;
+}
+
+/**
+ * `data/konular.json` id'sinden, o id'nin app'te GERÇEKTEN işaretlenebilir
+ * (getStatus ile takip edilen) dagilim konusuna/konularına dönüş haritası.
+ * Bir id, konu-gruplari.json'daki gruplamalar yüzünden birden fazla dagilim
+ * kartına karşılık gelebilir (ör. "Kümeler - Kartezyen Çarpım" ve "Mantık"
+ * ikisi de aynı konular.json id'sine bağlanır) — bu durumda önkoşul olarak o
+ * id'nin TAMAMLANMIŞ sayılması için karşılık gelen dagilim kartlarının HEPSİNİN
+ * "tamamlandi" olması aranır (bkz. onkosullarTamamlandiMi).
+ *
+ * Sadece Matematik/Geometri (TYT+AYT) taranıyor — önkoşul sistemi şimdilik
+ * sadece bu iki dersin pilotu (bkz. data/konu-onkosullari.json).
+ */
+const ID_TO_DAGILIM_KONULARI = new Map<string, DagilimKonuRef[]>();
+function indexle(section: "TYT" | "AYT", subjectKey: string, konular: { konu: string }[]) {
+  for (const k of konular) {
+    for (const id of konuIdsForTopic(section, subjectKey, k.konu)) {
+      const ref: DagilimKonuRef = { section, subjectKey, topicName: k.konu };
+      const liste = ID_TO_DAGILIM_KONULARI.get(id) ?? [];
+      liste.push(ref);
+      ID_TO_DAGILIM_KONULARI.set(id, liste);
+    }
+  }
+}
+indexle("TYT", "matematik", TYT_TOPIC_DAGILIMI.matematik.konular);
+indexle("TYT", "geometri", TYT_TOPIC_DAGILIMI.geometri.konular);
+indexle("AYT", "matematik", AYT_TOPIC_DAGILIMI.matematik.konular);
+indexle("AYT", "geometri", AYT_TOPIC_DAGILIMI.geometri.konular);
+
+function ayniKonuMu(a: DagilimKonuRef, b: DagilimKonuRef): boolean {
+  return a.section === b.section && a.subjectKey === b.subjectKey && a.topicName === b.topicName;
+}
+
+/**
+ * Bir (section, subjectKey, topicName) dagilim konusunun TÜM önkoşulları
+ * tamamlanmış mı? getStatusFn, useTopicProgress'in getStatus'u.
+ *
+ * - Konunun konu-onkosullari.json'da (kendi konular.json id'leri üzerinden)
+ *   hiç önkoşul kaydı yoksa: true (etkilenmez, normal davranış).
+ * - Bir önkoşul id'si hiçbir dagilim kartına karşılık gelmiyorsa (ör. henüz
+ *   dagilim verisinde ayrı bir kart olarak işaretlenemeyen "Birinci Dereceden
+ *   Denklemler ve Eşitsizlikler" gibi "yetim" id'ler): o önkoşul kontrolü
+ *   atlanır — bilinmeyen/işaretlenemeyen bir önkoşul öğrenciyi SONSUZA kadar
+ *   engellememeli.
+ * - Bir önkoşul, kontrol edilen konunun KENDİSİYLE aynı dagilim kartına
+ *   çözümleniyorsa (ör. "Trigonometri" tek kart ama iki konular.json id'sine
+ *   bölünmüş, biri diğerini önkoşul gösteriyor) bu döngüsel/kendine referans
+ *   durumu atlanır — yoksa konu kendi kendini asla tamamlanmamış sayıp
+ *   sonsuza dek listeye hiç girmezdi.
+ */
+export function onkosullarTamamlandiMi(
+  section: "TYT" | "AYT",
+  subjectKey: string,
+  topicName: string,
+  getStatusFn: (section: "TYT" | "AYT", subjectKey: string, topic: string) => string
+): boolean {
+  const kendiRef: DagilimKonuRef = { section, subjectKey, topicName };
+  const kendiIdler = konuIdsForTopic(section, subjectKey, topicName);
+
+  const onkosulIdSeti = new Set<string>();
+  for (const id of kendiIdler) {
+    for (const onkosulId of ONKOSUL_MAP.get(id) ?? []) onkosulIdSeti.add(onkosulId);
+  }
+  if (onkosulIdSeti.size === 0) return true;
+
+  for (const onkosulId of onkosulIdSeti) {
+    const dagilimKonulari = ID_TO_DAGILIM_KONULARI.get(onkosulId);
+    if (!dagilimKonulari || dagilimKonulari.length === 0) continue; // izlenemeyen önkoşul: engellemez
+
+    for (const dk of dagilimKonulari) {
+      if (ayniKonuMu(dk, kendiRef)) continue; // kendine referans: no-op
+      if (getStatusFn(dk.section, dk.subjectKey, dk.topicName) !== "tamamlandi") return false;
+    }
+  }
+  return true;
+}

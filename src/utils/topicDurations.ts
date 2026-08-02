@@ -149,3 +149,12 @@ export function estimateTopicFrekans(section: "TYT" | "AYT", subjectKey: string,
 export function _debugUnmatched(section: "TYT" | "AYT", subjectKey: string, topicName: string): boolean {
   return eslesenKonular(section, subjectKey, topicName).length === 0;
 }
+
+/**
+ * Bir dagilim konusunun (ör. "Fonksiyonlar") `data/konular.json`'daki gerçek
+ * id'lerini döner — önkoşul kontrolü (bkz. utils/onkosulKontrolu.ts) bu id'ler
+ * üzerinden `data/konu-onkosullari.json`'a bakar. Eşleşme yoksa boş dizi.
+ */
+export function konuIdsForTopic(section: "TYT" | "AYT", subjectKey: string, topicName: string): string[] {
+  return eslesenKonular(section, subjectKey, topicName).map((k) => k.id);
+}
