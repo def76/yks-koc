@@ -12,8 +12,9 @@ import { computeOncelikSkoru } from "@/utils/oncelikSkoru";
 import { computeWeeklyDenemeSayisi } from "@/utils/denemeSayisi";
 import { computeDersKilitleri, toplamSiraliGun } from "@/utils/dersKilidi";
 import { computeHedefNetler } from "@/utils/hedefNetHesaplama";
-import { estimateTopicSeconds, estimateTopicFrekans, estimateTopicImportance, estimateTopicDifficulty } from "@/utils/topicDurations";
+import { estimateTopicSeconds, estimateTopicFrekans } from "@/utils/topicDurations";
 import { onkosullarTamamlandiMi, onerilenOnkosullarTamamlandiMi } from "@/utils/onkosulKontrolu";
+import { konuOncelikSkorlariHesapla } from "@/utils/konuOncelikSkoru";
 import type { PuanTuru } from "@/services/puanHesaplama/types";
 import type { TrackKey, NetMap } from "@/types/track";
 
@@ -494,21 +495,35 @@ export function useKocProgramiState() {
       // Sıralama katmanları (kademeli — üstteki eşitse bir alttakine bakılır):
       //   1) onerilen (recommended) hazır mı — bkz. utils/onkosulKontrolu.ts, davranışı
       //      DEĞİŞMEDİ: hazır olmayanlar çıkarılmaz, sadece geriye atılır.
-      //   2) importance (yüksek önce) — data/konular.json, FAZ 1: konu sıralamasına dahil edildi.
-      //   3) difficulty (düşük önce) — aynı önem seviyesinde kolay konuyla başlanır.
-      //   4) hiçbiri ayırt etmiyorsa orijinal (dagilim) sıra korunur — Array.sort stabildir.
+      //   2) Konu Öncelik Skoru (FAZ 3.2, yüksek önce) — bkz. utils/konuOncelikSkoru.ts:
+      //      importance/progress/prereq-hub/verim'in ağırlıklı, grup-içi normalize edilmiş
+      //      birleşimi; eski importance→difficulty iki-katmanlı sıralamanın yerini aldı.
+      //      difficulty BİLEREK bu skora dahil değil — günlük süre tavanını (weeklyProgram.ts,
+      //      FAZ 2) hâlâ tek başına belirliyor, burada tekrar kullanılırsa çifte etki olurdu.
+      //   3) hiçbiri ayırt etmiyorsa orijinal (dagilim) sıra korunur — Array.sort stabildir.
+      // Skorlar sort'tan ÖNCE, bir kere, tüm gruba bakan tek bir Map'te hesaplanıyor —
+      // comparator içinde tekrar tekrar hesaplama yapılmıyor (bkz. konuOncelikSkorlariHesapla,
+      // grup-içi min/max normalizasyonu yaptığı için zaten tüm grubu bir arada istiyor).
+      const oncelikSkorlari = konuOncelikSkorlariHesapla(
+        remainingTopicsBase.map((t) => ({
+          section: s.section,
+          subjectKey: t.subjectKey,
+          topicName: t.topic,
+          status: getStatus(s.section, t.subjectKey, t.topic),
+        }))
+      );
+      const oncelikSkorMap = new Map<string, number>(
+        remainingTopicsBase.map((t, i) => [t.subjectKey + t.topic, oncelikSkorlari[i].skor])
+      );
+
       remainingTopicsBase = [...remainingTopicsBase].sort((a, b) => {
         const aHazir = onerilenOnkosullarTamamlandiMi(s.section, a.subjectKey, a.topic, getStatus);
         const bHazir = onerilenOnkosullarTamamlandiMi(s.section, b.subjectKey, b.topic, getStatus);
         if (aHazir !== bHazir) return aHazir ? -1 : 1;
 
-        const aOnem = estimateTopicImportance(s.section, a.subjectKey, a.topic) ?? 0;
-        const bOnem = estimateTopicImportance(s.section, b.subjectKey, b.topic) ?? 0;
-        if (aOnem !== bOnem) return bOnem - aOnem;
-
-        const aZorluk = estimateTopicDifficulty(s.section, a.subjectKey, a.topic) ?? 3;
-        const bZorluk = estimateTopicDifficulty(s.section, b.subjectKey, b.topic) ?? 3;
-        if (aZorluk !== bZorluk) return aZorluk - bZorluk;
+        const aSkor = oncelikSkorMap.get(a.subjectKey + a.topic) ?? 0;
+        const bSkor = oncelikSkorMap.get(b.subjectKey + b.topic) ?? 0;
+        if (aSkor !== bSkor) return bSkor - aSkor;
 
         return 0;
       });
