@@ -18,6 +18,14 @@ export interface HaftalikGun {
   asimVarMi: boolean;
 }
 
+export interface AylikHafta {
+  haftaNo: number;
+  toplamDakika: number;
+  butceDakika: number;
+  asimliGunSayisi: number;
+  oneCikanKonular: string[];
+}
+
 interface PlanTopicLike {
   topic: string;
   subjectKey: string;
@@ -46,12 +54,19 @@ function saatToDk(saat: number) {
  * O günkü "konu çalışması" bloğuna, dersin kalan-konu kuyruğundan (öncelik
  * sırasına göre) o günün süresine sığacak kadar konu seçer — kuyruk imleci
  * `konuKuyrukIndex` üzerinden derse özel ilerler, aynı derse denk gelen
- * sonraki gün kaldığı yerden devam eder. Her seçilen konu için ayrı "konu
- * videosu" ve "soru çözümü" görevi üretir (bkz. utils/topicDurations.ts).
+ * sonraki gün kaldığı yerden devam eder (haftalar arasında da — bkz.
+ * `buildMonthlyProgram`, aynı Map birden fazla haftalık çağrıya taşınır).
+ * Her seçilen konu için ayrı "konu videosu" ve "soru çözümü" görevi üretir
+ * (bkz. utils/topicDurations.ts); ayrıca hangi konuların seçildiğini de
+ * (aylık özet görünümü için) ayrıca döner.
  */
-function konuBlokGorevleri(subj: PlanSubjectLike, konuDk: number, konuKuyrukIndex: Map<string, number>): HaftalikGorev[] {
+function konuBlokGorevleri(
+  subj: PlanSubjectLike,
+  konuDk: number,
+  konuKuyrukIndex: Map<string, number>
+): { gorevler: HaftalikGorev[]; konular: string[] } {
   const topics = subj.remainingTopics;
-  if (topics.length === 0) return [{ label: `${subj.label} — konu çalışması`, dakika: konuDk }];
+  if (topics.length === 0) return { gorevler: [{ label: `${subj.label} — konu çalışması`, dakika: konuDk }], konular: [] };
 
   let idx = konuKuyrukIndex.get(subj.key) ?? 0;
   if (idx >= topics.length) idx = 0;
@@ -69,28 +84,38 @@ function konuBlokGorevleri(subj: PlanSubjectLike, konuDk: number, konuKuyrukInde
   }
   konuKuyrukIndex.set(subj.key, idx);
 
-  return secilenler.flatMap(({ t, videoDk, soruDk }) => [
-    { label: `${subj.label} — ${t.topic} (konu videosu)`, dakika: Math.round(videoDk) },
-    { label: `${subj.label} — ${t.topic} (soru çözümü)`, dakika: Math.round(soruDk) },
-  ]);
+  return {
+    gorevler: secilenler.flatMap(({ t, videoDk, soruDk }) => [
+      { label: `${subj.label} — ${t.topic} (konu videosu)`, dakika: Math.round(videoDk) },
+      { label: `${subj.label} — ${t.topic} (soru çözümü)`, dakika: Math.round(soruDk) },
+    ]),
+    konular: secilenler.map(({ t }) => t.topic),
+  };
 }
 
 /**
- * Konu bitirme planını (bkz. useKocProgramiState'teki `plan`) basılabilir,
- * süreli bir haftalık çizelgeye çevirir. Pazar hep genel tekrar günü (üzerine
- * deneme yerleşmediyse); deneme günleri "okula gidiyorum" işaretliyse sadece
- * hafta sonuna (fazlası Cumartesi'ye yığılır), değilse haftaya eşit aralıklı
- * yerleştirilir; kalan günlere en çok gün ayrılan dersten başlayarak
- * dönüşümlü ders atanır. Her görevin dakikası günlük bütçeye göre ölçeklenir
- * (bkz. constants/sureConfig.ts) — bütçe küçükse görev sayısı azalır, büyükse
+ * Konu bitirme planını (bkz. useKocProgramiState'teki `plan`) basılabilir, süreli bir
+ * haftalık çizelgeye çevirir. Pazar hep genel tekrar günü (üzerine deneme yerleşmediyse);
+ * deneme günleri "okula gidiyorum" işaretliyse sadece hafta sonuna (fazlası Cumartesi'ye
+ * yığılır), değilse haftaya eşit aralıklı yerleştirilir; kalan günlere en çok gün ayrılan
+ * dersten başlayarak dönüşümlü ders atanır. Her görevin dakikası günlük bütçeye göre
+ * ölçeklenir (bkz. constants/sureConfig.ts) — bütçe küçükse görev sayısı azalır, büyükse
  * sadece konu çalışması uzar (soru sayısı şişirilmez).
+ *
+ * `konuKuyrukIndex`/`rotasyonState` dışarıdan verilirse (bkz. `buildMonthlyProgram`) konu
+ * kuyruğu ve ders dönüşümü bu haftanın bittiği yerden değil, verilen imleçten devam eder —
+ * böylece art arda birden fazla hafta üretilebilir. Tek haftalık kullanım (bkz.
+ * `buildWeeklyProgram`) için bu iki state her zaman sıfırdan başlar.
  */
-export function buildWeeklyProgram(
+function buildWeekDays(
   plan: PlanSubjectLike[],
   weeklyDenemeSayisi: number,
   dailyHours: number,
   okulaGidiyor: boolean,
-  yanlisGorevleri: HaftalikGorev[] = []
+  yanlisGorevleri: HaftalikGorev[],
+  konuKuyrukIndex: Map<string, number>,
+  rotasyonState: { imlec: number },
+  konuAccumulator?: Set<string>
 ): HaftalikGun[] {
   const denemeCount = Math.max(0, weeklyDenemeSayisi);
   const denemeSlots: { gunIdx: number; tur: "TYT" | "AYT" }[] = [];
@@ -116,13 +141,6 @@ export function buildWeeklyProgram(
   }
 
   const rotation = plan.filter((p) => p.daysAllocated > 0);
-  // Bir dersin konu kuyruğunda bu hafta içindeki günler arasında nerede
-  // kalındığını takip eder — aynı derse ayrılan ardışık günler farklı
-  // konu isimleri gösterir (bkz. aşağıdaki "calisma" branch'i).
-  const konuKuyrukIndex = new Map<string, number>();
-  // Hangi dersten başlanacağını gün gün ilerletir — bir günde bütçe
-  // birden fazla derse yetiyorsa, ertesi gün kaldığı dersten devam eder.
-  let rotasyonImleci = 0;
 
   function butceFor(gunIdx: number): number {
     const haftaSonu = HAFTA_SONU_IDX.includes(gunIdx);
@@ -170,8 +188,8 @@ export function buildWeeklyProgram(
       let kullanilan = 0;
       let denenenSayisi = 0;
       while (kullanilan < konuBudget && denenenSayisi < rotation.length) {
-        const subj = rotation[rotasyonImleci % rotation.length];
-        rotasyonImleci++;
+        const subj = rotation[rotasyonState.imlec % rotation.length];
+        rotasyonState.imlec++;
         denenenSayisi++;
         const gercekTabanDk =
           subj.daysAllocated > 0 && subj.remainingMinutes > 0 ? subj.remainingMinutes / subj.daysAllocated : konuCalismaTabanDk;
@@ -196,7 +214,9 @@ export function buildWeeklyProgram(
       }
 
       for (const s of secimler) {
-        gorevler.push(...konuBlokGorevleri(s.subj, s.dakika, konuKuyrukIndex));
+        const { gorevler: konuGorevleri, konular } = konuBlokGorevleri(s.subj, s.dakika, konuKuyrukIndex);
+        gorevler.push(...konuGorevleri);
+        if (konuAccumulator) for (const k of konular) konuAccumulator.add(`${s.subj.label}: ${k}`);
       }
     }
 
@@ -205,4 +225,57 @@ export function buildWeeklyProgram(
     const toplamDakika = gorevler.reduce((s, g) => s + g.dakika, 0);
     return { gun, tur: "calisma", haftaSonu, gorevler, toplamDakika, butceDakika, asimVarMi: toplamDakika > butceDakika };
   });
+}
+
+export function buildWeeklyProgram(
+  plan: PlanSubjectLike[],
+  weeklyDenemeSayisi: number,
+  dailyHours: number,
+  okulaGidiyor: boolean,
+  yanlisGorevleri: HaftalikGorev[] = []
+): HaftalikGun[] {
+  return buildWeekDays(plan, weeklyDenemeSayisi, dailyHours, okulaGidiyor, yanlisGorevleri, new Map(), { imlec: 0 });
+}
+
+/**
+ * "Aylık" görünüm için: aynı haftalık üretim mantığını (bkz. `buildWeekDays`) art arda
+ * `haftaSayisi` kere çalıştırır — konu kuyruğu ve ders-dönüşüm imleci haftalar arasında
+ * TAŞINIR, yani 2. hafta 1. haftanın bıraktığı konudan devam eder (aynı haftayı 4 kere
+ * göstermez). Her hafta için günlere inmeden bir özet döner: toplam/bütçe dakika, kaç
+ * günde aşım var, ve o hafta üzerinde çalışılan konuların kısa listesi. Bu SADECE bir
+ * görüntüleme özeti — topic seçimi, süre ve öncelik hesabı `buildWeekDays`/`konuBlokGorevleri`
+ * ile tamamen aynı; burada hesaplama mantığına dokunulmuyor.
+ */
+export function buildMonthlyProgram(
+  plan: PlanSubjectLike[],
+  weeklyDenemeSayisi: number,
+  dailyHours: number,
+  okulaGidiyor: boolean,
+  yanlisGorevleri: HaftalikGorev[] = [],
+  haftaSayisi = 4
+): AylikHafta[] {
+  const konuKuyrukIndex = new Map<string, number>();
+  const rotasyonState = { imlec: 0 };
+  const haftalar: AylikHafta[] = [];
+
+  for (let h = 0; h < haftaSayisi; h++) {
+    const konuEtiketleri = new Set<string>();
+    const gunler = buildWeekDays(
+      plan,
+      weeklyDenemeSayisi,
+      dailyHours,
+      okulaGidiyor,
+      yanlisGorevleri,
+      konuKuyrukIndex,
+      rotasyonState,
+      konuEtiketleri
+    );
+    const toplamDakika = gunler.reduce((s, g) => s + g.toplamDakika, 0);
+    const butceDakika = gunler.reduce((s, g) => s + g.butceDakika, 0);
+    const asimliGunSayisi = gunler.filter((g) => g.asimVarMi).length;
+
+    haftalar.push({ haftaNo: h + 1, toplamDakika, butceDakika, asimliGunSayisi, oneCikanKonular: [...konuEtiketleri].slice(0, 6) });
+  }
+
+  return haftalar;
 }

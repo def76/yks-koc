@@ -3,11 +3,11 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { TopicStatusPill } from "@/components/ui/TopicStatusPill";
 import { TRACKS } from "@/constants/tracks";
-import { buildWeeklyProgram, type HaftalikGorev } from "@/utils/weeklyProgram";
+import { buildWeeklyProgram, buildMonthlyProgram, type HaftalikGorev } from "@/utils/weeklyProgram";
 import { downloadIcs } from "@/utils/icsExport";
 import { estimateTopicDuration, estimateTopicFrekans } from "@/utils/topicDurations";
 import type { DersDurumu } from "@/utils/dersKilidi";
-import type { MonthsLeft, TopicRef, TrackKey } from "@/types/track";
+import type { TopicRef, TrackKey } from "@/types/track";
 import type { TopicStatusDb } from "@/supabase/types";
 
 interface PlanItem {
@@ -30,8 +30,9 @@ interface ProgramStepProps {
   track: TrackKey;
   dailyHours: number;
   setDailyHours: (v: number) => void;
-  monthsLeft: MonthsLeft;
-  setMonthsLeft: (v: MonthsLeft) => void;
+  examDateStr: string;
+  setExamDate: (v: string) => void;
+  examDateGecmiste: boolean;
   programGenerated: boolean;
   setProgramGenerated: (v: boolean) => void;
   plan: PlanItem[];
@@ -68,8 +69,9 @@ export function ProgramStep({
   track,
   dailyHours,
   setDailyHours,
-  monthsLeft,
-  setMonthsLeft,
+  examDateStr,
+  setExamDate,
+  examDateGecmiste,
   programGenerated,
   setProgramGenerated,
   plan,
@@ -91,8 +93,10 @@ export function ProgramStep({
   onBack,
   onRestart,
 }: ProgramStepProps) {
+  const [programTuru, setProgramTuru] = useState<"haftalik" | "aylik">("haftalik");
   const planWithRemainingMinutes = plan.map((s) => ({ ...s, remainingMinutes: s.remainingSeconds / 60 }));
   const haftalikProgram = buildWeeklyProgram(planWithRemainingMinutes, weeklyDenemeSayisi, dailyHours, okulaGidiyor, yanlisGorevleri);
+  const aylikProgram = buildMonthlyProgram(planWithRemainingMinutes, weeklyDenemeSayisi, dailyHours, okulaGidiyor, yanlisGorevleri);
 
   function fmtSaat(saniye: number) {
     const saat = saniye / 3600;
@@ -127,16 +131,21 @@ export function ProgramStep({
         />
 
         <label className="mt-3.5 block text-[13px] font-medium text-textSecondary">Sınava ne kadar kaldı?</label>
-        <select
-          value={monthsLeft}
-          onChange={(e) => setMonthsLeft(e.target.value as MonthsLeft)}
+        <input
+          type="date"
+          value={examDateStr}
+          onChange={(e) => e.target.value && setExamDate(e.target.value)}
           className="mt-1.5 block w-full rounded-input border-[1.5px] border-borderStrong bg-cardRaised px-2.5 py-2.5 text-sm text-textPrimary"
-        >
-          <option value="<3">3 aydan az</option>
-          <option value="3-6">3-6 ay</option>
-          <option value="6-9">6-9 ay</option>
-          <option value="9+">9 aydan fazla</option>
-        </select>
+        />
+        {examDateGecmiste ? (
+          <div className="mt-1.5 text-[11px] leading-relaxed text-negative">
+            Seçtiğin tarih geçmişte kalıyor — lütfen ileri bir tarih seç, yoksa program 1 günlük süreye göre hesaplanır.
+          </div>
+        ) : (
+          <div className="mt-1.5 text-[11px] leading-relaxed text-textMuted">
+            {Math.ceil((new Date(`${examDateStr}T00:00:00`).getTime() - Date.now()) / (24 * 60 * 60 * 1000))} gün kaldı
+          </div>
+        )}
 
         <label className="mt-3.5 flex cursor-pointer items-center gap-2 text-[12.5px] text-textSecondary">
           <input type="checkbox" checked={okulaGidiyor} onChange={(e) => setOkulaGidiyor(e.target.checked)} />
@@ -180,26 +189,85 @@ export function ProgramStep({
               </div>
             </div>
 
+            <div className="print:hidden mb-2.5 flex gap-1.5">
+              <button
+                type="button"
+                onClick={() => setProgramTuru("haftalik")}
+                className={`rounded-full border-[1.5px] px-3 py-1.5 text-[12px] font-medium transition-colors duration-150 ${
+                  programTuru === "haftalik" ? "border-textPrimary bg-textPrimary text-bg" : "border-borderStrong bg-transparent text-textPrimary"
+                }`}
+              >
+                Haftalık
+              </button>
+              <button
+                type="button"
+                onClick={() => setProgramTuru("aylik")}
+                className={`rounded-full border-[1.5px] px-3 py-1.5 text-[12px] font-medium transition-colors duration-150 ${
+                  programTuru === "aylik" ? "border-textPrimary bg-textPrimary text-bg" : "border-borderStrong bg-transparent text-textPrimary"
+                }`}
+              >
+                Aylık
+              </button>
+            </div>
+
             <Card className="mb-3.5">
               <div className="mb-3 flex items-center justify-between">
-                <div className="text-[13px] font-semibold text-textPrimary">📅 Haftalık Program</div>
-                <div className="print:hidden flex gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => downloadIcs(haftalikProgram)}
-                    className="rounded-full border-[1.5px] border-borderStrong px-2.5 py-1 text-[10.5px] font-semibold text-textSecondary hover:bg-cardRaised"
-                  >
-                    🗓️ Takvime Ekle (.ics)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="rounded-full border-[1.5px] border-borderStrong px-2.5 py-1 text-[10.5px] font-semibold text-textSecondary hover:bg-cardRaised"
-                  >
-                    🖨️ Yazdır / PDF indir
-                  </button>
+                <div className="text-[13px] font-semibold text-textPrimary">
+                  {programTuru === "haftalik" ? "📅 Haftalık Program" : "🗓️ Aylık Program (4 hafta)"}
                 </div>
+                {programTuru === "haftalik" && (
+                  <div className="print:hidden flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => downloadIcs(haftalikProgram)}
+                      className="rounded-full border-[1.5px] border-borderStrong px-2.5 py-1 text-[10.5px] font-semibold text-textSecondary hover:bg-cardRaised"
+                    >
+                      🗓️ Takvime Ekle (.ics)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => window.print()}
+                      className="rounded-full border-[1.5px] border-borderStrong px-2.5 py-1 text-[10.5px] font-semibold text-textSecondary hover:bg-cardRaised"
+                    >
+                      🖨️ Yazdır / PDF indir
+                    </button>
+                  </div>
+                )}
               </div>
+
+              {programTuru === "aylik" && (
+                <div className="mb-1 text-[11px] leading-relaxed text-textMuted">
+                  Her hafta, konu kuyruğu bir önceki haftanın bıraktığı yerden devam ederek hesaplanır — bu yüzden aynı hafta 4 kere
+                  tekrarlanmaz, her biri farklı konulara denk gelir.
+                </div>
+              )}
+
+              {programTuru === "aylik" ? (
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {aylikProgram.map((h) => (
+                    <div key={h.haftaNo} className="rounded-lg border border-borderStrong p-3">
+                      <div className="mb-1.5 flex items-center justify-between">
+                        <span className="text-[12.5px] font-semibold text-textPrimary">{h.haftaNo}. hafta</span>
+                        <span className="font-mono text-[11px] font-semibold text-textPrimary">{fmtSure(h.toplamDakika)}</span>
+                      </div>
+                      {h.asimliGunSayisi > 0 && (
+                        <div className="mb-1.5 rounded-md bg-[var(--color-accent-glow-soft)] p-2 text-[10.5px] leading-snug text-textPrimary">
+                          {h.asimliGunSayisi} günde bütçe aşılıyor.
+                        </div>
+                      )}
+                      {h.oneCikanKonular.length > 0 ? (
+                        <ul className="space-y-0.5 text-[11.5px] text-textSecondary">
+                          {h.oneCikanKonular.map((k) => (
+                            <li key={k}>• {k}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <div className="text-[11.5px] text-textMuted">Bu hafta için konu çalışması yok (deneme/tekrar ağırlıklı).</div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {haftalikProgram.map((g) => (
                   <div
@@ -251,6 +319,7 @@ export function ProgramStep({
                   </div>
                 ))}
               </div>
+              )}
             </Card>
           </div>
 

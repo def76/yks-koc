@@ -30,12 +30,15 @@ export function useTopicProgress() {
       setStatuses({});
       return;
     }
-    topicProgressService.list(user.id).then((rows) => {
-      if (cancelled) return;
-      const next: Record<string, TopicStatusDb> = {};
-      for (const row of rows) next[statusKey(row.exam_section, row.subject_key, row.topic)] = row.status;
-      setStatuses(next);
-    });
+    topicProgressService
+      .list(user.id)
+      .then((rows) => {
+        if (cancelled) return;
+        const next: Record<string, TopicStatusDb> = {};
+        for (const row of rows) next[statusKey(row.exam_section, row.subject_key, row.topic)] = row.status;
+        setStatuses(next);
+      })
+      .catch((err) => console.error("Konu durumları yüklenemedi:", err));
     return () => {
       cancelled = true;
     };

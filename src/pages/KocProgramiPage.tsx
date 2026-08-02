@@ -87,8 +87,9 @@ export default function KocProgramiPage() {
           track={s.track}
           dailyHours={s.dailyHours}
           setDailyHours={s.setDailyHours}
-          monthsLeft={s.monthsLeft}
-          setMonthsLeft={s.setMonthsLeft}
+          examDateStr={s.examDateStr}
+          setExamDate={s.setExamDate}
+          examDateGecmiste={s.examDateGecmiste}
           programGenerated={s.programGenerated}
           setProgramGenerated={s.setProgramGenerated}
           plan={s.plan}

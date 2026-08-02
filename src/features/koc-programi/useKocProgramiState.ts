@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useProfileSettings } from "@/hooks/useProfileSettings";
 import { useTopicProgress } from "@/hooks/useTopicProgress";
 import { netEntriesService, latestNetsBySubject } from "@/services/netEntriesService";
-import { TRACKS, TYT_SUBJECTS, AYT_ENTRY_SUBJECTS, MONTHS_TO_DAYS } from "@/constants/tracks";
+import { TRACKS, TYT_SUBJECTS, AYT_ENTRY_SUBJECTS } from "@/constants/tracks";
 import { DEFAULT_EXAM_DATE } from "@/constants/examSessions";
 import { calculatePlacementScore, calculateRanking, calculateOBP, DAGILIM } from "@/services/puanHesaplama";
 import { combineTrackNetler, deriveLegacyAytNet, TRACK_TO_PUAN_TURU } from "@/utils/netCombine";
@@ -14,7 +14,7 @@ import { computeDersKilitleri, toplamSiraliGun } from "@/utils/dersKilidi";
 import { computeHedefNetler } from "@/utils/hedefNetHesaplama";
 import { estimateTopicSeconds, estimateTopicFrekans } from "@/utils/topicDurations";
 import type { PuanTuru } from "@/services/puanHesaplama/types";
-import type { TrackKey, MonthsLeft, NetMap } from "@/types/track";
+import type { TrackKey, NetMap } from "@/types/track";
 
 export type DersDurumTipi = "hic-baslamadim" | "eksik-var" | "bitirdim";
 export interface DersDurumEntry {
@@ -49,7 +49,7 @@ export function useKocProgramiState() {
   const [tytTarget, setTytTarget] = useState<NetMap>({});
   const [aytTarget, setAytTarget] = useState<NetMap>({});
   const [localDailyHours, setLocalDailyHours] = useState(4);
-  const [localMonthsLeft, setLocalMonthsLeft] = useState<MonthsLeft>("6-9");
+  const [localExamDateStr, setLocalExamDateStr] = useState(DEFAULT_EXAM_DATE);
   const [localDiplomaNotuStr, setLocalDiplomaNotuStr] = useState("");
   const [localDahaOnceYerlesti, setLocalDahaOnceYerlesti] = useState(false);
   const [localNetAktarimiAktif, setLocalNetAktarimiAktif] = useState(true);
@@ -107,7 +107,7 @@ export function useKocProgramiState() {
 
   const track = isLoggedIn ? ((profile?.track as TrackKey) ?? "sayisal") : localTrack;
   const dailyHours = isLoggedIn ? (profile?.daily_hours ?? 4) : localDailyHours;
-  const monthsLeft = isLoggedIn ? ((profile?.months_left as MonthsLeft) ?? "6-9") : localMonthsLeft;
+  const examDateStr = isLoggedIn ? (profile?.exam_date ?? DEFAULT_EXAM_DATE) : localExamDateStr;
   const diplomaNotuStr = isLoggedIn ? (profile?.diploma_notu != null ? String(profile.diploma_notu) : "") : localDiplomaNotuStr;
   const dahaOnceYerlesti = isLoggedIn ? (profile?.daha_once_yerlesti ?? false) : localDahaOnceYerlesti;
   const netAktarimiAktif = isLoggedIn ? (profile?.net_aktarimi_aktif ?? true) : localNetAktarimiAktif;
@@ -123,11 +123,11 @@ export function useKocProgramiState() {
     if (isLoggedIn) updateSetting({ daily_hours: next });
     else setLocalDailyHours(next);
   }
-  function setMonthsLeft(next: MonthsLeft) {
+  function setExamDate(next: string) {
     setProgramGenerated(false);
     setDenemeSayisiOverride(null);
-    if (isLoggedIn) updateSetting({ months_left: next });
-    else setLocalMonthsLeft(next);
+    if (isLoggedIn) updateSetting({ exam_date: next });
+    else setLocalExamDateStr(next);
   }
   function setDiplomaNotuStr(next: string) {
     if (isLoggedIn) updateSetting({ diploma_notu: next === "" ? null : Number(next) });
@@ -273,7 +273,14 @@ export function useKocProgramiState() {
   }
   const konuOrani = toplamKonu > 0 ? tamamlananKonu / toplamKonu : 0;
 
-  const examDateStr = profile?.exam_date ?? DEFAULT_EXAM_DATE;
+  // Sınava kalan gerçek gün sayısı: kullanıcının seçtiği tarihten (examDateStr) doğrudan
+  // hesaplanır — eskiden burada sabit bir "3-6 ay / 6-9 ay" kovası (bkz. eski MONTHS_TO_DAYS)
+  // kullanılıyordu, artık gerçek tarih farkı kullanılıyor. Tarih bugün ya da geçmişteyse
+  // (yanlışlıkla veya kasıtlı geçmiş bir tarih seçilirse) 1 güne kilitlenir, sıfır/negatif
+  // gün sayısıyla bölme hatası veya boş plan oluşmaz; examDateGecmiste bunu arayüze bildirir.
+  const gunKalanHam = Math.ceil((new Date(`${examDateStr}T00:00:00`).getTime() - Date.now()) / (24 * 60 * 60 * 1000));
+  const examDateGecmiste = gunKalanHam <= 0;
+  const totalDays = Math.max(1, gunKalanHam);
   const haftaKalan = Math.ceil((new Date(`${examDateStr}T00:00:00`).getTime() - Date.now()) / (7 * 24 * 60 * 60 * 1000));
 
   const tytNet = TYT_SUBJECTS.reduce((sum, s) => sum + (Number(tyt[s.key]) || 0), 0);
@@ -406,7 +413,6 @@ export function useKocProgramiState() {
   const strong = subjectsWithGap.slice(Math.min(3, subjectsWithGap.length)).sort((a, b) => a.ratio - b.ratio);
 
   const totalGap = subjectsWithGap.reduce((sum, s) => sum + s.gap, 0) || 1;
-  const totalDays = MONTHS_TO_DAYS[monthsLeft];
   const { sayisi: weeklyDenemeSayisiHesaplanan, gerekce: denemeGerekce } = computeWeeklyDenemeSayisi(konuOrani, haftaKalan);
   const weeklyDenemeSayisi = denemeSayisiOverride ?? weeklyDenemeSayisiHesaplanan;
   const priorityKeys = new Set(priority.map((s) => s.key));
@@ -507,8 +513,9 @@ export function useKocProgramiState() {
     setAytTarget,
     dailyHours,
     setDailyHours,
-    monthsLeft,
-    setMonthsLeft,
+    examDateStr,
+    setExamDate,
+    examDateGecmiste,
     diplomaNotuStr,
     setDiplomaNotuStr,
     dahaOnceYerlesti,

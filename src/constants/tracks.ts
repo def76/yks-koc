@@ -1,4 +1,4 @@
-import type { TrackDef, TrackKey, MonthsLeft, NetEntrySubject } from "@/types/track";
+import type { TrackDef, TrackKey, NetEntrySubject } from "@/types/track";
 import { TYT_TOPIC_DAGILIMI } from "@/constants/tytDagilim";
 import { AYT_TOPIC_DAGILIMI } from "@/constants/aytDagilim";
 import { topTopics, mergeTopTopics } from "@/utils/topics";
@@ -127,7 +127,5 @@ export const TYT_SUBJECTS = [
   { key: "matematik", label: "Temel Matematik", total: 40, topics: TYT_MATEMATIK_TOPICS },
   { key: "fen", label: "Fen Bilimleri", total: 20, topics: TYT_FEN_TOPICS },
 ];
-
-export const MONTHS_TO_DAYS: Record<MonthsLeft, number> = { "<3": 75, "3-6": 135, "6-9": 225, "9+": 300 };
 
 export const PUAN_TURU_LABEL: Record<string, string> = { SAY: "Sayısal", EA: "Eşit Ağırlık", "SÖZ": "Sözel", "DİL": "Dil" };
