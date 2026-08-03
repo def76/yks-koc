@@ -23,6 +23,8 @@ export interface CreateProgramInput {
   gunler: HaftalikGun[];
   /** `gunler[0]`'in karşılık geleceği takvim tarihi (ör. bugün ya da gelecek Pazartesi). */
   baslangicTarihi: Date;
+  /** FAZ 7.1 — kullanıcının verdiği program adı; boş/verilmemişse `null` (UI otomatik isim üretir, bkz. programGecmisiYardimci.ts). */
+  name?: string | null;
 }
 
 export interface ProgramAgaci {
@@ -41,6 +43,8 @@ export interface CreateManualProgramInput {
   baslangicTarihi: Date;
   /** FAZ 6.3 — kullanıcının ManuelProgramOlustur.tsx'te elle kurduğu taslak hafta. */
   gunler: ManuelTaslakGun[];
+  /** FAZ 7.1 — kullanıcının verdiği program adı; boş/verilmemişse `null`. */
+  name?: string | null;
 }
 
 export const studyProgramService = {
@@ -63,6 +67,7 @@ export const studyProgramService = {
           dailyHours: girdi.dailyHours,
           examDate: girdi.examDate,
           kaynakGirdi: girdi.kaynakGirdi,
+          name: girdi.name,
         })
       )
       .select()
@@ -119,6 +124,7 @@ export const studyProgramService = {
           dailyHours: girdi.dailyHours,
           examDate: girdi.examDate,
           kaynakGirdi: null,
+          name: girdi.name,
         })
       )
       .select()
@@ -489,6 +495,7 @@ export const studyProgramService = {
         exam_date: kaynakProgram.exam_date,
         durum: "aktif",
         kaynak_girdi: kaynakProgram.kaynak_girdi,
+        name: kaynakProgram.name ? `${kaynakProgram.name} (Kopya)` : null,
       })
       .select()
       .single();
@@ -536,5 +543,15 @@ export const studyProgramService = {
     }
 
     return { program: yeniProgram, days: yeniGunlerSirali, tasks: yeniGorevler };
+  },
+
+  /** FAZ 7.1 — bir programın adını günceller. Boş string `null`'a çevrilir (silme = "otomatik isme dön"). */
+  async updateProgramName(programId: string, name: string): Promise<void> {
+    const temiz = name.trim();
+    const { error } = await supabase
+      .from("study_programs")
+      .update({ name: temiz ? temiz : null, updated_at: new Date().toISOString() })
+      .eq("id", programId);
+    if (error) throw error;
   },
 };

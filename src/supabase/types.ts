@@ -118,6 +118,9 @@ export interface StudyProgramRow {
   exam_date: string;
   durum: StudyProgramDurumDb;
   kaynak_girdi: Record<string, unknown> | null;
+  /** FAZ 7.1 — kullanıcının verdiği program adı; boşsa UI otomatik isim üretir (bkz.
+   * programGecmisiYardimci.programAdiUret). Nullable — eski kayıtlarda hep null. */
+  name: string | null;
   created_at: string;
   updated_at: string;
 }

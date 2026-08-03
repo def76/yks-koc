@@ -31,7 +31,7 @@ export function ProgramDetayModal({ agac, onKapat }: ProgramDetayModalProps) {
   const gunGruplari = programGunGruplariUret(days, tasks);
   const [acikGunId, setAcikGunId] = useState<string | null>(gunGruplari[0]?.dayId ?? null);
   const haftalikDenemeSayisi = days.filter((d) => d.gun_turu === "deneme").length;
-  const programAdi = programAdiUret(program.track, program.kaynak_girdi);
+  const programAdi = programAdiUret(program.track, program.name);
 
   function pdfIndir() {
     programPdfIndir(

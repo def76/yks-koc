@@ -9,12 +9,12 @@ import type { StudyDayRow, StudyTaskRow, TrackKeyDb } from "@/supabase/types";
  * `days`/`tasks`'ı (bkz. useProgramGecmisi) görüntülemek için grupluyor/etiketliyor.
  */
 
-/** `study_programs.kaynak_girdi` şu an bir isim alanı taşımıyor — ileride eklenirse
- * (`kaynakGirdi.programAdi` gibi) bu fonksiyon önce onu kullanır, yoksa track'e göre
- * otomatik bir isim üretir (bkz. FAZ 6.2.1 madde 5). */
-export function programAdiUret(track: TrackKeyDb, kaynakGirdi: Record<string, unknown> | null): string {
-  const ozelIsim = kaynakGirdi && typeof kaynakGirdi.programAdi === "string" ? kaynakGirdi.programAdi.trim() : "";
-  if (ozelIsim) return ozelIsim;
+/** FAZ 7.1 — `study_programs.name` doluysa AYNEN gösterilir; boşsa (kullanıcı program
+ * oluştururken isim vermediyse ya da eski/migration-öncesi kayıt) track'e göre otomatik
+ * bir isim üretilir (bkz. FAZ 6.2.1 madde 5). */
+export function programAdiUret(track: TrackKeyDb, name: string | null): string {
+  const temiz = name?.trim() ?? "";
+  if (temiz) return temiz;
   return `${TRACKS[track].label} Programı`;
 }
 

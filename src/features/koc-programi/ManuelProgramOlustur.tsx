@@ -33,6 +33,9 @@ interface ManuelProgramOlusturProps {
   onKaydet: () => void;
   onGeri: () => void;
   kaydediliyor: boolean;
+  /** FAZ 7.1 — "Program Adı" inputu; ProgramStep.tsx'teki akıllı moddakiyle AYNI state (bkz. useKocProgramiState.programAdi). */
+  programAdi: string;
+  setProgramAdi: (v: string) => void;
 }
 
 /**
@@ -42,7 +45,17 @@ interface ManuelProgramOlusturProps {
  * 2) — sadece serbest başlık yazıp geçilebilir; ProgramStep.tsx'teki "Görev ekle" formuyla
  * AYNI ders/konu seçici mantığı burada da kullanılıyor (kod tekrarı yerine aynı desen).
  */
-export function ManuelProgramOlustur({ gunler, dersler, onGorevEkle, onGorevSil, onKaydet, onGeri, kaydediliyor }: ManuelProgramOlusturProps) {
+export function ManuelProgramOlustur({
+  gunler,
+  dersler,
+  onGorevEkle,
+  onGorevSil,
+  onKaydet,
+  onGeri,
+  kaydediliyor,
+  programAdi,
+  setProgramAdi,
+}: ManuelProgramOlusturProps) {
   const [eklemeAcikGunIndex, setEklemeAcikGunIndex] = useState<number | null>(null);
   const [baslik, setBaslik] = useState("");
   const [sure, setSure] = useState("30");
@@ -99,6 +112,17 @@ export function ManuelProgramOlustur({ gunler, dersler, onGorevEkle, onGorevSil,
       <div className="mb-4 text-center print:hidden">
         <div className="font-sora text-[20px] font-bold text-textPrimary">✍️ Kendi Programımı Oluştur</div>
         <div className="mt-1 text-[12.5px] text-textSecondary">Her güne istediğin görevi ekle — başlık, süre ve tür tamamen sana ait.</div>
+      </div>
+
+      <div className="mb-3.5 print:hidden">
+        <label className="text-[13px] font-medium text-textSecondary">Program Adı (opsiyonel)</label>
+        <input
+          type="text"
+          value={programAdi}
+          onChange={(e) => setProgramAdi(e.target.value)}
+          placeholder="ör. Yaz Kampı, Mezun Senesi Programı"
+          className="mt-1.5 block w-full rounded-input border-[1.5px] border-borderStrong bg-cardRaised px-2.5 py-2 text-[13.5px] text-textPrimary"
+        />
       </div>
 
       <div id="print-alani">

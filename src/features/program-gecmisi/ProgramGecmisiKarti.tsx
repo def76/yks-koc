@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { TRACKS } from "@/constants/tracks";
@@ -13,6 +14,7 @@ interface ProgramGecmisiKartiProps {
   onSil: () => void;
   onKopyala: () => void;
   onDetay: () => void;
+  onAdDegistir: (yeniAd: string) => void;
 }
 
 function fmtTarih(iso: string) {
@@ -37,12 +39,25 @@ function guncellenmisMi(program: ProgramAgaci["program"]) {
  * Tamamen SUNUM — istatistikler `programIstatistikleri.ts`'in (FAZ 5.0) mevcut saf
  * fonksiyonlarıyla hesaplanır, yeni bir hesap algoritması YAZILMAZ.
  */
-export function ProgramGecmisiKarti({ agac, islemSuruyor, onAc, onArsivle, onSil, onKopyala, onDetay }: ProgramGecmisiKartiProps) {
+export function ProgramGecmisiKarti({ agac, islemSuruyor, onAc, onArsivle, onSil, onKopyala, onDetay, onAdDegistir }: ProgramGecmisiKartiProps) {
   const { program, days, tasks } = agac;
   const aktif = program.durum === "aktif";
   const ilerleme = haftalikIlerleme(tasks);
   const haftalikDenemeSayisi = days.filter((d) => d.gun_turu === "deneme").length;
-  const programAdi = programAdiUret(program.track, program.kaynak_girdi);
+  const programAdi = programAdiUret(program.track, program.name);
+
+  const [duzenleniyor, setDuzenleniyor] = useState(false);
+  const [taslakAd, setTaslakAd] = useState(programAdi);
+
+  function duzenlemeyiAc() {
+    setTaslakAd(program.name ?? "");
+    setDuzenleniyor(true);
+  }
+
+  function kaydet() {
+    onAdDegistir(taslakAd);
+    setDuzenleniyor(false);
+  }
 
   return (
     <Card className="min-w-0">
@@ -57,7 +72,45 @@ export function ProgramGecmisiKarti({ agac, islemSuruyor, onAc, onArsivle, onSil
         <span className="text-[10.5px] text-textMuted">{TRACKS[program.track].label}</span>
       </div>
 
-      <div className="mb-2 truncate text-[13.5px] font-semibold text-textPrimary">{programAdi}</div>
+      {duzenleniyor ? (
+        <div className="mb-2 flex items-center gap-1.5">
+          <input
+            type="text"
+            autoFocus
+            value={taslakAd}
+            onChange={(e) => setTaslakAd(e.target.value)}
+            placeholder={programAdi}
+            className="min-w-0 flex-1 rounded border border-borderStrong bg-cardRaised px-2 py-1 text-[12.5px] text-textPrimary"
+          />
+          <button
+            type="button"
+            onClick={kaydet}
+            disabled={islemSuruyor}
+            className="shrink-0 rounded-full bg-accent px-2 py-1 text-[10px] font-semibold text-accentText disabled:opacity-40"
+          >
+            Kaydet
+          </button>
+          <button
+            type="button"
+            onClick={() => setDuzenleniyor(false)}
+            className="shrink-0 rounded-full border border-borderStrong px-2 py-1 text-[10px] font-semibold text-textSecondary"
+          >
+            İptal
+          </button>
+        </div>
+      ) : (
+        <div className="mb-2 flex items-center gap-1.5">
+          <div className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-textPrimary">{programAdi}</div>
+          <button
+            type="button"
+            onClick={duzenlemeyiAc}
+            title="Program adını değiştir"
+            className="shrink-0 rounded px-1 text-textMuted hover:bg-cardRaised hover:text-textPrimary"
+          >
+            ✏️
+          </button>
+        </div>
+      )}
 
       <div className="mb-2.5 space-y-1 text-[12px] text-textSecondary">
         <div>

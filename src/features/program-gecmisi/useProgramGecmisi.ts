@@ -87,6 +87,20 @@ export function useProgramGecmisi() {
     }
   }
 
+  /** FAZ 7.1 — programın adını değiştirir (kalem ikonu → inline edit → Kaydet). */
+  async function handleAdDegistir(programId: string, yeniAd: string) {
+    if (islemSurenProgramId) return;
+    setIslemSurenProgramId(programId);
+    try {
+      await studyProgramService.updateProgramName(programId, yeniAd);
+      yeniden();
+    } catch (err) {
+      console.error("Program adı güncellenemedi:", err);
+    } finally {
+      setIslemSurenProgramId(null);
+    }
+  }
+
   return {
     loaded: loaded && !authLoading,
     isLoggedIn,
@@ -96,5 +110,6 @@ export function useProgramGecmisi() {
     handleArsivle,
     handleSil,
     handleKopyala,
+    handleAdDegistir,
   };
 }

@@ -21,6 +21,8 @@ export default function KocProgramiPage() {
         track={s.track}
         dailyHours={s.dailyHours}
         setDailyHours={s.setDailyHours}
+        programAdi={s.programAdi}
+        setProgramAdi={s.setProgramAdi}
         examDateStr={s.examDateStr}
         examDateGecmiste={s.examDateGecmiste}
         programGenerated={s.programGenerated}
@@ -86,6 +88,8 @@ export default function KocProgramiPage() {
           onKaydet={s.handleManuelProgramKaydet}
           onGeri={() => s.setProgramModu("sec")}
           kaydediliyor={s.manuelKaydediliyor}
+          programAdi={s.programAdi}
+          setProgramAdi={s.setProgramAdi}
         />
       )}
 

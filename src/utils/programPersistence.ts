@@ -142,6 +142,8 @@ export interface StudyProgramInsertInput {
   dailyHours: number;
   examDate: string;
   kaynakGirdi: Record<string, unknown> | null;
+  /** FAZ 7.1 — kullanıcının girdiği program adı; boş/verilmemişse `null` (UI otomatik isim üretir). */
+  name?: string | null;
 }
 
 export function programPayloadUret(girdi: StudyProgramInsertInput) {
@@ -152,6 +154,7 @@ export function programPayloadUret(girdi: StudyProgramInsertInput) {
     exam_date: girdi.examDate,
     durum: "aktif" as const,
     kaynak_girdi: girdi.kaynakGirdi,
+    name: girdi.name?.trim() ? girdi.name.trim() : null,
   };
 }
 

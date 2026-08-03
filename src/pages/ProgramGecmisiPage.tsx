@@ -10,7 +10,8 @@ import { ProgramDetayModal } from "@/features/program-gecmisi/ProgramDetayModal"
  * DOKUNMAZ — ayrı çalışan, kendi verisini kendi çeken bağımsız bir ekran.
  */
 export default function ProgramGecmisiPage() {
-  const { loaded, isLoggedIn, programlar, islemSurenProgramId, handleAc, handleArsivle, handleSil, handleKopyala } = useProgramGecmisi();
+  const { loaded, isLoggedIn, programlar, islemSurenProgramId, handleAc, handleArsivle, handleSil, handleKopyala, handleAdDegistir } =
+    useProgramGecmisi();
   const [detayProgramId, setDetayProgramId] = useState<string | null>(null);
   const detayAgac = programlar.find((a) => a.program.id === detayProgramId) ?? null;
 
@@ -47,6 +48,7 @@ export default function ProgramGecmisiPage() {
               onSil={() => handleSil(agac.program.id)}
               onKopyala={() => handleKopyala(agac.program.id)}
               onDetay={() => setDetayProgramId(agac.program.id)}
+              onAdDegistir={(yeniAd) => handleAdDegistir(agac.program.id, yeniAd)}
             />
           ))}
         </div>

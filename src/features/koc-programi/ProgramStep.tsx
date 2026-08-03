@@ -32,6 +32,9 @@ interface ProgramStepProps {
   track: TrackKey;
   dailyHours: number;
   setDailyHours: (v: number) => void;
+  /** FAZ 7.1 — "Program Adı" inputu; boş bırakılırsa `handleProgramOlustur` `name: null` yollar (otomatik isim). */
+  programAdi: string;
+  setProgramAdi: (v: string) => void;
   examDateStr: string;
   examDateGecmiste: boolean;
   programGenerated: boolean;
@@ -106,6 +109,8 @@ export function ProgramStep({
   track,
   dailyHours,
   setDailyHours,
+  programAdi,
+  setProgramAdi,
   examDateStr,
   examDateGecmiste,
   programGenerated,
@@ -214,7 +219,18 @@ export function ProgramStep({
   return (
     <div>
       <Card className="mb-3.5">
-        <label className="text-[13px] font-medium text-textSecondary">Günde kaç saat çalışabilirsin?</label>
+        <label className="text-[13px] font-medium text-textSecondary">Program Adı (opsiyonel)</label>
+        <input
+          type="text"
+          value={programAdi}
+          onChange={(e) => setProgramAdi(e.target.value)}
+          placeholder="ör. TYT Kampı, 2027 YKS"
+          disabled={programGenerated}
+          className="mt-1.5 block w-full rounded-input border-[1.5px] border-borderStrong bg-cardRaised px-2.5 py-2 text-[13.5px] text-textPrimary disabled:opacity-60"
+        />
+        <div className="mt-1 text-[11px] text-textMuted">Boş bırakırsan otomatik bir isim (ör. "{TRACKS[track].label} Programı") verilir.</div>
+
+        <label className="mt-3.5 block text-[13px] font-medium text-textSecondary">Günde kaç saat çalışabilirsin?</label>
         <input
           type="number"
           min="1"

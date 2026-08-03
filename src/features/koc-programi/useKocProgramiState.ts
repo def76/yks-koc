@@ -94,6 +94,10 @@ export function useKocProgramiState() {
   const [programModu, setProgramModu] = useState<"sec" | "akilli" | "manuel">("sec");
   const [manuelGunler, setManuelGunler] = useState<ManuelTaslakGun[]>(() => bosHaftaOlustur(new Date()));
   const [manuelKaydediliyor, setManuelKaydediliyor] = useState(false);
+  // FAZ 7.1 — kullanıcının programa verdiği isim (akıllı VE manuel modda AYNI input/state,
+  // ikisi de aynı `study_programs.name` kolonuna yazılır). Boş bırakılırsa `name: null`
+  // gider, UI otomatik isim üretir (bkz. utils/programGecmisiYardimci.programAdiUret).
+  const [programAdi, setProgramAdi] = useState("");
   const [programSiliniyor, setProgramSiliniyor] = useState(false);
   // FAZ 4.4 — "Bugünü Bitirdim"/"Bugünü Yapamadım" işlemleri sürerken butonları ikinci
   // bir tıklamaya karşı kilitlemek için (yarış durumunu önler, bkz. rapor "Riskler").
@@ -709,6 +713,7 @@ export function useKocProgramiState() {
         kaynakGirdi: null,
         gunler: haftalikProgramLive,
         baslangicTarihi: new Date(),
+        name: programAdi,
       });
       setDbProgram(sonuc);
     } catch (err) {
@@ -810,6 +815,7 @@ export function useKocProgramiState() {
         examDate: examDateStr,
         baslangicTarihi: new Date(),
         gunler: manuelGunler,
+        name: programAdi,
       });
       setDbProgram(sonuc);
       setProgramGenerated(true);
@@ -1163,6 +1169,8 @@ export function useKocProgramiState() {
     manuelTaslaktanGorevSil,
     handleManuelProgramKaydet,
     manuelKaydediliyor,
+    programAdi,
+    setProgramAdi,
     handleProgramOlustur,
     handleProgramSil,
     programSiliniyor,
