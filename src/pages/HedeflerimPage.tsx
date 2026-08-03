@@ -7,6 +7,7 @@ import { CircularProgress } from "@/components/ui/CircularProgress";
 import { useHedefler } from "@/features/hedefler/useHedefler";
 import { useProfileSettings } from "@/hooks/useProfileSettings";
 import { useKocProgramiState } from "@/features/koc-programi/useKocProgramiState";
+import { ProgramIlerlemesi } from "@/features/hedefler/ProgramIlerlemesi";
 import { pickHedefDegisimMesaji } from "@/utils/motivationEngine";
 import { TYT_SUBJECTS, TRACKS } from "@/constants/tracks";
 
@@ -113,7 +114,7 @@ function NetHedefSatiri({ label, hedef, suAn, editable, onHedefChange, onSuAnCha
 export default function HedeflerimPage() {
   const { loaded, dailyProgress, weeklyProgress, streak, addSession, setGoal, dailyTargets, weeklyTargets, isLoggedIn } = useHedefler();
   const { profile, updateSetting } = useProfileSettings();
-  const { tytNet, aytNet, tyt, ayt, tytTarget, aytTarget, aytSubjects, track } = useKocProgramiState();
+  const { tytNet, aytNet, tyt, ayt, tytTarget, aytTarget, aytSubjects, track, dbProgram } = useKocProgramiState();
   const netAktarimiAktif = isLoggedIn ? (profile?.net_aktarimi_aktif ?? true) : true;
   const [subjectKey, setSubjectKey] = useState("genel");
   const [dakika, setDakika] = useState("");
@@ -171,6 +172,8 @@ export default function HedeflerimPage() {
           gerekir.
         </Card>
       )}
+
+      <ProgramIlerlemesi dbProgram={dbProgram} />
 
       <Card className="mb-3.5">
         <div className="mb-1 text-[13px] font-semibold text-textPrimary">TYT / AYT Net Hedefi</div>

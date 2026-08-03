@@ -5,6 +5,7 @@ import { useDenemeAnalizi } from "@/features/deneme-analiz/useDenemeAnalizi";
 import { useKocProgramiState } from "@/features/koc-programi/useKocProgramiState";
 import { pickMotivationMessage } from "@/utils/motivationEngine";
 import { TYT_SUBJECTS, TRACKS } from "@/constants/tracks";
+import { bugununGorevleri, bugununGunu, gununOzeti, haftalikIlerleme, yaklasanDenemeGunleri } from "@/utils/programIstatistikleri";
 
 const VARSAYILAN_SINAV_TARIHI = "2027-06-19";
 
@@ -65,6 +66,7 @@ export function useDashboard() {
     track,
     approxRanking,
     approxYerlestirmeRanking,
+    dbProgram,
   } = useKocProgramiState();
 
   const isim = isimden(profile?.display_name, (user?.user_metadata?.full_name as string | undefined) ?? null, user?.email ?? null);
@@ -117,6 +119,18 @@ export function useDashboard() {
   const gunKaldi = Math.max(0, Math.floor((new Date(sinavTarihi).getTime() - Date.now()) / 86400000));
   const motivasyonMesaji = pickMotivationMessage({ hedefPct, streak, gunKaldi });
 
+  // FAZ 5.0 — Koç Programı'nda üretilip DB'ye kaydedilmiş (study_programs/study_days/
+  // study_tasks) haftalık programın Dashboard'daki özeti. `dbProgram` zaten
+  // useKocProgramiState (yukarıda) tarafından bir kez çekiliyor — burada AYRI bir DB
+  // sorgusu YOK, sadece zaten elde olan `days`/`tasks` üzerinde saf hesap yapılıyor.
+  const bugun = new Date();
+  const bugunTarihi = bugun.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+  const gununGorevleriListesi = dbProgram ? bugununGorevleri(dbProgram.days, dbProgram.tasks, bugun) : [];
+  const gunOzetiSonucu = gununOzeti(gununGorevleriListesi);
+  const bugununGunSatiri = dbProgram ? bugununGunu(dbProgram.days, bugun) : null;
+  const haftaOzeti = dbProgram ? haftalikIlerleme(dbProgram.tasks) : null;
+  const yaklasanDenemeler = dbProgram ? yaklasanDenemeGunleri(dbProgram.days, bugun) : [];
+
   return {
     loaded,
     isim,
@@ -131,5 +145,11 @@ export function useDashboard() {
     motivasyonMesaji,
     netlerGirilmemis: !oncelikliDers && !allFilled,
     completeTask,
+    programVarMi: dbProgram !== null,
+    bugunTarihi,
+    gunOzeti: gunOzetiSonucu,
+    bugununDurumu: bugununGunSatiri?.durum ?? null,
+    haftaOzeti,
+    yaklasanDenemeler,
   };
 }

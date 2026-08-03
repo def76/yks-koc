@@ -832,6 +832,7 @@ export function useKocProgramiState() {
     setNetAktarimiAktif,
     programGenerated,
     setProgramGenerated,
+    dbProgram,
     haftalikProgram,
     handleProgramOlustur,
     handleGorevDurumDegistir,

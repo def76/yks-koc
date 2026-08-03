@@ -1,0 +1,132 @@
+import { Link } from "react-router-dom";
+import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+import type { GunOzeti, IlerlemeOzeti, YaklasanDeneme } from "@/utils/programIstatistikleri";
+import type { StudyDurumDb } from "@/supabase/types";
+
+const DURUM_ETIKETI: Record<StudyDurumDb, string> = {
+  bekliyor: "Bekliyor",
+  devam_ediyor: "Devam ediyor",
+  tamamlandi: "Tamamlandı",
+  atlanildi: "Atlandı",
+};
+
+const DURUM_EMOJI: Record<StudyDurumDb, string> = {
+  bekliyor: "⏳",
+  devam_ediyor: "🔄",
+  tamamlandi: "✅",
+  atlanildi: "❌",
+};
+
+function fmtDakika(dakika: number): string {
+  const saat = Math.floor(dakika / 60);
+  const dk = Math.round(dakika % 60);
+  if (saat === 0) return `${dk} dk`;
+  return `${saat}s ${String(dk).padStart(2, "0")}dk`;
+}
+
+interface ProgramOzetKartlariProps {
+  programVarMi: boolean;
+  bugunTarihi: string;
+  gunOzeti: GunOzeti;
+  bugununDurumu: StudyDurumDb | null;
+  haftaOzeti: IlerlemeOzeti | null;
+  yaklasanDenemeler: YaklasanDeneme[];
+}
+
+/**
+ * FAZ 5.0 — Dashboard'daki "canlı program" bölümü. Tamamen SUNUM katmanı: hiçbir hesap
+ * yapmıyor, hiçbir DB çağrısı yapmıyor — tüm veriyi `useDashboard`'un (dolayısıyla
+ * `programIstatistikleri.ts`'in) zaten hesapladığı hazır özet olarak alıyor.
+ */
+export function ProgramOzetKartlari({ programVarMi, bugunTarihi, gunOzeti, bugununDurumu, haftaOzeti, yaklasanDenemeler }: ProgramOzetKartlariProps) {
+  if (!programVarMi) {
+    return (
+      <Card className="mb-3.5 text-center">
+        <div className="mb-2 text-[13px] font-semibold text-textPrimary">📘 Henüz bir çalışma programın yok</div>
+        <div className="mb-3 text-[12px] leading-relaxed text-textSecondary">
+          Koç Programı'nda netlerini gir, önceliklerini belirle ve sana özel haftalık bir program oluştur.
+        </div>
+        <Link to="/koc-programi">
+          <Button variant="accent">Program Oluştur →</Button>
+        </Link>
+      </Card>
+    );
+  }
+
+  return (
+    <>
+      <Card className="mb-3.5">
+        <div className="mb-2 flex items-center justify-between">
+          <div className="text-[13px] font-semibold text-textPrimary">📘 Bugünkü Program</div>
+          <span className="font-mono text-[11px] capitalize text-textMuted">{bugunTarihi}</span>
+        </div>
+        <div className="mb-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-textSecondary">
+          <span>
+            <span className="font-mono font-semibold text-textPrimary">{gunOzeti.gorevSayisi}</span> görev
+          </span>
+          <span>
+            <span className="font-mono font-semibold text-textPrimary">{fmtDakika(gunOzeti.toplamDakika)}</span> toplam
+          </span>
+          <span>
+            <span className="font-mono font-semibold text-textPrimary">%{gunOzeti.tamamlanmaYuzdesi}</span> tamamlandı
+          </span>
+        </div>
+        {gunOzeti.ilkUcGorev.length > 0 ? (
+          <ul className="mb-3 space-y-1 text-[12.5px] text-textSecondary">
+            {gunOzeti.ilkUcGorev.map((g) => (
+              <li key={g.id} className={g.durum === "tamamlandi" ? "text-textMuted line-through" : ""}>
+                • {g.label}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="mb-3 text-[12px] text-textMuted">Bugün için planlanmış görev yok.</div>
+        )}
+        <Link to="/koc-programi">
+          <Button variant="ghost" className="w-full">
+            Programa Git →
+          </Button>
+        </Link>
+      </Card>
+
+      <div className="mb-3.5 grid grid-cols-2 gap-2.5">
+        <Card>
+          <div className="mb-1.5 text-[12px] font-semibold text-textPrimary">Haftalık İlerleme</div>
+          {haftaOzeti && (
+            <>
+              <div className="mb-1.5 h-2 overflow-hidden rounded bg-border">
+                <div className="h-full rounded bg-accent" style={{ width: `${haftaOzeti.yuzde}%` }} />
+              </div>
+              <div className="font-mono text-[11px] text-textMuted">
+                %{haftaOzeti.yuzde} · {fmtDakika(haftaOzeti.tamamlananDakika)} / {fmtDakika(haftaOzeti.toplamDakika)}
+              </div>
+              <div className="mt-0.5 font-mono text-[10.5px] text-textMuted">{fmtDakika(haftaOzeti.kalanDakika)} kaldı</div>
+            </>
+          )}
+        </Card>
+        <Card className="text-center">
+          <div className="mb-1.5 text-[12px] font-semibold text-textPrimary">Bugünkü Durum</div>
+          <div className="text-[22px]">{bugununDurumu ? DURUM_EMOJI[bugununDurumu] : "—"}</div>
+          <div className="mt-1 text-[12px] text-textSecondary">{bugununDurumu ? DURUM_ETIKETI[bugununDurumu] : "Bilinmiyor"}</div>
+        </Card>
+      </div>
+
+      {yaklasanDenemeler.length > 0 && (
+        <Card className="mb-3.5">
+          <div className="mb-2 text-[13px] font-semibold text-textPrimary">📝 Yaklaşan Denemeler</div>
+          <ul className="space-y-1 text-[12.5px] text-textSecondary">
+            {yaklasanDenemeler.map((d) => (
+              <li key={d.dayId}>• {d.gunAdi}</li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
+      <Card className="mb-3.5 text-center">
+        <div className="mb-1 text-[12px] font-semibold text-textPrimary">🔥 Çalışma Serisi</div>
+        <div className="text-[11.5px] text-textMuted">Yakında burada — çalışma serin takip edilecek.</div>
+      </Card>
+    </>
+  );
+}

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/Card";
 import { CircularProgress } from "@/components/ui/CircularProgress";
 import { useDashboard } from "@/features/dashboard/useDashboard";
+import { ProgramOzetKartlari } from "@/features/dashboard/ProgramOzetKartlari";
 
 export function Dashboard() {
   const {
@@ -18,6 +19,12 @@ export function Dashboard() {
     motivasyonMesaji,
     netlerGirilmemis,
     completeTask,
+    programVarMi,
+    bugunTarihi,
+    gunOzeti,
+    bugununDurumu,
+    haftaOzeti,
+    yaklasanDenemeler,
   } = useDashboard();
 
   if (!loaded) {
@@ -31,6 +38,15 @@ export function Dashboard() {
       <Card className="mb-3.5 border-accent bg-cardRaised text-center text-[13px] font-medium leading-relaxed text-textPrimary">
         {motivasyonMesaji}
       </Card>
+
+      <ProgramOzetKartlari
+        programVarMi={programVarMi}
+        bugunTarihi={bugunTarihi}
+        gunOzeti={gunOzeti}
+        bugununDurumu={bugununDurumu}
+        haftaOzeti={haftaOzeti}
+        yaklasanDenemeler={yaklasanDenemeler}
+      />
 
       <Card className="mb-3.5 flex flex-col items-center">
         <div className="mb-2 text-[11px] font-semibold uppercase tracking-[1px] text-textPrimary">🎯 Bugünkü Hedef</div>

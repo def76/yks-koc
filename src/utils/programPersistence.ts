@@ -161,7 +161,7 @@ const GUN_ADLARI_TR: readonly string[] = ["Pazar", "Pazartesi", "Salı", "Çarş
 /** "YYYY-MM-DD" bir ISO tarihi, saat dilimi kaymasına açık olmayan (yerel bileşenlerle
  * kurulan) bir `Date`'e çevirir — `new Date("YYYY-MM-DD")` bunu UTC yorumlar, burada
  * BİLEREK kullanılmıyor (bkz. isoTarihEkle'deki aynı gerekçe). */
-function gunAdiVeHaftaSonu(tarihIso: string): { gun: string; haftaSonu: boolean } {
+export function gunAdiVeHaftaSonu(tarihIso: string): { gun: string; haftaSonu: boolean } {
   const [yil, ay, gun] = tarihIso.split("-").map(Number);
   const gunIndex = new Date(yil, ay - 1, gun).getDay();
   return { gun: GUN_ADLARI_TR[gunIndex], haftaSonu: gunIndex === 0 || gunIndex === 6 };
