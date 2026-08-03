@@ -173,22 +173,6 @@ export function ProgramStep({
             </div>
           </Card>
 
-          <Card className="mb-3.5">
-            <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">Sabit görevler</div>
-            <div className="mb-2 flex items-center justify-between rounded-lg border border-borderStrong px-2.5 py-2">
-              <span className="text-[13px] text-textPrimary">Her gün</span>
-              <span className="font-mono text-[12.5px] font-semibold text-textPrimary">30 Paragraf + 20 Problem</span>
-            </div>
-            <div className="flex items-center justify-between rounded-lg border border-borderStrong px-2.5 py-2">
-              <span className="text-[13px] text-textPrimary">Bu hafta</span>
-              <span className="font-mono text-[12.5px] font-semibold text-textPrimary">{weeklyDenemeSayisi} deneme + 1 genel tekrar</span>
-            </div>
-            <div className="mt-2.5 text-[11px] leading-relaxed text-textMuted">
-              {denemeGerekce}
-              {weeklyDenemeSayisi !== weeklyDenemeSayisiHesaplanan && ` (elle ${weeklyDenemeSayisi}'e düşürüldü)`}
-            </div>
-          </Card>
-
           <div id="print-alani">
             <div className="mb-3 hidden print:block">
               <div className="text-[18px] font-bold">{isim} — Haftalık YKS Programı</div>

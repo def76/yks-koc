@@ -596,11 +596,35 @@ export function useKocProgramiState() {
       label: `${s.label} tekrarı: ${s.yanlisTopics.map((t) => t.topic).join(", ")}`,
       dakika: Math.min(90, s.yanlisTopics.length * 15),
     }));
-  // plan zaten subjectsWithGap'in öncelik-skoru sırasını koruyor (bkz. yukarıdaki .sort((a,b)=>b.skor-a.skor)) —
+
+  // AYT önkoşulu: aynı dersin TYT'si bitmeden AYT'si haftalık programa GİRMESİN (ör. TYT
+  // Matematik/Fizik/Kimya/Biyoloji tamamlanmadan AYT Matematik/Fizik/Kimya/Biyoloji plana
+  // düşmez). weeklyProgram.ts'in rotasyonu SADECE daysAllocated>0 olan dersleri kullanıyor
+  // (bkz. weeklyProgram.ts `rotation = plan.filter(p => p.daysAllocated > 0)`, DOKUNULMADI) —
+  // var olan "bitirdim" gating tekniğiyle (yukarıdaki plan map'i) aynı mantıkla, önkoşulu
+  // bitmemiş AYT dersi burada daysAllocated=0 yapılıp rotasyondan çıkarılıyor. Yeni bir
+  // planlama algoritması YOK — sadece mevcut `getStatus` üzerinden tek seferlik bir kontrol.
+  // Eşleşen TYT konusu bulunamazsa (ör. dil/sözel dersleri) engellenmez.
+  const aytTytEslesme: Record<string, string[]> = { mat_ayt: ["matematik", "geometri"], fizik: ["fizik"], kimya: ["kimya"], biyoloji: ["biyoloji"] };
+  const tytTopicsBySubjectKey = plan
+    .filter((s) => s.section === "TYT")
+    .flatMap((s) => s.topics);
+  function tytEslesenTamamlandiMi(tytSubjectKeys: string[]): boolean {
+    const eslesenTopics = tytTopicsBySubjectKey.filter((t) => tytSubjectKeys.includes(t.subjectKey));
+    if (eslesenTopics.length === 0) return true;
+    return eslesenTopics.every((t) => getStatus("TYT", t.subjectKey, t.topic) === "tamamlandi");
+  }
+  const planGated = plan.map((s) => {
+    const eslesenTytKeys = s.section === "AYT" ? aytTytEslesme[s.key] : undefined;
+    if (!eslesenTytKeys || tytEslesenTamamlandiMi(eslesenTytKeys)) return s;
+    return { ...s, daysAllocated: 0, remainingTopics: [], remainingSeconds: 0 };
+  });
+
+  // planGated zaten subjectsWithGap'in öncelik-skoru sırasını koruyor (bkz. yukarıdaki .sort((a,b)=>b.skor-a.skor)) —
   // sıralı ders kilidi (bkz. utils/dersKilidi.ts) bu sırayı bir kuyruk olarak kullanır.
-  const dersKilitleri = computeDersKilitleri(plan.map((s) => ({ key: s.key, daysAllocated: s.daysAllocated, doneRatio: s.doneRatio })));
+  const dersKilitleri = computeDersKilitleri(planGated.map((s) => ({ key: s.key, daysAllocated: s.daysAllocated, doneRatio: s.doneRatio })));
   const dersKilitByKey = new Map(dersKilitleri.map((d) => [d.key, d]));
-  const planWithKilit = plan.map((s) => ({ ...s, ...dersKilitByKey.get(s.key)! }));
+  const planWithKilit = planGated.map((s) => ({ ...s, ...dersKilitByKey.get(s.key)! }));
 
   const kalanGun = haftaKalan * 7;
   const siraliToplamGun = toplamSiraliGun(dersKilitleri);
