@@ -1,12 +1,16 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TRACKS } from "@/constants/tracks";
 import { programGunGruplariUret, programAdiUret } from "@/utils/programGecmisiYardimci";
 import { programPdfIndir } from "@/utils/programPdfExport";
 import type { ProgramAgaci } from "@/services/studyProgramService";
 
+const NOT_DEBOUNCE_MS = 500;
+
 interface ProgramDetayModalProps {
   agac: ProgramAgaci;
   onKapat: () => void;
+  /** FAZ 7.2 — 500ms debounce sonrası çağrılır (bkz. aşağıdaki `useEffect`). */
+  onNotlarKaydet: (notes: string) => void;
 }
 
 function fmtTarih(iso: string) {
@@ -26,12 +30,35 @@ function fmtSure(dakika: number) {
  * ile belleğe çekilmiş) üzerinde `programGunGruplariUret` ile gruplar. PDF/yazdır da AYNI
  * gruplanmış veriyi okur.
  */
-export function ProgramDetayModal({ agac, onKapat }: ProgramDetayModalProps) {
+export function ProgramDetayModal({ agac, onKapat, onNotlarKaydet }: ProgramDetayModalProps) {
   const { program, days, tasks } = agac;
   const gunGruplari = programGunGruplariUret(days, tasks);
   const [acikGunId, setAcikGunId] = useState<string | null>(gunGruplari[0]?.dayId ?? null);
   const haftalikDenemeSayisi = days.filter((d) => d.gun_turu === "deneme").length;
   const programAdi = programAdiUret(program.track, program.name);
+
+  // FAZ 7.2 — textarea kendi local state'ini tutar (her tuş vuruşunda parent'a yazmıyoruz),
+  // sadece program DEĞİŞTİĞİNDE (id farklıysa) DB'deki değere sıfırlanır — `onNotlarKaydet`
+  // sonrası `useProgramGecmisi.yeniden()` `agac`'ı tazeleyip aynı `notes` ile geri getirdiğinde
+  // kullanıcının o an yazdığı metnin üzerine binmemesi için.
+  const [notlar, setNotlar] = useState(program.notes ?? "");
+  const gosterilenProgramId = useRef(program.id);
+  const ilkYuklemeMi = useRef(true);
+  if (gosterilenProgramId.current !== program.id) {
+    gosterilenProgramId.current = program.id;
+    ilkYuklemeMi.current = true;
+    setNotlar(program.notes ?? "");
+  }
+
+  useEffect(() => {
+    if (ilkYuklemeMi.current) {
+      ilkYuklemeMi.current = false;
+      return;
+    }
+    const zamanlayici = setTimeout(() => onNotlarKaydet(notlar), NOT_DEBOUNCE_MS);
+    return () => clearTimeout(zamanlayici);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [notlar]);
 
   function pdfIndir() {
     programPdfIndir(
@@ -91,6 +118,17 @@ export function ProgramDetayModal({ agac, onKapat }: ProgramDetayModalProps) {
               Oluşturulma: {fmtTarih(program.created_at)} · Sınav: {fmtTarih(program.exam_date)} · Günlük: {program.daily_hours} saat · Haftalık
               deneme: {haftalikDenemeSayisi} · Durum: {program.durum === "aktif" ? "Aktif" : "Arşiv"}
             </div>
+          </div>
+
+          <div className="mb-3.5 print:hidden">
+            <label className="text-[12px] font-semibold text-textPrimary">📝 Program Notları</label>
+            <textarea
+              value={notlar}
+              onChange={(e) => setNotlar(e.target.value)}
+              placeholder="Bu programla ilgili kendine not bırak…"
+              rows={3}
+              className="mt-1.5 block w-full resize-y rounded-lg border-[1.5px] border-borderStrong bg-cardRaised px-2.5 py-2 text-[12.5px] text-textPrimary"
+            />
           </div>
 
           <div className="space-y-2">

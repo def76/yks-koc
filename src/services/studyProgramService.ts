@@ -496,6 +496,7 @@ export const studyProgramService = {
         durum: "aktif",
         kaynak_girdi: kaynakProgram.kaynak_girdi,
         name: kaynakProgram.name ? `${kaynakProgram.name} (Kopya)` : null,
+        notes: kaynakProgram.notes,
       })
       .select()
       .single();
@@ -551,6 +552,17 @@ export const studyProgramService = {
     const { error } = await supabase
       .from("study_programs")
       .update({ name: temiz ? temiz : null, updated_at: new Date().toISOString() })
+      .eq("id", programId);
+    if (error) throw error;
+  },
+
+  /** FAZ 7.2 — bir programın kişisel notunu günceller (debounce'lı otomatik kayıt, bkz.
+   * ProgramDetayModal.tsx). Boş string `null`'a çevrilir. */
+  async updateProgramNotes(programId: string, notes: string): Promise<void> {
+    const temiz = notes.trim();
+    const { error } = await supabase
+      .from("study_programs")
+      .update({ notes: temiz ? temiz : null, updated_at: new Date().toISOString() })
       .eq("id", programId);
     if (error) throw error;
   },

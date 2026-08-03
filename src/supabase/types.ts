@@ -121,6 +121,8 @@ export interface StudyProgramRow {
   /** FAZ 7.1 — kullanıcının verdiği program adı; boşsa UI otomatik isim üretir (bkz.
    * programGecmisiYardimci.programAdiUret). Nullable — eski kayıtlarda hep null. */
   name: string | null;
+  /** FAZ 7.2 — kişisel serbest metin not. Nullable — eski kayıtlarda hep null. */
+  notes: string | null;
   created_at: string;
   updated_at: string;
 }

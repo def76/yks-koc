@@ -69,7 +69,14 @@ export function ProgramGecmisiKarti({ agac, islemSuruyor, onAc, onArsivle, onSil
         >
           {aktif ? "🟢 Aktif" : "📦 Arşiv"}
         </span>
-        <span className="text-[10.5px] text-textMuted">{TRACKS[program.track].label}</span>
+        <div className="flex items-center gap-1.5">
+          {program.notes?.trim() && (
+            <span className="rounded-full bg-cardRaised px-2 py-1 text-[9.5px] font-semibold text-textMuted" title={program.notes}>
+              📝 Not mevcut
+            </span>
+          )}
+          <span className="text-[10.5px] text-textMuted">{TRACKS[program.track].label}</span>
+        </div>
       </div>
 
       {duzenleniyor ? (

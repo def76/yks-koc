@@ -155,6 +155,7 @@ export function programPayloadUret(girdi: StudyProgramInsertInput) {
     durum: "aktif" as const,
     kaynak_girdi: girdi.kaynakGirdi,
     name: girdi.name?.trim() ? girdi.name.trim() : null,
+    notes: null,
   };
 }
 

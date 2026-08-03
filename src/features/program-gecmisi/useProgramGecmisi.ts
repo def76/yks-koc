@@ -101,6 +101,20 @@ export function useProgramGecmisi() {
     }
   }
 
+  /**
+   * FAZ 7.2 — programın notunu kaydeder (500ms debounce'lı otomatik kayıt, bkz.
+   * ProgramDetayModal.tsx). Kart üzerindeki Aç/Arşivle/Sil butonlarını KİLİTLEMEZ
+   * (bilerek `islemSurenProgramId` KULLANMIYOR) — kullanıcı yazarken kartlar donmasın.
+   */
+  async function handleNotKaydet(programId: string, notes: string) {
+    try {
+      await studyProgramService.updateProgramNotes(programId, notes);
+      yeniden();
+    } catch (err) {
+      console.error("Program notu kaydedilemedi:", err);
+    }
+  }
+
   return {
     loaded: loaded && !authLoading,
     isLoggedIn,
@@ -111,5 +125,6 @@ export function useProgramGecmisi() {
     handleSil,
     handleKopyala,
     handleAdDegistir,
+    handleNotKaydet,
   };
 }
