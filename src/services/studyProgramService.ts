@@ -358,4 +358,183 @@ export const studyProgramService = {
     const { error } = await supabase.from("study_tasks").update({ dakika, updated_at: new Date().toISOString() }).eq("id", taskId);
     if (error) throw error;
   },
+
+  /**
+   * FAZ 6.2 — kullanıcının TÜM programlarını (aktif + arşivlenmiş) günleri/görevleriyle
+   * birlikte getirir — `getActiveProgram`'ın çoklu-program karşılığı. `created_at`'a göre
+   * en yeni önce sıralanır. Program Geçmişi ekranı DIŞINDA hiçbir yerde kullanılmaz.
+   */
+  async getAllPrograms(userId: string): Promise<ProgramAgaci[]> {
+    const { data: programs, error: programsError } = await supabase
+      .from("study_programs")
+      .select("*")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false });
+    if (programsError) throw programsError;
+    if (!programs || programs.length === 0) return [];
+
+    const programIds = programs.map((p) => p.id);
+    const { data: days, error: daysError } = await supabase
+      .from("study_days")
+      .select("*")
+      .in("program_id", programIds)
+      .order("tarih", { ascending: true });
+    if (daysError) throw daysError;
+
+    const dayIds = (days ?? []).map((d) => d.id);
+    let tasks: StudyTaskRow[] = [];
+    if (dayIds.length > 0) {
+      const { data: taskData, error: tasksError } = await supabase
+        .from("study_tasks")
+        .select("*")
+        .in("day_id", dayIds)
+        .order("sira", { ascending: true });
+      if (tasksError) throw tasksError;
+      tasks = taskData ?? [];
+    }
+
+    return programs.map((program) => {
+      const programGunleri = (days ?? []).filter((d) => d.program_id === program.id);
+      const gunIdSeti = new Set(programGunleri.map((d) => d.id));
+      return { program, days: programGunleri, tasks: tasks.filter((t) => gunIdSeti.has(t.day_id)) };
+    });
+  },
+
+  /**
+   * FAZ 6.2 — arşivdeki bir programı yeniden "aktif" yapar. `study_programs_one_active_per_user`
+   * kısmi unique index'i (bkz. migrations/0013) yüzünden ÖNCE varsa mevcut aktif programı
+   * arşivlemek gerekiyor — bu yüzden burada da `archiveProgram`'ın aynısı tekrar
+   * uygulanıyor (kendi kendine çağrı, kod tekrarı değil).
+   */
+  async activateProgram(userId: string, programId: string): Promise<void> {
+    const { data: mevcutAktif, error: aktifError } = await supabase
+      .from("study_programs")
+      .select("id")
+      .eq("user_id", userId)
+      .eq("durum", "aktif")
+      .maybeSingle();
+    if (aktifError) throw aktifError;
+
+    if (mevcutAktif && mevcutAktif.id !== programId) {
+      const { error: arsivError } = await supabase
+        .from("study_programs")
+        .update({ durum: "arsivlendi", updated_at: new Date().toISOString() })
+        .eq("id", mevcutAktif.id);
+      if (arsivError) throw arsivError;
+    }
+
+    const { error } = await supabase
+      .from("study_programs")
+      .update({ durum: "aktif", updated_at: new Date().toISOString() })
+      .eq("id", programId);
+    if (error) throw error;
+  },
+
+  /**
+   * FAZ 6.2 — bir programın günlerini/görevlerini AYNEN yeni bir programa kopyalar ve onu
+   * aktif yapar (eski aktif program otomatik arşivlenir — `activateProgram` ile aynı kural).
+   * Yeni bir üretim algoritması YOK: sadece var olan `study_days`/`study_tasks` satırları
+   * okunup yeni `program_id`/`day_id` ile tekrar insert ediliyor. Kopyalanan günlerin/görevlerin
+   * `durum`'u bilerek "bekliyor"a sıfırlanır (kopya, "baştan başlanacak" yeni bir program
+   * olarak düşünülüyor — tamamlanmış işaretlerle kopyalamak kullanıcıyı yanıltır).
+   */
+  async duplicateProgram(userId: string, programId: string): Promise<ProgramAgaci> {
+    const { data: kaynakProgram, error: programError } = await supabase
+      .from("study_programs")
+      .select("*")
+      .eq("id", programId)
+      .single();
+    if (programError) throw programError;
+
+    const { data: kaynakGunler, error: gunlerError } = await supabase
+      .from("study_days")
+      .select("*")
+      .eq("program_id", programId)
+      .order("tarih", { ascending: true });
+    if (gunlerError) throw gunlerError;
+
+    const kaynakGunIdleri = (kaynakGunler ?? []).map((d) => d.id);
+    let kaynakGorevler: StudyTaskRow[] = [];
+    if (kaynakGunIdleri.length > 0) {
+      const { data: gorevData, error: gorevlerError } = await supabase
+        .from("study_tasks")
+        .select("*")
+        .in("day_id", kaynakGunIdleri)
+        .order("sira", { ascending: true });
+      if (gorevlerError) throw gorevlerError;
+      kaynakGorevler = gorevData ?? [];
+    }
+
+    const { data: mevcutAktif, error: aktifError } = await supabase
+      .from("study_programs")
+      .select("id")
+      .eq("user_id", userId)
+      .eq("durum", "aktif")
+      .maybeSingle();
+    if (aktifError) throw aktifError;
+    if (mevcutAktif) {
+      const { error: arsivError } = await supabase
+        .from("study_programs")
+        .update({ durum: "arsivlendi", updated_at: new Date().toISOString() })
+        .eq("id", mevcutAktif.id);
+      if (arsivError) throw arsivError;
+    }
+
+    const { data: yeniProgram, error: yeniProgramError } = await supabase
+      .from("study_programs")
+      .insert({
+        user_id: userId,
+        track: kaynakProgram.track,
+        daily_hours: kaynakProgram.daily_hours,
+        exam_date: kaynakProgram.exam_date,
+        durum: "aktif",
+        kaynak_girdi: kaynakProgram.kaynak_girdi,
+      })
+      .select()
+      .single();
+    if (yeniProgramError) throw yeniProgramError;
+
+    if ((kaynakGunler ?? []).length === 0) {
+      return { program: yeniProgram, days: [], tasks: [] };
+    }
+
+    const yeniGunPayloadlari: StudyDayInsertPayload[] = (kaynakGunler ?? []).map((d) => ({
+      program_id: yeniProgram.id,
+      tarih: d.tarih,
+      gun_turu: d.gun_turu,
+      butce_dakika: d.butce_dakika,
+      durum: "bekliyor",
+    }));
+    const { data: yeniGunler, error: yeniGunlerError } = await supabase.from("study_days").insert(yeniGunPayloadlari).select();
+    if (yeniGunlerError) throw yeniGunlerError;
+
+    const gunByTarih = new Map((yeniGunler ?? []).map((d) => [d.tarih, d]));
+    const yeniGunlerSirali = yeniGunPayloadlari.map((p) => {
+      const satir = gunByTarih.get(p.tarih);
+      if (!satir) throw new Error(`duplicateProgram: "${p.tarih}" için oluşturulan study_days satırı bulunamadı.`);
+      return satir;
+    });
+    const eskiGunIdToYeniGun = new Map((kaynakGunler ?? []).map((d, i) => [d.id, yeniGunlerSirali[i]]));
+
+    const yeniGorevPayloadlari = kaynakGorevler.map((gv) => ({
+      day_id: eskiGunIdToYeniGun.get(gv.day_id)!.id,
+      sira: gv.sira,
+      label: gv.label,
+      dakika: gv.dakika,
+      section: gv.section,
+      subject_key: gv.subject_key,
+      topic: gv.topic,
+      tur: gv.tur,
+      durum: "bekliyor" as StudyDurumDb,
+    }));
+
+    let yeniGorevler: StudyTaskRow[] = [];
+    if (yeniGorevPayloadlari.length > 0) {
+      const { data: gorevData, error: gorevError } = await supabase.from("study_tasks").insert(yeniGorevPayloadlari).select();
+      if (gorevError) throw gorevError;
+      yeniGorevler = gorevData ?? [];
+    }
+
+    return { program: yeniProgram, days: yeniGunlerSirali, tasks: yeniGorevler };
+  },
 };

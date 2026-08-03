@@ -9,10 +9,13 @@ const KocProgramiPage = lazy(() => import("@/pages/KocProgramiPage"));
 const NetHesaplamaPage = lazy(() => import("@/pages/NetHesaplamaPage"));
 const NetGecmisiPage = lazy(() => import("@/pages/NetGecmisiPage"));
 const HedeflerimPage = lazy(() => import("@/pages/HedeflerimPage"));
+const ProgramGecmisiPage = lazy(() => import("@/pages/ProgramGecmisiPage"));
 const HizliIpuclariPage = lazy(() => import("@/pages/HizliIpuclariPage"));
 const KonuDagilimiPage = lazy(() => import("@/pages/KonuDagilimiPage"));
 const UniversitelerPage = lazy(() => import("@/pages/UniversitelerPage"));
 const IstatistiklerPage = lazy(() => import("@/pages/IstatistiklerPage"));
+const AraKarsilastirPage = lazy(() => import("@/pages/AraKarsilastirPage"));
+const UniversiteYorumlariPage = lazy(() => import("@/pages/UniversiteYorumlariPage"));
 const TercihListemPage = lazy(() => import("@/pages/TercihListemPage"));
 const SayacPage = lazy(() => import("@/pages/SayacPage"));
 const HesabimPage = lazy(() => import("@/pages/HesabimPage"));
@@ -36,10 +39,20 @@ export const router = createBrowserRouter([
       { path: "/net-hesaplama", element: <NetHesaplamaPage /> },
       { path: "/net-gecmisi", element: <NetGecmisiPage /> },
       { path: "/hedeflerim", element: <HedeflerimPage /> },
+      {
+        path: "/program-gecmisi",
+        element: (
+          <ProtectedRoute>
+            <ProgramGecmisiPage />
+          </ProtectedRoute>
+        ),
+      },
       { path: "/hizli-ipuclari", element: <HizliIpuclariPage /> },
       { path: "/konu-dagilimi", element: <KonuDagilimiPage /> },
       { path: "/universiteler", element: <UniversitelerPage /> },
       { path: "/istatistikler", element: <IstatistiklerPage /> },
+      { path: "/ara-karsilastir", element: <AraKarsilastirPage /> },
+      { path: "/universite-yorumlari", element: <UniversiteYorumlariPage /> },
       { path: "/tercih-listem", element: <TercihListemPage /> },
       { path: "/sayac", element: <SayacPage /> },
       { path: "/hesabim", element: <HesabimPage /> },

@@ -37,6 +37,8 @@ export default function KocProgramiPage() {
         onGorevSuresiDuzenle={s.handleGorevSuresiDuzenle}
         gorevAksiyonuSurüyor={s.gorevAksiyonuSurüyor}
         plan={s.plan}
+        konuOzeti={s.konuOzeti}
+        uygunKonuKalmadiMi={s.uygunKonuKalmadiMi}
         dersKonuSecicileri={s.dersKonuSecicileri}
         priorityKeys={s.priorityKeys}
         weeklyDenemeSayisi={s.weeklyDenemeSayisi}

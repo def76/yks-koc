@@ -10,6 +10,7 @@ import { GOREV_TURU_ETIKETI, MANUEL_GOREV_TURLERI, gorevTasinabilirMi, gunButceU
 import { estimateTopicDuration } from "@/utils/topicDurations";
 import type { TopicRef, TrackKey } from "@/types/track";
 import type { TopicStatusDb } from "@/supabase/types";
+import type { KonuOzeti } from "@/utils/programOzeti";
 
 interface PlanItem {
   key: string;
@@ -60,6 +61,12 @@ interface ProgramStepProps {
   onGorevSuresiDuzenle: (taskId: string, yeniDakika: number) => void;
   gorevAksiyonuSurüyor: boolean;
   plan: PlanItem[];
+  /** FAZ 7.0 — `plan`'dan (topics/remainingTopics/doneCount) türetilmiş, salt toplama
+   * dayalı özet — "Program Oluştur"tan önce boş-program kontrolü, sonra bilgi kartı için. */
+  konuOzeti: KonuOzeti;
+  /** true ise seçilen derslerde tamamlanacak yeni konu kalmamış demektir — buton yerine
+   * tebrik mesajı gösterilir, `onProgramOlustur` HİÇ çağrılmaz (boş program oluşmasın). */
+  uygunKonuKalmadiMi: boolean;
   /** FAZ: "Görev ekle" formundaki Ders/Konu seçicisi — `plan`'dan BAĞIMSIZ, Matematik/Geometri
    * burada ayrı ders olarak görünür (bkz. constants/tracks.ts `dersKonuSeciciDersleriUret`). */
   dersKonuSecicileri: DersKonuSeciciDersi[];
@@ -115,6 +122,8 @@ export function ProgramStep({
   onGorevSuresiDuzenle,
   gorevAksiyonuSurüyor,
   plan,
+  konuOzeti,
+  uygunKonuKalmadiMi,
   dersKonuSecicileri,
   priorityKeys,
   weeklyDenemeSayisi,
@@ -237,10 +246,40 @@ export function ProgramStep({
           </div>
         )}
 
-        <Button variant="accent" onClick={onProgramOlustur} className="mt-4 w-full">
-          Program oluştur →
-        </Button>
+        {uygunKonuKalmadiMi ? (
+          <div className="mt-4 rounded-lg border-[1.5px] border-positive bg-cardRaised px-3.5 py-3 text-center text-[13px] font-medium leading-relaxed text-positive">
+            🎉 Tebrikler! Seçtiğin derslerde tamamlanacak yeni konu bulunamadı.
+          </div>
+        ) : (
+          <Button variant="accent" onClick={onProgramOlustur} className="mt-4 w-full">
+            Program oluştur →
+          </Button>
+        )}
       </Card>
+
+      {programGenerated && !uygunKonuKalmadiMi && konuOzeti.toplamKonu > 0 && (
+        <Card className="mb-3.5">
+          <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">📋 Program Özeti</div>
+          <div className="grid grid-cols-2 gap-2 text-center text-[11px] text-textMuted sm:grid-cols-4">
+            <div>
+              <div className="font-mono text-[16px] font-semibold text-textPrimary">{konuOzeti.toplamKonu}</div>
+              Toplam Konu
+            </div>
+            <div>
+              <div className="font-mono text-[16px] font-semibold text-positive">{konuOzeti.tamamlanan}</div>
+              Daha Önce Tamamlanan
+            </div>
+            <div>
+              <div className="font-mono text-[16px] font-semibold text-accent">{konuOzeti.yeniEklenen}</div>
+              Yeni Programa Eklenen
+            </div>
+            <div>
+              <div className="font-mono text-[16px] font-semibold text-textPrimary">{konuOzeti.atlanan}</div>
+              Atlanan
+            </div>
+          </div>
+        </Card>
+      )}
 
       {programGenerated && (
         <>

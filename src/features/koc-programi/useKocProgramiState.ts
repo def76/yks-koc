@@ -21,6 +21,7 @@ import { studyGunleriHaftalikGunlereCevir, canliHaftalikGunleriKimlikliCevir } f
 import { bugununIndexiniBul, yenidenPlanlamaHesapla } from "@/utils/programReplanner";
 import { gorevTasinabilirMi, manuelGorevGecerliMi, siraNumaralariniYenidenHesapla, sonrakiSiraDegeri, type ManuelGorevTuru } from "@/utils/programEditor";
 import { bosHaftaOlustur, type ManuelTaslakGun } from "@/utils/manuelProgramOlusturucu";
+import { konuOzetiHesapla, tumKonularTamamlandiMi } from "@/utils/programOzeti";
 import type { PuanTuru } from "@/services/puanHesaplama/types";
 import type { TrackKey, NetMap } from "@/types/track";
 import type { StudyDurumDb, StudyTaskRow } from "@/supabase/types";
@@ -649,6 +650,13 @@ export function useKocProgramiState() {
   const dersKilitByKey = new Map(dersKilitleri.map((d) => [d.key, d]));
   const planWithKilit = planGated.map((s) => ({ ...s, ...dersKilitByKey.get(s.key)! }));
 
+  // FAZ 7.0 — konu özeti: `planWithKilit` zaten "tamamlandi" konuları (getStatus üzerinden,
+  // yukarıdaki `notDone`/`remainingTopicsBase`) ve önkoşul/AYT-TYT kilidini uygulamış son
+  // hâl — burada sadece bu hazır alanların (topics/remainingTopics/doneCount) toplamı
+  // alınıyor, yeni bir filtreleme/skor hesaplaması YOK (bkz. utils/programOzeti.ts).
+  const konuOzeti = konuOzetiHesapla(planWithKilit);
+  const uygunKonuKalmadiMi = tumKonularTamamlandiMi(konuOzeti);
+
   const kalanGun = haftaKalan * 7;
   const siraliToplamGun = toplamSiraliGun(dersKilitleri);
   const siraliUyari =
@@ -682,6 +690,10 @@ export function useKocProgramiState() {
    * checkbox'lar hemen çalışır hale gelir (FAZ 4.3).
    */
   async function handleProgramOlustur() {
+    // FAZ 7.0 — seçilen derslerde tamamlanacak yeni konu kalmadıysa boş bir program
+    // oluşturulmaz; ProgramStep.tsx zaten bu durumda butonu mesajla değiştirip
+    // `onProgramOlustur`'u hiç çağırmıyor, bu erken dönüş çift bir güvenlik katmanı.
+    if (uygunKonuKalmadiMi) return;
     setProgramGenerated(true);
     setDbProgram(null);
     if (!user) return;
@@ -1192,6 +1204,8 @@ export function useKocProgramiState() {
     setDersDurumu,
     toggleEksikKonu,
     plan: planWithKilit,
+    konuOzeti,
+    uygunKonuKalmadiMi,
     siraliUyari,
     weeklyDenemeSayisi,
     weeklyDenemeSayisiHesaplanan,
