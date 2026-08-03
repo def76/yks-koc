@@ -323,37 +323,6 @@ export function ProgramStep({
             </Card>
           </div>
 
-          <Card className="mt-3.5">
-            <div className="mb-1 text-[13px] font-semibold text-textPrimary">🔻 Yanlış Analizi</div>
-            <div className="mb-3 text-[11px] leading-relaxed text-textMuted">
-              Bir denemede yanlış çıkan konuları işaretle — yukarıdaki plana "tekrar gerekli" olarak geri döner ve Pazar tekrar bloğuna
-              otomatik eklenir.
-            </div>
-            {plan.map((s) => (
-              <div key={s.key} className="mb-3 last:mb-0">
-                <div className="mb-1.5 text-[12.5px] font-medium text-textPrimary">{s.label}</div>
-                <div className="flex flex-wrap gap-1.5">
-                  {s.topics.map((t) => {
-                    const marked = isYanlis(s.section, t.subjectKey, t.topic);
-                    return (
-                      <button
-                        key={t.subjectKey + t.topic}
-                        type="button"
-                        onClick={() => toggleYanlis(s.section, t.subjectKey, t.topic)}
-                        className={`rounded-full border px-2.5 py-[5px] text-[11.5px] font-sans ${
-                          marked
-                            ? "border-negative bg-negative text-white"
-                            : "border-borderStrong bg-transparent text-textSecondary hover:bg-cardRaised"
-                        }`}
-                      >
-                        {t.topic}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </Card>
         </>
       )}
 
