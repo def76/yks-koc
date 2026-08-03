@@ -1,5 +1,5 @@
 import { gunAdiVeHaftaSonu } from "@/utils/programPersistence";
-import { toplamDakika } from "@/utils/programIstatistikleri";
+import { toplamDakika, tamamlananDakika, toplamGorevSayisi, tamamlananGorevSayisi, haftalikIlerleme } from "@/utils/programIstatistikleri";
 import { TRACKS } from "@/constants/tracks";
 import type { StudyDayRow, StudyProgramDurumDb, StudyTaskRow, TrackKeyDb } from "@/supabase/types";
 import type { ProgramAgaci } from "@/services/studyProgramService";
@@ -85,4 +85,37 @@ export function programlariFiltreleVeSirala(
   });
 
   return siralanmis;
+}
+
+export interface ProgramKarsilastirmaVerisi {
+  programAdi: string;
+  toplamGorev: number;
+  tamamlananGorev: number;
+  toplamDakika: number;
+  tamamlananDakika: number;
+  basariYuzdesi: number;
+  programSuresiGun: number;
+  gunlukCalismaSaati: number;
+  haftalikDeneme: number;
+}
+
+/**
+ * FAZ 7.4 — "Karşılaştır" kartları için: bir `ProgramAgaci`'nın 8 metriğini toplar. Hepsi
+ * `programIstatistikleri.ts`'in (FAZ 5.0) zaten var olan saf fonksiyonlarının çağrılması —
+ * yeni bir hesap algoritması YOK, yeni bir Supabase sorgusu YOK (bkz. useProgramGecmisi.ts,
+ * `agac.days`/`agac.tasks` zaten bellekte).
+ */
+export function programKarsilastirmaVerisiUret(agac: ProgramAgaci): ProgramKarsilastirmaVerisi {
+  const { program, days, tasks } = agac;
+  return {
+    programAdi: programAdiUret(program.track, program.name),
+    toplamGorev: toplamGorevSayisi(tasks),
+    tamamlananGorev: tamamlananGorevSayisi(tasks),
+    toplamDakika: toplamDakika(tasks),
+    tamamlananDakika: tamamlananDakika(tasks),
+    basariYuzdesi: haftalikIlerleme(tasks).yuzde,
+    programSuresiGun: days.length,
+    gunlukCalismaSaati: program.daily_hours,
+    haftalikDeneme: days.filter((d) => d.gun_turu === "deneme").length,
+  };
 }

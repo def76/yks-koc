@@ -15,6 +15,12 @@ interface ProgramGecmisiKartiProps {
   onKopyala: () => void;
   onDetay: () => void;
   onAdDegistir: (yeniAd: string) => void;
+  /** FAZ 7.4 — "Karşılaştır" modu açıkken kart üstünde bir seçim kutusu gösterilir; kapalıyken hiçbiri render edilmez. */
+  karsilastirmaModuAcik: boolean;
+  secili: boolean;
+  /** En fazla 2 program seçilebilir — 2 dolu ve bu kart seçili değilken disabled olur (üçüncüyü engellemek için). */
+  seciimDevreDisi: boolean;
+  onSecimDegistir: () => void;
 }
 
 function fmtTarih(iso: string) {
@@ -39,7 +45,20 @@ function guncellenmisMi(program: ProgramAgaci["program"]) {
  * Tamamen SUNUM — istatistikler `programIstatistikleri.ts`'in (FAZ 5.0) mevcut saf
  * fonksiyonlarıyla hesaplanır, yeni bir hesap algoritması YAZILMAZ.
  */
-export function ProgramGecmisiKarti({ agac, islemSuruyor, onAc, onArsivle, onSil, onKopyala, onDetay, onAdDegistir }: ProgramGecmisiKartiProps) {
+export function ProgramGecmisiKarti({
+  agac,
+  islemSuruyor,
+  onAc,
+  onArsivle,
+  onSil,
+  onKopyala,
+  onDetay,
+  onAdDegistir,
+  karsilastirmaModuAcik,
+  secili,
+  seciimDevreDisi,
+  onSecimDegistir,
+}: ProgramGecmisiKartiProps) {
   const { program, days, tasks } = agac;
   const aktif = program.durum === "aktif";
   const ilerleme = haftalikIlerleme(tasks);
@@ -60,7 +79,14 @@ export function ProgramGecmisiKarti({ agac, islemSuruyor, onAc, onArsivle, onSil
   }
 
   return (
-    <Card className="min-w-0">
+    <Card className={`min-w-0 ${secili ? "ring-2 ring-accent" : ""}`}>
+      {karsilastirmaModuAcik && (
+        <label className="mb-2.5 flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-textSecondary">
+          <input type="checkbox" checked={secili} disabled={seciimDevreDisi} onChange={onSecimDegistir} />
+          Karşılaştırmak için seç {seciimDevreDisi && "(en fazla 2)"}
+        </label>
+      )}
+
       <div className="mb-2.5 flex items-center justify-between gap-2">
         <span
           className={`rounded-full px-2.5 py-1 text-[10.5px] font-semibold ${
