@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { TopicStatusPill } from "@/components/ui/TopicStatusPill";
 import { TRACKS } from "@/constants/tracks";
-import { buildWeeklyProgram, buildMonthlyProgram, type HaftalikGorev } from "@/utils/weeklyProgram";
+import { buildMonthlyProgram, type HaftalikGorev, type HaftalikGun } from "@/utils/weeklyProgram";
 import { downloadIcs } from "@/utils/icsExport";
 import { estimateTopicDuration, estimateTopicFrekans } from "@/utils/topicDurations";
 import type { DersDurumu } from "@/utils/dersKilidi";
@@ -34,6 +34,11 @@ interface ProgramStepProps {
   examDateGecmiste: boolean;
   programGenerated: boolean;
   setProgramGenerated: (v: boolean) => void;
+  /** FAZ 4.2: useKocProgramiState.ts'te TEK yerde hesaplanır (DB'den yüklenmiş bir aktif
+   * program varsa onu, yoksa canlı hesaplananı taşır) — burada tekrar üretilmez. */
+  haftalikProgram: HaftalikGun[];
+  /** "Program oluştur" butonunun asıl handler'ı — ekranda gösterme + (giriş yapılmışsa) DB'ye kaydetme. */
+  onProgramOlustur: () => void;
   plan: PlanItem[];
   priorityKeys: Set<string>;
   weeklyDenemeSayisi: number;
@@ -72,6 +77,8 @@ export function ProgramStep({
   examDateGecmiste,
   programGenerated,
   setProgramGenerated,
+  haftalikProgram,
+  onProgramOlustur,
   plan,
   priorityKeys,
   weeklyDenemeSayisi,
@@ -92,8 +99,9 @@ export function ProgramStep({
   onRestart,
 }: ProgramStepProps) {
   const [programTuru, setProgramTuru] = useState<"haftalik" | "aylik">("haftalik");
+  // Aylık görünüm bu fazın kapsamı dışında (henüz kalıcı hale getirilmiyor, bkz. FAZ 4.2
+  // raporu) — hâlâ canlı hesaplanıyor, bu yüzden bu adapter satırı burada kalıyor.
   const planWithRemainingMinutes = plan.map((s) => ({ ...s, remainingMinutes: s.remainingSeconds / 60 }));
-  const haftalikProgram = buildWeeklyProgram(planWithRemainingMinutes, weeklyDenemeSayisi, dailyHours, okulaGidiyor, yanlisGorevleri);
   const aylikProgram = buildMonthlyProgram(planWithRemainingMinutes, weeklyDenemeSayisi, dailyHours, okulaGidiyor, yanlisGorevleri);
 
   function fmtSaat(saniye: number) {
@@ -153,7 +161,7 @@ export function ProgramStep({
           </div>
         )}
 
-        <Button variant="solid" onClick={() => setProgramGenerated(true)} className="mt-4 w-full">
+        <Button variant="solid" onClick={onProgramOlustur} className="mt-4 w-full">
           Program oluştur
         </Button>
       </Card>

@@ -105,6 +105,48 @@ export interface UserBadgeRow {
   earned_at: string;
 }
 
+export type StudyProgramDurumDb = "aktif" | "arsivlendi";
+export type StudyDayTuruDb = "calisma" | "deneme" | "tekrar";
+/** study_days.durum ve study_tasks.durum aynı 4 durumu paylaşır (bkz. src/supabase/migrations/0013_study_programs.sql). */
+export type StudyDurumDb = "bekliyor" | "devam_ediyor" | "tamamlandi" | "atlanildi";
+
+export interface StudyProgramRow {
+  id: string;
+  user_id: string;
+  track: TrackKeyDb;
+  daily_hours: number;
+  exam_date: string;
+  durum: StudyProgramDurumDb;
+  kaynak_girdi: Record<string, unknown> | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface StudyDayRow {
+  id: string;
+  program_id: string;
+  tarih: string;
+  gun_turu: StudyDayTuruDb;
+  butce_dakika: number;
+  durum: StudyDurumDb;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface StudyTaskRow {
+  id: string;
+  day_id: string;
+  sira: number;
+  label: string;
+  dakika: number;
+  section: ExamSectionDb | null;
+  subject_key: string | null;
+  topic: string | null;
+  durum: StudyDurumDb;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface DenemeSonucRow {
   id: number;
   user_id: string;
@@ -155,6 +197,24 @@ export type Database = {
         Row: DenemeSonucRow;
         Insert: Omit<DenemeSonucRow, "id" | "created_at">;
         Update: Partial<DenemeSonucRow>;
+        Relationships: [];
+      };
+      study_programs: {
+        Row: StudyProgramRow;
+        Insert: Omit<StudyProgramRow, "id" | "created_at" | "updated_at">;
+        Update: Partial<StudyProgramRow>;
+        Relationships: [];
+      };
+      study_days: {
+        Row: StudyDayRow;
+        Insert: Omit<StudyDayRow, "id" | "created_at" | "updated_at">;
+        Update: Partial<StudyDayRow>;
+        Relationships: [];
+      };
+      study_tasks: {
+        Row: StudyTaskRow;
+        Insert: Omit<StudyTaskRow, "id" | "created_at" | "updated_at">;
+        Update: Partial<StudyTaskRow>;
         Relationships: [];
       };
     };

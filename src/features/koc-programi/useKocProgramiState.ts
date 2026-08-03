@@ -15,6 +15,9 @@ import { computeHedefNetler } from "@/utils/hedefNetHesaplama";
 import { estimateTopicSeconds, estimateTopicFrekans } from "@/utils/topicDurations";
 import { onkosullarTamamlandiMi, onerilenOnkosullarTamamlandiMi } from "@/utils/onkosulKontrolu";
 import { konuOncelikSkorlariHesapla } from "@/utils/konuOncelikSkoru";
+import { buildWeeklyProgram, type HaftalikGun } from "@/utils/weeklyProgram";
+import { studyProgramService } from "@/services/studyProgramService";
+import { studyGunleriHaftalikGunlereCevir } from "@/utils/programPersistence";
 import type { PuanTuru } from "@/services/puanHesaplama/types";
 import type { TrackKey, NetMap } from "@/types/track";
 
@@ -65,6 +68,14 @@ export function useKocProgramiState() {
   // DB durumu eklemek yerine (şema değişikliği gerektirir), sadece oturum içinde tutulan hafif bir
   // işaret kümesi; işaretlenen konu tamamlandı olsa bile plana "tekrar gerekli" olarak geri döner.
   const [yanlisKonular, setYanlisKonular] = useState<Set<string>>(new Set());
+
+  // FAZ 4.2 — Program Hafızası: kullanıcının DB'deki aktif programının id'si (varsa) ve
+  // sayfa açılışında DB'den yüklenen haftalık görünümü. `dbProgramGunleri` dolu olduğu
+  // sürece ProgramStep, `buildWeeklyProgram`'ı canlı çalıştırmak yerine BUNU gösterir
+  // (bkz. aşağıdaki `haftalikProgram`); `handleProgramOlustur` yeni bir program
+  // üretildiğinde bunu bilerek null'a çekip taze canlı hesaplamaya döner.
+  const [activeProgramId, setActiveProgramId] = useState<string | null>(null);
+  const [dbProgramGunleri, setDbProgramGunleri] = useState<HaftalikGun[] | null>(null);
 
   // Adım 3 fork: "Uğraşmak istemiyorum" (ders-bazlı öncelik skoru, mevcut davranış)
   // vs "Detaylı program istiyorum" (ders başına 3-durum seçimi, aşağıda). null = henüz seçilmedi.
@@ -216,6 +227,33 @@ export function useKocProgramiState() {
     }, 800);
     return () => clearTimeout(id);
   }, [user, netsLoaded, tyt, ayt, tytTarget, aytTarget, track]);
+
+  // FAZ 4.2 — sayfa açılışında kullanıcının DB'deki aktif programı varsa yükle ve
+  // sihirbazı atlayıp doğrudan Program adımını göster. Henüz bir "replay" sistemi YOK
+  // (adım 1-3'ün oturum-içi girdileri geri kurulmuyor) — sadece son üretilen haftalık
+  // görünüm gösteriliyor (bkz. dbProgramGunleri, ProgramStep'e aktarılışı aşağıda).
+  useEffect(() => {
+    if (!user) {
+      setActiveProgramId(null);
+      setDbProgramGunleri(null);
+      return;
+    }
+    let cancelled = false;
+    studyProgramService
+      .getActiveProgram(user.id)
+      .then((sonuc) => {
+        if (cancelled || !sonuc) return;
+        setActiveProgramId(sonuc.program.id);
+        setDbProgramGunleri(studyGunleriHaftalikGunlereCevir(sonuc.days, sonuc.tasks));
+        setProgramGenerated(true);
+        setStep(4);
+        setMaxReached((m) => Math.max(m, 4));
+      })
+      .catch((err) => console.error("Aktif program yüklenemedi:", err));
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id]);
 
   // Net girişi: ea/sözel'de bile puan formülünün beklediği ham ders bazında (bkz. AYT_ENTRY_SUBJECTS).
   const aytSubjects = AYT_ENTRY_SUBJECTS[track];
@@ -564,6 +602,48 @@ export function useKocProgramiState() {
       ? `Bu tempoda konular sınavdan ${Math.ceil((siraliToplamGun - kalanGun) / 7)} hafta sonra biter. Günlük süreyi artırman veya hedefini gözden geçirmen gerekebilir.`
       : null;
 
+  // FAZ 4.2 — Program üretme mantığı TEK yerde: buildWeeklyProgram burada, ProgramStep.tsx
+  // artık bunu kendisi çağırmıyor (bkz. ProgramStep.tsx'teki not) — hem ekranda gösterilen
+  // hem DB'ye kaydedilen (handleProgramOlustur) AYNI değeri kullanır. `remainingMinutes`
+  // eşlemesi, ProgramStep.tsx'in aylık görünüm için hâlâ kendi yaptığı aynı basit
+  // (saniye/60) dönüşümdür — weeklyProgram.ts'in PlanSubjectLike'ının beklediği alan.
+  const planWithRemainingMinutes = planWithKilit.map((s) => ({ ...s, remainingMinutes: s.remainingSeconds / 60 }));
+  const haftalikProgramLive = buildWeeklyProgram(planWithRemainingMinutes, weeklyDenemeSayisi, dailyHours, okulaGidiyor, yanlisGorevleri);
+  // DB'den yüklenmiş bir aktif program varsa (bkz. yukarıdaki mount effect) o gösterilir;
+  // yoksa (yeni kullanıcı, misafir, ya da henüz hiç program üretilmemiş) canlı hesaplanan
+  // gösterilir — geriye dönük uyumluluk tam olarak budur.
+  const haftalikProgram = dbProgramGunleri ?? haftalikProgramLive;
+
+  /**
+   * "Program oluştur" butonunun handler'ı. Ekranda göstermek için `programGenerated`'ı
+   * hemen true yapar (DB yazımını beklemeden — kullanıcı deneyimi değişmiyor). Misafir
+   * kullanıcılar için (user yok) hiçbir kalıcı kayıt yapılmaz, mevcut davranış aynen
+   * sürer. Giriş yapmış kullanıcıda: varsa önceki aktif program arşivlenir (tek aktif
+   * program kuralı), sonra yeni program + günleri + görevleri DB'ye yazılır.
+   */
+  async function handleProgramOlustur() {
+    setProgramGenerated(true);
+    setDbProgramGunleri(null);
+    if (!user) return;
+    try {
+      if (activeProgramId) {
+        await studyProgramService.archiveProgram(activeProgramId);
+      }
+      const sonuc = await studyProgramService.createProgram({
+        userId: user.id,
+        track,
+        dailyHours,
+        examDate: examDateStr,
+        kaynakGirdi: null,
+        gunler: haftalikProgramLive,
+        baslangicTarihi: new Date(),
+      });
+      setActiveProgramId(sonuc.program.id);
+    } catch (err) {
+      console.error("Program kaydedilemedi:", err);
+    }
+  }
+
   function goNext() {
     const n = Math.min(4, step + 1);
     setStep(n);
@@ -605,6 +685,8 @@ export function useKocProgramiState() {
     setNetAktarimiAktif,
     programGenerated,
     setProgramGenerated,
+    haftalikProgram,
+    handleProgramOlustur,
     getStatus,
     cycleStatus,
     subjectProgress,
