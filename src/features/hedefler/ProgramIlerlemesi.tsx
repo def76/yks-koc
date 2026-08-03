@@ -4,6 +4,7 @@ import { TYT_SUBJECTS, TRACKS } from "@/constants/tracks";
 import type { ProgramAgaci } from "@/services/studyProgramService";
 import { bekleyenGorevSayisi, dersBazliIlerleme, haftalikIlerleme, tamamlananGorevSayisi } from "@/utils/programIstatistikleri";
 import { programSureBilgisi } from "@/utils/dashboardIstatistikleri";
+import { calismaSerisiHesapla } from "@/utils/programBildirimleri";
 
 /** konular.json subject_key → görüntü etiketi. TYT + tüm track'lerin AYT dersleri birleşik. */
 const DERS_ETIKET_HARITASI: Record<string, string> = (() => {
@@ -56,6 +57,7 @@ export function ProgramIlerlemesi({ dbProgram }: ProgramIlerlemesiProps) {
   const bekleyen = bekleyenGorevSayisi(tasks);
   const dersler = dersBazliIlerleme(tasks);
   const sure = programSureBilgisi(program, days, tasks, new Date());
+  const seri = calismaSerisiHesapla(days, new Date());
 
   return (
     <>
@@ -119,6 +121,21 @@ export function ProgramIlerlemesi({ dbProgram }: ProgramIlerlemesiProps) {
           <div>
             <div className="font-mono text-[15px] font-semibold text-textSecondary">{bekleyen}</div>
             <div className="text-[10.5px] text-textMuted">Bekleyen</div>
+          </div>
+        </div>
+        <div className="my-3 border-t border-border" />
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <div>
+            <div className="font-mono text-[15px] font-semibold text-accent">{seri.guncelSeri}</div>
+            <div className="text-[10.5px] text-textMuted">Güncel seri</div>
+          </div>
+          <div>
+            <div className="font-mono text-[15px] font-semibold text-textPrimary">{seri.enUzunSeri}</div>
+            <div className="text-[10.5px] text-textMuted">En uzun seri</div>
+          </div>
+          <div>
+            <div className="font-mono text-[15px] font-semibold text-positive">{seri.toplamTamamlananGun}</div>
+            <div className="text-[10.5px] text-textMuted">Tamamlanan gün</div>
           </div>
         </div>
       </Card>

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import type { GunOzeti, IlerlemeOzeti, YaklasanDeneme } from "@/utils/programIstatistikleri";
+import type { CalismaSerisi, ProgramUyarisi } from "@/utils/programBildirimleri";
 import type { StudyDurumDb } from "@/supabase/types";
 
 const DURUM_ETIKETI: Record<StudyDurumDb, string> = {
@@ -40,6 +41,8 @@ interface ProgramOzetKartlariProps {
   haftaGorevSayilari: HaftaGorevSayilari | null;
   yaklasanDenemeler: YaklasanDeneme[];
   programMotivasyonMesaji: string;
+  calismaSerisi: CalismaSerisi | null;
+  programUyarilari: ProgramUyarisi[];
 }
 
 const HIZLI_AKSIYONLAR = [
@@ -63,6 +66,8 @@ export function ProgramOzetKartlari({
   haftaGorevSayilari,
   yaklasanDenemeler,
   programMotivasyonMesaji,
+  calismaSerisi,
+  programUyarilari,
 }: ProgramOzetKartlariProps) {
   if (!programVarMi) {
     return (
@@ -146,6 +151,50 @@ export function ProgramOzetKartlari({
         </Card>
       </div>
 
+      <Card className="mb-3.5">
+        <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">📊 Günlük Özet</div>
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <div>
+            <div className="font-mono text-[15px] font-semibold text-textPrimary">{gunOzeti.gorevSayisi}</div>
+            <div className="text-[10.5px] text-textMuted">Toplam görev</div>
+          </div>
+          <div>
+            <div className="font-mono text-[15px] font-semibold text-positive">{gunOzeti.tamamlananGorevSayisi}</div>
+            <div className="text-[10.5px] text-textMuted">Tamamlanan</div>
+          </div>
+          <div>
+            <div className="font-mono text-[15px] font-semibold text-textSecondary">{gunOzeti.bekleyenGorevSayisi}</div>
+            <div className="text-[10.5px] text-textMuted">Bekleyen</div>
+          </div>
+        </div>
+        <div className="my-2.5 border-t border-border" />
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <div>
+            <div className="font-mono text-[13px] font-semibold text-textPrimary">{fmtDakika(gunOzeti.toplamDakika)}</div>
+            <div className="text-[10.5px] text-textMuted">Toplam süre</div>
+          </div>
+          <div>
+            <div className="font-mono text-[13px] font-semibold text-positive">{fmtDakika(gunOzeti.tamamlananDakika)}</div>
+            <div className="text-[10.5px] text-textMuted">Tamamlanan</div>
+          </div>
+          <div>
+            <div className="font-mono text-[13px] font-semibold text-textSecondary">{fmtDakika(gunOzeti.kalanDakika)}</div>
+            <div className="text-[10.5px] text-textMuted">Kalan</div>
+          </div>
+        </div>
+      </Card>
+
+      {programUyarilari.length > 0 && (
+        <Card className="mb-3.5">
+          <div className="mb-2 text-[13px] font-semibold text-textPrimary">🔔 Program Uyarıları</div>
+          <ul className="space-y-1.5 text-[12.5px] text-textSecondary">
+            {programUyarilari.map((u) => (
+              <li key={u.id}>• {u.mesaj}</li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
       {yaklasanDenemeler.length > 0 && (
         <Card className="mb-3.5">
           <div className="mb-2 text-[13px] font-semibold text-textPrimary">📝 Yaklaşan Denemeler</div>
@@ -157,9 +206,26 @@ export function ProgramOzetKartlari({
         </Card>
       )}
 
-      <Card className="mb-3.5 text-center">
-        <div className="mb-1 text-[12px] font-semibold text-textPrimary">🔥 Çalışma Serisi</div>
-        <div className="text-[11.5px] text-textMuted">Yakında burada — çalışma serin takip edilecek.</div>
+      <Card className="mb-3.5">
+        <div className="mb-2.5 text-[12px] font-semibold text-textPrimary">🔥 Çalışma Serisi</div>
+        {calismaSerisi ? (
+          <div className="grid grid-cols-3 gap-2 text-center">
+            <div>
+              <div className="font-mono text-[17px] font-semibold text-accent">{calismaSerisi.guncelSeri}</div>
+              <div className="text-[10.5px] text-textMuted">Güncel seri</div>
+            </div>
+            <div>
+              <div className="font-mono text-[17px] font-semibold text-textPrimary">{calismaSerisi.enUzunSeri}</div>
+              <div className="text-[10.5px] text-textMuted">En uzun seri</div>
+            </div>
+            <div>
+              <div className="font-mono text-[17px] font-semibold text-positive">{calismaSerisi.toplamTamamlananGun}</div>
+              <div className="text-[10.5px] text-textMuted">Tamamlanan gün</div>
+            </div>
+          </div>
+        ) : (
+          <div className="text-[11.5px] text-textMuted">Çalışma serin, program günlerini tamamladıkça burada birikecek.</div>
+        )}
       </Card>
 
       <Card className="mb-3.5">

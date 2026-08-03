@@ -75,7 +75,9 @@ export function haftalikIlerleme(tasks: StudyTaskRow[]): IlerlemeOzeti {
 export interface GunOzeti {
   gorevSayisi: number;
   tamamlananGorevSayisi: number;
+  bekleyenGorevSayisi: number;
   toplamDakika: number;
+  tamamlananDakika: number;
   kalanDakika: number;
   tamamlanmaYuzdesi: number;
   ilkBesGorev: StudyTaskRow[];
@@ -86,7 +88,9 @@ export function gununOzeti(gununGorevleri: StudyTaskRow[]): GunOzeti {
   return {
     gorevSayisi: gununGorevleri.length,
     tamamlananGorevSayisi: tamamlananGorevSayisi(gununGorevleri),
+    bekleyenGorevSayisi: bekleyenGorevSayisi(gununGorevleri),
     toplamDakika: toplamDakika(gununGorevleri),
+    tamamlananDakika: tamamlananDakika(gununGorevleri),
     kalanDakika: bekleyenDakika(gununGorevleri),
     tamamlanmaYuzdesi: haftaTamamlanmaYuzdesiHesapla(gununGorevleri),
     ilkBesGorev: gununGorevleri.slice(0, 5),

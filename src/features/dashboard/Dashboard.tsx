@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/Card";
 import { CircularProgress } from "@/components/ui/CircularProgress";
 import { useDashboard } from "@/features/dashboard/useDashboard";
 import { ProgramOzetKartlari } from "@/features/dashboard/ProgramOzetKartlari";
+import { GunlukBildirimKarti } from "@/features/dashboard/GunlukBildirimKarti";
 
 export function Dashboard() {
   const {
@@ -27,6 +28,9 @@ export function Dashboard() {
     haftaGorevSayilari,
     yaklasanDenemeler,
     programMotivasyonMesaji,
+    gunlukBildirim,
+    calismaSerisi,
+    programUyarilari,
   } = useDashboard();
 
   if (!loaded) {
@@ -36,6 +40,8 @@ export function Dashboard() {
   return (
     <div>
       <div className="mb-4 font-sora text-[22px] font-bold text-textPrimary">Merhaba {isim} 👋</div>
+
+      <GunlukBildirimKarti bildirim={gunlukBildirim} />
 
       <Card className="mb-3.5 border-accent bg-cardRaised text-center text-[13px] font-medium leading-relaxed text-textPrimary">
         {motivasyonMesaji}
@@ -50,6 +56,8 @@ export function Dashboard() {
         haftaGorevSayilari={haftaGorevSayilari}
         yaklasanDenemeler={yaklasanDenemeler}
         programMotivasyonMesaji={programMotivasyonMesaji}
+        calismaSerisi={calismaSerisi}
+        programUyarilari={programUyarilari}
       />
 
       <Card className="mb-3.5 flex flex-col items-center">

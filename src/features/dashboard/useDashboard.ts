@@ -15,7 +15,8 @@ import {
   toplamGorevSayisi,
   yaklasanDenemeGunleri,
 } from "@/utils/programIstatistikleri";
-import { gunlukMotivasyonMesaji } from "@/utils/dashboardIstatistikleri";
+import { gunlukMotivasyonMesaji, programSureBilgisi } from "@/utils/dashboardIstatistikleri";
+import { calismaSerisiHesapla, gunlukBildirimMesaji, programUyarilariUret } from "@/utils/programBildirimleri";
 
 const VARSAYILAN_SINAV_TARIHI = "2027-06-19";
 
@@ -152,6 +153,13 @@ export function useDashboard() {
   // haftalık ilerleme yüzdesine göre, AI/random yok). Program yoksa 0% bandı kullanılır.
   const programMotivasyonMesaji = gunlukMotivasyonMesaji(bugun.getHours(), haftaOzeti?.yuzde ?? 0);
 
+  // FAZ 6.0 — bildirim/uyarı/seri katmanı. Hepsi `dbProgram` üzerinden, ek Supabase
+  // sorgusu yok. `calismaSerisi` sadece `dbProgram.days` (study_days) kullanır.
+  const gunlukBildirim = gunlukBildirimMesaji(dbProgram !== null, bugununGunSatiri, gunOzetiSonucu, haftaOzeti?.yuzde ?? 0);
+  const calismaSerisi = dbProgram ? calismaSerisiHesapla(dbProgram.days, bugun) : null;
+  const sinavaKalanGun = dbProgram ? programSureBilgisi(dbProgram.program, dbProgram.days, dbProgram.tasks, bugun).sinavaKalanGun : null;
+  const programUyarilari = dbProgram && sinavaKalanGun !== null ? programUyarilariUret(gunOzetiSonucu, haftaOzeti?.yuzde ?? 0, dbProgram.days, bugun, sinavaKalanGun) : [];
+
   return {
     loaded,
     isim,
@@ -174,5 +182,8 @@ export function useDashboard() {
     haftaGorevSayilari,
     yaklasanDenemeler,
     programMotivasyonMesaji,
+    gunlukBildirim,
+    calismaSerisi,
+    programUyarilari,
   };
 }
