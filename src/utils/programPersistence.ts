@@ -54,7 +54,7 @@ const BASLANGIC_DURUMU: StudyDurumDb = "bekliyor";
  * (ör. yerel "2026-08-03 00:00" -> UTC'de "2026-08-02 21:00" -> yanlışlıkla "2026-08-02").
  * Bunun yerine tamamen YEREL tarih bileşenleriyle (getFullYear/getMonth/getDate) çalışır.
  */
-function isoTarihEkle(baslangicTarihi: Date, gunSayisi: number): string {
+export function isoTarihEkle(baslangicTarihi: Date, gunSayisi: number): string {
   const sonuc = new Date(baslangicTarihi.getFullYear(), baslangicTarihi.getMonth(), baslangicTarihi.getDate() + gunSayisi);
   const yil = sonuc.getFullYear();
   const ay = String(sonuc.getMonth() + 1).padStart(2, "0");
@@ -113,6 +113,26 @@ export function gorevPayloadlariUret(
     });
   });
   return gorevler;
+}
+
+/**
+ * FAZ 4.4 — `gorevPayloadlariUret`'in TEK bir gün için hali: yeniden planlama (bkz.
+ * `programReplanner.ts`), sadece belirli (zaten var olan) günlerin görevlerini
+ * silip-yeniden-yazıyor — çok-günlük "sıra eşleme" karmaşasına (bkz. `gorevPayloadlariUret`)
+ * hiç gerek yok, `dayId` zaten biliniyor. Aynı `StudyTaskInsertPayload` şeklini ve
+ * `BASLANGIC_DURUMU`'nu paylaşır — obje şekli üçüncü kez elle yazılmıyor.
+ */
+export function gorevPayloadlariTekGunIcinUret(dayId: string, gorevler: HaftalikGorev[]): StudyTaskInsertPayload[] {
+  return gorevler.map((gorev, sira) => ({
+    day_id: dayId,
+    sira,
+    label: gorev.label,
+    dakika: gorev.dakika,
+    section: null,
+    subject_key: null,
+    topic: null,
+    durum: BASLANGIC_DURUMU,
+  }));
 }
 
 /** `study_programs` insert payload'ını üretir — saf, DB'ye dokunmaz. */

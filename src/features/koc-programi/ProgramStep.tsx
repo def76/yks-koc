@@ -43,6 +43,12 @@ interface ProgramStepProps {
   onProgramOlustur: () => void;
   /** FAZ 4.3 — bir görev checkbox'ı değiştiğinde çağrılır (taskId null ise checkbox zaten disabled). */
   onGorevDurumDegistir: (taskId: string) => void;
+  /** FAZ 4.4 — "Bugünü Bitirdim"/"Bugünü Yapamadım" butonlarının handler'ları; ikisi de
+   * DB'de bugüne karşılık gelen bir gün yoksa (ör. program hiç kaydedilmemiş) no-op'tur. */
+  onBugunuBitirdim: () => void;
+  onBugunuYapamadim: () => void;
+  /** İşlem sürerken iki buton da kilitlenir (çift tıklama/yarış durumunu önler). */
+  gunAksiyonuSurüyor: boolean;
   plan: PlanItem[];
   priorityKeys: Set<string>;
   weeklyDenemeSayisi: number;
@@ -84,6 +90,9 @@ export function ProgramStep({
   haftalikProgram,
   onProgramOlustur,
   onGorevDurumDegistir,
+  onBugunuBitirdim,
+  onBugunuYapamadim,
+  gunAksiyonuSurüyor,
   plan,
   priorityKeys,
   weeklyDenemeSayisi,
@@ -173,6 +182,21 @@ export function ProgramStep({
 
       {programGenerated && (
         <>
+          <Card className="mb-3.5">
+            <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">Bugün</div>
+            <div className="flex gap-2">
+              <Button variant="solid" className="flex-1" disabled={gunAksiyonuSurüyor} onClick={onBugunuBitirdim}>
+                ✅ Bugünü Bitirdim
+              </Button>
+              <Button variant="ghost" className="flex-1" disabled={gunAksiyonuSurüyor} onClick={onBugunuYapamadim}>
+                ❌ Bugünü Yapamadım
+              </Button>
+            </div>
+            <div className="mt-2 text-[11px] leading-relaxed text-textMuted">
+              "Bugünü Yapamadım" haftanın kalan günlerini yeniden dengeler — geçmiş günlere dokunmaz, yarına kopyalama yapmaz.
+            </div>
+          </Card>
+
           <Card className="mb-3.5">
             <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">Sabit görevler</div>
             <div className="mb-2 flex items-center justify-between rounded-lg border border-borderStrong px-2.5 py-2">

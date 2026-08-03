@@ -94,6 +94,9 @@ export default function KocProgramiPage() {
           haftalikProgram={s.haftalikProgram}
           onProgramOlustur={s.handleProgramOlustur}
           onGorevDurumDegistir={s.handleGorevDurumDegistir}
+          onBugunuBitirdim={s.handleBugunuBitirdim}
+          onBugunuYapamadim={s.handleBugunuYapamadim}
+          gunAksiyonuSurüyor={s.gunAksiyonuSurüyor}
           plan={s.plan}
           priorityKeys={s.priorityKeys}
           weeklyDenemeSayisi={s.weeklyDenemeSayisi}

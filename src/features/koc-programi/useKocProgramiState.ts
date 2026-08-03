@@ -18,6 +18,7 @@ import { konuOncelikSkorlariHesapla } from "@/utils/konuOncelikSkoru";
 import { buildWeeklyProgram } from "@/utils/weeklyProgram";
 import { studyProgramService, type ProgramAgaci } from "@/services/studyProgramService";
 import { studyGunleriHaftalikGunlereCevir, canliHaftalikGunleriKimlikliCevir } from "@/utils/programPersistence";
+import { bugununIndexiniBul, yenidenPlanlamaHesapla } from "@/utils/programReplanner";
 import type { PuanTuru } from "@/services/puanHesaplama/types";
 import type { TrackKey, NetMap } from "@/types/track";
 import type { StudyDurumDb } from "@/supabase/types";
@@ -81,6 +82,9 @@ export function useKocProgramiState() {
   // türetilir, tek doğruluk kaynağı korunur.
   const [dbProgram, setDbProgram] = useState<ProgramAgaci | null>(null);
   const activeProgramId = dbProgram?.program.id ?? null;
+  // FAZ 4.4 — "Bugünü Bitirdim"/"Bugünü Yapamadım" işlemleri sürerken butonları ikinci
+  // bir tıklamaya karşı kilitlemek için (yarış durumunu önler, bkz. rapor "Riskler").
+  const [gunAksiyonuSurüyor, setGunAksiyonuSurüyor] = useState(false);
 
   // Adım 3 fork: "Uğraşmak istemiyorum" (ders-bazlı öncelik skoru, mevcut davranış)
   // vs "Detaylı program istiyorum" (ders başına 3-durum seçimi, aşağıda). null = henüz seçilmedi.
@@ -681,6 +685,112 @@ export function useKocProgramiState() {
     }
   }
 
+  /**
+   * FAZ 4.4 — "Bugünü Bitirdim": bugünün HENÜZ tamamlanmamış görevlerini toplu
+   * `tamamlandi` yapar, günün kendisini `tamamlandi` işaretler. YENİDEN PLANLAMA
+   * YAPILMAZ — haftanın geri kalanı zaten olduğu gibi geçerli. Optimistic: `dbProgram`
+   * anında güncellenir, hata olursa TAMAMI (öncesi snapshot) geri alınır.
+   */
+  async function handleBugunuBitirdim() {
+    if (!dbProgram || gunAksiyonuSurüyor) return;
+    const bugunIndex = bugununIndexiniBul(dbProgram.days, new Date());
+    if (bugunIndex < 0) return;
+    const bugununGunu = dbProgram.days[bugunIndex];
+    const onceki = dbProgram;
+
+    setGunAksiyonuSurüyor(true);
+    setDbProgram({
+      ...onceki,
+      days: onceki.days.map((d) => (d.id === bugununGunu.id ? { ...d, durum: "tamamlandi" } : d)),
+      tasks: onceki.tasks.map((t) => (t.day_id === bugununGunu.id ? { ...t, durum: "tamamlandi" } : t)),
+    });
+
+    try {
+      await studyProgramService.bulkCompleteTasks(bugununGunu.id);
+      await studyProgramService.updateDayStatus(bugununGunu.id, "tamamlandi");
+    } catch (err) {
+      setDbProgram(onceki);
+      console.error("Bugünü Bitirdim işlemi başarısız:", err);
+    } finally {
+      setGunAksiyonuSurüyor(false);
+    }
+  }
+
+  /**
+   * FAZ 4.4 — "Bugünü Yapamadım": bugünü `atlanildi` işaretler (görevlerine DOKUNMAZ —
+   * kısmi ilerteme kaybolmasın), sonra haftanın KALAN uygun günlerini (bkz.
+   * programReplanner.ts: tarih > bugün, durum='bekliyor', hiçbir görevi tamamlanmamış)
+   * `buildWeeklyProgram`'ı (TEK, değişmemiş plan üreticisi) yeni bir `dailyHours` ile
+   * yeniden çalıştırarak günceller. Bugüne ASLA yeni görev üretilmez, geçmiş günlere
+   * dokunulmaz, önden tamamlanmış gelecek günler korunur (programReplanner.ts'in
+   * kendi garantisi). Optimistic: hem gün durumu hem yeniden yazılan günler/görevler
+   * anında local'e yansır (geçici id'lerle); DB'den gerçek satırlar dönünce ONLARLA
+   * değiştirilir; herhangi bir adım başarısız olursa TAMAMI öncesi hâline döner.
+   */
+  async function handleBugunuYapamadim() {
+    if (!dbProgram || gunAksiyonuSurüyor) return;
+    const bugunIndex = bugununIndexiniBul(dbProgram.days, new Date());
+    if (bugunIndex < 0) return;
+    const bugununGunu = dbProgram.days[bugunIndex];
+    const onceki = dbProgram;
+
+    const yenidenYazilacaklar = yenidenPlanlamaHesapla(
+      planWithRemainingMinutes,
+      weeklyDenemeSayisi,
+      dailyHours,
+      okulaGidiyor,
+      yanlisGorevleri,
+      onceki.days,
+      onceki.tasks,
+      new Date()
+    );
+    const yeniPlanByDayId = new Map(yenidenYazilacaklar.map((p) => [p.dayId, p]));
+
+    setGunAksiyonuSurüyor(true);
+    setDbProgram({
+      ...onceki,
+      days: onceki.days.map((d) => {
+        if (d.id === bugununGunu.id) return { ...d, durum: "atlanildi" };
+        const yeniPlan = yeniPlanByDayId.get(d.id);
+        return yeniPlan ? { ...d, gun_turu: yeniPlan.gunTuru, butce_dakika: yeniPlan.butceDakika } : d;
+      }),
+      tasks: [
+        ...onceki.tasks.filter((t) => !yeniPlanByDayId.has(t.day_id)),
+        ...yenidenYazilacaklar.flatMap((p) =>
+          p.gorevler.map((g, sira) => ({
+            id: `optimistic-${p.dayId}-${sira}`,
+            day_id: p.dayId,
+            sira,
+            label: g.label,
+            dakika: g.dakika,
+            section: null,
+            subject_key: null,
+            topic: null,
+            durum: "bekliyor" as StudyDurumDb,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString(),
+          }))
+        ),
+      ],
+    });
+
+    try {
+      await studyProgramService.updateDayStatus(bugununGunu.id, "atlanildi");
+      const yeniTasksNested = await Promise.all(
+        yenidenYazilacaklar.map((p) => studyProgramService.replaceDayTasks(p.dayId, p.gunTuru, p.butceDakika, p.gorevler))
+      );
+      const yeniTasksFlat = yeniTasksNested.flat();
+      setDbProgram((prev) =>
+        prev ? { ...prev, tasks: [...prev.tasks.filter((t) => !yeniPlanByDayId.has(t.day_id)), ...yeniTasksFlat] } : prev
+      );
+    } catch (err) {
+      setDbProgram(onceki);
+      console.error("Bugünü Yapamadım işlemi başarısız:", err);
+    } finally {
+      setGunAksiyonuSurüyor(false);
+    }
+  }
+
   function goNext() {
     const n = Math.min(4, step + 1);
     setStep(n);
@@ -725,6 +835,9 @@ export function useKocProgramiState() {
     haftalikProgram,
     handleProgramOlustur,
     handleGorevDurumDegistir,
+    handleBugunuBitirdim,
+    handleBugunuYapamadim,
+    gunAksiyonuSurüyor,
     getStatus,
     cycleStatus,
     subjectProgress,

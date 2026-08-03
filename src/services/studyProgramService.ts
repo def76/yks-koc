@@ -1,7 +1,12 @@
 import { supabase } from "@/supabase/client";
 import type { StudyDayRow, StudyDurumDb, StudyProgramRow, StudyTaskRow, TrackKeyDb } from "@/supabase/types";
-import type { HaftalikGun } from "@/utils/weeklyProgram";
-import { gorevPayloadlariUret, gunPayloadlariUret, programPayloadUret } from "@/utils/programPersistence";
+import type { HaftalikGorev, HaftalikGun, HaftalikGunTuru } from "@/utils/weeklyProgram";
+import {
+  gorevPayloadlariTekGunIcinUret,
+  gorevPayloadlariUret,
+  gunPayloadlariUret,
+  programPayloadUret,
+} from "@/utils/programPersistence";
 
 export interface CreateProgramInput {
   userId: string;
@@ -136,5 +141,53 @@ export const studyProgramService = {
       .update({ durum, updated_at: new Date().toISOString() })
       .eq("id", taskId);
     if (error) throw error;
+  },
+
+  /** FAZ 4.4 — TEK bir `study_days` satırının durumunu günceller (PK üzerinden). */
+  async updateDayStatus(dayId: string, durum: StudyDurumDb) {
+    const { error } = await supabase
+      .from("study_days")
+      .update({ durum, updated_at: new Date().toISOString() })
+      .eq("id", dayId);
+    if (error) throw error;
+  },
+
+  /**
+   * FAZ 4.4 — "Bugünü Bitirdim": bir günün HENÜZ tamamlanmamış (`bekliyor`/`devam_ediyor`)
+   * tüm görevlerini `tamamlandi` yapar. Tek satır değil TOPLU bir update — burada meşru,
+   * çünkü "günü bitirdim" doğası gereği o günün TÜM görevlerini kapsıyor (checkbox'ın
+   * tekil `updateTaskStatus`'undan farklı bir kullanım senaryosu).
+   */
+  async bulkCompleteTasks(dayId: string) {
+    const { error } = await supabase
+      .from("study_tasks")
+      .update({ durum: "tamamlandi", updated_at: new Date().toISOString() })
+      .eq("day_id", dayId)
+      .neq("durum", "tamamlandi");
+    if (error) throw error;
+  },
+
+  /**
+   * FAZ 4.4 — "Bugünü Yapamadım" yeniden planlamasının yazma adımı: bir günün
+   * `gun_turu`/`butce_dakika`'sını günceller, eski görevlerini SİLER, yenilerini
+   * (`programReplanner.ts`'in hesapladığı `gorevler`) ekler. Payload'lar `programPersistence.ts`'in
+   * mapper'ından geliyor — burada manuel obje kurulmuyor.
+   */
+  async replaceDayTasks(dayId: string, gunTuru: HaftalikGunTuru, butceDakika: number, gorevler: HaftalikGorev[]): Promise<StudyTaskRow[]> {
+    const { error: dayError } = await supabase
+      .from("study_days")
+      .update({ gun_turu: gunTuru, butce_dakika: butceDakika, updated_at: new Date().toISOString() })
+      .eq("id", dayId);
+    if (dayError) throw dayError;
+
+    const { error: deleteError } = await supabase.from("study_tasks").delete().eq("day_id", dayId);
+    if (deleteError) throw deleteError;
+
+    const gorevPayloadlari = gorevPayloadlariTekGunIcinUret(dayId, gorevler);
+    if (gorevPayloadlari.length === 0) return [];
+
+    const { data, error: insertError } = await supabase.from("study_tasks").insert(gorevPayloadlari).select();
+    if (insertError) throw insertError;
+    return data ?? [];
   },
 };
