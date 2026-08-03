@@ -186,7 +186,7 @@ export function SiralamaStep({
           Geri
         </Button>
         <Button variant="solid" className="flex-1" onClick={onNext}>
-          Öncelikli konulara bak
+          Konularını işaretle
         </Button>
       </div>
     </div>

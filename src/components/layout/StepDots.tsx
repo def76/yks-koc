@@ -4,7 +4,7 @@ interface StepDotsProps {
   maxReached: number;
 }
 
-const LABELS = ["Netler", "Sıralama", "Öncelik", "Program"];
+const LABELS = ["Netler", "Sıralama", "Konular", "Program"];
 
 export function StepDots({ step, setStep, maxReached }: StepDotsProps) {
   return (
