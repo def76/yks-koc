@@ -25,21 +25,45 @@ function fmtDakika(dakika: number): string {
   return `${saat}s ${String(dk).padStart(2, "0")}dk`;
 }
 
+interface HaftaGorevSayilari {
+  toplam: number;
+  tamamlanan: number;
+  bekleyen: number;
+}
+
 interface ProgramOzetKartlariProps {
   programVarMi: boolean;
   bugunTarihi: string;
   gunOzeti: GunOzeti;
   bugununDurumu: StudyDurumDb | null;
   haftaOzeti: IlerlemeOzeti | null;
+  haftaGorevSayilari: HaftaGorevSayilari | null;
   yaklasanDenemeler: YaklasanDeneme[];
+  programMotivasyonMesaji: string;
 }
+
+const HIZLI_AKSIYONLAR = [
+  { to: "/koc-programi", label: "Programa Git", emoji: "📘" },
+  { to: "/hedeflerim", label: "Hedeflerim", emoji: "🎯" },
+  { to: "/net-hesaplama", label: "Net Takibi", emoji: "🧮" },
+  { to: "/net-gecmisi", label: "Deneme Sonuçları", emoji: "📝" },
+];
 
 /**
  * FAZ 5.0 — Dashboard'daki "canlı program" bölümü. Tamamen SUNUM katmanı: hiçbir hesap
  * yapmıyor, hiçbir DB çağrısı yapmıyor — tüm veriyi `useDashboard`'un (dolayısıyla
  * `programIstatistikleri.ts`'in) zaten hesapladığı hazır özet olarak alıyor.
  */
-export function ProgramOzetKartlari({ programVarMi, bugunTarihi, gunOzeti, bugununDurumu, haftaOzeti, yaklasanDenemeler }: ProgramOzetKartlariProps) {
+export function ProgramOzetKartlari({
+  programVarMi,
+  bugunTarihi,
+  gunOzeti,
+  bugununDurumu,
+  haftaOzeti,
+  haftaGorevSayilari,
+  yaklasanDenemeler,
+  programMotivasyonMesaji,
+}: ProgramOzetKartlariProps) {
   if (!programVarMi) {
     return (
       <Card className="mb-3.5 text-center">
@@ -56,27 +80,32 @@ export function ProgramOzetKartlari({ programVarMi, bugunTarihi, gunOzeti, bugun
 
   return (
     <>
+      <Card className="mb-3.5 border-accent bg-cardRaised text-center text-[12.5px] font-medium leading-relaxed text-textPrimary">
+        {programMotivasyonMesaji}
+      </Card>
+
       <Card className="mb-3.5">
         <div className="mb-2 flex items-center justify-between">
           <div className="text-[13px] font-semibold text-textPrimary">📘 Bugünkü Program</div>
           <span className="font-mono text-[11px] capitalize text-textMuted">{bugunTarihi}</span>
         </div>
-        <div className="mb-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-textSecondary">
+        <div className="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-textSecondary">
           <span>
-            <span className="font-mono font-semibold text-textPrimary">{gunOzeti.gorevSayisi}</span> görev
+            <span className="font-mono font-semibold text-textPrimary">{gunOzeti.tamamlananGorevSayisi}</span> /{" "}
+            <span className="font-mono font-semibold text-textPrimary">{gunOzeti.gorevSayisi}</span> görev tamamlandı
           </span>
           <span>
-            <span className="font-mono font-semibold text-textPrimary">{fmtDakika(gunOzeti.toplamDakika)}</span> toplam
-          </span>
-          <span>
-            <span className="font-mono font-semibold text-textPrimary">%{gunOzeti.tamamlanmaYuzdesi}</span> tamamlandı
+            <span className="font-mono font-semibold text-textPrimary">{fmtDakika(gunOzeti.kalanDakika)}</span> kaldı
           </span>
         </div>
-        {gunOzeti.ilkUcGorev.length > 0 ? (
-          <ul className="mb-3 space-y-1 text-[12.5px] text-textSecondary">
-            {gunOzeti.ilkUcGorev.map((g) => (
-              <li key={g.id} className={g.durum === "tamamlandi" ? "text-textMuted line-through" : ""}>
-                • {g.label}
+        <div className="mb-2.5 h-2 overflow-hidden rounded bg-border">
+          <div className="h-full rounded bg-accent" style={{ width: `${gunOzeti.tamamlanmaYuzdesi}%` }} />
+        </div>
+        {gunOzeti.ilkBesGorev.length > 0 ? (
+          <ul className="mb-3 space-y-1 text-[12.5px]">
+            {gunOzeti.ilkBesGorev.map((g) => (
+              <li key={g.id} className={g.durum === "tamamlandi" ? "text-textMuted line-through" : "text-textSecondary"}>
+                {g.durum === "tamamlandi" ? "✅" : "•"} {g.label}
               </li>
             ))}
           </ul>
@@ -102,6 +131,11 @@ export function ProgramOzetKartlari({ programVarMi, bugunTarihi, gunOzeti, bugun
                 %{haftaOzeti.yuzde} · {fmtDakika(haftaOzeti.tamamlananDakika)} / {fmtDakika(haftaOzeti.toplamDakika)}
               </div>
               <div className="mt-0.5 font-mono text-[10.5px] text-textMuted">{fmtDakika(haftaOzeti.kalanDakika)} kaldı</div>
+              {haftaGorevSayilari && (
+                <div className="mt-1.5 border-t border-border pt-1.5 font-mono text-[10.5px] text-textMuted">
+                  {haftaGorevSayilari.tamamlanan} tamamlandı · {haftaGorevSayilari.bekleyen} bekliyor · {haftaGorevSayilari.toplam} toplam görev
+                </div>
+              )}
             </>
           )}
         </Card>
@@ -117,7 +151,7 @@ export function ProgramOzetKartlari({ programVarMi, bugunTarihi, gunOzeti, bugun
           <div className="mb-2 text-[13px] font-semibold text-textPrimary">📝 Yaklaşan Denemeler</div>
           <ul className="space-y-1 text-[12.5px] text-textSecondary">
             {yaklasanDenemeler.map((d) => (
-              <li key={d.dayId}>• {d.gunAdi}</li>
+              <li key={d.dayId}>• {d.gunKaldi === 0 ? "Bugün Deneme Günü" : `${d.gunKaldi} gün sonra Deneme Günü`}</li>
             ))}
           </ul>
         </Card>
@@ -126,6 +160,19 @@ export function ProgramOzetKartlari({ programVarMi, bugunTarihi, gunOzeti, bugun
       <Card className="mb-3.5 text-center">
         <div className="mb-1 text-[12px] font-semibold text-textPrimary">🔥 Çalışma Serisi</div>
         <div className="text-[11.5px] text-textMuted">Yakında burada — çalışma serin takip edilecek.</div>
+      </Card>
+
+      <Card className="mb-3.5">
+        <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">⚡ Hızlı Aksiyonlar</div>
+        <div className="grid grid-cols-2 gap-2">
+          {HIZLI_AKSIYONLAR.map((a) => (
+            <Link key={a.to} to={a.to}>
+              <Button variant="ghost" className="w-full !px-2 text-[12px]">
+                {a.emoji} {a.label}
+              </Button>
+            </Link>
+          ))}
+        </div>
       </Card>
     </>
   );

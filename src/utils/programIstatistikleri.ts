@@ -74,18 +74,22 @@ export function haftalikIlerleme(tasks: StudyTaskRow[]): IlerlemeOzeti {
 
 export interface GunOzeti {
   gorevSayisi: number;
+  tamamlananGorevSayisi: number;
   toplamDakika: number;
+  kalanDakika: number;
   tamamlanmaYuzdesi: number;
-  ilkUcGorev: StudyTaskRow[];
+  ilkBesGorev: StudyTaskRow[];
 }
 
 /** "Bugünkü Program" kartı için — `bugununGorevleri()`'nin çıktısını özetler. */
 export function gununOzeti(gununGorevleri: StudyTaskRow[]): GunOzeti {
   return {
     gorevSayisi: gununGorevleri.length,
+    tamamlananGorevSayisi: tamamlananGorevSayisi(gununGorevleri),
     toplamDakika: toplamDakika(gununGorevleri),
+    kalanDakika: bekleyenDakika(gununGorevleri),
     tamamlanmaYuzdesi: haftaTamamlanmaYuzdesiHesapla(gununGorevleri),
-    ilkUcGorev: gununGorevleri.slice(0, 3),
+    ilkBesGorev: gununGorevleri.slice(0, 5),
   };
 }
 
@@ -125,13 +129,31 @@ export interface YaklasanDeneme {
   dayId: string;
   tarih: string;
   gunAdi: string;
+  /** Bugünden bu deneme gününe kalan gün sayısı (bugünse 0). */
+  gunKaldi: number;
 }
 
 /** Bugün dahil, bu haftanın (dbProgram.days) kalan "deneme" günleri — yoksa boş dizi
- * (çağıran taraf kartı bu durumda hiç göstermemeli). */
+ * (çağıran taraf kartı bu durumda hiç göstermemeli). Geçmiş deneme günleri (bugünden
+ * önceki tarih) hariç tutulur. */
 export function yaklasanDenemeGunleri(days: StudyDayRow[], bugun: Date): YaklasanDeneme[] {
   const bugunIso = isoTarihEkle(bugun, 0);
   return days
     .filter((d) => d.gun_turu === "deneme" && d.tarih >= bugunIso)
-    .map((d) => ({ dayId: d.id, tarih: d.tarih, gunAdi: gunAdiVeHaftaSonu(d.tarih).gun }));
+    .map((d) => ({
+      dayId: d.id,
+      tarih: d.tarih,
+      gunAdi: gunAdiVeHaftaSonu(d.tarih).gun,
+      gunKaldi: isoTarihFarki(bugunIso, d.tarih),
+    }));
+}
+
+/** İki ISO tarih (YYYY-MM-DD) arasındaki gün farkı, salt tarih parçalarından — UTC
+ * saat kaymasından etkilenmez (bkz. isoTarihEkle'deki aynı prensip). */
+export function isoTarihFarki(baslangicIso: string, bitisIso: string): number {
+  const [by, bm, bd] = baslangicIso.split("-").map(Number);
+  const [ey, em, ed] = bitisIso.split("-").map(Number);
+  const baslangic = Date.UTC(by, bm - 1, bd);
+  const bitis = Date.UTC(ey, em - 1, ed);
+  return Math.round((bitis - baslangic) / 86400000);
 }

@@ -5,7 +5,17 @@ import { useDenemeAnalizi } from "@/features/deneme-analiz/useDenemeAnalizi";
 import { useKocProgramiState } from "@/features/koc-programi/useKocProgramiState";
 import { pickMotivationMessage } from "@/utils/motivationEngine";
 import { TYT_SUBJECTS, TRACKS } from "@/constants/tracks";
-import { bugununGorevleri, bugununGunu, gununOzeti, haftalikIlerleme, yaklasanDenemeGunleri } from "@/utils/programIstatistikleri";
+import {
+  bugununGorevleri,
+  bugununGunu,
+  bekleyenGorevSayisi,
+  gununOzeti,
+  haftalikIlerleme,
+  tamamlananGorevSayisi,
+  toplamGorevSayisi,
+  yaklasanDenemeGunleri,
+} from "@/utils/programIstatistikleri";
+import { gunlukMotivasyonMesaji } from "@/utils/dashboardIstatistikleri";
 
 const VARSAYILAN_SINAV_TARIHI = "2027-06-19";
 
@@ -129,7 +139,18 @@ export function useDashboard() {
   const gunOzetiSonucu = gununOzeti(gununGorevleriListesi);
   const bugununGunSatiri = dbProgram ? bugununGunu(dbProgram.days, bugun) : null;
   const haftaOzeti = dbProgram ? haftalikIlerleme(dbProgram.tasks) : null;
+  const haftaGorevSayilari = dbProgram
+    ? {
+        toplam: toplamGorevSayisi(dbProgram.tasks),
+        tamamlanan: tamamlananGorevSayisi(dbProgram.tasks),
+        bekleyen: bekleyenGorevSayisi(dbProgram.tasks),
+      }
+    : null;
   const yaklasanDenemeler = dbProgram ? yaklasanDenemeGunleri(dbProgram.days, bugun) : [];
+
+  // FAZ 5.1 — programa bağlı, tamamen deterministic günün motivasyon mesajı (saat +
+  // haftalık ilerleme yüzdesine göre, AI/random yok). Program yoksa 0% bandı kullanılır.
+  const programMotivasyonMesaji = gunlukMotivasyonMesaji(bugun.getHours(), haftaOzeti?.yuzde ?? 0);
 
   return {
     loaded,
@@ -150,6 +171,8 @@ export function useDashboard() {
     gunOzeti: gunOzetiSonucu,
     bugununDurumu: bugununGunSatiri?.durum ?? null,
     haftaOzeti,
+    haftaGorevSayilari,
     yaklasanDenemeler,
+    programMotivasyonMesaji,
   };
 }

@@ -24,7 +24,9 @@ export function Dashboard() {
     gunOzeti,
     bugununDurumu,
     haftaOzeti,
+    haftaGorevSayilari,
     yaklasanDenemeler,
+    programMotivasyonMesaji,
   } = useDashboard();
 
   if (!loaded) {
@@ -45,7 +47,9 @@ export function Dashboard() {
         gunOzeti={gunOzeti}
         bugununDurumu={bugununDurumu}
         haftaOzeti={haftaOzeti}
+        haftaGorevSayilari={haftaGorevSayilari}
         yaklasanDenemeler={yaklasanDenemeler}
+        programMotivasyonMesaji={programMotivasyonMesaji}
       />
 
       <Card className="mb-3.5 flex flex-col items-center">

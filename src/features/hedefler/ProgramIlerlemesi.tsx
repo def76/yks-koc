@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/Card";
 import { TYT_SUBJECTS, TRACKS } from "@/constants/tracks";
 import type { ProgramAgaci } from "@/services/studyProgramService";
 import { bekleyenGorevSayisi, dersBazliIlerleme, haftalikIlerleme, tamamlananGorevSayisi } from "@/utils/programIstatistikleri";
+import { programSureBilgisi } from "@/utils/dashboardIstatistikleri";
 
 /** konular.json subject_key → görüntü etiketi. TYT + tüm track'lerin AYT dersleri birleşik. */
 const DERS_ETIKET_HARITASI: Record<string, string> = (() => {
@@ -49,11 +50,12 @@ export function ProgramIlerlemesi({ dbProgram }: ProgramIlerlemesiProps) {
     );
   }
 
-  const { program, tasks } = dbProgram;
+  const { program, days, tasks } = dbProgram;
   const hafta = haftalikIlerleme(tasks);
   const tamamlanan = tamamlananGorevSayisi(tasks);
   const bekleyen = bekleyenGorevSayisi(tasks);
   const dersler = dersBazliIlerleme(tasks);
+  const sure = programSureBilgisi(program, days, tasks, new Date());
 
   return (
     <>
@@ -80,6 +82,29 @@ export function ProgramIlerlemesi({ dbProgram }: ProgramIlerlemesiProps) {
             <span className="text-textSecondary">Haftalık ilerleme</span>
             <span className="font-mono font-semibold text-accent">%{hafta.yuzde}</span>
           </div>
+          <div className="flex justify-between">
+            <span className="text-textSecondary">Tahmini bitiş tarihi</span>
+            <span className="font-mono text-textPrimary">{sure.tahminiBitisTarihi ? fmtTarih(sure.tahminiBitisTarihi) : "—"}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-textSecondary">Sınava kalan gün</span>
+            <span className="font-mono font-semibold text-textPrimary">{sure.sinavaKalanGun} gün</span>
+          </div>
+        </div>
+        <div className="my-3 border-t border-border" />
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <div>
+            <div className="font-mono text-[13px] font-semibold text-textPrimary">{fmtDakika(sure.toplamDakika)}</div>
+            <div className="text-[10.5px] text-textMuted">Toplam süre</div>
+          </div>
+          <div>
+            <div className="font-mono text-[13px] font-semibold text-positive">{fmtDakika(sure.tamamlananDakika)}</div>
+            <div className="text-[10.5px] text-textMuted">Tamamlanan</div>
+          </div>
+          <div>
+            <div className="font-mono text-[13px] font-semibold text-textSecondary">{fmtDakika(sure.kalanDakika)}</div>
+            <div className="text-[10.5px] text-textMuted">Kalan</div>
+          </div>
         </div>
         <div className="my-3 border-t border-border" />
         <div className="grid grid-cols-3 gap-2 text-center">
@@ -101,9 +126,7 @@ export function ProgramIlerlemesi({ dbProgram }: ProgramIlerlemesiProps) {
       <Card className="mb-3.5">
         <div className="mb-3 text-[13px] font-semibold text-textPrimary">📊 Ders Bazlı İlerleme</div>
         {dersler.length === 0 ? (
-          <div className="text-[12px] leading-relaxed text-textMuted">
-            Ders bazlı ilerleme verisi henüz mevcut değil — programdaki görevler şu an konu bilgisiyle eşleştirilmiyor.
-          </div>
+          <div className="text-[12px] leading-relaxed text-textMuted">Ders bazlı analiz programın ilerleyen sürümünde aktif olacaktır.</div>
         ) : (
           <div className="space-y-3">
             {dersler.map((d) => (
