@@ -237,8 +237,8 @@ export function ProgramStep({
           </div>
         )}
 
-        <Button variant="solid" onClick={onProgramOlustur} className="mt-4 w-full">
-          Program oluştur
+        <Button variant="accent" onClick={onProgramOlustur} className="mt-4 w-full">
+          Program oluştur →
         </Button>
       </Card>
 
@@ -247,7 +247,7 @@ export function ProgramStep({
           <Card className="mb-3.5">
             <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">Bugün</div>
             <div className="flex gap-2">
-              <Button variant="solid" className="flex-1" disabled={gunAksiyonuSurüyor} onClick={onBugunuBitirdim}>
+              <Button variant="accent" className="flex-1" disabled={gunAksiyonuSurüyor} onClick={onBugunuBitirdim}>
                 ✅ Bugünü Bitirdim
               </Button>
               <Button variant="ghost" className="flex-1" disabled={gunAksiyonuSurüyor} onClick={onBugunuYapamadim}>
@@ -458,7 +458,7 @@ export function ProgramStep({
                             type="button"
                             disabled={gorevAksiyonuSurüyor || !manuelGorevGecerliMi({ label: yeniGorevBaslik, dakika: Number(yeniGorevSure) || 0 })}
                             onClick={() => g.dayId && gorevEkleGonder(g.dayId)}
-                            className="flex-1 rounded-full bg-textPrimary py-1 text-[10.5px] font-semibold text-bg disabled:opacity-40"
+                            className="flex-1 rounded-full bg-accent py-1 text-[10.5px] font-semibold text-accentText disabled:opacity-40"
                           >
                             Ekle
                           </button>

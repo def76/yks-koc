@@ -218,7 +218,7 @@ export function ManuelProgramOlustur({ gunler, dersler, onGorevEkle, onGorevSil,
                     type="button"
                     disabled={!manuelGorevGecerliMi({ label: baslik, dakika: Number(sure) || 0 })}
                     onClick={() => gonder(gunIndex)}
-                    className="flex-1 rounded-full bg-textPrimary py-1 text-[10.5px] font-semibold text-bg disabled:opacity-40"
+                    className="flex-1 rounded-full bg-accent py-1 text-[10.5px] font-semibold text-accentText disabled:opacity-40"
                   >
                     Ekle
                   </button>
@@ -255,7 +255,7 @@ export function ManuelProgramOlustur({ gunler, dersler, onGorevEkle, onGorevSil,
         <Button variant="ghost" onClick={onGeri} disabled={kaydediliyor}>
           Geri
         </Button>
-        <Button variant="solid" className="flex-1" onClick={onKaydet} disabled={kaydediliyor}>
+        <Button variant="accent" className="flex-1" onClick={onKaydet} disabled={kaydediliyor}>
           {kaydediliyor ? "Kaydediliyor…" : "Program Kaydet"}
         </Button>
       </div>
