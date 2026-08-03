@@ -86,9 +86,10 @@ export function useKocProgramiState() {
   // bir tıklamaya karşı kilitlemek için (yarış durumunu önler, bkz. rapor "Riskler").
   const [gunAksiyonuSurüyor, setGunAksiyonuSurüyor] = useState(false);
 
-  // Adım 3 fork: "Uğraşmak istemiyorum" (ders-bazlı öncelik skoru, mevcut davranış)
-  // vs "Detaylı program istiyorum" (ders başına 3-durum seçimi, aşağıda). null = henüz seçilmedi.
-  const [oncelikYolu, setOncelikYolu] = useState<"sade" | "detayli" | null>(null);
+  // Adım 3: eskiden "Uğraşmak istemiyorum" (sade, ders-bazlı öncelik skoru) / "Detaylı
+  // program istiyorum" diye bir seçim ekranı vardı — sade yol kaldırıldı, artık direkt
+  // detaylı yola (ders başına 3-durum seçimi) giriliyor; seçim ekranı hiç gösterilmiyor.
+  const [oncelikYolu, setOncelikYolu] = useState<"sade" | "detayli" | null>("detayli");
   const [detayliDurumlar, setDetayliDurumlar] = useState<Record<string, DersDurumEntry>>({});
 
   function dersDurumKey(section: "TYT" | "AYT", subjectKey: string) {

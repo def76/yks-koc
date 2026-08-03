@@ -194,33 +194,7 @@ export function OncelikStep({
     });
   }
 
-  if (oncelikYolu === null) {
-    return (
-      <div>
-        <Card>
-          <div className="mb-2.5 text-[13px] font-semibold text-textPrimary">Nasıl bir öncelik planı istersin?</div>
-          <div className="mb-3.5 text-[12.5px] leading-relaxed text-textMuted">
-            Ders ders hangi konularda eksiğin olduğunu işaretlemek ister misin, yoksa bunu bizim otomatik hesaplamamızı mı tercih edersin?
-          </div>
-          <div className="flex flex-col gap-2">
-            <Button variant="solid" onClick={() => setOncelikYolu("detayli")}>
-              Detaylı program istiyorum
-            </Button>
-            <Button variant="ghost" onClick={() => setOncelikYolu("sade")}>
-              Uğraşmak istemiyorum
-            </Button>
-          </div>
-        </Card>
-        <div className="mt-4 flex gap-2.5">
-          <Button variant="ghost" onClick={onBack}>
-            Geri
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
-  if (oncelikYolu === "detayli") {
+  if (oncelikYolu !== "sade") {
     return (
       <div>
         <Card>
