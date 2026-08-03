@@ -6,8 +6,11 @@ import {
   gorevPayloadlariTekGunIcinUret,
   gorevPayloadlariUret,
   gunPayloadlariUret,
+  isoTarihEkle,
   programPayloadUret,
+  type StudyDayInsertPayload,
 } from "@/utils/programPersistence";
+import { taslakGununToplamDakikasi, type ManuelTaslakGun } from "@/utils/manuelProgramOlusturucu";
 
 export interface CreateProgramInput {
   userId: string;
@@ -26,6 +29,18 @@ export interface ProgramAgaci {
   program: StudyProgramRow;
   days: StudyDayRow[];
   tasks: StudyTaskRow[];
+}
+
+export interface CreateManualProgramInput {
+  userId: string;
+  track: TrackKeyDb;
+  dailyHours: number;
+  examDate: string;
+  /** `gunler[0]`'in karşılık geleceği takvim tarihi — `CreateProgramInput`'daki aynı alanla
+   * aynı anlam (bkz. programPersistence.isoTarihEkle). */
+  baslangicTarihi: Date;
+  /** FAZ 6.3 — kullanıcının ManuelProgramOlustur.tsx'te elle kurduğu taslak hafta. */
+  gunler: ManuelTaslakGun[];
 }
 
 export const studyProgramService = {
@@ -73,6 +88,75 @@ export const studyProgramService = {
     });
 
     const gorevPayloadlari = gorevPayloadlariUret(girdi.gunler, gunSatirlariSirali);
+    let tasks: StudyTaskRow[] = [];
+    if (gorevPayloadlari.length > 0) {
+      const { data: taskData, error: tasksError } = await supabase.from("study_tasks").insert(gorevPayloadlari).select();
+      if (tasksError) throw tasksError;
+      tasks = taskData ?? [];
+    }
+
+    return { program, days: gunSatirlariSirali, tasks };
+  },
+
+  /**
+   * FAZ 6.3 — "Kendi Programımı Oluştur" modu: `createProgram` ile AYNI 3 adımlı deseni
+   * (program → günler → görevler) izler, ama girdi `weeklyProgram.ts`'in `HaftalikGun[]`'ü
+   * DEĞİL — kullanıcının elle kurduğu `ManuelTaslakGun[]`. Bu yüzden ayrı bir metod: `HaftalikGorev`
+   * (weeklyProgram.ts, DOKUNULMUYOR) sadece `{label, dakika}` taşıyor, manuel görevlerin
+   * `tur`'unu (Çalışma/Deneme/Tekrar) taşıyamaz — `gorevPayloadlariUret` bu yüzden burada
+   * kullanılamıyor, aynı fikirde ama `tur` alanını da yazan kendi (küçük) payload'ı kuruyor.
+   * Her günün `butce_dakika`'sı kullanıcının O GÜNE koyduğu görevlerin toplamı (kendi planı
+   * zaten kendi hedefi) — `gun_turu` sabit "calisma" (manuel programda gün-seviyesi tür
+   * kavramı yok, görev-seviyesi `tur` zaten daha esnek bilgi taşıyor).
+   */
+  async createManualProgram(girdi: CreateManualProgramInput): Promise<ProgramAgaci> {
+    const { data: program, error: programError } = await supabase
+      .from("study_programs")
+      .insert(
+        programPayloadUret({
+          userId: girdi.userId,
+          track: girdi.track,
+          dailyHours: girdi.dailyHours,
+          examDate: girdi.examDate,
+          kaynakGirdi: null,
+        })
+      )
+      .select()
+      .single();
+    if (programError) throw programError;
+
+    const gunPayloadlari: StudyDayInsertPayload[] = girdi.gunler.map((g, i) => ({
+      program_id: program.id,
+      tarih: isoTarihEkle(girdi.baslangicTarihi, i),
+      gun_turu: "calisma",
+      butce_dakika: taslakGununToplamDakikasi(g),
+      durum: "bekliyor",
+    }));
+
+    const { data: days, error: daysError } = await supabase.from("study_days").insert(gunPayloadlari).select();
+    if (daysError) throw daysError;
+
+    const gunByTarih = new Map((days ?? []).map((d) => [d.tarih, d]));
+    const gunSatirlariSirali = gunPayloadlari.map((p) => {
+      const satir = gunByTarih.get(p.tarih);
+      if (!satir) throw new Error(`createManualProgram: "${p.tarih}" için oluşturulan study_days satırı bulunamadı.`);
+      return satir;
+    });
+
+    const gorevPayloadlari = girdi.gunler.flatMap((g, i) =>
+      g.gorevler.map((gv, sira) => ({
+        day_id: gunSatirlariSirali[i].id,
+        sira,
+        label: gv.label,
+        dakika: gv.dakika,
+        section: gv.section ?? null,
+        subject_key: gv.subjectKey ?? null,
+        topic: gv.topic ?? null,
+        tur: gv.tur,
+        durum: "bekliyor" as StudyDurumDb,
+      }))
+    );
+
     let tasks: StudyTaskRow[] = [];
     if (gorevPayloadlari.length > 0) {
       const { data: taskData, error: tasksError } = await supabase.from("study_tasks").insert(gorevPayloadlari).select();

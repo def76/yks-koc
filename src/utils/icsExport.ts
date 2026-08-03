@@ -1,4 +1,14 @@
-import type { HaftalikGun } from "@/utils/weeklyProgram";
+/**
+ * `buildIcsContent`/`downloadIcs` sadece `gun` (gün adı) ve `gorevler[].{label,dakika}`
+ * okur — bilerek `HaftalikGun`'ın (weeklyProgram.ts) TAMAMI değil, bu minimal alt küme
+ * kullanılıyor. Böylece hem algoritmanın ürettiği haftalık program (`HaftalikGun[]`/
+ * `HaftalikGunKimlikli[]`, ikisi de yapısal olarak uyar) HEM DE FAZ 6.3'teki manuel taslak
+ * (`ManuelTaslakGun[]`) hiçbir dönüştürme/adaptasyon katmanına gerek kalmadan buraya verilebilir.
+ */
+export interface IcsGunu {
+  gun: string;
+  gorevler: { label: string; dakika: number }[];
+}
 
 const GUN_INDEX: Record<string, number> = { Pazartesi: 0, Salı: 1, Çarşamba: 2, Perşembe: 3, Cuma: 4, Cumartesi: 5, Pazar: 6 };
 /** Görevler bu saatten başlayarak art arda (süreleriyle) yerleştirilir. */
@@ -20,7 +30,7 @@ function thisWeekMonday(): Date {
 }
 
 /** Haftalık programı, görevleri süreleriyle birlikte etkinlik olarak içeren bir .ics metnine çevirir. */
-export function buildIcsContent(program: HaftalikGun[]): string {
+export function buildIcsContent(program: IcsGunu[]): string {
   const pazartesi = thisWeekMonday();
   const lines: string[] = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//YKS Kocu//Haftalik Program//TR", "CALSCALE:GREGORIAN"];
   const simdi = formatIcsDate(new Date());
@@ -50,7 +60,7 @@ export function buildIcsContent(program: HaftalikGun[]): string {
   return lines.join("\r\n");
 }
 
-export function downloadIcs(program: HaftalikGun[], filename = "yks-haftalik-program.ics") {
+export function downloadIcs(program: IcsGunu[], filename = "yks-haftalik-program.ics") {
   const content = buildIcsContent(program);
   const blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);

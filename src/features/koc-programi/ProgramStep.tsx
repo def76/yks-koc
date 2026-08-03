@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { TRACKS } from "@/constants/tracks";
+import { TRACKS, type DersKonuSeciciDersi } from "@/constants/tracks";
 import type { HaftalikGorev } from "@/utils/weeklyProgram";
 import type { HaftalikGunKimlikli } from "@/utils/programPersistence";
 import { downloadIcs } from "@/utils/icsExport";
@@ -60,6 +60,9 @@ interface ProgramStepProps {
   onGorevSuresiDuzenle: (taskId: string, yeniDakika: number) => void;
   gorevAksiyonuSurüyor: boolean;
   plan: PlanItem[];
+  /** FAZ: "Görev ekle" formundaki Ders/Konu seçicisi — `plan`'dan BAĞIMSIZ, Matematik/Geometri
+   * burada ayrı ders olarak görünür (bkz. constants/tracks.ts `dersKonuSeciciDersleriUret`). */
+  dersKonuSecicileri: DersKonuSeciciDersi[];
   priorityKeys: Set<string>;
   weeklyDenemeSayisi: number;
   weeklyDenemeSayisiHesaplanan: number;
@@ -77,6 +80,9 @@ interface ProgramStepProps {
   hasTargets: boolean;
   onBack: () => void;
   onRestart: () => void;
+  /** Aktif (DB'ye kaydedilmiş) programı kalıcı olarak siler — canlı/kaydedilmemiş programda no-op. */
+  onProgramSil: () => void;
+  programSiliniyor: boolean;
 }
 
 const GUN_ROZET: Record<string, string> = { deneme: "DENEME", tekrar: "TEKRAR" };
@@ -109,6 +115,7 @@ export function ProgramStep({
   onGorevSuresiDuzenle,
   gorevAksiyonuSurüyor,
   plan,
+  dersKonuSecicileri,
   priorityKeys,
   weeklyDenemeSayisi,
   weeklyDenemeSayisiHesaplanan,
@@ -126,6 +133,8 @@ export function ProgramStep({
   hasTargets,
   onBack,
   onRestart,
+  onProgramSil,
+  programSiliniyor,
 }: ProgramStepProps) {
   // FAZ 6.1 — "Görev ekle" mini formunun açık olduğu gün + form alanları (sadece UI state,
   // hesaplama yok — gerçek ekleme `onGorevEkle`/hook'ta). Ders/konu seçimi TAMAMEN OPSİYONEL:
@@ -140,7 +149,7 @@ export function ProgramStep({
   const [yeniGorevDersKey, setYeniGorevDersKey] = useState("");
   const [yeniGorevKonu, setYeniGorevKonu] = useState("");
 
-  const secilenDers = plan.find((s) => s.key === yeniGorevDersKey) ?? null;
+  const secilenDers = dersKonuSecicileri.find((s) => s.key === yeniGorevDersKey) ?? null;
 
   function gorevEklemeyiAc(dayId: string) {
     setEklemeAcikGunId(dayId);
@@ -397,7 +406,7 @@ export function ProgramStep({
                           className="block w-full min-w-0 rounded border border-borderStrong bg-cardRaised px-1.5 py-1 text-[11px] text-textPrimary"
                         >
                           <option value="">Ders seç (opsiyonel)</option>
-                          {plan.map((s) => (
+                          {dersKonuSecicileri.map((s) => (
                             <option key={s.key} value={s.key}>
                               {s.section} · {s.label}
                             </option>
@@ -495,6 +504,17 @@ export function ProgramStep({
           Netleri güncelle
         </Button>
       </div>
+
+      {haftalikProgram.some((g) => g.dayId) && (
+        <button
+          type="button"
+          disabled={programSiliniyor}
+          onClick={onProgramSil}
+          className="mt-3 w-full rounded-full border-[1.5px] border-negative py-2 text-[12px] font-semibold text-negative hover:bg-cardRaised disabled:opacity-40"
+        >
+          {programSiliniyor ? "Siliniyor…" : "🗑️ Programı Sil"}
+        </button>
+      )}
     </div>
   );
 }

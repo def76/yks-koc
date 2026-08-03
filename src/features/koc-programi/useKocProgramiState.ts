@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useProfileSettings } from "@/hooks/useProfileSettings";
 import { useTopicProgress } from "@/hooks/useTopicProgress";
 import { netEntriesService, latestNetsBySubject } from "@/services/netEntriesService";
-import { TRACKS, TYT_SUBJECTS, AYT_ENTRY_SUBJECTS, TYT_ALT_DERS_HARITASI } from "@/constants/tracks";
+import { TRACKS, TYT_SUBJECTS, AYT_ENTRY_SUBJECTS, TYT_ALT_DERS_HARITASI, dersKonuSeciciDersleriUret } from "@/constants/tracks";
 import { DEFAULT_EXAM_DATE } from "@/constants/examSessions";
 import { calculatePlacementScore, calculateRanking, calculateOBP, DAGILIM } from "@/services/puanHesaplama";
 import { combineTrackNetler, TRACK_TO_PUAN_TURU } from "@/utils/netCombine";
@@ -20,6 +20,7 @@ import { studyProgramService, type ProgramAgaci } from "@/services/studyProgramS
 import { studyGunleriHaftalikGunlereCevir, canliHaftalikGunleriKimlikliCevir } from "@/utils/programPersistence";
 import { bugununIndexiniBul, yenidenPlanlamaHesapla } from "@/utils/programReplanner";
 import { gorevTasinabilirMi, manuelGorevGecerliMi, siraNumaralariniYenidenHesapla, sonrakiSiraDegeri, type ManuelGorevTuru } from "@/utils/programEditor";
+import { bosHaftaOlustur, type ManuelTaslakGun } from "@/utils/manuelProgramOlusturucu";
 import type { PuanTuru } from "@/services/puanHesaplama/types";
 import type { TrackKey, NetMap } from "@/types/track";
 import type { StudyDurumDb, StudyTaskRow } from "@/supabase/types";
@@ -83,6 +84,16 @@ export function useKocProgramiState() {
   // türetilir, tek doğruluk kaynağı korunur.
   const [dbProgram, setDbProgram] = useState<ProgramAgaci | null>(null);
   const activeProgramId = dbProgram?.program.id ?? null;
+  // FAZ 6.3 — "Kendi Programımı Oluştur" modu. "sec" = mod seçim ekranı (varsayılan);
+  // "akilli" = mevcut sihirbaz (adım 1-4, HİÇ değişmedi); "manuel" = sıfırdan haftalık
+  // taslak kurma ekranı, kaydedilince aynı ProgramStep'i (dbProgram üzerinden) gösterir.
+  // Aşağıdaki mount effect'i, zaten aktif bir program bulursa (hangi modda üretilmiş
+  // olursa olsun) "akilli" + adım 4'e geçer — böylece dönen kullanıcı mod seçim ekranını
+  // hiç görmez, doğrudan programını görür (mevcut davranışla birebir aynı).
+  const [programModu, setProgramModu] = useState<"sec" | "akilli" | "manuel">("sec");
+  const [manuelGunler, setManuelGunler] = useState<ManuelTaslakGun[]>(() => bosHaftaOlustur(new Date()));
+  const [manuelKaydediliyor, setManuelKaydediliyor] = useState(false);
+  const [programSiliniyor, setProgramSiliniyor] = useState(false);
   // FAZ 4.4 — "Bugünü Bitirdim"/"Bugünü Yapamadım" işlemleri sürerken butonları ikinci
   // bir tıklamaya karşı kilitlemek için (yarış durumunu önler, bkz. rapor "Riskler").
   const [gunAksiyonuSurüyor, setGunAksiyonuSurüyor] = useState(false);
@@ -259,6 +270,7 @@ export function useKocProgramiState() {
         if (cancelled || !sonuc) return;
         setDbProgram(sonuc);
         setProgramGenerated(true);
+        setProgramModu("akilli");
         setStep(4);
         setMaxReached((m) => Math.max(m, 4));
       })
@@ -317,6 +329,11 @@ export function useKocProgramiState() {
     }));
     return [...t, ...a];
   }, [tyt, tytTarget, planSubjects, numericAyt, numericAytTarget]);
+
+  // Ders/Konu seçicileri (ProgramStep.tsx "Görev ekle" formu + ManuelProgramOlustur.tsx) için —
+  // planList'ten BAĞIMSIZ: sadece Matematik/Geometri'yi ayrı ders olarak göstermek üzere var,
+  // net girişi/skor/gün-dağılımına dokunmaz (bkz. tracks.ts'teki fonksiyon dokümantasyonu).
+  const dersKonuSecicileri = useMemo(() => dersKonuSeciciDersleriUret(track), [track]);
 
   let toplamKonu = 0;
   let tamamlananKonu = 0;
@@ -688,6 +705,110 @@ export function useKocProgramiState() {
   }
 
   /**
+   * Aktif programı (hangi modda üretilmiş olursa olsun — akıllı ya da manuel, ikisi de
+   * aynı `study_programs` satırı) kalıcı olarak siler (`deleteProgram`, cascade ile
+   * günler/görevler de gider — bkz. migrations/0013). Silme ONAYLANMADAN çalışmaz (`window.confirm`
+   * — geri alınamaz bir işlem). Başarılı olursa ekran "Program oluştur" haline döner
+   * (`programGenerated(false)`, `dbProgram(null)`); mod seçim ekranına dönmez, kullanıcı
+   * aynı modda kalıp isterse hemen yeni bir program oluşturabilir.
+   */
+  async function handleProgramSil() {
+    if (!dbProgram || programSiliniyor) return;
+    if (!window.confirm("Bu programı ve tüm günlerini/görevlerini kalıcı olarak silmek istediğine emin misin? Bu işlem geri alınamaz.")) return;
+    setProgramSiliniyor(true);
+    try {
+      await studyProgramService.deleteProgram(dbProgram.program.id);
+      setDbProgram(null);
+      setProgramGenerated(false);
+    } catch (err) {
+      console.error("Program silinemedi:", err);
+    } finally {
+      setProgramSiliniyor(false);
+    }
+  }
+
+  /** FAZ 6.3 — mod seçim ekranından "Akıllı Koç Programı" seçilince: mevcut sihirbaz (adım 1) HİÇ değişmeden başlar. */
+  function secAkilliMod() {
+    setProgramModu("akilli");
+  }
+
+  /** FAZ 6.3 — mod seçim ekranından "Kendi Programımı Oluştur" seçilince: boş bir taslak haftayla başlar. */
+  function secManuelMod() {
+    setManuelGunler(bosHaftaOlustur(new Date()));
+    setProgramModu("manuel");
+  }
+
+  /**
+   * FAZ 6.3 — manuel taslağa (henüz DB'ye yazılmamış, sadece local state) bir görev ekler.
+   * `section`/`subjectKey`/`topic` opsiyonel — kullanıcı ManuelProgramOlustur.tsx'teki ders/konu
+   * seçiciden bir konu seçtiyse dolu gelir (FAZ 6.1'deki aynı seçici mantığı), yoksa hepsi null.
+   */
+  function manuelTaslagaGorevEkle(
+    gunIndex: number,
+    girdi: { label: string; dakika: number; tur: ManuelGorevTuru; section?: "TYT" | "AYT" | null; subjectKey?: string | null; topic?: string | null }
+  ) {
+    if (!manuelGorevGecerliMi(girdi)) return;
+    setManuelGunler((prev) =>
+      prev.map((g, i) =>
+        i === gunIndex
+          ? {
+              ...g,
+              gorevler: [
+                ...g.gorevler,
+                {
+                  label: girdi.label.trim(),
+                  dakika: girdi.dakika,
+                  tur: girdi.tur,
+                  section: girdi.section ?? null,
+                  subjectKey: girdi.subjectKey ?? null,
+                  topic: girdi.topic ?? null,
+                },
+              ],
+            }
+          : g
+      )
+    );
+  }
+
+  /** FAZ 6.3 — manuel taslaktan bir görevi (kendi index'iyle) siler. */
+  function manuelTaslaktanGorevSil(gunIndex: number, gorevIndex: number) {
+    setManuelGunler((prev) => prev.map((g, i) => (i === gunIndex ? { ...g, gorevler: g.gorevler.filter((_, gi) => gi !== gorevIndex) } : g)));
+  }
+
+  /**
+   * FAZ 6.3 — "Program Kaydet": `createManualProgram` (studyProgramService.ts) ile
+   * `study_programs`/`study_days`/`study_tasks` kaydedilir — TIPKI `handleProgramOlustur`
+   * gibi (varsa önceki aktif program önce arşivlenir, tek-aktif-program kuralı). Misafir
+   * kullanıcı için no-op (bu özellik giriş gerektirir — buton zaten UI'da disabled olur).
+   * Kayıt sonrası `dbProgram` dolduğu için ProgramStep aynı FAZ 6.1 düzenleme araçlarıyla
+   * (taşı/sil/ekle/süre) hemen kullanılabilir hale gelir — ayrı bir kod yolu YOK, ikisi de
+   * aynı `ProgramAgaci`/`haftalikProgram` üzerinden çalışır.
+   */
+  async function handleManuelProgramKaydet() {
+    if (!user || manuelKaydediliyor) return;
+    setManuelKaydediliyor(true);
+    try {
+      if (activeProgramId) {
+        await studyProgramService.archiveProgram(activeProgramId);
+      }
+      const sonuc = await studyProgramService.createManualProgram({
+        userId: user.id,
+        track,
+        dailyHours,
+        examDate: examDateStr,
+        baslangicTarihi: new Date(),
+        gunler: manuelGunler,
+      });
+      setDbProgram(sonuc);
+      setProgramGenerated(true);
+    } catch (err) {
+      console.error("Manuel program kaydedilemedi:", err);
+    } finally {
+      setManuelKaydediliyor(false);
+    }
+  }
+
+  /**
    * FAZ 4.3 — bir görevin checkbox'ına tıklanınca çağrılır. Sadece `study_tasks.durum`
    * değişir; `topic_progress`'e (konu bazlı ilerleme) KESİNLİKLE dokunmaz — bu iki sistem
    * bağımsız. Optimistic: local state ANINDA güncellenir (bkz. useTopicProgress.ts'teki
@@ -1020,7 +1141,19 @@ export function useKocProgramiState() {
     setProgramGenerated,
     dbProgram,
     haftalikProgram,
+    isLoggedIn,
+    programModu,
+    setProgramModu,
+    secAkilliMod,
+    secManuelMod,
+    manuelGunler,
+    manuelTaslagaGorevEkle,
+    manuelTaslaktanGorevSil,
+    handleManuelProgramKaydet,
+    manuelKaydediliyor,
     handleProgramOlustur,
+    handleProgramSil,
+    programSiliniyor,
     handleGorevDurumDegistir,
     handleBugunuBitirdim,
     handleBugunuYapamadim,
@@ -1052,6 +1185,7 @@ export function useKocProgramiState() {
     strong,
     priorityKeys,
     planList,
+    dersKonuSecicileri,
     oncelikYolu,
     setOncelikYolu,
     detayliDurumlar,

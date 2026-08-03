@@ -159,3 +159,42 @@ export const TYT_ALT_DERS_HARITASI: Record<string, AltDers[]> = {
 };
 
 export const PUAN_TURU_LABEL: Record<string, string> = { SAY: "Sayısal", EA: "Eşit Ağırlık", "SÖZ": "Sözel", "DİL": "Dil" };
+
+export interface DersKonuSeciciDersi {
+  key: string;
+  section: "TYT" | "AYT";
+  label: string;
+  topics: TopicRef[];
+}
+
+const TYT_MATEMATIK_TEK_TOPICS = topTopics(TYT_TOPIC_DAGILIMI.matematik.konular, "matematik", "TYT");
+const TYT_GEOMETRI_TEK_TOPICS = topTopics(TYT_TOPIC_DAGILIMI.geometri.konular, "geometri", "TYT");
+const AYT_MATEMATIK_TEK_TOPICS = topTopics(AYT_TOPIC_DAGILIMI.matematik.konular, "matematik", "AYT");
+const AYT_GEOMETRI_TEK_TOPICS = topTopics(AYT_TOPIC_DAGILIMI.geometri.konular, "geometri", "AYT");
+
+/**
+ * SADECE ders/konu seçicileri için (ProgramStep.tsx'teki "Görev ekle" formu ve
+ * ManuelProgramOlustur.tsx) — Matematik ve Geometri burada AYRI iki ders olarak
+ * gösterilir. Gerçek YKS sınavında Matematik+Geometri sorularının ikisi de TEK bir net
+ * olarak sayıldığı için (ayrı puan katsayısı yok) net girişi/puan hesaplama tarafı
+ * (TYT_SUBJECTS/TRACKS[track].subjects, yukarısı) BİLEREK BİRLEŞİK bırakıldı — bu ayrım
+ * SADECE görev etiketleme/konu takibi kolaylığı, skor/gün-dağılımı hesabına dokunmuyor
+ * (weeklyProgram.ts/oncelikSkoru.ts'in kullandığı `plan` bu fonksiyonu KULLANMIYOR).
+ */
+export function dersKonuSeciciDersleriUret(track: TrackKey): DersKonuSeciciDersi[] {
+  const tyt: DersKonuSeciciDersi[] = TYT_SUBJECTS.flatMap((s): DersKonuSeciciDersi[] => {
+    if (s.key !== "matematik") return [{ key: s.key, section: "TYT", label: s.label, topics: s.topics }];
+    return [
+      { key: "matematik", section: "TYT", label: "TYT Matematik", topics: TYT_MATEMATIK_TEK_TOPICS },
+      { key: "geometri_tyt", section: "TYT", label: "TYT Geometri", topics: TYT_GEOMETRI_TEK_TOPICS },
+    ];
+  });
+  const ayt: DersKonuSeciciDersi[] = TRACKS[track].subjects.flatMap((s): DersKonuSeciciDersi[] => {
+    if (s.key !== "mat_ayt") return [{ key: s.key, section: "AYT", label: s.label, topics: s.topics }];
+    return [
+      { key: "mat_ayt", section: "AYT", label: "AYT Matematik", topics: AYT_MATEMATIK_TEK_TOPICS },
+      { key: "geometri_ayt", section: "AYT", label: "AYT Geometri", topics: AYT_GEOMETRI_TEK_TOPICS },
+    ];
+  });
+  return [...tyt, ...ayt];
+}
