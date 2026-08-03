@@ -1,7 +1,8 @@
 import { gunAdiVeHaftaSonu } from "@/utils/programPersistence";
 import { toplamDakika } from "@/utils/programIstatistikleri";
 import { TRACKS } from "@/constants/tracks";
-import type { StudyDayRow, StudyTaskRow, TrackKeyDb } from "@/supabase/types";
+import type { StudyDayRow, StudyProgramDurumDb, StudyTaskRow, TrackKeyDb } from "@/supabase/types";
+import type { ProgramAgaci } from "@/services/studyProgramService";
 
 /**
  * FAZ 6.2.1 — SAF yardımcı fonksiyonlar (Program Geçmişi detay modalı + PDF/yazdır için).
@@ -36,4 +37,52 @@ export function programGunGruplariUret(days: StudyDayRow[], tasks: StudyTaskRow[
     const gununGorevleri = tasks.filter((t) => t.day_id === d.id).sort((a, b) => a.sira - b.sira);
     return { dayId: d.id, gun, haftaSonu, tarih: d.tarih, gorevler: gununGorevleri, toplamDakika: toplamDakika(gununGorevleri) };
   });
+}
+
+export type ProgramGecmisiFiltre = "hepsi" | StudyProgramDurumDb;
+export type ProgramGecmisiSiralama = "en-yeni" | "en-eski" | "az" | "za";
+
+/**
+ * FAZ 7.3 — Program Geçmişi'nde arama/filtre/sıralama TAMAMEN bellekte yapılır (`getAllPrograms`
+ * zaten TÜM programları tek seferde çekiyor, bkz. useProgramGecmisi.ts) — yeni bir Supabase
+ * sorgusu YOK. Arama, `programAdiUret`in gösterdiği AYNI adı (gerçek isim ya da otomatik
+ * üretilen) karşılaştırır ki kullanıcı ekranda gördüğü metne göre arayabilsin.
+ */
+export function programlariFiltreleVeSirala(
+  programlar: ProgramAgaci[],
+  arama: string,
+  filtre: ProgramGecmisiFiltre,
+  siralama: ProgramGecmisiSiralama
+): ProgramAgaci[] {
+  const aramaTemiz = arama.trim().toLocaleLowerCase("tr-TR");
+
+  const filtrelenmis = programlar.filter((a) => {
+    if (filtre !== "hepsi" && a.program.durum !== filtre) return false;
+    if (!aramaTemiz) return true;
+    const ad = programAdiUret(a.program.track, a.program.name).toLocaleLowerCase("tr-TR");
+    return ad.includes(aramaTemiz);
+  });
+
+  const siralanmis = [...filtrelenmis];
+  siralanmis.sort((a, b) => {
+    switch (siralama) {
+      case "en-eski":
+        return a.program.created_at.localeCompare(b.program.created_at);
+      case "az":
+        return programAdiUret(a.program.track, a.program.name).localeCompare(
+          programAdiUret(b.program.track, b.program.name),
+          "tr-TR"
+        );
+      case "za":
+        return programAdiUret(b.program.track, b.program.name).localeCompare(
+          programAdiUret(a.program.track, a.program.name),
+          "tr-TR"
+        );
+      case "en-yeni":
+      default:
+        return b.program.created_at.localeCompare(a.program.created_at);
+    }
+  });
+
+  return siralanmis;
 }
