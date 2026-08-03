@@ -1,4 +1,4 @@
-import type { HaftalikGun } from "@/utils/weeklyProgram";
+import type { HaftalikGorev, HaftalikGun } from "@/utils/weeklyProgram";
 import type { StudyDayRow, StudyDurumDb, StudyProgramRow, StudyTaskRow } from "@/supabase/types";
 
 /**
@@ -148,13 +148,31 @@ function gunAdiVeHaftaSonu(tarihIso: string): { gun: string; haftaSonu: boolean 
 }
 
 /**
- * FAZ 4.2 — TERS yön: `study_days`/`study_tasks`'tan (getActiveProgram'ın döndürdüğü
- * gibi) `HaftalikGun[]` üretir — ProgramStep.tsx'in var olan render kodunu (haftalık
- * görünüm), veri kaynağı canlı hesaplama (`buildWeeklyProgram`) yerine DB'den yüklenmiş
- * bir program olsa bile DEĞİŞTİRMEDEN yeniden kullanabilmek için. Saf: aynı `days`/`tasks`
- * için her zaman aynı sonucu üretir.
+ * FAZ 4.3 — `HaftalikGorev`'i (weeklyProgram.ts, DOKUNULMUYOR) `extends` ile genişletir:
+ * checkbox'ın hangi `study_tasks` satırını güncelleyeceğini bilmesi için `taskId`, ve
+ * başlangıç `checked` durumunu bilmesi için `durum` eklenir. Canlı (henüz DB'ye hiç
+ * yazılmamış) bir programda bu ikisi de `null` olur — checkbox o an devre dışı kalır
+ * (bkz. ProgramStep.tsx).
  */
-export function studyGunleriHaftalikGunlereCevir(days: StudyDayRow[], tasks: StudyTaskRow[]): HaftalikGun[] {
+export interface GorevKimlikli extends HaftalikGorev {
+  taskId: string | null;
+  durum: StudyDurumDb | null;
+}
+
+/** `HaftalikGun`'ı, `gorevler` alanı `GorevKimlikli[]` olacak şekilde daraltır (extends). */
+export interface HaftalikGunKimlikli extends HaftalikGun {
+  gorevler: GorevKimlikli[];
+}
+
+/**
+ * FAZ 4.2 — TERS yön: `study_days`/`study_tasks`'tan (getActiveProgram'ın döndürdüğü
+ * gibi) `HaftalikGunKimlikli[]` üretir — ProgramStep.tsx'in var olan render kodunu
+ * (haftalık görünüm), veri kaynağı canlı hesaplama (`buildWeeklyProgram`) yerine DB'den
+ * yüklenmiş bir program olsa bile DEĞİŞTİRMEDEN yeniden kullanabilmek için. Saf: aynı
+ * `days`/`tasks` için her zaman aynı sonucu üretir. FAZ 4.3: artık her görev gerçek
+ * `taskId`/`durum`'unu da taşıyor (checkbox için).
+ */
+export function studyGunleriHaftalikGunlereCevir(days: StudyDayRow[], tasks: StudyTaskRow[]): HaftalikGunKimlikli[] {
   const gorevlerByDay = new Map<string, StudyTaskRow[]>();
   for (const t of tasks) {
     const liste = gorevlerByDay.get(t.day_id) ?? [];
@@ -162,10 +180,15 @@ export function studyGunleriHaftalikGunlereCevir(days: StudyDayRow[], tasks: Stu
     gorevlerByDay.set(t.day_id, liste);
   }
 
-  return days.map((d): HaftalikGun => {
+  return days.map((d): HaftalikGunKimlikli => {
     const { gun, haftaSonu } = gunAdiVeHaftaSonu(d.tarih);
     const gorevSatirlari = [...(gorevlerByDay.get(d.id) ?? [])].sort((a, b) => a.sira - b.sira);
-    const gorevler = gorevSatirlari.map((g) => ({ label: g.label, dakika: g.dakika }));
+    const gorevler: GorevKimlikli[] = gorevSatirlari.map((g) => ({
+      taskId: g.id,
+      durum: g.durum,
+      label: g.label,
+      dakika: g.dakika,
+    }));
     const toplamDakika = gorevler.reduce((sum, g) => sum + g.dakika, 0);
     return {
       gun,
@@ -177,4 +200,32 @@ export function studyGunleriHaftalikGunlereCevir(days: StudyDayRow[], tasks: Stu
       asimVarMi: toplamDakika > d.butce_dakika,
     };
   });
+}
+
+/**
+ * FAZ 4.3 — canlı hesaplanan (henüz DB'ye yazılmamış) `HaftalikGun[]`'ü, `studyGunleriHaftalikGunlereCevir`
+ * ile AYNI (`HaftalikGunKimlikli[]`) şekle sokar — `taskId`/`durum` `null` olarak. Bu sayede
+ * ProgramStep.tsx, kaynak DB'den mi yoksa canlı hesaplamadan mı geldiğine bakmaksızın TEK
+ * bir tip üzerinden render eder. Saf: aynı `gunler` için her zaman aynı sonucu üretir.
+ */
+export function canliHaftalikGunleriKimlikliCevir(gunler: HaftalikGun[]): HaftalikGunKimlikli[] {
+  return gunler.map((g) => ({
+    ...g,
+    gorevler: g.gorevler.map((gv): GorevKimlikli => ({ ...gv, taskId: null, durum: null })),
+  }));
+}
+
+/**
+ * FAZ 4.3 — haftanın dakika-bazlı tamamlanma yüzdesi (0-100). Görev SAYISI değil dakika
+ * kullanılır: `weeklyProgram.ts` zaten HER yerde (`butceDakika`/`toplamDakika`/`asimVarMi`)
+ * dakika cinsinden düşünüyor, bu metrik de aynı birimle tutarlı kalır — aksi halde 5
+ * dakikalık bir görevle 165 dakikalık bir deneme eşit ağırlıkta sayılırdı. Saf, deterministik;
+ * boş liste veya toplam süre 0 ise 0 döner (sıfıra bölme yok).
+ */
+export function haftaTamamlanmaYuzdesiHesapla(tasks: StudyTaskRow[]): number {
+  if (tasks.length === 0) return 0;
+  const toplamDakika = tasks.reduce((sum, t) => sum + t.dakika, 0);
+  if (toplamDakika === 0) return 0;
+  const tamamlananDakika = tasks.filter((t) => t.durum === "tamamlandi").reduce((sum, t) => sum + t.dakika, 0);
+  return Math.round((tamamlananDakika / toplamDakika) * 100);
 }

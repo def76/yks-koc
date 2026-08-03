@@ -3,7 +3,8 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { TopicStatusPill } from "@/components/ui/TopicStatusPill";
 import { TRACKS } from "@/constants/tracks";
-import { buildMonthlyProgram, type HaftalikGorev, type HaftalikGun } from "@/utils/weeklyProgram";
+import { buildMonthlyProgram, type HaftalikGorev } from "@/utils/weeklyProgram";
+import type { HaftalikGunKimlikli } from "@/utils/programPersistence";
 import { downloadIcs } from "@/utils/icsExport";
 import { estimateTopicDuration, estimateTopicFrekans } from "@/utils/topicDurations";
 import type { DersDurumu } from "@/utils/dersKilidi";
@@ -35,10 +36,13 @@ interface ProgramStepProps {
   programGenerated: boolean;
   setProgramGenerated: (v: boolean) => void;
   /** FAZ 4.2: useKocProgramiState.ts'te TEK yerde hesaplanır (DB'den yüklenmiş bir aktif
-   * program varsa onu, yoksa canlı hesaplananı taşır) — burada tekrar üretilmez. */
-  haftalikProgram: HaftalikGun[];
+   * program varsa onu, yoksa canlı hesaplananı taşır) — burada tekrar üretilmez. FAZ 4.3:
+   * her görev artık taskId/durum da taşıyor (DB'den gelmiyorsa ikisi de null). */
+  haftalikProgram: HaftalikGunKimlikli[];
   /** "Program oluştur" butonunun asıl handler'ı — ekranda gösterme + (giriş yapılmışsa) DB'ye kaydetme. */
   onProgramOlustur: () => void;
+  /** FAZ 4.3 — bir görev checkbox'ı değiştiğinde çağrılır (taskId null ise checkbox zaten disabled). */
+  onGorevDurumDegistir: (taskId: string) => void;
   plan: PlanItem[];
   priorityKeys: Set<string>;
   weeklyDenemeSayisi: number;
@@ -79,6 +83,7 @@ export function ProgramStep({
   setProgramGenerated,
   haftalikProgram,
   onProgramOlustur,
+  onGorevDurumDegistir,
   plan,
   priorityKeys,
   weeklyDenemeSayisi,
@@ -309,9 +314,17 @@ export function ProgramStep({
                     )}
 
                     <ul className="space-y-0.5 text-[11.5px] text-textSecondary">
-                      {g.gorevler.map((gv) => (
-                        <li key={gv.label} className="flex justify-between gap-2">
-                          <span>• {gv.label}</span>
+                      {g.gorevler.map((gv, gorevIdx) => (
+                        <li key={gv.taskId ?? `${g.gun}-${gorevIdx}-${gv.label}`} className="flex justify-between gap-2">
+                          <label className={`flex items-center gap-1.5 ${gv.taskId ? "cursor-pointer" : "cursor-default opacity-70"}`}>
+                            <input
+                              type="checkbox"
+                              checked={gv.durum === "tamamlandi"}
+                              disabled={!gv.taskId}
+                              onChange={() => gv.taskId && onGorevDurumDegistir(gv.taskId)}
+                            />
+                            <span className={gv.durum === "tamamlandi" ? "line-through text-textMuted" : ""}>{gv.label}</span>
+                          </label>
                           <span className="shrink-0 font-mono text-textMuted">{fmtSure(gv.dakika)}</span>
                         </li>
                       ))}

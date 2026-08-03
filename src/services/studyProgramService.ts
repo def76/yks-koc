@@ -1,5 +1,5 @@
 import { supabase } from "@/supabase/client";
-import type { StudyDayRow, StudyProgramRow, StudyTaskRow, TrackKeyDb } from "@/supabase/types";
+import type { StudyDayRow, StudyDurumDb, StudyProgramRow, StudyTaskRow, TrackKeyDb } from "@/supabase/types";
 import type { HaftalikGun } from "@/utils/weeklyProgram";
 import { gorevPayloadlariUret, gunPayloadlariUret, programPayloadUret } from "@/utils/programPersistence";
 
@@ -122,6 +122,19 @@ export const studyProgramService = {
   /** Bir programı ve TÜM günlerini/görevlerini kalıcı olarak siler (cascade — bkz. migrations/0013). */
   async deleteProgram(programId: string) {
     const { error } = await supabase.from("study_programs").delete().eq("id", programId);
+    if (error) throw error;
+  },
+
+  /**
+   * FAZ 4.3 — TEK bir `study_tasks` satırının durumunu günceller (PK üzerinden). Toplu
+   * (ör. "bugünün tüm görevleri") update BİLEREK yok — checkbox etkileşimi doğası gereği
+   * tek bir görevi etkiliyor, "bugünü bitirdim" gibi toplu senaryolar ayrı bir fazın konusu.
+   */
+  async updateTaskStatus(taskId: string, durum: StudyDurumDb) {
+    const { error } = await supabase
+      .from("study_tasks")
+      .update({ durum, updated_at: new Date().toISOString() })
+      .eq("id", taskId);
     if (error) throw error;
   },
 };
