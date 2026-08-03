@@ -1,5 +1,5 @@
 import type { HaftalikGorev, HaftalikGun } from "@/utils/weeklyProgram";
-import type { StudyDayRow, StudyDurumDb, StudyProgramRow, StudyTaskRow } from "@/supabase/types";
+import type { StudyDayRow, StudyDayTuruDb, StudyDurumDb, StudyProgramRow, StudyTaskRow } from "@/supabase/types";
 
 /**
  * FAZ 4.1 — Program Hafızası: saf mapper katmanı.
@@ -177,11 +177,22 @@ export function gunAdiVeHaftaSonu(tarihIso: string): { gun: string; haftaSonu: b
 export interface GorevKimlikli extends HaftalikGorev {
   taskId: string | null;
   durum: StudyDurumDb | null;
+  /** FAZ 6.1 — sadece manuel eklenen görevlerde dolu, weeklyProgram.ts kaynaklı
+   * görevlerde her zaman null (bkz. supabase/types.ts StudyTaskRow.tur). */
+  tur: StudyDayTuruDb | null;
+  /** FAZ 6.1 — sadece ders/konu seçilerek eklenen manuel görevlerde dolu (bkz.
+   * ProgramStep.tsx'teki ders/konu seçici); weeklyProgram.ts kaynaklı görevlerde null
+   * (bilinen sınırlama, programPersistence.ts'in başındaki nota bkz.). */
+  subjectKey: string | null;
+  topic: string | null;
 }
 
 /** `HaftalikGun`'ı, `gorevler` alanı `GorevKimlikli[]` olacak şekilde daraltır (extends). */
 export interface HaftalikGunKimlikli extends HaftalikGun {
   gorevler: GorevKimlikli[];
+  /** FAZ 6.1 — manuel düzenleme (görev taşıma/ekleme) için hangi `study_days` satırına
+   * karşılık geldiği. Canlı (henüz kaydedilmemiş) programda null. */
+  dayId: string | null;
 }
 
 /**
@@ -208,6 +219,9 @@ export function studyGunleriHaftalikGunlereCevir(days: StudyDayRow[], tasks: Stu
       durum: g.durum,
       label: g.label,
       dakika: g.dakika,
+      tur: g.tur,
+      subjectKey: g.subject_key,
+      topic: g.topic,
     }));
     const toplamDakika = gorevler.reduce((sum, g) => sum + g.dakika, 0);
     return {
@@ -218,6 +232,7 @@ export function studyGunleriHaftalikGunlereCevir(days: StudyDayRow[], tasks: Stu
       toplamDakika,
       butceDakika: d.butce_dakika,
       asimVarMi: toplamDakika > d.butce_dakika,
+      dayId: d.id,
     };
   });
 }
@@ -231,7 +246,8 @@ export function studyGunleriHaftalikGunlereCevir(days: StudyDayRow[], tasks: Stu
 export function canliHaftalikGunleriKimlikliCevir(gunler: HaftalikGun[]): HaftalikGunKimlikli[] {
   return gunler.map((g) => ({
     ...g,
-    gorevler: g.gorevler.map((gv): GorevKimlikli => ({ ...gv, taskId: null, durum: null })),
+    gorevler: g.gorevler.map((gv): GorevKimlikli => ({ ...gv, taskId: null, durum: null, tur: null, subjectKey: null, topic: null })),
+    dayId: null,
   }));
 }
 

@@ -6,6 +6,8 @@ import { buildMonthlyProgram, type HaftalikGorev } from "@/utils/weeklyProgram";
 import type { HaftalikGunKimlikli } from "@/utils/programPersistence";
 import { downloadIcs } from "@/utils/icsExport";
 import type { DersDurumu } from "@/utils/dersKilidi";
+import { GOREV_TURU_ETIKETI, MANUEL_GOREV_TURLERI, gorevTasinabilirMi, gunButceUyarisi, manuelGorevGecerliMi, type ManuelGorevTuru } from "@/utils/programEditor";
+import { estimateTopicDuration } from "@/utils/topicDurations";
 import type { TopicRef, TrackKey } from "@/types/track";
 import type { TopicStatusDb } from "@/supabase/types";
 
@@ -47,6 +49,16 @@ interface ProgramStepProps {
   onBugunuYapamadim: () => void;
   /** İşlem sürerken iki buton da kilitlenir (çift tıklama/yarış durumunu önler). */
   gunAksiyonuSurüyor: boolean;
+  /** FAZ 6.1 — manuel görev düzenleme (taşı/sil/ekle/süre). Tamamı `taskId`/`dayId` `null`
+   * olduğunda (canlı, henüz kaydedilmemiş program) no-op — ilgili kontroller disabled olur. */
+  onGorevTasi: (taskId: string, hedefDayId: string) => void;
+  onGorevSil: (taskId: string) => void;
+  onGorevEkle: (
+    dayId: string,
+    girdi: { label: string; dakika: number; tur: ManuelGorevTuru; section?: "TYT" | "AYT" | null; subjectKey?: string | null; topic?: string | null }
+  ) => void;
+  onGorevSuresiDuzenle: (taskId: string, yeniDakika: number) => void;
+  gorevAksiyonuSurüyor: boolean;
   plan: PlanItem[];
   priorityKeys: Set<string>;
   weeklyDenemeSayisi: number;
@@ -91,6 +103,11 @@ export function ProgramStep({
   onBugunuBitirdim,
   onBugunuYapamadim,
   gunAksiyonuSurüyor,
+  onGorevTasi,
+  onGorevSil,
+  onGorevEkle,
+  onGorevSuresiDuzenle,
+  gorevAksiyonuSurüyor,
   plan,
   priorityKeys,
   weeklyDenemeSayisi,
@@ -115,6 +132,72 @@ export function ProgramStep({
   // raporu) — hâlâ canlı hesaplanıyor, bu yüzden bu adapter satırı burada kalıyor.
   const planWithRemainingMinutes = plan.map((s) => ({ ...s, remainingMinutes: s.remainingSeconds / 60 }));
   const aylikProgram = buildMonthlyProgram(planWithRemainingMinutes, weeklyDenemeSayisi, dailyHours, okulaGidiyor, yanlisGorevleri);
+
+  // FAZ 6.1 — "Görev ekle" mini formunun açık olduğu gün + form alanları (sadece UI state,
+  // hesaplama yok — gerçek ekleme `onGorevEkle`/hook'ta). Ders/konu seçimi TAMAMEN OPSİYONEL:
+  // kullanıcı isterse sadece "Başlık" yazıp geçebilir (o zaman section/subjectKey/topic null
+  // kalır), isterse aşağıdaki "Ders"/"Konu" seçicilerinden birini seçip görevi weeklyProgram.ts'in
+  // kendi kullandığı `plan` (bu bileşene zaten prop olarak geliyor, YENİ bir veri kaynağı DEĞİL)
+  // üzerinden gerçek bir konuya bağlayabilir.
+  const [eklemeAcikGunId, setEklemeAcikGunId] = useState<string | null>(null);
+  const [yeniGorevBaslik, setYeniGorevBaslik] = useState("");
+  const [yeniGorevSure, setYeniGorevSure] = useState("30");
+  const [yeniGorevTur, setYeniGorevTur] = useState<ManuelGorevTuru>("calisma");
+  const [yeniGorevDersKey, setYeniGorevDersKey] = useState("");
+  const [yeniGorevKonu, setYeniGorevKonu] = useState("");
+
+  const secilenDers = plan.find((s) => s.key === yeniGorevDersKey) ?? null;
+
+  function gorevEklemeyiAc(dayId: string) {
+    setEklemeAcikGunId(dayId);
+    setYeniGorevBaslik("");
+    setYeniGorevSure("30");
+    setYeniGorevTur("calisma");
+    setYeniGorevDersKey("");
+    setYeniGorevKonu("");
+  }
+
+  function dersSecildi(dersKey: string) {
+    setYeniGorevDersKey(dersKey);
+    setYeniGorevKonu("");
+  }
+
+  function konuSecildi(konu: string) {
+    setYeniGorevKonu(konu);
+    if (!konu || !secilenDers) return;
+    setYeniGorevBaslik(`${secilenDers.label} — ${konu}`);
+    const subjectKey = secilenDers.topics.find((t) => t.topic === konu)?.subjectKey;
+    if (subjectKey) {
+      // Konunun gerçek tahmini TOPLAM süresi (bkz. utils/topicDurations.ts, konu bitirme
+      // planında KULLANILAN aynı fonksiyon — burada tekrar hesaplanmıyor).
+      const { toplamSaniye } = estimateTopicDuration(secilenDers.section, subjectKey, konu);
+      // Bu konu için haftanın diğer günlerinde ZATEN eklenmiş manuel görevlerin dakikası
+      // düşülür — aynı konuyu birden fazla güne bölerek eklerken her seferinde TOPLAM
+      // süre değil, KALAN süre önerilir (haftalikProgram zaten elde olan prop, yeni bir
+      // hesap/sorgu yok).
+      const oncedenEklenenDakika = haftalikProgram
+        .flatMap((g) => g.gorevler)
+        .filter((gv) => gv.subjectKey === subjectKey && gv.topic === konu)
+        .reduce((sum, gv) => sum + gv.dakika, 0);
+      const kalanDakika = Math.round(toplamSaniye / 60) - oncedenEklenenDakika;
+      setYeniGorevSure(String(Math.max(1, kalanDakika)));
+    }
+  }
+
+  function gorevEkleGonder(dayId: string) {
+    const dakika = Number(yeniGorevSure) || 0;
+    if (!manuelGorevGecerliMi({ label: yeniGorevBaslik, dakika })) return;
+    const konuSecili = secilenDers && yeniGorevKonu;
+    onGorevEkle(dayId, {
+      label: yeniGorevBaslik.trim(),
+      dakika,
+      tur: yeniGorevTur,
+      section: konuSecili ? secilenDers.section : null,
+      subjectKey: konuSecili ? secilenDers.topics.find((t) => t.topic === yeniGorevKonu)?.subjectKey ?? null : null,
+      topic: konuSecili ? yeniGorevKonu : null,
+    });
+    setEklemeAcikGunId(null);
+  }
 
   return (
     <div>
@@ -261,10 +344,13 @@ export function ProgramStep({
                 </div>
               ) : (
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {haftalikProgram.map((g) => (
+                {haftalikProgram.map((g) => {
+                  const butceUyarisi = gunButceUyarisi(g.toplamDakika, g.butceDakika);
+                  const digerGunler = haftalikProgram.filter((d) => d.dayId && d.dayId !== g.dayId);
+                  return (
                   <div
                     key={g.gun}
-                    className={`rounded-lg border p-3 ${
+                    className={`min-w-0 overflow-hidden rounded-lg border p-3 ${
                       g.tur === "deneme" ? "border-accent" : g.tur === "tekrar" ? "border-positive" : "border-borderStrong"
                     }`}
                   >
@@ -297,27 +383,167 @@ export function ProgramStep({
                       </div>
                     )}
 
-                    <ul className="space-y-0.5 text-[11.5px] text-textSecondary">
-                      {g.gorevler.map((gv, gorevIdx) => (
-                        <li key={gv.taskId ?? `${g.gun}-${gorevIdx}-${gv.label}`} className="flex justify-between gap-2">
-                          <label className={`flex items-center gap-1.5 ${gv.taskId ? "cursor-pointer" : "cursor-default opacity-70"}`}>
+                    {butceUyarisi && (
+                      <div className="mb-2 rounded-md bg-[var(--color-accent-glow-soft)] p-2 text-[10.5px] font-semibold leading-snug text-textPrimary">
+                        {butceUyarisi}
+                      </div>
+                    )}
+
+                    <ul className="space-y-2.5 text-[11.5px] text-textSecondary">
+                      {g.gorevler.map((gv, gorevIdx) => {
+                        const tasinamaz = gv.durum === "tamamlandi";
+                        return (
+                        <li key={gv.taskId ?? `${g.gun}-${gorevIdx}-${gv.label}`} className="flex flex-col gap-1.5 border-b border-border pb-2 last:border-b-0 last:pb-0">
+                          <label className={`flex items-start gap-1.5 ${gv.taskId ? "cursor-pointer" : "cursor-default opacity-70"}`}>
                             <input
                               type="checkbox"
                               checked={gv.durum === "tamamlandi"}
                               disabled={!gv.taskId}
                               onChange={() => gv.taskId && onGorevDurumDegistir(gv.taskId)}
+                              className="mt-0.5 shrink-0"
                             />
-                            <span className={gv.durum === "tamamlandi" ? "line-through text-textMuted" : ""}>{gv.label}</span>
+                            <span className={gv.durum === "tamamlandi" ? "line-through text-textMuted" : ""}>
+                              {gv.label}
+                              {gv.tur && <span className="ml-1 text-[9.5px] text-textMuted">({GOREV_TURU_ETIKETI[gv.tur as ManuelGorevTuru] ?? gv.tur})</span>}
+                            </span>
                           </label>
-                          <span className="shrink-0 font-mono text-textMuted">{fmtSure(gv.dakika)}</span>
+                          <div className="flex items-center gap-1.5 pl-5">
+                            <input
+                              type="number"
+                              min={1}
+                              step={5}
+                              defaultValue={gv.dakika}
+                              key={`${gv.taskId}-${gv.dakika}`}
+                              disabled={!gv.taskId || gorevAksiyonuSurüyor}
+                              onBlur={(e) => {
+                                const yeni = Math.max(1, Number(e.target.value) || gv.dakika);
+                                if (gv.taskId && yeni !== gv.dakika) onGorevSuresiDuzenle(gv.taskId, yeni);
+                              }}
+                              className="w-14 shrink-0 rounded border border-borderStrong bg-cardRaised px-1.5 py-1 text-right font-mono text-[10.5px] text-textPrimary disabled:opacity-40"
+                            />
+                            <span className="shrink-0 text-[10px] text-textMuted">dk</span>
+                            <select
+                              value=""
+                              disabled={!gv.taskId || tasinamaz || gorevAksiyonuSurüyor || digerGunler.length === 0}
+                              onChange={(e) => {
+                                if (e.target.value && gv.taskId) onGorevTasi(gv.taskId, e.target.value);
+                              }}
+                              title={tasinamaz ? "Tamamlanan görev taşınamaz" : "Başka güne taşı"}
+                              className="min-w-0 flex-1 rounded border border-borderStrong bg-cardRaised px-1.5 py-1 text-[10px] text-textSecondary disabled:opacity-40"
+                            >
+                              <option value="">Taşı...</option>
+                              {digerGunler.map((d) => (
+                                <option key={d.dayId} value={d.dayId!}>
+                                  {d.gun}
+                                </option>
+                              ))}
+                            </select>
+                            <button
+                              type="button"
+                              disabled={!gv.taskId || gorevAksiyonuSurüyor}
+                              onClick={() => gv.taskId && onGorevSil(gv.taskId)}
+                              title="Görevi sil"
+                              className="shrink-0 rounded px-1.5 py-1 text-negative hover:bg-cardRaised disabled:opacity-30"
+                            >
+                              🗑️
+                            </button>
+                          </div>
                         </li>
-                      ))}
+                        );
+                      })}
                     </ul>
+
+                    {eklemeAcikGunId === g.dayId ? (
+                      <div className="mt-2 w-full min-w-0 space-y-1.5 overflow-hidden rounded-lg border border-borderStrong p-2">
+                        <select
+                          value={yeniGorevDersKey}
+                          onChange={(e) => dersSecildi(e.target.value)}
+                          className="block w-full min-w-0 rounded border border-borderStrong bg-cardRaised px-1.5 py-1 text-[11px] text-textPrimary"
+                        >
+                          <option value="">Ders seç (opsiyonel)</option>
+                          {plan.map((s) => (
+                            <option key={s.key} value={s.key}>
+                              {s.section} · {s.label}
+                            </option>
+                          ))}
+                        </select>
+                        <select
+                          value={yeniGorevKonu}
+                          onChange={(e) => konuSecildi(e.target.value)}
+                          disabled={!secilenDers}
+                          className="block w-full min-w-0 rounded border border-borderStrong bg-cardRaised px-1.5 py-1 text-[11px] text-textPrimary disabled:opacity-40"
+                        >
+                          <option value="">Konu seç</option>
+                          {secilenDers?.topics.map((t) => (
+                            <option key={t.topic} value={t.topic}>
+                              {t.topic}
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          type="text"
+                          placeholder="Başlık"
+                          value={yeniGorevBaslik}
+                          onChange={(e) => setYeniGorevBaslik(e.target.value)}
+                          className="block w-full min-w-0 rounded border border-borderStrong bg-cardRaised px-2 py-1 text-[11.5px] text-textPrimary"
+                        />
+                        <div className="flex min-w-0 gap-1.5">
+                          <input
+                            type="number"
+                            min={1}
+                            step={5}
+                            value={yeniGorevSure}
+                            onChange={(e) => setYeniGorevSure(e.target.value)}
+                            className="w-16 shrink-0 rounded border border-borderStrong bg-cardRaised px-1.5 py-1 text-right font-mono text-[11px] text-textPrimary"
+                          />
+                          <select
+                            value={yeniGorevTur}
+                            onChange={(e) => setYeniGorevTur(e.target.value as ManuelGorevTuru)}
+                            className="min-w-0 flex-1 rounded border border-borderStrong bg-cardRaised px-1.5 py-1 text-[11px] text-textPrimary"
+                          >
+                            {MANUEL_GOREV_TURLERI.map((t) => (
+                              <option key={t} value={t}>
+                                {GOREV_TURU_ETIKETI[t]}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="flex gap-1.5">
+                          <button
+                            type="button"
+                            disabled={gorevAksiyonuSurüyor || !manuelGorevGecerliMi({ label: yeniGorevBaslik, dakika: Number(yeniGorevSure) || 0 })}
+                            onClick={() => g.dayId && gorevEkleGonder(g.dayId)}
+                            className="flex-1 rounded-full bg-textPrimary py-1 text-[10.5px] font-semibold text-bg disabled:opacity-40"
+                          >
+                            Ekle
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setEklemeAcikGunId(null)}
+                            className="flex-1 rounded-full border border-borderStrong py-1 text-[10.5px] font-semibold text-textSecondary"
+                          >
+                            Vazgeç
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={!g.dayId}
+                        title={g.dayId ? undefined : "Programı kaydetmeden görev eklenemez"}
+                        onClick={() => g.dayId && gorevEklemeyiAc(g.dayId)}
+                        className="mt-2 w-full rounded-full border-[1.5px] border-dashed border-borderStrong py-1 text-[10.5px] font-semibold text-textSecondary hover:bg-cardRaised disabled:opacity-40"
+                      >
+                        + Görev ekle
+                      </button>
+                    )}
+
                     <div className="mt-1.5 border-t border-border pt-1.5 text-right font-mono text-[11px] font-semibold text-textPrimary">
                       Toplam: {fmtSure(g.toplamDakika)}
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
               )}
             </Card>

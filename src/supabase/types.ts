@@ -143,6 +143,9 @@ export interface StudyTaskRow {
   subject_key: string | null;
   topic: string | null;
   durum: StudyDurumDb;
+  /** FAZ 6.1 — sadece manuel eklenen görevlerde dolu; weeklyProgram.ts'in ürettiği
+   * görevlerde her zaman null (bkz. migrations/0014). */
+  tur: StudyDayTuruDb | null;
   created_at: string;
   updated_at: string;
 }
@@ -213,7 +216,10 @@ export type Database = {
       };
       study_tasks: {
         Row: StudyTaskRow;
-        Insert: Omit<StudyTaskRow, "id" | "created_at" | "updated_at">;
+        // `tur` opsiyonel: weeklyProgram.ts kaynaklı mevcut payload üreticileri
+        // (programPersistence.ts) bu alanı hiç göndermiyor — DB'de nullable olduğu
+        // için (bkz. migrations/0014) atlanınca otomatik NULL yazılır.
+        Insert: Omit<StudyTaskRow, "id" | "created_at" | "updated_at" | "tur"> & { tur?: StudyDayTuruDb | null };
         Update: Partial<StudyTaskRow>;
         Relationships: [];
       };

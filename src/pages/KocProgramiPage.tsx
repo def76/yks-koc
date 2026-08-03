@@ -97,6 +97,11 @@ export default function KocProgramiPage() {
           onBugunuBitirdim={s.handleBugunuBitirdim}
           onBugunuYapamadim={s.handleBugunuYapamadim}
           gunAksiyonuSurüyor={s.gunAksiyonuSurüyor}
+          onGorevTasi={s.handleGorevTasi}
+          onGorevSil={s.handleGorevSil}
+          onGorevEkle={s.handleGorevEkle}
+          onGorevSuresiDuzenle={s.handleGorevSuresiDuzenle}
+          gorevAksiyonuSurüyor={s.gorevAksiyonuSurüyor}
           plan={s.plan}
           priorityKeys={s.priorityKeys}
           weeklyDenemeSayisi={s.weeklyDenemeSayisi}

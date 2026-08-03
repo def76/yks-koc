@@ -19,9 +19,10 @@ import { buildWeeklyProgram } from "@/utils/weeklyProgram";
 import { studyProgramService, type ProgramAgaci } from "@/services/studyProgramService";
 import { studyGunleriHaftalikGunlereCevir, canliHaftalikGunleriKimlikliCevir } from "@/utils/programPersistence";
 import { bugununIndexiniBul, yenidenPlanlamaHesapla } from "@/utils/programReplanner";
+import { gorevTasinabilirMi, manuelGorevGecerliMi, siraNumaralariniYenidenHesapla, sonrakiSiraDegeri, type ManuelGorevTuru } from "@/utils/programEditor";
 import type { PuanTuru } from "@/services/puanHesaplama/types";
 import type { TrackKey, NetMap } from "@/types/track";
-import type { StudyDurumDb } from "@/supabase/types";
+import type { StudyDurumDb, StudyTaskRow } from "@/supabase/types";
 
 export type DersDurumTipi = "hic-baslamadim" | "eksik-var" | "bitirdim";
 export interface DersDurumEntry {
@@ -85,6 +86,10 @@ export function useKocProgramiState() {
   // FAZ 4.4 — "Bugünü Bitirdim"/"Bugünü Yapamadım" işlemleri sürerken butonları ikinci
   // bir tıklamaya karşı kilitlemek için (yarış durumunu önler, bkz. rapor "Riskler").
   const [gunAksiyonuSurüyor, setGunAksiyonuSurüyor] = useState(false);
+  // FAZ 6.1 — manuel görev düzenleme (taşı/sil/ekle) sürerken ilgili butonları ikinci bir
+  // tıklamaya karşı kilitlemek için (gunAksiyonuSurüyor ile aynı amaç, ayrı bayrak — günü
+  // bitirme/yapamama akışıyla aynı anda çakışmasın diye ayrı tutuluyor).
+  const [gorevAksiyonuSurüyor, setGorevAksiyonuSurüyor] = useState(false);
 
   // Adım 3: eskiden "Uğraşmak istemiyorum" (sade, ders-bazlı öncelik skoru) / "Detaylı
   // program istiyorum" diye bir seçim ekranı vardı — sade yol kaldırıldı, artık direkt
@@ -791,6 +796,7 @@ export function useKocProgramiState() {
             section: null,
             subject_key: null,
             topic: null,
+            tur: null,
             durum: "bekliyor" as StudyDurumDb,
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
@@ -813,6 +819,161 @@ export function useKocProgramiState() {
       console.error("Bugünü Yapamadım işlemi başarısız:", err);
     } finally {
       setGunAksiyonuSurüyor(false);
+    }
+  }
+
+  /**
+   * FAZ 6.1 — bir görevi başka bir güne taşır. Tamamlanan görevler taşınamaz (bkz.
+   * `programEditor.gorevTasinabilirMi` — UI de zaten bu koşulda kontrolü devre dışı
+   * bırakır, burada yine kontrol edilir). Kaynak günün sıra boşluğu `siraNumaralariniYenidenHesapla`
+   * ile kapatılır; hedef günde eklenen son sıraya (`sonrakiSiraDegeri`) eklenir — hiçbir
+   * ekstra DB okuması yapılmadan, zaten elde olan `dbProgram.tasks` üzerinden hesaplanır.
+   * Optimistic: local state anında güncellenir, hata olursa TAMAMI geri alınır.
+   */
+  async function handleGorevTasi(taskId: string, hedefDayId: string) {
+    if (!dbProgram || gorevAksiyonuSurüyor) return;
+    const gorev = dbProgram.tasks.find((t) => t.id === taskId);
+    if (!gorev || gorev.day_id === hedefDayId || !gorevTasinabilirMi(gorev.durum)) return;
+    const onceki = dbProgram;
+
+    const hedefGununGorevleri = onceki.tasks.filter((t) => t.day_id === hedefDayId);
+    const yeniSira = sonrakiSiraDegeri(hedefGununGorevleri);
+    const kaynakGununKalanGorevleri = onceki.tasks.filter((t) => t.day_id === gorev.day_id && t.id !== taskId);
+    const kaynakSiraGuncellemeleri = siraNumaralariniYenidenHesapla(kaynakGununKalanGorevleri);
+    const kaynakSiraMap = new Map(kaynakSiraGuncellemeleri.map((g) => [g.id, g.sira]));
+
+    setGorevAksiyonuSurüyor(true);
+    setDbProgram({
+      ...onceki,
+      tasks: onceki.tasks.map((t) => {
+        if (t.id === taskId) return { ...t, day_id: hedefDayId, sira: yeniSira };
+        const yeniSiraDegeri = kaynakSiraMap.get(t.id);
+        return yeniSiraDegeri !== undefined ? { ...t, sira: yeniSiraDegeri } : t;
+      }),
+    });
+
+    try {
+      await studyProgramService.moveTask(taskId, hedefDayId, yeniSira);
+      if (kaynakSiraGuncellemeleri.length > 0) {
+        await studyProgramService.updateTaskSiralari(kaynakSiraGuncellemeleri);
+      }
+    } catch (err) {
+      setDbProgram(onceki);
+      console.error("Görev taşınamadı:", err);
+    } finally {
+      setGorevAksiyonuSurüyor(false);
+    }
+  }
+
+  /**
+   * FAZ 6.1 — bir görevi kalıcı olarak siler, günün sıra boşluğunu kapatır. Optimistic
+   * güncelleme + hata durumunda tam geri alma, diğer FAZ 6.1 handler'larıyla aynı desen.
+   */
+  async function handleGorevSil(taskId: string) {
+    if (!dbProgram || gorevAksiyonuSurüyor) return;
+    const gorev = dbProgram.tasks.find((t) => t.id === taskId);
+    if (!gorev) return;
+    const onceki = dbProgram;
+
+    const kalanGununGorevleri = onceki.tasks.filter((t) => t.day_id === gorev.day_id && t.id !== taskId);
+    const siraGuncellemeleri = siraNumaralariniYenidenHesapla(kalanGununGorevleri);
+    const siraMap = new Map(siraGuncellemeleri.map((g) => [g.id, g.sira]));
+
+    setGorevAksiyonuSurüyor(true);
+    setDbProgram({
+      ...onceki,
+      tasks: onceki.tasks.filter((t) => t.id !== taskId).map((t) => {
+        const yeniSiraDegeri = siraMap.get(t.id);
+        return yeniSiraDegeri !== undefined ? { ...t, sira: yeniSiraDegeri } : t;
+      }),
+    });
+
+    try {
+      await studyProgramService.deleteTask(taskId);
+      if (siraGuncellemeleri.length > 0) {
+        await studyProgramService.updateTaskSiralari(siraGuncellemeleri);
+      }
+    } catch (err) {
+      setDbProgram(onceki);
+      console.error("Görev silinemedi:", err);
+    } finally {
+      setGorevAksiyonuSurüyor(false);
+    }
+  }
+
+  /**
+   * FAZ 6.1 — kullanıcının bir güne manuel görev eklemesi. `section`/`subject_key`/`topic`
+   * OPSİYONEL: kullanıcı ProgramStep.tsx'teki ders/konu seçiciden bir konu seçtiyse dolu gelir,
+   * tamamen serbest başlıkta hepsi null kalır (bkz. programPersistence.ts'teki bilinen sınırlama
+   * — SADECE bu durumda geçerli). Geçici (`optimistic-`) id ile anında listeye eklenir, DB'den
+   * dönen gerçek satırla değiştirilir — `handleBugunuYapamadim`'deki aynı desen.
+   */
+  async function handleGorevEkle(
+    dayId: string,
+    girdi: { label: string; dakika: number; tur: ManuelGorevTuru; section?: "TYT" | "AYT" | null; subjectKey?: string | null; topic?: string | null }
+  ) {
+    if (!dbProgram || gorevAksiyonuSurüyor || !manuelGorevGecerliMi(girdi)) return;
+    const onceki = dbProgram;
+    const gununGorevleri = onceki.tasks.filter((t) => t.day_id === dayId);
+    const yeniSira = sonrakiSiraDegeri(gununGorevleri);
+    const gecidiId = `optimistic-yeni-${dayId}-${yeniSira}`;
+    const simdi = new Date().toISOString();
+    const optimistikGorev: StudyTaskRow = {
+      id: gecidiId,
+      day_id: dayId,
+      sira: yeniSira,
+      label: girdi.label,
+      dakika: girdi.dakika,
+      section: girdi.section ?? null,
+      subject_key: girdi.subjectKey ?? null,
+      topic: girdi.topic ?? null,
+      tur: girdi.tur,
+      durum: "bekliyor",
+      created_at: simdi,
+      updated_at: simdi,
+    };
+
+    setGorevAksiyonuSurüyor(true);
+    setDbProgram({ ...onceki, tasks: [...onceki.tasks, optimistikGorev] });
+
+    try {
+      const eklenen = await studyProgramService.addTask(dayId, {
+        label: girdi.label,
+        dakika: girdi.dakika,
+        tur: girdi.tur,
+        sira: yeniSira,
+        section: girdi.section,
+        subjectKey: girdi.subjectKey,
+        topic: girdi.topic,
+      });
+      setDbProgram((prev) => (prev ? { ...prev, tasks: prev.tasks.map((t) => (t.id === gecidiId ? eklenen : t)) } : prev));
+    } catch (err) {
+      setDbProgram(onceki);
+      console.error("Görev eklenemedi:", err);
+    } finally {
+      setGorevAksiyonuSurüyor(false);
+    }
+  }
+
+  /**
+   * FAZ 6.1 — bir görevin süresini düzenler. Checkbox toggle'ıyla (`handleGorevDurumDegistir`)
+   * aynı hafiflikte — `gorevAksiyonuSurüyor` bayrağını KULLANMAZ (taşı/sil/ekle gibi
+   * yapısal değişiklikler değil, tek alan güncellemesi; buton kilitlenmesi gerekmez).
+   */
+  async function handleGorevSuresiDuzenle(taskId: string, yeniDakika: number) {
+    if (!dbProgram || yeniDakika <= 0) return;
+    const gorev = dbProgram.tasks.find((t) => t.id === taskId);
+    if (!gorev || gorev.dakika === yeniDakika) return;
+    const eskiDakika = gorev.dakika;
+    const onceki = dbProgram;
+
+    setDbProgram({ ...onceki, tasks: onceki.tasks.map((t) => (t.id === taskId ? { ...t, dakika: yeniDakika } : t)) });
+
+    try {
+      await studyProgramService.updateTaskDuration(taskId, yeniDakika);
+    } catch (err) {
+      setDbProgram((prev) => (prev ? { ...prev, tasks: prev.tasks.map((t) => (t.id === taskId ? { ...t, dakika: eskiDakika } : t)) } : prev));
+      console.error("Görev süresi güncellenemedi:", err);
     }
   }
 
@@ -864,6 +1025,11 @@ export function useKocProgramiState() {
     handleBugunuBitirdim,
     handleBugunuYapamadim,
     gunAksiyonuSurüyor,
+    handleGorevTasi,
+    handleGorevSil,
+    handleGorevEkle,
+    handleGorevSuresiDuzenle,
+    gorevAksiyonuSurüyor,
     getStatus,
     cycleStatus,
     subjectProgress,

@@ -1,5 +1,6 @@
 import { supabase } from "@/supabase/client";
-import type { StudyDayRow, StudyDurumDb, StudyProgramRow, StudyTaskRow, TrackKeyDb } from "@/supabase/types";
+import type { ExamSectionDb, StudyDayRow, StudyDayTuruDb, StudyDurumDb, StudyProgramRow, StudyTaskRow, TrackKeyDb } from "@/supabase/types";
+import type { SiraGuncelleme } from "@/utils/programEditor";
 import type { HaftalikGorev, HaftalikGun, HaftalikGunTuru } from "@/utils/weeklyProgram";
 import {
   gorevPayloadlariTekGunIcinUret,
@@ -189,5 +190,88 @@ export const studyProgramService = {
     const { data, error: insertError } = await supabase.from("study_tasks").insert(gorevPayloadlari).select();
     if (insertError) throw insertError;
     return data ?? [];
+  },
+
+  /**
+   * FAZ 6.1 — bir görevi başka bir güne taşır (`day_id`+`sira` güncellenir). `yeniSira`
+   * çağıran tarafça (`programEditor.sonrakiSiraDegeri`) zaten hesaplanmış gelir — bu
+   * fonksiyon ekstra bir okuma yapmaz, sadece yazar. Kaynak günün sıra boşluğunu kapatmak
+   * çağıran tarafın ayrıca `updateTaskSiralari` çağırmasıyla olur (bkz. useKocProgramiState.ts).
+   * NOT: `study_days.butce_dakika` BİLEREK değiştirilmez — o alan weeklyProgram.ts'in
+   * belirlediği hedef kapasiteyi temsil eder (bkz. `programEditor.gunButceUyarisi`); günün
+   * GERÇEK toplam süresi zaten `study_tasks` üzerinden canlı hesaplanıyor, ayrıca DB'de
+   * tekrar saklanmıyor (bkz. programIstatistikleri.ts, tek doğruluk kaynağı ilkesi).
+   */
+  async moveTask(taskId: string, hedefDayId: string, yeniSira: number): Promise<StudyTaskRow> {
+    const { data, error } = await supabase
+      .from("study_tasks")
+      .update({ day_id: hedefDayId, sira: yeniSira, updated_at: new Date().toISOString() })
+      .eq("id", taskId)
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  },
+
+  /**
+   * FAZ 6.1 — bir günün görev listesini (taşıma/silme sonrası boşluk kapatma) toplu sıra
+   * günceller. `guncellemeler` zaten saf `programEditor.siraNumaralariniYenidenHesapla`'dan
+   * gelir — burada tekrar hesaplama YAPILMAZ, sadece yazılır. Satır sayısı küçük (bir
+   * günün görevleri, tipik 3-6) olduğu için tek tek update yeterli.
+   */
+  async updateTaskSiralari(guncellemeler: SiraGuncelleme[]): Promise<void> {
+    for (const g of guncellemeler) {
+      const { error } = await supabase.from("study_tasks").update({ sira: g.sira, updated_at: new Date().toISOString() }).eq("id", g.id);
+      if (error) throw error;
+    }
+  },
+
+  /** FAZ 6.1 — tek bir `study_tasks` satırını kalıcı olarak siler. */
+  async deleteTask(taskId: string): Promise<void> {
+    const { error } = await supabase.from("study_tasks").delete().eq("id", taskId);
+    if (error) throw error;
+  },
+
+  /**
+   * FAZ 6.1 — kullanıcının manuel eklediği bir görevi kaydeder. `section`/`subject_key`/`topic`
+   * OPSİYONEL: kullanıcı bir ders+konu seçtiyse dolu gelir (bkz. ProgramStep.tsx'teki ders/konu
+   * seçici — `plan` prop'undan, weeklyProgram.ts'e dokunmadan), tamamen serbest başlıkta hepsi
+   * null kalır. `sira` çağıran tarafça (`programEditor.sonrakiSiraDegeri`) hesaplanmış gelir.
+   */
+  async addTask(
+    dayId: string,
+    girdi: {
+      label: string;
+      dakika: number;
+      tur: StudyDayTuruDb | null;
+      sira: number;
+      section?: ExamSectionDb | null;
+      subjectKey?: string | null;
+      topic?: string | null;
+    }
+  ): Promise<StudyTaskRow> {
+    const { data, error } = await supabase
+      .from("study_tasks")
+      .insert({
+        day_id: dayId,
+        sira: girdi.sira,
+        label: girdi.label,
+        dakika: girdi.dakika,
+        tur: girdi.tur,
+        section: girdi.section ?? null,
+        subject_key: girdi.subjectKey ?? null,
+        topic: girdi.topic ?? null,
+        durum: "bekliyor",
+      })
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  },
+
+  /** FAZ 6.1 — bir görevin süresini (dakika) günceller. */
+  async updateTaskDuration(taskId: string, dakika: number): Promise<void> {
+    const { error } = await supabase.from("study_tasks").update({ dakika, updated_at: new Date().toISOString() }).eq("id", taskId);
+    if (error) throw error;
   },
 };
