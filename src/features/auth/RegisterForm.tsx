@@ -63,7 +63,7 @@ export function RegisterForm() {
         {errors.confirmPassword && <div className="mt-1 text-xs text-negative">{errors.confirmPassword.message}</div>}
       </div>
       {serverError && <div className="text-xs text-negative">{serverError}</div>}
-      <Button type="submit" variant="solid" disabled={isSubmitting} className="w-full">
+      <Button type="submit" variant="accent" disabled={isSubmitting} className="w-full">
         {isSubmitting ? "…" : "Hesap Oluştur"}
       </Button>
     </form>

@@ -29,22 +29,8 @@ export const HOME_FAQ: FaqItem[] = [
       "Çoğu özellik (Net Hesaplama, Hedeflerim, Üniversiteler, İstatistikler, Tercih Listem) girişsiz de çalışır. Koç Programı ve Deneme Analizcim gibi verilerinin kalıcı olması gereken özellikler için bir hesap açman gerekir.",
   },
   {
-    soru: "Verilerim güvende mi?",
-    cevap: "Netlerin, programın ve tercih listen sadece senin hesabına bağlı olarak saklanır; başka kullanıcılarla paylaşılmaz.",
-  },
-  {
-    soru: "En İyi Üniversiteler sıralaması nereden geliyor?",
-    cevap:
-      "URAP'ın (University Ranking by Academic Performance) akademik performansa dayalı gerçek Türkiye sıralamasından; tercih sayısı ya da tahmini bir değer değildir. Bir üniversiteye tıklayınca Ara & Karşılaştır'a atlar ve programlarını canlı YÖK Atlas verisiyle gösterir.",
-  },
-  {
     soru: "Ara & Karşılaştır ne işe yarar?",
     cevap:
       "Üniversite, bölüm ya da şehir adı girip (en az 2 harf) canlı YÖK Atlas verisiyle taban puan ve başarı sırasını karşılaştırırsın; bir satırın \"Grafik\" butonuna basınca son 4 yılın trendini görürsün.",
-  },
-  {
-    soru: "İş Bulma sekmesindeki veriler gerçek mi?",
-    cevap:
-      "Evet — TÜİK'in resmi Yükseköğretim İstihdam Göstergeleri raporundan alınmıştır. Hangi bölümün en yüksek istihdam oranına sahip olduğunu, en hızlı iş bulduğunu ve en çok kazandırdığını gösterir; uydurma ya da tahmini bir veri değildir.",
   },
 ];

@@ -28,21 +28,26 @@ export default {
       keyframes: {
         blob1: {
           "0%, 100%": { transform: "translate(0, 0)" },
-          "50%": { transform: "translate(35px, 25px)" },
+          "50%": { transform: "translate(40px, 28px)" },
         },
         blob2: {
           "0%, 100%": { transform: "translate(0, 0)" },
-          "50%": { transform: "translate(-30px, 30px)" },
+          "50%": { transform: "translate(-38px, 32px)" },
         },
         blob3: {
           "0%, 100%": { transform: "translate(0, 0)" },
-          "50%": { transform: "translate(25px, -35px)" },
+          "50%": { transform: "translate(30px, -38px)" },
+        },
+        blob4: {
+          "0%, 100%": { transform: "translate(0, 0)" },
+          "50%": { transform: "translate(-22px, -26px)" },
         },
       },
       animation: {
-        blob1: "blob1 17s ease-in-out infinite",
-        blob2: "blob2 21s ease-in-out infinite",
+        blob1: "blob1 20s ease-in-out infinite",
+        blob2: "blob2 23s ease-in-out infinite",
         blob3: "blob3 19s ease-in-out infinite",
+        blob4: "blob4 25s ease-in-out infinite",
       },
       fontFamily: {
         sora: ["Sora", "sans-serif"],

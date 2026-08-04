@@ -5,7 +5,6 @@ import { useUniversiteAra } from "@/features/universiteler/useUniversiteAra";
 import { ProgramDetayKart } from "@/features/universiteler/ProgramDetayKart";
 import { useTercihList } from "@/hooks/useTercihList";
 import { SAMPLE_UNIVERSITIES } from "@/constants/sampleUniversities";
-import { env } from "@/lib/env";
 
 const PUAN_FILTERS = ["Hepsi", "Sayısal", "Eşit Ağırlık", "Sözel", "Dil"] as const;
 
@@ -36,13 +35,8 @@ export default function UniversitelerPage() {
       <Card className="mb-3.5 text-xs leading-relaxed text-textSecondary">
         {status === "live" && <span>Canlı YÖK Atlas verisi gösteriliyor.</span>}
         {status === "loading" && <span>Aranıyor…</span>}
-        {(status === "idle" || status === "offline") && (
-          <span>
-            {status === "offline" ? "Backend'e ulaşılamadı, " : ""}
-            Örnek/temsili veri gösteriliyor. Yerel backend'in ({env.yokAtlasApiUrl}) çalıştığından emin olup üniversite, bölüm ve şehir
-            alanlarından istediğine (en az 2 harf) yazarak canlı arama yapabilirsin.
-          </span>
-        )}
+        {status === "idle" && <span>Üniversite, bölüm veya şehir alanına yazmaya başla; sonuçlar YÖK Atlas'tan canlı olarak gelir.</span>}
+        {status === "offline" && <span>Backend'e ulaşılamadı, örnek veriler gösteriliyor.</span>}
         {hata && <div className="mt-1.5 text-negative">{hata}</div>}
       </Card>
 
@@ -85,11 +79,11 @@ export default function UniversitelerPage() {
           <Card key={u.id} className="mb-2.5">
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-sm font-semibold text-textPrimary">{u.name}</div>
-                <div className="mt-0.5 text-xs text-textSecondary">
+                <div className="text-sm font-semibold text-accent">{u.name}</div>
+                <div className="mt-0.5 text-xs text-textPrimary">
                   {u.dept} · {u.city} · {u.type}
                 </div>
-                <div className="mt-1 font-mono text-[11px] text-textMuted">
+                <div className="mt-1 font-mono text-[11px] text-textPrimary">
                   {u.approxRank ? `~${Number(u.approxRank).toLocaleString("tr-TR")}. sıralama` : "sıralama verisi yok"} · {u.puanTuru}
                 </div>
               </div>

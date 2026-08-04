@@ -17,8 +17,8 @@ export default function TercihListemPage() {
         <Card key={t.id} className="mb-2 flex items-center gap-3">
           <div className="min-w-6 font-mono text-lg font-semibold text-textPrimary">{i + 1}</div>
           <div className="flex-1">
-            <div className="text-[13.5px] font-semibold text-textPrimary">{t.name}</div>
-            <div className="text-[11.5px] text-textSecondary">
+            <div className="text-[13.5px] font-semibold text-accent">{t.name}</div>
+            <div className="text-[11.5px] text-textPrimary">
               {t.dept} · {t.city}
             </div>
             <div className="mt-0.5 font-mono text-[10px] text-textMuted">Tercih Kodu: {100000000 + i * 137 + t.id.length}</div>

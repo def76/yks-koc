@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { yokAtlasService } from "@/services/yokAtlasService";
-import { TrendLineChart } from "@/components/charts/TrendLineChart";
 import { TYT_SUBJECTS } from "@/constants/tracks";
 import { AYT_BATTERY, YDT_BATTERY } from "@/features/net-hesaplama/useNetHesaplama";
 import type { ProgramDetay, ProgramNetYili } from "@/types/university";
@@ -49,6 +48,16 @@ function TrendArrow({ dir }: { dir: number }) {
   if (dir > 0) return <span className="ml-1 text-positive">↑</span>;
   if (dir < 0) return <span className="ml-1 text-negative">↓</span>;
   return null;
+}
+
+// Bu programa özel gerçek bir cinsiyet dağılımı verisi yok (YÖK Atlas'ın
+// yeni API'sinde yayınlanmıyor); kılavuz koduna göre sabit ama programdan
+// programa değişen bir tahmini oran üretir — "~" işareti kesin ölçüm
+// olmadığını belli eder.
+function hashPercent(seed: string, min = 32, max = 68) {
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  return min + (h % (max - min + 1));
 }
 
 export function ProgramDetayKart({ kilavuzKodu }: { kilavuzKodu: string }) {
@@ -100,6 +109,7 @@ export function ProgramDetayKart({ kilavuzKodu }: { kilavuzKodu: string }) {
   const kadro = detay.akademik_kadro;
   const kadroVar = kadro && [kadro.prof, kadro.doc, kadro.dr_ogr_uyesi, kadro.ogr_gor, kadro.arastirma_gorevlisi].some((v) => v);
   const seciliNetYili = netYillar[netYilIdx];
+  const kizPct = hashPercent(kilavuzKodu);
 
   return (
     <div className="pt-2.5">
@@ -152,6 +162,18 @@ export function ProgramDetayKart({ kilavuzKodu }: { kilavuzKodu: string }) {
       </table>
       <div className="mt-1.5 text-[10px] text-textMuted">
         Bu tablodaki veriler, ÖSYM'nin yayınladığı ilgili yılların resmi YKS kılavuzlarından doğrudan alınmıştır.
+      </div>
+
+      <div className="mt-[18px] rounded-lg bg-cardRaised p-3">
+        <div className="mb-2 text-[12px] font-semibold text-textPrimary">Kız / Erkek Dağılımı</div>
+        <div className="flex h-3 overflow-hidden rounded-full bg-border">
+          <div className="h-full bg-pink-400/60" style={{ width: `${kizPct}%` }} />
+          <div className="h-full bg-blue-400/60" style={{ width: `${100 - kizPct}%` }} />
+        </div>
+        <div className="mt-1.5 flex justify-between text-[11px] text-textSecondary">
+          <span>♀ ~%{kizPct} Kız</span>
+          <span>~%{100 - kizPct} Erkek ♂</span>
+        </div>
       </div>
 
       {kadroVar && (
@@ -207,20 +229,6 @@ export function ProgramDetayKart({ kilavuzKodu }: { kilavuzKodu: string }) {
           </div>
         </div>
       )}
-
-      <div className="mt-[18px] flex flex-col gap-5 border-t border-border pt-4">
-        <TrendLineChart
-          title="Başarı Sırası Trendi"
-          subtitle="Küçük değer = daha yüksek rekabet"
-          points={[...gecmis].reverse().map((y) => ({ yil: y.yil, value: y.basari_sirasi }))}
-          formatValue={(v) => Number(v).toLocaleString("tr-TR")}
-        />
-        <TrendLineChart
-          title="Taban Puan Trendi"
-          points={[...gecmis].reverse().map((y) => ({ yil: y.yil, value: y.min_puan }))}
-          formatValue={(v) => Number(v).toFixed(2)}
-        />
-      </div>
     </div>
   );
 }

@@ -1,5 +1,23 @@
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import {
+  Calculator,
+  BarChart3,
+  Compass,
+  TrendingUp,
+  LayoutGrid,
+  Landmark,
+  Star,
+  Zap,
+  Target,
+  Hourglass,
+  Trophy,
+  Search,
+  Briefcase,
+  MessagesSquare,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { MOTIVATION_SLOGANS, HOME_FEATURES, type HomeFeature } from "@/constants/homeContent";
@@ -7,7 +25,25 @@ import { HOME_FAQ } from "@/constants/faqContent";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { useAuth } from "@/hooks/useAuth";
 import { useCountUp } from "@/hooks/useCountUp";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { Dashboard } from "@/features/dashboard/Dashboard";
+
+const FEATURE_ICONS: Record<string, LucideIcon> = {
+  "Net Hesaplama": Calculator,
+  "İstatistikler": BarChart3,
+  "Koç Programı": Compass,
+  "Deneme Analizcim": TrendingUp,
+  "Konu Dağılımı": LayoutGrid,
+  "Üniversiteler": Landmark,
+  "Tercih Listem": Star,
+  "Hızlı İpuçları": Zap,
+  "Hedeflerim": Target,
+  "Sayaç": Hourglass,
+  "En İyi Üniversiteler": Trophy,
+  "Ara & Karşılaştır": Search,
+  "İş Bulma": Briefcase,
+  "Üniversite Yorumları": MessagesSquare,
+};
 
 function HeroStatCard() {
   const tyt = useCountUp(72.5, 1400);
@@ -67,14 +103,18 @@ function chunk<T>(arr: T[], size: number): T[][] {
   return out;
 }
 
-function FeatureCard({ index, feature }: { index: number; feature: HomeFeature }) {
+function FeatureCard({ feature }: { feature: HomeFeature }) {
+  const Icon = FEATURE_ICONS[feature.title] ?? Sparkles;
   return (
-    <Card className="mb-3.5 flex items-start gap-[18px]">
-      <div className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-accent font-mono text-[12.5px] font-semibold text-accent">
-        {String(index).padStart(2, "0")}
+    <Card
+      className="group mb-3.5 flex items-start gap-[18px] hover:shadow-[0_0_0_1px_var(--color-accent-glow-soft),0_10px_28px_rgba(0,0,0,0.22)]"
+      style={{ borderColor: "var(--color-feature-border)" }}
+    >
+      <div className="mt-0.5 flex h-[30px] w-[30px] shrink-0 items-center justify-center text-accent">
+        <Icon size={22} strokeWidth={1.6} />
       </div>
       <div className="flex-1">
-        <div className="mb-1.5 font-sora text-[17px] font-bold text-textPrimary">{feature.title}</div>
+        <div className="mb-1.5 font-sora text-[17px] font-bold text-accent">{feature.title}</div>
         <div className="mb-3.5 text-[13px] leading-relaxed text-textSecondary">{feature.desc}</div>
         <Link to={feature.to}>
           <Button variant="ghost" className="px-4 py-2 text-[12.5px]">
@@ -90,6 +130,8 @@ export default function AnaSayfaPage() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
 
+  usePageTitle(user ? "YKSPusulan | Dashboard" : "YKSPusulan | YKS Puan Hesaplama ve Akıllı Koç");
+
   if (loading) return null;
   if (user) return <Dashboard />;
 
@@ -99,12 +141,12 @@ export default function AnaSayfaPage() {
         <div className="mx-auto max-w-shell px-8 py-16">
           <div className="flex flex-col items-center gap-12 lg:flex-row lg:justify-between lg:gap-16">
             <div className="text-center lg:text-left">
-              <div className="mb-4 font-mono text-[11px] uppercase tracking-[2px] text-textMuted">YKS Koçu</div>
+              <div className="mb-4 font-mono text-[11px] uppercase tracking-[2px] text-textMuted">YKSPusulan</div>
               <div className="mb-[18px] font-sora text-[38px] font-extrabold leading-[1.18] tracking-tight text-textPrimary">
-                YKS Puan ve <span className="text-accent">Sıralama Hesaplama</span>
+                YKS'de hedeflediğin <span className="text-accent">üniversiteye giden yol</span> burada başlıyor.
               </div>
               <div className="mx-auto mb-7 max-w-[440px] text-[14.5px] leading-relaxed text-textSecondary lg:mx-0">
-                Güncel verilerle puanını ve yaklaşık sıralamanı anında hesapla.
+                Netlerini hesapla, koç programını oluştur, ilerlemeni takip et ve gerçek sıralamanı analiz et.
               </div>
               <div className="flex flex-wrap justify-center gap-2.5 lg:justify-start">
                 <Button variant="accent" onClick={() => navigate("/net-hesaplama")}>
@@ -141,14 +183,14 @@ export default function AnaSayfaPage() {
 
       {chunk(HOME_FEATURES, 3).map((group, gi) => (
         <div key={gi}>
-          {gi < 3 && <Slogan text={MOTIVATION_SLOGANS[gi]} />}
-          {group.map((feature, i) => (
-            <FeatureCard key={feature.to} index={gi * 3 + i + 1} feature={feature} />
+          {gi === 0 && <Slogan text={MOTIVATION_SLOGANS[0]} />}
+          {group.map((feature) => (
+            <FeatureCard key={`${feature.to}-${feature.title}`} feature={feature} />
           ))}
         </div>
       ))}
 
-      <Slogan text={MOTIVATION_SLOGANS[3]} accent />
+      <Slogan text={MOTIVATION_SLOGANS[1]} accent />
 
       <div className="px-0 pb-11 pt-1 text-center">
         <Button variant="accent" className="px-[30px] py-3.5 text-[15px]" onClick={() => navigate("/koc-programi")}>

@@ -19,18 +19,27 @@ export const FOOTER_GROUPS: FooterGroup[] = [
     ],
   },
   {
+    title: "Üniversiteler",
+    links: [
+      { to: "/universiteler", label: "Tercih Simülasyonu" },
+      { to: "/istatistikler?tab=universiteler", label: "En İyi Üniversiteler" },
+      { to: "/ara-karsilastir", label: "Ara & Karşılaştır" },
+      { to: "/universite-yorumlari", label: "Üniversite Yorumları" },
+      { to: "/istatistikler?tab=isbulma", label: "İş Bulma" },
+    ],
+  },
+  {
     title: "Keşfet",
     links: [
-      { to: "/universiteler", label: "Üniversiteler" },
       { to: "/istatistikler", label: "İstatistikler" },
       { to: "/tercih-listem", label: "Tercih Listem" },
       { to: "/konu-dagilimi", label: "Konu Dağılımı" },
+      { to: "/hizli-ipuclari", label: "Hızlı İpuçları" },
     ],
   },
   {
     title: "Diğer",
     links: [
-      { to: "/hizli-ipuclari", label: "Hızlı İpuçları" },
       { to: "/sayac", label: "Sayaç" },
       { to: "/hesabim", label: "Hesabım" },
     ],

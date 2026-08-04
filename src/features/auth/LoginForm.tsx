@@ -39,7 +39,7 @@ export function LoginForm() {
         {errors.password && <div className="mt-1 text-xs text-negative">{errors.password.message}</div>}
       </div>
       {serverError && <div className="text-xs text-negative">{serverError}</div>}
-      <Button type="submit" variant="solid" disabled={isSubmitting} className="w-full">
+      <Button type="submit" variant="accent" disabled={isSubmitting} className="w-full">
         {isSubmitting ? "…" : "Giriş Yap"}
       </Button>
     </form>

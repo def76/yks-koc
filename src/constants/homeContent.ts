@@ -1,9 +1,4 @@
-export const MOTIVATION_SLOGANS = [
-  "Bugün çözdüğün her soru, yarın seni bir adım öne taşır.",
-  "Hedefin net, yolun senin elinde.",
-  "Küçük ve düzenli adımlar, büyük sıralama farkları yaratır.",
-  "Pes etmek yorar; denemeye devam etmek kazandırır.",
-];
+export const MOTIVATION_SLOGANS = ["Bugün çözdüğün her soru, yarın seni bir adım öne taşır.", "Pes etmek yorar; denemeye devam etmek kazandırır."];
 
 export interface HomeFeature {
   to: string;
@@ -39,21 +34,27 @@ export const HOME_FEATURES: HomeFeature[] = [
   },
   { to: "/sayac", title: "Sayaç", desc: "Sınava kalan süreyi gün gün takip et.", cta: "Sayacı Gör" },
   {
-    to: "/istatistikler",
+    to: "/istatistikler?tab=universiteler",
     title: "En İyi Üniversiteler",
     desc: "URAP'a göre Türkiye'nin en iyi eğitim veren üniversitelerini sırasıyla gör, birine tıklayınca programlarını anında karşılaştır.",
     cta: "Sıralamayı Gör",
   },
   {
-    to: "/istatistikler",
+    to: "/ara-karsilastir",
     title: "Ara & Karşılaştır",
     desc: "Üniversite, bölüm veya şehre göre ara; taban puan, başarı sırası ve yıllık değişimi karşılaştır, 4 yıllık trend grafiğini gör.",
     cta: "Karşılaştırmaya Başla",
   },
   {
-    to: "/istatistikler",
+    to: "/istatistikler?tab=isbulma",
     title: "İş Bulma",
     desc: "TÜİK'in resmi verileriyle hangi bölümün en hızlı iş bulduğunu, en yüksek istihdam oranına sahip olduğunu ve en çok kazandırdığını gör.",
     cta: "İstihdam Verilerini Gör",
+  },
+  {
+    to: "/universite-yorumlari",
+    title: "Üniversite Yorumları",
+    desc: "Bir üniversite ara, gerçek öğrenci yorumlarını görmek için Anlatsın'a git.",
+    cta: "Yorumları Gör",
   },
 ];

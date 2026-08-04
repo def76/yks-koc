@@ -146,12 +146,13 @@ export default function NetHesaplamaPage() {
 
   return (
     <div>
-      <Card className="mb-3.5">
-        <div className="font-mono text-[11px] uppercase tracking-[1.5px] text-accent">En güncel veri — 2026 YKS</div>
-        <div className="mt-2.5 text-[13px] text-textSecondary">
-          Her ders için doğru ve yanlış sayını gir, net otomatik hesaplanır. <span className="font-mono text-textPrimary">net = doğru − yanlış / 4</span>
-        </div>
-      </Card>
+      <div
+        className="mb-3.5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[1.5px] text-accent"
+        style={{ backgroundColor: "var(--color-accent-glow-soft)", borderColor: "var(--color-accent-glow)" }}
+      >
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+        En güncel veri — 2026 YKS
+      </div>
 
       <Card className="mb-3.5">
         <div className="mb-1 text-[13px] font-semibold text-textPrimary">TYT</div>
@@ -194,9 +195,7 @@ export default function NetHesaplamaPage() {
             <Card ref={sonucRef} className="mb-3.5">
               <div className="mb-1 text-[13px] font-semibold text-textPrimary">Hesaplanan Puanlarınız</div>
               <div className="mb-3 text-[11px] leading-relaxed text-textMuted">
-                Her ders önce kendi gerçek ortalama/standart sapmasına göre standart puana çevrilir, ÖSYM'nin gerçek ağırlık
-                katsayılarıyla toplanır. Sıralama, bu puanın ÖSYM'nin yayınladığı gerçek 2026 dağılım tablosunda binary search +
-                linear interpolation ile aranmasıyla bulunur — normal dağılım/Z-skor varsayımı kullanılmaz.
+                Gerçek ÖSYM Puanına Ve Sıralamana En Yakın Sonuç (Ufak Sıralama/Puan Farklılığı Olabilir)
               </div>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {PUAN_TURU_ORDER.map((puanTuru) => {

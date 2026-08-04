@@ -44,11 +44,6 @@ export default function KonuDagilimiPage() {
       <Card className="mb-3.5 text-xs leading-relaxed text-textSecondary">
         {years[0]}-{years[years.length - 1]} yılları arasında {sinav.toUpperCase()}'de hangi konudan kaç soru geldiğini gösterir. En çok soru
         gelen konular üstte — sınırlı zamanın varsa önce onlara odaklan.
-        <div className="mt-1.5 text-[11px] text-textMuted">
-          Kaynak: MEB Reyhanlı Şht. Fatih Kara Anadolu Lisesi Rehberlik Servisi'nin derlediği yıllara göre soru dağılımı belgesi. Kaynaktaki
-          birkaç konuda satır toplamlarında ufak (1-2 soruluk) tutarsızlıklar tespit edildi; böyle durumlarda yıllık değerler esas alındı,
-          birebir kesinlik gerekiyorsa orijinal belgeyle karşılaştır.
-        </div>
       </Card>
 
       <div className="mb-2.5 flex gap-1.5">

@@ -24,7 +24,7 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
       onClick={onToggle}
       aria-label="Temayı değiştir"
       title="Temayı değiştir"
-      className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-borderStrong bg-card text-textPrimary"
+      className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border-2 border-borderStrong bg-border text-textPrimary shadow-glass"
     >
       <ThemeToggleIcon theme={theme} />
     </button>
