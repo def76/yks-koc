@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useProfileSettings } from "@/hooks/useProfileSettings";
@@ -49,6 +49,18 @@ export function AccountDetails() {
   const { earnedBadges, selectedBadge } = useBadges();
   const [showPasswordForm, setShowPasswordForm] = useState(false);
 
+  // İsim artık her tuş vuruşunda değil, "Kaydet" butonuna basılınca kaydediliyor —
+  // taslak `profile.display_name` yüklendiğinde/değiştiğinde senkronlanır.
+  const [isimTaslak, setIsimTaslak] = useState(profile?.display_name ?? "");
+  useEffect(() => {
+    setIsimTaslak(profile?.display_name ?? "");
+  }, [profile?.display_name]);
+  const isimDegisti = isimTaslak !== (profile?.display_name ?? "");
+
+  function isimKaydet() {
+    updateSetting({ display_name: isimTaslak.trim() === "" ? null : isimTaslak.trim() });
+  }
+
   const toplamDakika = sessions.reduce((sum, s) => sum + (s.duration_minutes ?? 0), 0);
 
   return (
@@ -89,14 +101,12 @@ export function AccountDetails() {
       </div>
 
       <Card>
-        <TextField
-          label="İsmin"
-          type="text"
-          value={profile?.display_name ?? ""}
-          onChange={(v) => updateSetting({ display_name: v === "" ? null : v })}
-          width={220}
-          mono={false}
-        />
+        <div className="flex items-end gap-2">
+          <TextField label="İsmin" type="text" value={isimTaslak} onChange={setIsimTaslak} width={220} mono={false} />
+          <Button variant="accent" onClick={isimKaydet} disabled={!isimDegisti} className="!px-4 !py-2 !text-xs">
+            Kaydet
+          </Button>
+        </div>
       </Card>
 
       <Card>
