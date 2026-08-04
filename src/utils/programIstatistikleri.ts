@@ -152,6 +152,31 @@ export function yaklasanDenemeGunleri(days: StudyDayRow[], bugun: Date): Yaklasa
     }));
 }
 
+export interface HaftaGunTuruOzeti {
+  calismaGunSayisi: number;
+  denemeGunSayisi: number;
+  tekrarGunSayisi: number;
+  /** `study_days.gun_turu` şu an "dinlenme" değerini TAŞIMIYOR (bkz. StudyDayTuruDb) —
+   * bu alan bilerek hep 0 döner, UI sadece >0 olduğunda gösterir. İleride tür eklenirse
+   * bu fonksiyon hiçbir değişiklik gerektirmeden otomatik doğru sonuç üretecek. */
+  dinlenmeGunSayisi: number;
+  /** Günlerin `butce_dakika` toplamı — o haftanın HEDEFLENEN kapasitesi (gerçek/tamamlanan
+   * değil, bkz. `haftalikIlerleme` zaten `study_tasks.dakika` üzerinden gerçek toplamı veriyor). */
+  planlananDakika: number;
+}
+
+/** FAZ 8.0 — "Bu Hafta Özeti" kartı için `study_days`'i tür bazında sayar. Yeni bir
+ * algoritma DEĞİL — sadece mevcut `gun_turu`/`butce_dakika` alanlarının grup/toplamı. */
+export function haftaGunTuruOzeti(days: StudyDayRow[]): HaftaGunTuruOzeti {
+  return {
+    calismaGunSayisi: days.filter((d) => d.gun_turu === "calisma").length,
+    denemeGunSayisi: days.filter((d) => d.gun_turu === "deneme").length,
+    tekrarGunSayisi: days.filter((d) => d.gun_turu === "tekrar").length,
+    dinlenmeGunSayisi: 0,
+    planlananDakika: days.reduce((sum, d) => sum + d.butce_dakika, 0),
+  };
+}
+
 /** İki ISO tarih (YYYY-MM-DD) arasındaki gün farkı, salt tarih parçalarından — UTC
  * saat kaymasından etkilenmez (bkz. isoTarihEkle'deki aynı prensip). */
 export function isoTarihFarki(baslangicIso: string, bitisIso: string): number {

@@ -211,7 +211,7 @@ export function ProgramGecmisiKarti({
         <Button variant="ghost" className="!px-3 !py-1.5 !text-[11px]" onClick={onKopyala} disabled={islemSuruyor}>
           📄 Kopyala
         </Button>
-        <Button variant="ghost" className="!px-3 !py-1.5 !text-[11px] !border-negative !text-negative" onClick={onSil} disabled={islemSuruyor}>
+        <Button variant="danger" className="!px-3 !py-1.5 !text-[11px]" onClick={onSil} disabled={islemSuruyor}>
           🗑️ Sil
         </Button>
       </div>

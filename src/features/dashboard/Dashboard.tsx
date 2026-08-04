@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/Card";
 import { useDashboard } from "@/features/dashboard/useDashboard";
+import { DashboardHero } from "@/features/dashboard/DashboardHero";
 import { ProgramOzetKartlari } from "@/features/dashboard/ProgramOzetKartlari";
 import { GunlukBildirimKarti } from "@/features/dashboard/GunlukBildirimKarti";
 
@@ -21,6 +22,12 @@ export function Dashboard() {
     gunlukBildirim,
     calismaSerisi,
     programUyarilari,
+    karsilama,
+    programAdi,
+    sinavaKalanGun,
+    gunlukCalismaHedefiSaat,
+    haftaGunTuruOzeti,
+    programDurumu,
   } = useDashboard();
 
   if (!loaded) {
@@ -29,10 +36,20 @@ export function Dashboard() {
 
   return (
     <div>
-      <div className="mb-4 font-sora text-[22px] font-bold text-textPrimary">Merhaba {isim} 👋</div>
+      {/* A) Karşılama Bölümü */}
+      <DashboardHero
+        karsilama={karsilama}
+        isim={isim}
+        programAdi={programAdi}
+        sinavaKalanGun={sinavaKalanGun}
+        gunlukCalismaHedefiSaat={gunlukCalismaHedefiSaat}
+      />
 
+      {/* B) Günlük Bildirim */}
       <GunlukBildirimKarti bildirim={gunlukBildirim} />
 
+      {/* C-K) Bugünkü Program / Haftalık İlerleme / Program Durumu / Bu Hafta Özeti /
+          istatistikler / Yaklaşan Denemeler / Program Uyarıları / Çalışma Serisi / Hızlı İşlemler */}
       <ProgramOzetKartlari
         programVarMi={programVarMi}
         bugunTarihi={bugunTarihi}
@@ -44,6 +61,8 @@ export function Dashboard() {
         programMotivasyonMesaji={programMotivasyonMesaji}
         calismaSerisi={calismaSerisi}
         programUyarilari={programUyarilari}
+        programDurumu={programDurumu}
+        haftaGunTuruOzeti={haftaGunTuruOzeti}
       />
 
       <Card className="mb-3.5">

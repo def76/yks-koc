@@ -561,14 +561,9 @@ export function ProgramStep({
       </div>
 
       {haftalikProgram.some((g) => g.dayId) && (
-        <button
-          type="button"
-          disabled={programSiliniyor}
-          onClick={onProgramSil}
-          className="mt-3 w-full rounded-full border-[1.5px] border-negative py-2 text-[12px] font-semibold text-negative hover:bg-cardRaised disabled:opacity-40"
-        >
+        <Button variant="danger" className="mt-3 w-full !py-2 !text-[12px]" disabled={programSiliniyor} onClick={onProgramSil}>
           {programSiliniyor ? "Siliniyor…" : "🗑️ Programı Sil"}
-        </button>
+        </Button>
       )}
     </div>
   );

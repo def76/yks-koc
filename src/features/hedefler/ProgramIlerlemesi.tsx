@@ -152,8 +152,8 @@ export function ProgramIlerlemesi({ dbProgram }: ProgramIlerlemesiProps) {
                   <span className="text-[12px] font-semibold text-textPrimary">{DERS_ETIKET_HARITASI[d.subjectKey] ?? d.subjectKey}</span>
                   <span className="font-mono text-[11px] text-textMuted">%{d.yuzde}</span>
                 </div>
-                <div className="h-1.5 overflow-hidden rounded bg-border">
-                  <div className="h-full rounded bg-accent" style={{ width: `${d.yuzde}%` }} />
+                <div className="h-2 overflow-hidden rounded-full bg-border">
+                  <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${d.yuzde}%` }} />
                 </div>
                 <div className="mt-1 text-right font-mono text-[10.5px] text-textMuted">
                   {fmtDakika(d.tamamlananDakika)} / {fmtDakika(d.toplamDakika)}

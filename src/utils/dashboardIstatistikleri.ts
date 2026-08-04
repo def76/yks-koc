@@ -19,6 +19,18 @@ export function gunZamanDilimiBelirle(saat: number): GunZamanDilimi {
   return "aksam";
 }
 
+const KARSILAMA_MESAJI: Record<GunZamanDilimi, string> = {
+  sabah: "Günaydın",
+  ogle: "İyi Günler",
+  aksam: "İyi Akşamlar",
+};
+
+/** FAZ 8.0 — Dashboard hero'sundaki saat bazlı selamlama. `gunZamanDilimiBelirle`'ın
+ * (yukarıda, zaten var) aynı dilimlerini kullanır — yeni bir zaman dilimi kuralı YOK. */
+export function gunSelamlamasi(saat: number): string {
+  return KARSILAMA_MESAJI[gunZamanDilimiBelirle(saat)];
+}
+
 /** Haftalık ilerleme yüzdesine (0-100) göre bant mesajı — 4 sabit bant, random YOK. */
 const YUZDE_BANT_MESAJLARI: { max: number; mesajlar: Record<GunZamanDilimi, string> }[] = [
   {

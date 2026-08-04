@@ -11,12 +11,14 @@ import {
   bekleyenGorevSayisi,
   gununOzeti,
   haftalikIlerleme,
+  haftaGunTuruOzeti,
   tamamlananGorevSayisi,
   toplamGorevSayisi,
   yaklasanDenemeGunleri,
 } from "@/utils/programIstatistikleri";
-import { gunlukMotivasyonMesaji, programSureBilgisi } from "@/utils/dashboardIstatistikleri";
+import { gunlukMotivasyonMesaji, gunSelamlamasi, programSureBilgisi } from "@/utils/dashboardIstatistikleri";
 import { calismaSerisiHesapla, gunlukBildirimMesaji, programUyarilariUret } from "@/utils/programBildirimleri";
+import { programAdiUret } from "@/utils/programGecmisiYardimci";
 
 const VARSAYILAN_SINAV_TARIHI = "2027-06-19";
 
@@ -39,6 +41,20 @@ export interface YksSimulasyonu {
   aytNet: number;
   trackLabel: string;
   siralama: number;
+}
+
+/** FAZ 8.0 — "Program Durumu" (E) kartı için — hepsi `dbProgram` üzerinden zaten
+ * hesaplanmış `haftaOzeti`/`haftaGorevSayilari`/`programAdiUret`'in bir araya toplanması,
+ * yeni bir hesap YOK. */
+export interface ProgramDurumuOzeti {
+  programAdi: string;
+  olusturulmaTarihi: string;
+  gunlukCalismaSaati: number;
+  haftalikDenemeSayisi: number;
+  toplamGorev: number;
+  tamamlananGorev: number;
+  bekleyenGorev: number;
+  toplamCalismaDakika: number;
 }
 
 function isimden(profileAdi: string | null | undefined, metaAdi: string | null | undefined, email: string | null | undefined): string {
@@ -160,6 +176,28 @@ export function useDashboard() {
   const sinavaKalanGun = dbProgram ? programSureBilgisi(dbProgram.program, dbProgram.days, dbProgram.tasks, bugun).sinavaKalanGun : null;
   const programUyarilari = dbProgram && sinavaKalanGun !== null ? programUyarilariUret(gunOzetiSonucu, haftaOzeti?.yuzde ?? 0, dbProgram.days, bugun, sinavaKalanGun) : [];
 
+  // FAZ 8.0 — Dashboard'u ana kontrol paneline dönüştüren hero/özet alanları. Hepsi
+  // `dbProgram` üzerinden, ek Supabase sorgusu YOK (bkz. utils/programGecmisiYardimci.ts,
+  // utils/programIstatistikleri.ts, utils/dashboardIstatistikleri.ts — hepsi zaten var olan
+  // saf fonksiyonlar).
+  const karsilama = gunSelamlamasi(bugun.getHours());
+  const programAdi = dbProgram ? programAdiUret(dbProgram.program.track, dbProgram.program.name) : null;
+  const gunlukCalismaHedefiSaat = dbProgram?.program.daily_hours ?? profile?.daily_hours ?? null;
+  const haftaGunTuruOzetiSonucu = dbProgram ? haftaGunTuruOzeti(dbProgram.days) : null;
+  const programDurumu: ProgramDurumuOzeti | null =
+    dbProgram && haftaOzeti && haftaGorevSayilari
+      ? {
+          programAdi: programAdiUret(dbProgram.program.track, dbProgram.program.name),
+          olusturulmaTarihi: dbProgram.program.created_at,
+          gunlukCalismaSaati: dbProgram.program.daily_hours,
+          haftalikDenemeSayisi: haftaGunTuruOzetiSonucu?.denemeGunSayisi ?? 0,
+          toplamGorev: haftaGorevSayilari.toplam,
+          tamamlananGorev: haftaGorevSayilari.tamamlanan,
+          bekleyenGorev: haftaGorevSayilari.bekleyen,
+          toplamCalismaDakika: haftaOzeti.toplamDakika,
+        }
+      : null;
+
   return {
     loaded,
     isim,
@@ -185,5 +223,11 @@ export function useDashboard() {
     gunlukBildirim,
     calismaSerisi,
     programUyarilari,
+    karsilama,
+    programAdi,
+    sinavaKalanGun,
+    gunlukCalismaHedefiSaat,
+    haftaGunTuruOzeti: haftaGunTuruOzetiSonucu,
+    programDurumu,
   };
 }
