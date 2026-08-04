@@ -31,6 +31,7 @@ export default function KocProgramiPage() {
         setProgramGenerated={s.setProgramGenerated}
         haftalikProgram={s.haftalikProgram}
         onProgramOlustur={s.handleProgramOlustur}
+        programOlusturmaHatasi={s.programOlusturmaHatasi}
         onGorevDurumDegistir={s.handleGorevDurumDegistir}
         onBugunuBitirdim={s.handleBugunuBitirdim}
         onBugunuYapamadim={s.handleBugunuYapamadim}
@@ -88,6 +89,7 @@ export default function KocProgramiPage() {
           onGorevEkle={s.manuelTaslagaGorevEkle}
           onGorevSil={s.manuelTaslaktanGorevSil}
           onKaydet={s.handleManuelProgramKaydet}
+          programOlusturmaHatasi={s.programOlusturmaHatasi}
           onGeri={() => s.setProgramModu("sec")}
           kaydediliyor={s.manuelKaydediliyor}
           programAdi={s.programAdi}

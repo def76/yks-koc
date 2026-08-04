@@ -31,6 +31,8 @@ interface ManuelProgramOlusturProps {
   onGorevEkle: (gunIndex: number, girdi: ManuelGorevGirdisi) => void;
   onGorevSil: (gunIndex: number, gorevIndex: number) => void;
   onKaydet: () => void;
+  /** DB'ye kaydetme başarısız olursa gösterilecek mesaj — null ise hata yok. */
+  programOlusturmaHatasi: string | null;
   onGeri: () => void;
   kaydediliyor: boolean;
   /** FAZ 7.1 — "Program Adı" inputu; ProgramStep.tsx'teki akıllı moddakiyle AYNI state (bkz. useKocProgramiState.programAdi). */
@@ -51,6 +53,7 @@ export function ManuelProgramOlustur({
   onGorevEkle,
   onGorevSil,
   onKaydet,
+  programOlusturmaHatasi,
   onGeri,
   kaydediliyor,
   programAdi,
@@ -283,6 +286,12 @@ export function ManuelProgramOlustur({
           {kaydediliyor ? "Kaydediliyor…" : "Program Kaydet"}
         </Button>
       </div>
+
+      {programOlusturmaHatasi && (
+        <div className="print:hidden mt-2.5 rounded-lg border-[1.5px] border-negative bg-cardRaised px-3.5 py-2.5 text-center text-[12.5px] font-medium leading-relaxed text-negative">
+          ⚠️ {programOlusturmaHatasi}
+        </div>
+      )}
     </div>
   );
 }

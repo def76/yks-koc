@@ -24,8 +24,17 @@ export const SURE_SABITLERI = {
   tekrarGunuDk: 120,
   /** Bir görevin alabileceği en küçük anlamlı süre; bunun altına düşecekse görev tamamen kaldırılır. */
   minGorevDk: 30,
+  /**
+   * FAZ 7.2 — "Okula/derse gidiyorum" işaretliyse haftalık TOPLAM bütçe aynı kalır, sadece
+   * günlere dağılımı değişir: hafta içi (5 gün) × `haftaIciKatsayisi`, hafta sonu (2 gün) ×
+   * `haftaSonuKatsayisi`. Toplamın korunması için 5×haftaIci + 2×haftaSonu = 7 olmalı —
+   * 5×0.8 + 2×1.5 = 7 ✓ (bkz. utils/weeklyProgram.ts `butceFor`, DOKUNULMADI dışında tek
+   * kullanım yeri). Okula gitmiyorsa (`okulaGidiyor=false`) hiçbir katsayı uygulanmaz,
+   * her gün eskisi gibi `dailyHours`.
+   */
+  haftaIciKatsayisi: 0.8,
   /** "Okula/derse gidiyorum" işaretliyse hafta sonu bütçesi = günlük bütçe × bu katsayı. */
-  haftaSonuKatsayisi: 1.75,
+  haftaSonuKatsayisi: 1.5,
 } as const;
 
 /** TYT/AYT tam süreli deneme dakikaları — ÖSYM'nin gerçek sınav formatından (bkz. constants/examSessions.ts). */

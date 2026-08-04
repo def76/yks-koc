@@ -244,10 +244,15 @@ function buildWeekDays(
 
   const rotation = plan.filter((p) => p.daysAllocated > 0);
 
+  // FAZ 7.2 — okula/derse gidiyorsa haftalık TOPLAM bütçe değişmez (7 × dailyHours saat),
+  // sadece günlere dağılımı değişir: hafta içi düşer, hafta sonu artar (bkz.
+  // constants/sureConfig.ts'teki 5×0.8 + 2×1.5 = 7 özdeşliği). Okula gitmiyorsa davranış
+  // AYNEN eskisi gibi — her gün `dailyHours`.
   function butceFor(gunIdx: number): number {
+    if (!okulaGidiyor) return saatToDk(dailyHours);
     const haftaSonu = HAFTA_SONU_IDX.includes(gunIdx);
-    const saat = haftaSonu && okulaGidiyor ? dailyHours * SURE_SABITLERI.haftaSonuKatsayisi : dailyHours;
-    return saatToDk(saat);
+    const katsayi = haftaSonu ? SURE_SABITLERI.haftaSonuKatsayisi : SURE_SABITLERI.haftaIciKatsayisi;
+    return saatToDk(dailyHours * katsayi);
   }
 
   return GUNLER.map((gun, i): HaftalikGun => {

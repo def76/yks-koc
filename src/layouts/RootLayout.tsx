@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { BackgroundDecor } from "@/components/layout/BackgroundDecor";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Avatar } from "@/components/ui/Avatar";
+import { Logo } from "@/components/ui/Logo";
 import { useTheme } from "@/hooks/useTheme";
 import { useAuth } from "@/hooks/useAuth";
 import { useProfileSettings } from "@/hooks/useProfileSettings";
@@ -42,9 +43,7 @@ export function RootLayout() {
               </div>
             )}
             <div>
-              <div className="mb-1 font-sora text-[15px] font-bold tracking-tight text-textPrimary">
-                YKS<span className="text-accent">Pusulan</span>
-              </div>
+              <Logo size={22} className="mb-1" />
               <div className="font-sora text-[22px] font-bold tracking-tight text-textPrimary">Netlerini gir, yol haritanı gör</div>
             </div>
           </div>

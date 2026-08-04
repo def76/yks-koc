@@ -11,6 +11,7 @@ import { estimateTopicDuration } from "@/utils/topicDurations";
 import type { TopicRef, TrackKey } from "@/types/track";
 import type { TopicStatusDb } from "@/supabase/types";
 import type { KonuOzeti } from "@/utils/programOzeti";
+import { SURE_SABITLERI } from "@/constants/sureConfig";
 
 interface PlanItem {
   key: string;
@@ -45,6 +46,8 @@ interface ProgramStepProps {
   haftalikProgram: HaftalikGunKimlikli[];
   /** "Program oluştur" butonunun asıl handler'ı — ekranda gösterme + (giriş yapılmışsa) DB'ye kaydetme. */
   onProgramOlustur: () => void;
+  /** DB'ye kaydetme başarısız olursa gösterilecek mesaj — null ise hata yok (bkz. useKocProgramiState.handleProgramOlustur). */
+  programOlusturmaHatasi: string | null;
   /** FAZ 4.3 — bir görev checkbox'ı değiştiğinde çağrılır (taskId null ise checkbox zaten disabled). */
   onGorevDurumDegistir: (taskId: string) => void;
   /** FAZ 4.4 — "Bugünü Bitirdim"/"Bugünü Yapamadım" butonlarının handler'ları; ikisi de
@@ -117,6 +120,7 @@ export function ProgramStep({
   setProgramGenerated,
   haftalikProgram,
   onProgramOlustur,
+  programOlusturmaHatasi,
   onGorevDurumDegistir,
   onBugunuBitirdim,
   onBugunuYapamadim,
@@ -257,8 +261,9 @@ export function ProgramStep({
         </label>
         {okulaGidiyor && (
           <div className="mt-1.5 text-[11px] leading-relaxed text-textMuted">
-            Hafta içi bütçen günde {dailyHours} saat, hafta sonu {(dailyHours * 1.75).toFixed(1)} saate çıkarılır; tam süreli denemeler
-            sadece hafta sonuna yerleştirilir.
+            Hafta içi bütçen günde {(dailyHours * SURE_SABITLERI.haftaIciKatsayisi).toFixed(1)} saate düşer, hafta sonu{" "}
+            {(dailyHours * SURE_SABITLERI.haftaSonuKatsayisi).toFixed(1)} saate çıkar — haftalık toplam süre değişmez, sadece dağılım
+            değişir; tam süreli denemeler sadece hafta sonuna yerleştirilir.
           </div>
         )}
 
@@ -270,6 +275,12 @@ export function ProgramStep({
           <Button variant="accent" onClick={onProgramOlustur} className="mt-4 w-full">
             Program oluştur →
           </Button>
+        )}
+
+        {programOlusturmaHatasi && (
+          <div className="mt-2.5 rounded-lg border-[1.5px] border-negative bg-cardRaised px-3.5 py-2.5 text-center text-[12.5px] font-medium leading-relaxed text-negative">
+            ⚠️ {programOlusturmaHatasi}
+          </div>
         )}
       </Card>
 

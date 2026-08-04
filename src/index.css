@@ -80,6 +80,22 @@ input::placeholder {
   color: var(--color-text-muted);
 }
 
+/* Logo.tsx — tema bazlı logo görseli değişimi. Diğer tüm tema renkleri gibi tek kaynak
+   `<html>`'in `.light` class'ı (bkz. useTheme.ts) — React state'ine/prop threading'e
+   gerek yok, tema değişince otomatik ve senkron güncellenir. */
+.logo-dark-only {
+  display: block;
+}
+.logo-light-only {
+  display: none;
+}
+.light .logo-dark-only {
+  display: none;
+}
+.light .logo-light-only {
+  display: block;
+}
+
 .bg-grid {
   background-image:
     linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),

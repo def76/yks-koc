@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FOOTER_GROUPS } from "@/constants/footerContent";
+import { Logo } from "@/components/ui/Logo";
 
 /** FAZ 8.2 — henüz gerçek sayfaları olmayan yasal/kurumsal linkler (Gizlilik Politikası,
  * Kullanım Şartları, İletişim, Hakkımızda) — spec bu 4 başlığı marka bütünlüğü için
@@ -11,10 +12,8 @@ export function Footer() {
   return (
     <footer className="mt-10 border-t border-border bg-card">
       <div className="mx-auto max-w-shell px-8 py-10">
-        <div className="mb-8 text-center sm:text-left">
-          <div className="font-sora text-[17px] font-bold text-textPrimary">
-            YKS<span className="text-accent">Pusulan</span>
-          </div>
+        <div className="mb-8 flex flex-col items-center sm:items-start">
+          <Logo size={24} />
           <div className="mt-1 text-[12px] text-textSecondary">Hedefine Giden En Akıllı Yol</div>
         </div>
 

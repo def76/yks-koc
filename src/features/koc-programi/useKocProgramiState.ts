@@ -99,6 +99,10 @@ export function useKocProgramiState() {
   // gider, UI otomatik isim üretir (bkz. utils/programGecmisiYardimci.programAdiUret).
   const [programAdi, setProgramAdi] = useState("");
   const [programSiliniyor, setProgramSiliniyor] = useState(false);
+  // Production denetimi — program oluşturma/kaydetme DB'de başarısız olursa kullanıcıya
+  // görünür bir hata mesajı (ProgramStep.tsx'te banner). `console.error` YETMEZ: kullanıcı
+  // "program oluştu" ekranını görüp aslında hiçbir kaydın olmadığını fark etmeyebilir.
+  const [programOlusturmaHatasi, setProgramOlusturmaHatasi] = useState<string | null>(null);
   // FAZ 4.4 — "Bugünü Bitirdim"/"Bugünü Yapamadım" işlemleri sürerken butonları ikinci
   // bir tıklamaya karşı kilitlemek için (yarış durumunu önler, bkz. rapor "Riskler").
   const [gunAksiyonuSurüyor, setGunAksiyonuSurüyor] = useState(false);
@@ -685,22 +689,28 @@ export function useKocProgramiState() {
     : canliHaftalikGunleriKimlikliCevir(haftalikProgramLive);
 
   /**
-   * "Program oluştur" butonunun handler'ı. Ekranda göstermek için `programGenerated`'ı
-   * hemen true yapar (DB yazımını beklemeden — kullanıcı deneyimi değişmiyor). Misafir
-   * kullanıcılar için (user yok) hiçbir kalıcı kayıt yapılmaz, mevcut davranış aynen
-   * sürer. Giriş yapmış kullanıcıda: varsa önceki aktif program arşivlenir (tek aktif
-   * program kuralı), sonra yeni program + günleri + görevleri DB'ye yazılır. `createProgram`
-   * sonucu doğrudan `dbProgram`'a yazılır — böylece sayfa yenilenmeden, aynı oturumda
-   * checkbox'lar hemen çalışır hale gelir (FAZ 4.3).
+   * "Program oluştur" butonunun handler'ı. Misafir kullanıcılar için (user yok) hiçbir
+   * kalıcı kayıt yapılmaz — `programGenerated` hemen true olur, mevcut davranış aynen sürer
+   * (kaybedilecek bir DB yazımı yok, hata riski de yok). Giriş yapmış kullanıcıda ise
+   * `programGenerated` ARTIK SADECE DB yazımı (arşivleme + createProgram) BAŞARIYLA
+   * bittikten sonra true olur — önceden DB yazımı beklenmeden true yapılıyordu, bu da
+   * Supabase/ağ hatasında kullanıcının "program oluştu" ekranını görüp aslında hiçbir
+   * kaydın olmadığını fark etmemesine yol açıyordu (sessiz veri kaybı hissi). Hata olursa
+   * `programOlusturmaHatasi` set edilir (ProgramStep.tsx'te banner) ve ekran "oluştur"
+   * durumunda kalır — kullanıcı tekrar deneyebilir.
    */
   async function handleProgramOlustur() {
     // FAZ 7.0 — seçilen derslerde tamamlanacak yeni konu kalmadıysa boş bir program
     // oluşturulmaz; ProgramStep.tsx zaten bu durumda butonu mesajla değiştirip
     // `onProgramOlustur`'u hiç çağırmıyor, bu erken dönüş çift bir güvenlik katmanı.
     if (uygunKonuKalmadiMi) return;
-    setProgramGenerated(true);
+    setProgramOlusturmaHatasi(null);
+    if (!user) {
+      setProgramGenerated(true);
+      setDbProgram(null);
+      return;
+    }
     setDbProgram(null);
-    if (!user) return;
     try {
       if (activeProgramId) {
         await studyProgramService.archiveProgram(activeProgramId);
@@ -716,8 +726,10 @@ export function useKocProgramiState() {
         name: programAdi,
       });
       setDbProgram(sonuc);
+      setProgramGenerated(true);
     } catch (err) {
       console.error("Program kaydedilemedi:", err);
+      setProgramOlusturmaHatasi("Program oluşturulamadı — bağlantı sorunu olabilir, lütfen tekrar dene.");
     }
   }
 
@@ -804,6 +816,7 @@ export function useKocProgramiState() {
   async function handleManuelProgramKaydet() {
     if (!user || manuelKaydediliyor) return;
     setManuelKaydediliyor(true);
+    setProgramOlusturmaHatasi(null);
     try {
       if (activeProgramId) {
         await studyProgramService.archiveProgram(activeProgramId);
@@ -821,6 +834,7 @@ export function useKocProgramiState() {
       setProgramGenerated(true);
     } catch (err) {
       console.error("Manuel program kaydedilemedi:", err);
+      setProgramOlusturmaHatasi("Program kaydedilemedi — bağlantı sorunu olabilir, lütfen tekrar dene.");
     } finally {
       setManuelKaydediliyor(false);
     }
@@ -1169,6 +1183,7 @@ export function useKocProgramiState() {
     manuelTaslaktanGorevSil,
     handleManuelProgramKaydet,
     manuelKaydediliyor,
+    programOlusturmaHatasi,
     programAdi,
     setProgramAdi,
     handleProgramOlustur,

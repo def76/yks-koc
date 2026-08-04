@@ -9,4 +9,10 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    // Production denetimi — kaynak haritası bundle'a gömülmesin (dosya yapısı/orijinal
+    // kaynak kodu tarayıcıdan incelenebilir hale gelmesin). Vite varsayılanı zaten false,
+    // burada bilinçli/açık hale getirildi.
+    sourcemap: false,
+  },
 });

@@ -37,8 +37,22 @@ export const router = createBrowserRouter([
         ),
       },
       { path: "/net-hesaplama", element: <NetHesaplamaPage /> },
-      { path: "/net-gecmisi", element: <NetGecmisiPage /> },
-      { path: "/hedeflerim", element: <HedeflerimPage /> },
+      {
+        path: "/net-gecmisi",
+        element: (
+          <ProtectedRoute>
+            <NetGecmisiPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/hedeflerim",
+        element: (
+          <ProtectedRoute>
+            <HedeflerimPage />
+          </ProtectedRoute>
+        ),
+      },
       {
         path: "/program-gecmisi",
         element: (

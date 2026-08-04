@@ -12,7 +12,12 @@ export { DAGILIM } from "./dagilimTablosu";
  * olduğu gibi yansıtır). 0'a sabitlemek adayı olduğundan iyi göstermek
  * olurdu. */
 export function calculateNetScore(dogru: number, yanlis: number): number {
-  return dogru - yanlis / 4;
+  // Production denetimi — `dogru`/`yanlis` fiziksel soru sayıları, negatif ya da
+  // NaN/Infinity olamaz (bozuk form girdisi/manipülasyon ihtimaline karşı savunma).
+  // Formülün kendisi (doğru − yanlış/4) DEĞİŞMEDİ — sadece girdi güvenli hale getiriliyor.
+  const guvenliDogru = Number.isFinite(dogru) ? Math.max(0, dogru) : 0;
+  const guvenliYanlis = Number.isFinite(yanlis) ? Math.max(0, yanlis) : 0;
+  return guvenliDogru - guvenliYanlis / 4;
 }
 
 /** OBP = diploma notu × 5, katkısı OBP × 0.12 (daha önce yerleşmişse yarısı). Kullanıcının

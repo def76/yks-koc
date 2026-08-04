@@ -17,6 +17,12 @@ export const DAGILIM: Record<PuanTuruTam, PuanDagilimVerisi> = { TYT: tyt, SAY: 
  * dagilim, puana göre AZALAN sırada olmalı (ilk eleman en yüksek puan).
  */
 export function binarySearchInterpolatedAday(hedefPuan: number, dagilim: DagilimNoktasi[]): number {
+  // Production denetimi — boş dizi ya da sonsuz/NaN hedefPuan (ör. bozuk bir form
+  // girdisinden sızmışsa) `dagilim[0]` erişiminde TypeError/NaN yayılımına yol açardı.
+  // Boş dizi zaten olmaması gereken bir durum (statik JSON'lar), bu yüzden 0 güvenli dönüş.
+  if (dagilim.length === 0) return 0;
+  if (!Number.isFinite(hedefPuan)) return dagilim[dagilim.length - 1].aday;
+
   const n = dagilim.length;
   if (hedefPuan >= dagilim[0].puan) return dagilim[0].aday;
   if (hedefPuan <= dagilim[n - 1].puan) return dagilim[n - 1].aday;
