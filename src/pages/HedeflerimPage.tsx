@@ -7,6 +7,7 @@ import { useKocProgramiState } from "@/features/koc-programi/useKocProgramiState
 import { ProgramIlerlemesi } from "@/features/hedefler/ProgramIlerlemesi";
 import { pickHedefDegisimMesaji } from "@/utils/motivationEngine";
 import { TYT_SUBJECTS, TRACKS } from "@/constants/tracks";
+import { usePageTitle } from "@/hooks/usePageTitle";
 
 const TYT_MAX_NET = 120;
 const AYT_MAX_NET = 80;

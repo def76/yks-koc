@@ -1,4 +1,5 @@
 import { StepDots } from "@/components/layout/StepDots";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { useKocProgramiState } from "@/features/koc-programi/useKocProgramiState";
 import { NetlerStep } from "@/features/koc-programi/NetlerStep";
 import { SiralamaStep } from "@/features/koc-programi/SiralamaStep";
@@ -8,6 +9,7 @@ import { ModSecimEkrani } from "@/features/koc-programi/ModSecimEkrani";
 import { ManuelProgramOlustur } from "@/features/koc-programi/ManuelProgramOlustur";
 
 export default function KocProgramiPage() {
+  usePageTitle("YKSPusulan | Akıllı Koç");
   const s = useKocProgramiState();
 
   // FAZ 6.3 — ProgramStep hem "akıllı" sihirbazın 4. adımında hem de manuel programın

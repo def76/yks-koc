@@ -17,8 +17,10 @@ export function ModSecimEkrani({ onAkilli, onManuel, girisYapilmisMi }: ModSecim
   return (
     <div>
       <div className="mb-5 text-center">
-        <div className="font-sora text-[22px] font-bold text-textPrimary">Koç Programı</div>
-        <div className="mt-1.5 text-[13px] text-textSecondary">Programını nasıl oluşturmak istersin?</div>
+        <div className="font-sora text-[22px] font-bold text-textPrimary">
+          YKS<span className="text-accent">Pusulan</span> Akıllı Koç
+        </div>
+        <div className="mt-1.5 text-[13px] text-textSecondary">Sana özel hazırlanan çalışma planını takip et.</div>
       </div>
 
       <Card className="mb-3.5 overflow-hidden text-center" style={{ borderColor: "var(--color-accent)" }}>

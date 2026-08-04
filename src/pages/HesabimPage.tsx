@@ -6,8 +6,10 @@ import { LoginForm } from "@/features/auth/LoginForm";
 import { RegisterForm } from "@/features/auth/RegisterForm";
 import { GoogleAuthButton } from "@/features/auth/GoogleAuthButton";
 import { AccountDetails } from "@/features/auth/AccountDetails";
+import { usePageTitle } from "@/hooks/usePageTitle";
 
 export default function HesabimPage() {
+  usePageTitle("YKSPusulan | Hesabım");
   const { user, loading } = useAuth();
   const [mode, setMode] = useState<"login" | "register">("login");
   const location = useLocation();
@@ -23,6 +25,23 @@ export default function HesabimPage() {
 
   return (
     <Card>
+      <div className="mb-4 text-center">
+        <div className="font-sora text-[19px] font-bold text-textPrimary">
+          {mode === "login" ? (
+            <>
+              YKS<span className="text-accent">Pusulan</span>'a Hoş Geldin
+            </>
+          ) : (
+            <>
+              YKS<span className="text-accent">Pusulan</span>'a Katıl
+            </>
+          )}
+        </div>
+        <div className="mt-1 text-[12.5px] text-textSecondary">
+          {mode === "login" ? "YKS yolculuğunu planlamaya hemen başla." : "Kişisel çalışma planını oluştur ve hedeflerine daha sistemli hazırlan."}
+        </div>
+      </div>
+
       {redirectTo && (
         <div className="mb-3.5 rounded-lg border border-accent bg-cardRaised px-3 py-2.5 text-[12px] leading-relaxed text-textSecondary">
           Devam etmek için giriş yap ya da kayıt ol — netlerin ve çalışma programın hesabına kaydedilir.
@@ -31,13 +50,13 @@ export default function HesabimPage() {
       <div className="mb-4 flex gap-2">
         <button
           onClick={() => setMode("login")}
-          className={`flex-1 rounded-full border-[1.5px] py-2 text-xs font-semibold ${mode === "login" ? "border-borderStrong bg-cardRaised text-textPrimary" : "border-transparent text-textSecondary"}`}
+          className={`flex-1 rounded-full border-[1.5px] py-2 text-xs font-semibold transition-colors ${mode === "login" ? "border-accent bg-accent text-accentText" : "border-transparent text-textSecondary hover:bg-cardRaised"}`}
         >
           Giriş Yap
         </button>
         <button
           onClick={() => setMode("register")}
-          className={`flex-1 rounded-full border-[1.5px] py-2 text-xs font-semibold ${mode === "register" ? "border-borderStrong bg-cardRaised text-textPrimary" : "border-transparent text-textSecondary"}`}
+          className={`flex-1 rounded-full border-[1.5px] py-2 text-xs font-semibold transition-colors ${mode === "register" ? "border-accent bg-accent text-accentText" : "border-transparent text-textSecondary hover:bg-cardRaised"}`}
         >
           Kayıt Ol
         </button>

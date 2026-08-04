@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { useProgramGecmisi } from "@/features/program-gecmisi/useProgramGecmisi";
 import { ProgramGecmisiKarti } from "@/features/program-gecmisi/ProgramGecmisiKarti";
 import { ProgramDetayModal } from "@/features/program-gecmisi/ProgramDetayModal";
@@ -32,6 +33,7 @@ const SIRALAMA_SECENEKLERI: { deger: ProgramGecmisiSiralama; etiket: string }[] 
  * DOKUNMAZ — ayrı çalışan, kendi verisini kendi çeken bağımsız bir ekran.
  */
 export default function ProgramGecmisiPage() {
+  usePageTitle("YKSPusulan | Program Geçmişim");
   const { loaded, isLoggedIn, programlar, islemSurenProgramId, handleAc, handleArsivle, handleSil, handleKopyala, handleAdDegistir, handleNotKaydet } =
     useProgramGecmisi();
   const [detayProgramId, setDetayProgramId] = useState<string | null>(null);
@@ -80,8 +82,12 @@ export default function ProgramGecmisiPage() {
   return (
     <div>
       <div className="mb-4 text-center">
-        <div className="font-sora text-[22px] font-bold text-textPrimary">📚 Program Geçmişim</div>
-        <div className="mt-1.5 text-[13px] text-textSecondary">Oluşturduğun tüm programlar burada — istediğini tekrar aç, arşivle, kopyala ya da sil.</div>
+        <div className="font-sora text-[22px] font-bold text-textPrimary">
+          📚 YKS<span className="text-accent">Pusulan</span> Program Geçmişi
+        </div>
+        <div className="mt-1.5 text-[13px] text-textSecondary">
+          Oluşturduğun tüm çalışma programlarını görüntüleyebilir, yönetebilir ve tekrar kullanabilirsin.
+        </div>
       </div>
 
       {programlar.length > 1 && (

@@ -113,7 +113,7 @@ export function useNetHesaplama() {
     ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
     ctx.fillStyle = "#9C9C99";
     ctx.font = "13px sans-serif";
-    ctx.fillText("YKS Koçu — 2026 YKS Net Sonucu", 40, 56);
+    ctx.fillText("YKSPusulan — 2026 YKS Net Sonucu", 40, 56);
     ctx.fillStyle = "#F2F2F0";
     ctx.font = "600 40px serif";
     ctx.fillText(`TYT ${tytNetTotal.toFixed(2)} · AYT ${aytNetTotal.toFixed(2)} net`, 40, 130);

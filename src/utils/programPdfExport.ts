@@ -42,6 +42,15 @@ export function programPdfIndir(bilgi: ProgramPdfBilgisi, gunGruplari: ProgramGu
     }
   }
 
+  // FAZ 8.2 — YKSPusulan marka üst bilgisi (masthead). Mavi vurgu rengi mevcut
+  // temadaki accent'e denk gelen RGB (10, 132, 255) — yeni bir renk sistemi DEĞİL.
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.setTextColor(10, 132, 255);
+  doc.text("YKSPusulan", solMargin, y);
+  doc.setTextColor(0, 0, 0);
+  altSatiraGec(22);
+
   doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
   doc.text(bilgi.programAdi, solMargin, y);
@@ -95,6 +104,18 @@ export function programPdfIndir(bilgi: ProgramPdfBilgisi, gunGruplari: ProgramGu
     doc.text(`Toplam: ${fmtSure(gun.toplamDakika)}`, solMargin + 12, y);
     doc.setFont("helvetica", "normal");
     altSatiraGec(22);
+  }
+
+  // FAZ 8.2 — her sayfanın altına marka bilgisi (alt bilgi).
+  const sayfaSayisi = doc.getNumberOfPages();
+  for (let i = 1; i <= sayfaSayisi; i++) {
+    doc.setPage(i);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(140);
+    doc.text("www.ykspusulan.com", solMargin, sayfaYukseklik - 25);
+    doc.text(`${i} / ${sayfaSayisi}`, sayfaGenislik - solMargin - 20, sayfaYukseklik - 25);
+    doc.setTextColor(0);
   }
 
   doc.save(filename);

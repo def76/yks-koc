@@ -12,7 +12,7 @@ import { useProfileSettings } from "@/hooks/useProfileSettings";
 import { useBadges } from "@/features/badges/useBadges";
 
 function PageFallback() {
-  return <div className="py-20 text-center text-sm text-textMuted">Yükleniyor…</div>;
+  return <div className="py-20 text-center text-sm text-textMuted">YKSPusulan yükleniyor…</div>;
 }
 
 export function RootLayout() {
@@ -24,7 +24,7 @@ export function RootLayout() {
 
   return (
     <div className="relative flex min-h-screen flex-col font-sans text-textPrimary transition-colors">
-      <BackgroundDecor />
+      <BackgroundDecor theme={theme} />
       <div className="border-b border-border">
         <div className="mx-auto flex max-w-shell flex-wrap items-center justify-between gap-5 px-8 py-[18px]">
           <div className="flex items-center gap-3">
@@ -42,7 +42,9 @@ export function RootLayout() {
               </div>
             )}
             <div>
-              <div className="mb-1 font-mono text-[11px] uppercase tracking-[2px] text-textMuted">YKS Koçu — Prototip</div>
+              <div className="mb-1 font-sora text-[15px] font-bold tracking-tight text-textPrimary">
+                YKS<span className="text-accent">Pusulan</span>
+              </div>
               <div className="font-sora text-[22px] font-bold tracking-tight text-textPrimary">Netlerini gir, yol haritanı gör</div>
             </div>
           </div>

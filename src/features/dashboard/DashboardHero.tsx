@@ -19,6 +19,9 @@ export function DashboardHero({ karsilama, isim, programAdi, sinavaKalanGun, gun
       <div className="font-sora text-[24px] font-bold leading-tight text-textPrimary sm:text-[28px]">
         {karsilama}, {isim} 👋
       </div>
+      <div className="mt-1 text-[12.5px] text-textSecondary">
+        YKS<span className="text-accent">Pusulan</span> bugün de hedeflerine ulaşmanda sana yardımcı olacak.
+      </div>
 
       {(programAdi || sinavaKalanGun !== null || gunlukCalismaHedefiSaat !== null) && (
         <div className="mt-3.5 flex flex-wrap gap-2">

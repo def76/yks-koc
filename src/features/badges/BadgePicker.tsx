@@ -21,12 +21,12 @@ export function BadgePicker() {
               type="button"
               disabled={!earned}
               onClick={() => selectBadge(selected ? null : b.code)}
-              className={`flex items-center gap-2 rounded-lg border-[1.5px] px-2.5 py-2 text-left transition-colors ${
+              className={`flex items-center gap-2 rounded-lg border-[1.5px] px-2.5 py-2 text-left transition-all duration-[220ms] ease-out ${
                 !earned
-                  ? "border-border opacity-40"
+                  ? "border-border opacity-30 grayscale"
                   : selected
-                    ? "border-accent bg-cardRaised"
-                    : "border-borderStrong hover:bg-cardRaised"
+                    ? "border-accent bg-cardRaised shadow-[0_4px_18px_-6px_var(--color-accent-glow-soft)] ring-1 ring-accent"
+                    : "border-borderStrong hover:-translate-y-0.5 hover:border-accent/60 hover:bg-cardRaised hover:shadow-md"
               }`}
             >
               <span className="text-lg">{b.icon}</span>
