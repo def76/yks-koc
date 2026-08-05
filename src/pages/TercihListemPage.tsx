@@ -1,16 +1,30 @@
+import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { useTercihList } from "@/hooks/useTercihList";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function TercihListemPage() {
   const { tercihList, moveItem, removeItem } = useTercihList();
+  const { user } = useAuth();
 
   return (
     <div>
       <Card className="mb-3.5 text-xs leading-relaxed text-textSecondary">
         ÖSYM Aday İşlemleri ekranındaki tercih sırası mantığına benzer şekilde, üniversiteleri ekleyip sırasını değiştirebilirsin.
       </Card>
-      {tercihList.length === 0 && (
+      {tercihList.length === 0 && !user && (
+        <Card className="text-center">
+          <div className="text-[13px] leading-relaxed text-textMuted">
+            Tercih listeni görmek için giriş yapmalısın. Giriş yapmadan da tercih ekleyebilirsin, ama listeni görüntülemek ve kaydetmek
+            için hesabına giriş yap.
+          </div>
+          <Link to="/hesabim" state={{ redirectTo: "/tercih-listem" }} className="mt-4 inline-block">
+            <Button variant="accent">Giriş Yap</Button>
+          </Link>
+        </Card>
+      )}
+      {tercihList.length === 0 && user && (
         <Card className="text-center text-[13px] text-textMuted">Henüz tercih eklemedin. "Üniversiteler" sekmesinden ekleyebilirsin.</Card>
       )}
       {tercihList.map((t, i) => (

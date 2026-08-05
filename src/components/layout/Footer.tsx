@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
-import { FOOTER_GROUPS } from "@/constants/footerContent";
+import { FOOTER_GROUPS, type FooterLink } from "@/constants/footerContent";
 import { Logo } from "@/components/ui/Logo";
 
-/** FAZ 8.2 — henüz gerçek sayfaları olmayan yasal/kurumsal linkler (Gizlilik Politikası,
- * Kullanım Şartları, İletişim, Hakkımızda) — spec bu 4 başlığı marka bütünlüğü için
- * footer'da istiyor, ama yeni sayfa/route eklemek "yeni özellik" sınırını aşar; bu yüzden
- * bilinçli olarak statik (tıklanamaz) etiketler olarak gösteriliyor (bkz. FAZ 8.2 raporu). */
-const KURUMSAL_LINKLER = ["Gizlilik Politikası", "Kullanım Şartları", "İletişim", "Hakkımızda"];
+const KURUMSAL_LINKLER: FooterLink[] = [
+  { to: "/gizlilik-politikasi", label: "Gizlilik Politikası" },
+  { to: "/kullanim-sartlari", label: "Kullanım Şartları" },
+  { to: "/iletisim", label: "İletişim" },
+  { to: "/hakkimizda", label: "Hakkımızda" },
+];
 
 export function Footer() {
   return (
@@ -39,8 +40,10 @@ export function Footer() {
         <div className="mt-8 flex flex-col items-center gap-3 border-t border-border pt-5 sm:flex-row sm:justify-between">
           <div className="text-[11.5px] text-textMuted">© {new Date().getFullYear()} YKSPusulan. Tüm hakları saklıdır.</div>
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[11px] text-textMuted">
-            {KURUMSAL_LINKLER.map((label) => (
-              <span key={label}>{label}</span>
+            {KURUMSAL_LINKLER.map((link) => (
+              <Link key={link.to} to={link.to} className="transition-colors hover:text-accent">
+                {link.label}
+              </Link>
             ))}
           </div>
         </div>

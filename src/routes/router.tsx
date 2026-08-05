@@ -21,6 +21,10 @@ const SayacPage = lazy(() => import("@/pages/SayacPage"));
 const HesabimPage = lazy(() => import("@/pages/HesabimPage"));
 const ForgotPasswordPage = lazy(() => import("@/pages/ForgotPasswordPage"));
 const ResetPasswordPage = lazy(() => import("@/pages/ResetPasswordPage"));
+const HakkimizdaPage = lazy(() => import("@/pages/HakkimizdaPage"));
+const IletisimPage = lazy(() => import("@/pages/IletisimPage"));
+const GizlilikPolitikasiPage = lazy(() => import("@/pages/GizlilikPolitikasiPage"));
+const KullanimSartlariPage = lazy(() => import("@/pages/KullanimSartlariPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 
 export const router = createBrowserRouter([
@@ -70,6 +74,10 @@ export const router = createBrowserRouter([
       { path: "/tercih-listem", element: <TercihListemPage /> },
       { path: "/sayac", element: <SayacPage /> },
       { path: "/hesabim", element: <HesabimPage /> },
+      { path: "/hakkimizda", element: <HakkimizdaPage /> },
+      { path: "/iletisim", element: <IletisimPage /> },
+      { path: "/gizlilik-politikasi", element: <GizlilikPolitikasiPage /> },
+      { path: "/kullanim-sartlari", element: <KullanimSartlariPage /> },
       {
         element: <AuthLayout />,
         children: [
