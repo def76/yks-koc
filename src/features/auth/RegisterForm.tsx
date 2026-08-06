@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -19,10 +20,14 @@ const schema = z
 
 type FormValues = z.infer<typeof schema>;
 
-export function RegisterForm() {
+interface RegisterFormProps {
+  redirectTo?: string | null;
+}
+
+export function RegisterForm({ redirectTo }: RegisterFormProps = {}) {
   const { signUp } = useAuth();
+  const navigate = useNavigate();
   const [serverError, setServerError] = useState("");
-  const [success, setSuccess] = useState(false);
   const {
     register,
     handleSubmit,
@@ -36,16 +41,7 @@ export function RegisterForm() {
       setServerError(error.message);
       return;
     }
-    setSuccess(true);
-  }
-
-  if (success) {
-    return (
-      <div className="text-sm text-textSecondary">
-        Hesabın oluşturuldu. Supabase projende e-posta onayı açıksa, gelen kutunu kontrol edip bağlantıya tıkla; kapalıysa doğrudan giriş
-        yapabilirsin.
-      </div>
-    );
+    navigate("/kayit-basarili", { state: redirectTo ? { redirectTo } : undefined });
   }
 
   return (

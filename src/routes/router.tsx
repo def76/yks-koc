@@ -19,6 +19,7 @@ const UniversiteYorumlariPage = lazy(() => import("@/pages/UniversiteYorumlariPa
 const TercihListemPage = lazy(() => import("@/pages/TercihListemPage"));
 const SayacPage = lazy(() => import("@/pages/SayacPage"));
 const HesabimPage = lazy(() => import("@/pages/HesabimPage"));
+const KayitBasariliPage = lazy(() => import("@/pages/KayitBasariliPage"));
 const ForgotPasswordPage = lazy(() => import("@/pages/ForgotPasswordPage"));
 const ResetPasswordPage = lazy(() => import("@/pages/ResetPasswordPage"));
 const HakkimizdaPage = lazy(() => import("@/pages/HakkimizdaPage"));
@@ -74,6 +75,7 @@ export const router = createBrowserRouter([
       { path: "/tercih-listem", element: <TercihListemPage /> },
       { path: "/sayac", element: <SayacPage /> },
       { path: "/hesabim", element: <HesabimPage /> },
+      { path: "/kayit-basarili", element: <KayitBasariliPage /> },
       { path: "/hakkimizda", element: <HakkimizdaPage /> },
       { path: "/iletisim", element: <IletisimPage /> },
       { path: "/gizlilik-politikasi", element: <GizlilikPolitikasiPage /> },

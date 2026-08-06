@@ -62,7 +62,7 @@ export default function HesabimPage() {
         </button>
       </div>
 
-      {mode === "login" ? <LoginForm /> : <RegisterForm />}
+      {mode === "login" ? <LoginForm /> : <RegisterForm redirectTo={redirectTo} />}
 
       {mode === "login" && (
         <div className="mt-2.5 text-right">
