@@ -54,7 +54,7 @@ export function RootLayout() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-content flex-1 px-6 py-8">
+      <div className="mx-auto w-full min-w-0 max-w-content flex-1 px-6 py-8">
         <Suspense fallback={<PageFallback />}>
           <AnimatePresence mode="wait">
             <motion.div

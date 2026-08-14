@@ -170,7 +170,7 @@ export function ProgramDetayKart({ kilavuzKodu }: { kilavuzKodu: string }) {
           <div className="h-full bg-pink-400/60" style={{ width: `${kizPct}%` }} />
           <div className="h-full bg-blue-400/60" style={{ width: `${100 - kizPct}%` }} />
         </div>
-        <div className="mt-1.5 flex justify-between text-[11px] text-textSecondary">
+        <div className="mt-1.5 flex flex-wrap justify-between gap-1 text-[11px] text-textSecondary">
           <span>♀ ~%{kizPct} Kız</span>
           <span>~%{100 - kizPct} Erkek ♂</span>
         </div>
@@ -190,10 +190,10 @@ export function ProgramDetayKart({ kilavuzKodu }: { kilavuzKodu: string }) {
 
       {seciliNetYili && (
         <div className="mt-[18px] border-t border-border pt-3.5">
-          <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="mb-2 flex flex-col gap-1.5">
             <div className="text-[12px] font-semibold text-textPrimary">Son Yerleşen Kişinin Netleri</div>
             {netYillar.length > 1 && (
-              <div className="flex gap-1">
+              <div className="flex flex-wrap gap-1">
                 {netYillar.map((y, i) => (
                   <button
                     key={y.yil}

@@ -141,8 +141,10 @@ export default function AraKarsilastirPage() {
 
       {sorted.length > 0 && (
         <>
-          {/* Mobil: kart listesi (tablo yatay kaydırma gerektirdiği için Grafik butonuna erişimi zorlaştırıyordu) */}
-          <div className="flex flex-col gap-2.5 md:hidden">
+          {/* Kart listesi: tablo 5 sütunla (uzun üniversite/bölüm isimleri dahil) dar-orta genişlikte
+              (md, 768-1024px) sıkışıp satırları düzensizce sarıyordu — bu yüzden kart görünümü lg (1024px)
+              altında kullanılıyor, tablo sadece gerçekten geniş masaüstünde açılıyor. */}
+          <div className="flex flex-col gap-2.5 lg:hidden">
             {sorted.map((r) => (
               <Card key={r.id} className="p-3.5">
                 <div className="flex items-start justify-between gap-2">
@@ -154,7 +156,7 @@ export default function AraKarsilastirPage() {
                   </div>
                   <Button
                     variant="ghost"
-                    className="shrink-0 px-3 py-1.5 text-[11.5px]"
+                    className="shrink-0 !px-3 !py-1.5 !text-[11.5px]"
                     onClick={() => setSelectedId(selectedId === r.id ? null : r.id)}
                   >
                     {selectedId === r.id ? "Kapat" : "Grafik"}
@@ -193,7 +195,7 @@ export default function AraKarsilastirPage() {
           {selectedId &&
             createPortal(
               <div
-                className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 backdrop-blur-xl md:hidden"
+                className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 backdrop-blur-xl lg:hidden"
                 onClick={() => setSelectedId(null)}
               >
                 <div
@@ -217,8 +219,8 @@ export default function AraKarsilastirPage() {
               document.body,
             )}
 
-          {/* Masaüstü: mevcut tablo, değişmedi */}
-          <Card className="hidden origin-top overflow-hidden p-0 md:block">
+          {/* Geniş masaüstü: mevcut tablo, değişmedi */}
+          <Card className="hidden origin-top overflow-hidden p-0 lg:block">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-[12.5px]">
                 <thead>
@@ -265,7 +267,11 @@ export default function AraKarsilastirPage() {
                           {r._yon == null && <span className="text-textMuted">—</span>}
                         </td>
                         <td className="px-3.5 py-2.5 text-right">
-                          <Button variant="ghost" className="px-3 py-1.5 text-[11.5px]" onClick={() => setSelectedId(selectedId === r.id ? null : r.id)}>
+                          <Button
+                            variant="ghost"
+                            className="!px-3 !py-1.5 whitespace-nowrap !text-[11.5px]"
+                            onClick={() => setSelectedId(selectedId === r.id ? null : r.id)}
+                          >
                             {selectedId === r.id ? "Kapat" : "Grafik"}
                           </Button>
                         </td>
