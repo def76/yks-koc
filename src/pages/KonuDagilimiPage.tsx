@@ -108,29 +108,41 @@ export default function KonuDagilimiPage() {
         })}
       </Card>
 
-      <Card className="overflow-x-auto">
-        <table className="w-full border-collapse text-xs">
+      {/* Eski tablo aynen duruyor; mobilde 10 sütun sığsın diye yazı/padding küçültülüyor
+          (md ve üstünde orijinal boyutlara dönüyor), yapı değişmedi. */}
+      <Card className="overflow-x-auto !px-1.5 !py-3 md:!px-6 md:!py-[22px]">
+        <table className="w-full border-collapse text-[9px] md:text-xs">
           <thead>
             <tr>
-              <th className="whitespace-nowrap border-b border-border px-2 py-1.5 text-left font-medium text-textMuted">Konu</th>
+              <th className="whitespace-nowrap border-b border-border px-1 py-1 text-left font-medium text-textMuted md:px-2 md:py-1.5">Konu</th>
               {years.map((y) => (
-                <th key={y} className="whitespace-nowrap border-b border-border px-2 py-1.5 text-right font-medium text-textMuted">
+                <th
+                  key={y}
+                  className="whitespace-nowrap border-b border-border px-1 py-1 text-right font-medium text-textMuted md:px-2 md:py-1.5"
+                >
                   {y}
                 </th>
               ))}
-              <th className="whitespace-nowrap border-b border-border px-2 py-1.5 text-right font-medium text-textMuted">Toplam</th>
+              <th className="whitespace-nowrap border-b border-border px-1 py-1 text-right font-medium text-textMuted md:px-2 md:py-1.5">
+                Toplam
+              </th>
             </tr>
           </thead>
           <tbody>
             {sorted.map((k) => (
               <tr key={k.konu}>
-                <td className="border-b border-border px-2 py-1.5 text-textPrimary">{k.konu}</td>
+                <td className="border-b border-border px-1 py-1 text-textPrimary md:px-2 md:py-1.5">{k.konu}</td>
                 {k.yillar.map((v, i) => (
-                  <td key={i} className={`border-b border-border px-2 py-1.5 text-right font-mono ${v ? "text-textPrimary" : "text-textMuted"}`}>
+                  <td
+                    key={i}
+                    className={`border-b border-border px-1 py-1 text-right font-mono md:px-2 md:py-1.5 ${v ? "text-textPrimary" : "text-textMuted"}`}
+                  >
                     {v || "–"}
                   </td>
                 ))}
-                <td className="border-b border-border px-2 py-1.5 text-right font-mono font-semibold text-textPrimary">{konuToplam(k)}</td>
+                <td className="border-b border-border px-1 py-1 text-right font-mono font-semibold text-textPrimary md:px-2 md:py-1.5">
+                  {konuToplam(k)}
+                </td>
               </tr>
             ))}
           </tbody>
