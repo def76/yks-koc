@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { CalculateButton } from "@/components/ui/CalculateButton";
 import { AnimatedNumber, AnimatedRanking } from "@/components/ui/AnimatedNumber";
+import { reportNetHesaplamaConversion } from "@/lib/googleAds";
 import {
   useNetHesaplama,
   TYT_BATTERY,
@@ -128,6 +129,9 @@ export default function NetHesaplamaPage() {
     setShowResults(true);
     setResultsLoading(true);
     window.setTimeout(() => setResultsLoading(false), 300);
+
+    const hesaplamaBasarili = Object.values(puanSonuclari).some((sonuc) => sonuc !== null);
+    if (hesaplamaBasarili) reportNetHesaplamaConversion();
   }
 
   function renderRow(s: BatterySubject) {
