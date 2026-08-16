@@ -6,6 +6,7 @@ import { z } from "zod";
 import { useAuth } from "@/hooks/useAuth";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { reportKayitConversion } from "@/lib/googleAds";
 
 const schema = z
   .object({
@@ -36,11 +37,16 @@ export function RegisterForm({ redirectTo }: RegisterFormProps = {}) {
 
   async function onSubmit(values: FormValues) {
     setServerError("");
-    const { error } = await signUp(values.email, values.password);
+    const { data, error } = await signUp(values.email, values.password);
     if (error) {
       setServerError(error.message);
       return;
     }
+    // Supabase, e-posta zaten kayıtlıysa (enumeration koruması nedeniyle) hata
+    // döndürmeden aynı kullanıcıyı `identities: []` ile geri verebilir — bu
+    // gerçek bir yeni kayıt değil, dönüşüm olarak sayılmamalı.
+    const yeniKayit = Boolean(data.user) && (data.user?.identities?.length ?? 0) > 0;
+    if (yeniKayit) reportKayitConversion();
     navigate("/kayit-basarili", { state: redirectTo ? { redirectTo } : undefined });
   }
 
